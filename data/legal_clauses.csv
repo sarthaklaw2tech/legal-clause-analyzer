@@ -1,0 +1,9 @@
+clause_text,clause_type,predicted_type
+Either party may terminate this agreement with 30 days notice,Termination,Termination
+Party A shall indemnify Party B against all claims and losses,Indemnity,Indemnity
+All confidential information must not be disclosed to third parties,Confidentiality,Confidentiality
+Payment shall be made within 14 days of invoice,Payment,Payment
+Neither party shall be liable for indirect or consequential loss,Liability,Liability
+This agreement shall be governed by the laws of India,Governing Law,Governing Law
+The contract may be renewed annually upon mutual agreement,Renewal,Renewal
+Force majeure events shall excuse performance obligations,Force Majeure,Force Majeure
