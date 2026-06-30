@@ -5,7 +5,7 @@ Contract Act, 1872, automatically classifying clause types
 and scoring legal risk using NLP-based pattern recognition.
 
 ## Built By
-Sarthak Sharma | Law Graduate → Data Science & AI
+Sarthak Sharma | Lawyer → Data Science & AI
 
 ## What This Does
 - Extracts text directly from the Indian Contract Act PDF
