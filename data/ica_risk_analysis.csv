@@ -1,0 +1,19 @@
+section,topic,clause_type,risk_score,risk_level
+Section 10,Valid Contract,Void/Illegal,8,HIGH RISK
+Section 14,Free Consent,Coercion,10,HIGH RISK
+Section 15,Coercion,Coercion,10,HIGH RISK
+Section 16,Undue Influence,Undue Influence,9,HIGH RISK
+Section 17,Fraud,Fraud/Misrepresentation,10,HIGH RISK
+Section 19,Voidable Contract,Coercion,10,HIGH RISK
+Section 23,Lawful Consideration,Fraud/Misrepresentation,10,HIGH RISK
+Section 25,Void Agreement,Coercion,10,HIGH RISK
+Section 27,Restraint of Trade,Void/Illegal,8,HIGH RISK
+Section 56,Impossibility,Void/Illegal,8,HIGH RISK
+Section 73,Breach of Contract,Breach of Contract,7,MEDIUM RISK
+Section 74,Penalty Clause,Breach of Contract,7,MEDIUM RISK
+Section 124,Indemnity,Indemnity,6,MEDIUM RISK
+Section 126,Guarantee,Guarantee,6,MEDIUM RISK
+Section 148,Bailment,Bailment,4,LOW RISK
+Section 172,Pledge,Pledge/Security,5,MEDIUM RISK
+Section 182,Agency,Agency,4,LOW RISK
+Section 201,Termination of Agency,Agency,4,LOW RISK
