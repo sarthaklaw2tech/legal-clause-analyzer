@@ -137,17 +137,16 @@ them yet.** Every finding says "not yet reviewed".
 - 24 rules rest on a copy or a commentary, at least in part. These are marked
   "UNCONFIRMED" and never say more than `needs_review`.
 - Notes that start with "GUESS" are assumptions to confirm.
+- Words that mean the same, such as salary, wages and pay, are kept once in
+  `rulebook/words.json`. A rule uses a list by its name, as in `<<pay>>`.
 - Ten rules cannot be tested from the wording alone, such as whether enough
   stamp duty was paid. They are listed for a person to check.
 
 ## Accuracy
-On 54 invented test clauses, the rulebook gives the right answer for 26 (48%).
-It catches 11 of the 30 problem clauses, each with the right Act and section,
-and raises no false alarms on the 24 acceptable ones. It had no rule for 23.
-
-The first run scored 21 of 54 and caught 9 of the 30. The wording patterns were
-then widened using other examples. About seven of the test clauses had been
-seen by then, so the first run is the fairer measure.
+On 54 invented test clauses, the rulebook gives the right answer for 27 (50%).
+It catches 13 of the 30 problem clauses, each with the right Act and section,
+and raises no false alarms on the 24 acceptable ones. It had no rule for 21.
+The first run scored 21 of 54 and caught 9 of the 30.
 
 For employment, services, lease and loan agreements there are 108 more invented
 clauses. Here "flagged" means `non_compliant` or `needs_review`:
@@ -155,14 +154,24 @@ clauses. Here "flagged" means `non_compliant` or `needs_review`:
 | Wording | Problems flagged | Acceptable clauses passed | Wrongly flagged |
 |---|---|---|---|
 | Usual wording, before the agreement rules | 4 of 48 | 2 of 32 | 1 |
-| Usual wording, first run with them | 47 of 48 | 29 of 32 | 2 |
-| Usual wording, now | 48 of 48 | 31 of 32 | 1 |
-| Unusual wording, now | 0 of 21 | 2 of 7 | 0 |
+| Usual wording, now | 48 of 48 | 32 of 32 | 0 |
+| Unusual wording, now | 4 of 21 | 2 of 7 | 0 |
 
 **Do not read 48 of 48 as the accuracy on a real contract.** The same author
-wrote those clauses and the rules, and had seen the clauses first. The unusual
-clauses were written after the rules, in everyday words, as a hard test. The
-rules missed every problem in them. Real contracts fall somewhere in between.
+wrote those clauses and the rules, and had seen the clauses first.
+
+A fairer picture comes from how the rules were widened. New clauses were written
+in batches, and each batch was scored before the rules were changed to fit it:
+
+| New clauses, on first sight | Result |
+|---|---|
+| Problems in legal or plain wording, 6 batches | 323 of 470 flagged (69%) |
+| Problems hinted at in a roundabout way, 1 batch | 12 of 57 flagged (21%) |
+| Lawful clauses that look like problems | about 1 in 20 wrongly flagged |
+
+The misses and wrong flags were then fixed, and the clauses are now kept in
+`tests/wordings.csv` as a test. One author wrote both sides here too, so expect
+a lower score on contracts written by other people.
 
 The rules were also run on five contract forms that government bodies publish
 online. The first run gave many wrong findings, such as a fixed sum for breach

@@ -19,6 +19,7 @@ _compiled = lru_cache(maxsize=None)(re.compile)
 
 RULES_DIR = Path(__file__).with_name("rules")
 STAMP_RATES_PATH = Path(__file__).with_name("stamp_rates.json")
+WORDS_PATH = Path(__file__).with_name("words.json")
 SUGGESTIONS_PATH = Path(__file__).with_name("suggestions.json")
 
 AREAS = {"validity", "money_tax", "data_ip", "liability_competition", "disputes",
@@ -107,6 +108,7 @@ def _normalise(text):
                            0x2010: "-", 0x2011: "-", 0x2013: "-", 0x2014: "-"})
     text = re.sub(r"\s+", " ", text).strip().lower()
     text = re.sub(r"\b([ap])\.? ?m\.(?=\W|$)", r"\1m", text)
+    text = re.sub(r"\binr\b\.?", "rs", text)
     return re.sub(r"\b(rs|no|nos|mr|mrs|ms|dr|ltd|pvt|co|art|inc)\.", r"\1", text)
 
 
@@ -197,10 +199,16 @@ def validate_rules(rules):
     return rules
 
 
+def _fill_words(text):
+    """Put the shared word lists in place of <<name>>, such as <<pay>> for salary, wages and so on."""
+    words = json.loads(WORDS_PATH.read_text(encoding="utf-8"))
+    return re.sub(r"<<(\w+)>>", lambda m: json.dumps("(?:" + words[m[1]] + ")", ensure_ascii=False)[1:-1], text)
+
+
 def load_rules(path=RULES_DIR):
     rules = []
     for file in sorted(Path(path).glob("*.json")):
-        rules += json.loads(file.read_text(encoding="utf-8"))
+        rules += json.loads(_fill_words(file.read_text(encoding="utf-8")))
     if not rules:
         raise ValueError(f"No rules found in {path}")
     return validate_rules(rules)

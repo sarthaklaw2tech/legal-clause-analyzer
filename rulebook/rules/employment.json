@@ -110,6 +110,84 @@
         ],
         "finding": "Salary is paid by the 7th of the next month.",
         "reason": "Monthly wages must be paid before the expiry of the seventh day of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>|\\bsalaries\\b",
+          "\\b(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth)\\b.{0,20}\\b(?:of|in)\\b.{0,15}\\b(?:next|following|succeeding|subsequent|ensuing|coming) (?:calendar |english )?month\\b|\\b(?:next|following|succeeding|subsequent|ensuing) month.{0,15}\\b(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth)\\b"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bnotice\\b|\\binvoice|\\boverdue"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:close|end|expiry|completion) of\\b.{0,20}\\b(?:month|wage period|period)\\b"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bgratuity|\\bprobation|\\bemployment\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after)",
+          "more_than_days": 7
+        },
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:next|following|succeeding|subsequent|ensuing|coming) month\\b|\\bmonth (?:that follows|thereafter|after|following)\\b",
+          "\\b(?:second|third|last|later) (?:half|fortnight|week|part)\\b|\\b(?:middle|end) of\\b|\\b(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth) of\\b"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bnotice\\b|\\binvoice|\\b(?:salary|wages) (?:for|of) the (?:next|following)"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth)\\b.{0,15}\\bday of (?:the|each|every) (?:calendar )?month (?:immediately |next )?(?:following|succeeding|after)\\b|\\bmonth (?:immediately )?(?:following|succeeding) that\\b.{0,20}\\b(?:earned|due|worked)\\b",
+          "(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth)"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bnotice\\b|\\binvoice|\\bseventh\\b|\\b7th\\b|\\bon or before the (?:first|second|third|fourth|fifth|sixth)\\b"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth)\\b.{0,15}\\bof the (?:next|following|succeeding|month (?:that (?:comes|follows)|which follows|after|thereafter))\\b"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bnotice\\b|\\binvoice|\\boverdue"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "(?:(?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?|eighth|ninth|tenth|eleventh|twelfth|(?:thir|four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-? ?\\w+|thirtieth) (?:day )?of the month (?:after|following|thereafter|next)\\b"
+        ],
+        "none_of": [
+          "\\bbonus|\\bincentive|\\bcommission|\\bnotice\\b|\\bseventh\\b|\\b7th\\b"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
       }
     ],
     "assumptions": [
@@ -163,6 +241,113 @@
           "\\b(?:full and final|final (?:settlement|dues|wages|salary|payment))\\b.{0,120}\\b(?:clearance|no-? ?dues)|\\b(?:clearance|no-? ?dues)\\b.{0,120}\\b(?:final settlement|final dues|full and final)"
         ],
         "finding": "Final wages wait for clearance."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:final|dues|owe[ds]?|outstanding|settle\\w*|pending|last pay|unpaid (?:salary|wages))\\b",
+          "<<after_end>>|\\blast (?:working )?day\\b|\\b(?:outgoing|departing|exiting|ex-)\\b|\\bleav(?:er|ers)\\b|\\bno-? ?dues\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\bprovident|\\bcompet|\\bconfiden|\\bbond\\b|\\bbonus|\\bloan\\b|\\binvoice|\\bclaims?\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|in about|after|about|(?:released?|paid|cleared?|settled|processed|made)(?: only)?)",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:final|last|full and final|closing)\\b.{0,20}\\b(?:dues|salary|wages|pay|payment|settlement|accounts?)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\binvoice|\\bcontract price|\\bworking day of\\b|\\blease\\b|\\binstal"
+        ],
+        "duration": {
+          "before": "\\b(?:takes?|within|in|after|about|up to|only after)",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:full and final|final (?:dues|settlement|wages|salary|accounts?))\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\bworking day of\\b|\\binvoice"
+        ],
+        "duration": {
+          "before": "",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:owed|owing|due|dues|amounts?|sums?|wages|salary)\\b",
+          "\\b(?:upon|on|after|following)\\b.{0,15}\\b(?:cessation|termination|separation|resignation|exit|relieving|end of employment)\\b",
+          "\\b(?:employee|executive|worker|employment|staff)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\bprovident|\\bcompet|\\bsolicit|\\bconfiden|\\bbond\\b|\\bloan\\b|\\binvoice|\\bclaims?\\b|\\breturn\\b|\\bliquidated\\b|\\bstatutory bonus\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|later than|up to)",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:resigned|former|departed|outgoing|exiting|retired|terminated|ex-?) ?(?:employees?|workers?|staff|member)\\b",
+          "\\b(?:dues|wages|salary|settlement|accounts?|amounts?|money)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\bcompet|\\bsolicit|\\binsurance\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|about|up to|takes?|take|least)",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:last|final) (?:pay ?(?:cheque|check|slip)?|salary|wages|dues|payment)\\b",
+          "\\b(?:go|leave|left|quit|exit|end|finish)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bgratuity|\\bday of\\b|\\bworking days?\\b"
+        ],
+        "duration": {
+          "before": "",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:full and final|final (?:dues|settlement|wages|salary|accounts?))\\b",
+          "\\b(?:(?:next|second|third|following) (?:month|payroll|pay cycle|salary cycle|quarter)|month following|next pay ?day|normal payroll|regular payroll)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b"
+        ],
+        "finding": "Final wages are paid later than two working days."
       }
     ]
   },
@@ -243,6 +428,107 @@
         ],
         "finding": "The deductions named are ones the Code allows.",
         "reason": "Section 18 allows deductions for income tax, social security contributions and other statutory dues. Total deductions may not exceed half of wages."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:deduct\\w*|recover\\w*|withh(?:old|eld)\\w*|cut|cuts|adjust\\w*|set-? ?off|dock\\w*)\\b",
+          "<<at_will>>|\\bin (?:the|its|our) (?:sole )?opinion\\b|\\bany (?:loss|losses|amount|sum|reason|mistake|damage)\\b"
+        ],
+        "none_of": [
+          "<<own_rules>>|\\bcode on wages\\b|\\bincome[- ]tax\\b|\\bnot be deducted|\\bno deduct|\\btax deduct|\\bshall not\\b|\\bconsent\\b|\\bnotice period\\b|\\bprovident fund\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:deduct\\w*|recover\\w*|withh(?:old|eld)\\w*|cut|adjust\\w*|set-? ?off)\\b"
+        ],
+        "finding": "Deductions can go above half of wages.",
+        "percent": {
+          "before": "\\b(?:up to|upto|exceeding|maximum of|extent of|deduct|withhold|recover|limit of|even)",
+          "more_than": 50
+        }
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<pay>>",
+          "\\b(?:cost|price|value|damage\\w*|loss\\w*|fine|penalty|breakages?)\\b",
+          "\\b(?:come out of|taken? (?:from|out of)|cut from|charged to|made good from|paid from|met from)\\b",
+          "\\b(?:decided?|fixed|set|judged|assessed|determined|any)\\b"
+        ],
+        "none_of": [
+          "<<own_rules>>|\\b(?:approved by|not|no|insurance|consent|hearing)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:recover|take|deduct|collect|cut|adjust)\\b",
+          "\\bfrom (?:everyone|all|each|every|the staff|all staff|the whole)\\b.{0,25}\\b(?:wages?|salar\\w+|pay)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|tax|provident|insurance)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:breakages?|shortages?|losses|loss|damages?|damaged|pilferage|missing (?:stock|goods|items|cash)|wastage)\\b",
+          "\\b(?:adjust\\w*|recover\\w*|deduct\\w*|set off|charged|realis\\w*|realiz\\w*)\\b.{0,20}\\b(?:against|from|to)\\b.{0,20}\\b(?:salar\\w+|wages?|pay)\\b"
+        ],
+        "none_of": [
+          "<<own_rules>>|\\b(?:not|no|never|hearing|heard|fault|negligence of|consent|insurance)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:fined?|penali[sz]e\\w*|fines)\\b",
+          "\\b(?:any amount|whatever|as (?:it|we) (?:like|see|decide)\\w*|such amount|an amount (?:it|we) decide\\w*)\\b",
+          "\\b(?:late|absent\\w*|mistakes?|lateness|coming|loss|conduct|behaviou?r|work)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:cost|price|value|amount) of\\b.{0,40}\\b(?:complaints?|mistakes?|errors?|returns?|breakages?|delays?|losses|loss|damages?|shortages?|rejections?)\\b",
+          "\\b(?:charged|debited|deducted|recovered|taken|adjusted|passed)\\b.{0,15}\\b(?:to|from|against|on to)\\b.{0,12}\\b(?:salar\\w+|wages?|pay|employees?|workers?)\\b"
+        ],
+        "none_of": [
+          "<<own_rules>>|\\b(?:not|no|never|hearing|heard|consent|insurance)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:hold back|withhold|keep back|stop|cut|dock)\\b.{0,10}\\b(?:wages|salary|pay)\\b",
+          "\\b(?:performance|targets?|attitude|behaviou?r|conduct|quality|late coming|mistakes?|lateness|results?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|not (?:hold|withhold|keep|cut|stop)|never)\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
       }
     ]
   },
@@ -298,6 +584,78 @@
           "\\bnot\\b"
         ],
         "finding": "Overtime is paid at double rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "(?:\\bovertime\\b|\\b(?:extra|additional|excess|longer|more|further|late) (?:hours?|time|work)\\b|\\b(?:work\\w*|hours?|time|stay\\w*)\\b.{0,30}\\b(?:beyond|in excess of|over and above|after|late)\\b|\\b(?:beyond|after|in excess of|above)\\b.{0,25}\\b(?:hours|shift|duty)\\b)",
+          "\\b(?:no|not|never|without|nor)\\b.{0,40}\\b(?:extra|additional|separate|further|overtime|more)?\\s?(?:pay|paid|payment|money|remuneration|compensation|wages|allowance|claim\\w*)\\b|\\b(?:ordinary|normal|same|single|regular|usual|basic) (?:hourly )?(?:rates?|wages?|pay)\\b|\\b(?:covers?|includes?|inclusive of|included in|part of|compensates? for)\\b.{0,40}\\b(?:hours|salary|pay|work|overtime)\\b|\\btime off\\b|\\bcompensatory off\\b|\\boff in lieu\\b"
+        ],
+        "none_of": [
+          "\\btwice\\b|\\bdouble\\b|\\b(?:two|2) times\\b|\\b1\\.5\\b|\\bnot be (?:required|made|asked|forced)|\\bno (?:worker|employee|person)|\\bwithout (?:the )?(?:\\w+ )?consent\\b|\\bafter (?:termination|leaving|the)\\b.{0,20}\\bemployment"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:sundays?|holidays?|however many hours|all hours|long hours|any hours|whatever hours|night work|weekends?)\\b",
+          "\\b(?:no|without|not|never)\\b.{0,20}\\b(?:extra|additional|separate|further) (?:pay|payment|money|wages|allowance)\\b|\\b(?:full|complete|entire|whole|sole) (?:and final )?(?:payment|compensation|consideration|remuneration)\\b|\\bincluded in\\b"
+        ],
+        "none_of": [
+          "\\bdouble\\b|\\btwice\\b|\\bcompensatory\\b|\\bpaid holiday"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:stay (?:late|back|on)|late hours|work (?:late|longer|more|extra)|longer hours|extra hours|additional hours|beyond (?:working|office|duty|normal) hours)\\b",
+          "\\b(?:nothing (?:more|extra|further|else)|no (?:more|extra|additional|further) (?:is paid|pay|money|payment|wages|amount)|no payment|unpaid|without pay\\w*|free of (?:cost|charge))\\b"
+        ],
+        "none_of": [
+          "\\btwice\\b|\\bdouble\\b"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:outside|beyond|after|in excess of|over) (?:normal |regular |usual |standard |the )?(?:business|working|office|duty|normal|scheduled) hours\\b",
+          "\\b(?:remuneration|salary|pay|compensation|wages|ctc)\\b.{0,30}\\b(?:inclusive|includes?|covers?|compensates|deemed|takes? (?:this |it )?into account)\\b"
+        ],
+        "none_of": [
+          "\\btwice\\b|\\bdouble\\b|\\bexclu\\w*"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:weekends?|sundays?|holidays?|evenings?|nights?|late|longer|extra (?:hours|time))\\b",
+          "\\b(?:already |fully )?(?:counted|included|covered|built|factored|part) (?:in|into|by|of) (?:your|the|his|her|their) (?:pay|salary|wages|package)\\b"
+        ],
+        "none_of": [
+          "\\btwice\\b|\\bdouble\\b|\\bnot\\b"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bovertime\\b",
+          "\\b(?:no concept|does not (?:exist|apply|arise)|not applicable|not recogni[sz]ed|gives? up|waives?|forgoes?|foregoes?|not (?:be )?(?:entitled|eligible|claim\\w*)|no entitlement|no such thing|exempt\\w*)\\b"
+        ],
+        "none_of": [
+          "\\btwice\\b|\\bdouble\\b|\\bmanagers? only\\b"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
       }
     ]
   },
@@ -336,9 +694,59 @@
           "\\b(?:waives?|gives? up|releases?|forfeits?|relinquish(?:es)?|forgo(?:es)?)\\b.{0,100}\\b(?:wages?|salary|bonus)\\b"
         ],
         "none_of": [
-          "\\bnot\\b"
+          "\\bnot\\b",
+          "\\b(?:employer|company|firm|management|we) (?:shall |will |may )?releases?\\b"
         ],
         "finding": "The employee gives up wages or bonus."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "(?:<<no>>|\\bexclu\\w*)[^.]{0,60}\\b(?:statutory bonus|bonus|minimum wages?|arrears|wages? (?:that are )?(?:due|owed)|unpaid wages|claims? .{0,20}wages)\\b|\\b(?:statutory bonus|bonus|minimum wages?|arrears|wages? (?:that are )?(?:due|owed)|unpaid wages|claims? .{0,20}wages)\\b[^.]{0,50}\\b(?:not be (?:claimed|payable|paid|demanded|entertained)|waived|relinquished|given up|forfeited)\\b"
+        ],
+        "none_of": [
+          "\\bperformance\\b|\\bdiscretion\\w*|\\bincentive|\\bjoining\\b|\\bretention\\b|\\bsign-?(?:ing|on)|\\bnot (?:be )?(?:less|lower|below|reduce|prevent|affect)|\\bnothing\\b|\\bwithout deduct|\\bno\\b.{0,20}\\b(?:less|lower|below)\\b|\\bwithout (?:delay|affecting|prejudice)",
+          "\\b(?:employer|company|firm|management|we) (?:shall |will |may )?releases?\\b"
+        ],
+        "finding": "The employee gives up wages or bonus."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:below|less than|lower than|under)\\b.{0,30}\\bminimum wages?\\b"
+        ],
+        "none_of": [
+          "\\bno(?:t|r|)\\b.{0,30}\\b(?:below|less|lower|under)\\b|\\bnever\\b|\\bcannot\\b",
+          "\\b(?:employer|company|firm|management|we) (?:shall |will |may )?releases?\\b"
+        ],
+        "finding": "The employee gives up wages or bonus."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bbonus\\b",
+          "\\b(?:in place of|instead of|in lieu of|replaces?|substitut\\w*|absorb\\w*|subsum\\w*)\\b",
+          "\\b(?:salary|pay|wages|ctc|package|statutory)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b|\\bin addition\\b"
+        ],
+        "finding": "Statutory bonus is waived."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bstatutory bonus\\b|\\bbonus (?:payable )?under\\b",
+          "\\b(?:discharge|satisf\\w*|settle\\w*|extinguish\\w*|adjusted|deemed|set off)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|in addition)\\b"
+        ],
+        "finding": "Statutory bonus is waived."
       }
     ]
   },
@@ -378,6 +786,19 @@
           "\\bfixed[- ]term\\b",
           "\\bnot (?:be )?(?:entitled|eligible|receive)|\\bno\\b",
           "\\b(?:gratuity|benefits?|bonus|leave|provident)\\b"
+        ],
+        "finding": "Fixed-term staff get fewer benefits."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:fixed[- ](?:term|period)|fixed (?:term|period)|contract(?:ual)? (?:staff|employees?|workers?|people|persons?)|temporary (?:staff|employees?|workers?)|term employees?)\\b",
+          "\\b(?:no|not|never|nor|less|lower|fewer|only|(?:\\d+|\\w+) per ?cent|\\d+ ?%|half)\\b",
+          "\\b(?:permanent|regular|confirmed|other (?:staff|employees))\\b|\\b(?:gratuity|benefits?|perks|facilities|medical|insurance|bonus)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor)\\b.{0,20}\\b(?:less|lower|fewer|inferior|discriminat\\w*)\\b|\\bsame (?:wages|pay|benefits|salary)\\b.{0,40}\\bas\\b|\\bequal|\\bat par\\b|\\bno right to (?:permanent|regular)|\\bnot (?:be )?(?:entitled to|claim) (?:permanen|regular|absor)"
         ],
         "finding": "Fixed-term staff get fewer benefits."
       }
@@ -449,6 +870,105 @@
         },
         "finding": "The employer gives at least a month's notice.",
         "reason": "A worker with a year of service must get one month's written notice, or pay instead, before retrenchment (section 70). Compensation is also due and was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:retrench\\w*|surplus|redundan\\w*|downsiz\\w*|lay-? ?offs?|laid off|not enough work|lack of work|shortage of work|excess (?:staff|workers)|reduc\\w* (?:in |of )?(?:the )?(?:staff|workforce|headcount)|cost[- ]cutting)\\b",
+          "\\b(?:notice|intimation|warning)\\b"
+        ],
+        "none_of": [
+          "\\bone month|\\bthirty\\b|\\bnotice of (?:change|dispute)"
+        ],
+        "duration": {
+          "before": "\\b(?:with|giving|gives?|by|on|of|only|after|least|within|a)",
+          "at_most_days": 29
+        },
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:retrench\\w*|surplus|redundan\\w*|downsiz\\w*|lay-? ?offs?|laid off|not enough work|lack of work|shortage of work|excess (?:staff|workers)|reduc\\w* (?:in |of )?(?:the )?(?:staff|workforce|headcount)|cost[- ]cutting)\\b",
+          "\\b(?:no|not|without|nothing)\\b.{0,40}\\b(?:compensation|notice|owe|more|payment|dues|liab\\w*|paid)\\b|\\bowe\\b.{0,15}\\bnothing\\b|\\bsame day\\b|\\bat once\\b|\\bimmediate(?:ly)?\\b|\\bforthwith\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\bnot be retrenched\\b|\\bno (?:workman|worker|employee)\\b"
+        ],
+        "finding": "Retrenchment is allowed without notice or compensation."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:project (?:closes?|ends?|is over|is closed)|business (?:is )?(?:slow|closes?|falls?|down)|closure of|branch closes?|orders? (?:fall|drop)\\w*|unit closes?|work (?:runs? out|dries up|is over))\\b",
+          "<<remove>>|\\blet go\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:with|giving|gives?|by|on|of|only|after|least|within|a)",
+          "at_most_days": 29
+        },
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:cut|reduce|shed|axe)\\b.{0,15}\\b(?:jobs?|staff|workers?|posts|headcount|employees)\\b|\\b(?:lay|laid|laying) off\\b",
+          "\\b(?:a|one) (?:day|week|fortnight)'?s?'? (?:notice|warning)\\b|\\bwithout notice\\b|\\bat once\\b|\\bimmediately\\b|\\bovernight\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no)\\b.{0,15}\\b(?:cut|lay|laid|reduce)\\b"
+        ],
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:surplus|redundan\\w*|reduc\\w*|downsiz\\w*|restructur\\w*|workforce|headcount|re-?organi[sz]\\w*)\\b",
+          "\\b(?:workers?|employees?|staff|workforce|personnel|services)\\b",
+          "<<remove>>|\\bretrench\\w*|\\blay off\\b"
+        ],
+        "none_of": [
+          "\\bcompensation\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:with|giving|gives?|by|on|upon|of|only|after|least|within|a)",
+          "at_most_days": 29
+        },
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:clos\\w*|shut\\w*|wind\\w* up|discontinu\\w*)\\b.{0,20}\\b(?:department|unit|branch|plant|factory|shop|business|office|project|division)\\b",
+          "<<remove>>",
+          "\\b(?:fifteen|ten|seven|five|three|two|one|[1-9]|1\\d|2\\d) days?'? (?:salary|wages|pay|notice)\\b|\\bone week\\b|\\ba week'?s\\b"
+        ],
+        "none_of": [
+          "\\b(?:for (?:each|every) (?:completed )?year|one month)\\b"
+        ],
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bredundan\\w*\\b|\\bsurplus\\b",
+          "\\b(?:ends?|ceases?|terminat\\w*|leaves?|let go|released?|over)\\b"
+        ],
+        "none_of": [
+          "\\bcompensation\\b|\\bmonth'?s\\b"
+        ],
+        "duration": {
+          "before": "",
+          "at_most_days": 29
+        },
+        "finding": "Retrenchment notice is shorter than one month."
       }
     ]
   },
@@ -488,6 +1008,32 @@
           "\\bwithout (?:any )?(?:prior )?notice\\b|\\bimmediate|\\bat any time\\b|\\bdiscretion\\b"
         ],
         "finding": "Service conditions can change without notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:hours|shifts?|allowances?|leave (?:rules|policy)|rest days?|holidays?|grades?|service conditions|conditions of service|duty (?:hours|roster)|wage periods?)\\b",
+          "\\b(?:chang\\w*|alter\\w*|revis\\w*|modif\\w*|var(?:y|ied)|withdraw\\w*|reduc\\w*)\\b",
+          "<<no_notice>>"
+        ],
+        "none_of": [
+          "\\b(?:21|twenty-? ?one)\\b|\\bno change\\b|\\bexchange\\b"
+        ],
+        "finding": "Service conditions can change without notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:hours|shifts?|rosters?|leave|allowances?|wages|weekly off|holidays)\\b",
+          "\\b(?:chang\\w*|alter\\w*|revis\\w*|vary|varied|switched|moved)\\b",
+          "\\bovernight\\b|\\b(?:same|very) day\\b|\\bon the spot\\b|\\bat once\\b|\\binstantly\\b|\\bimmediately\\b|\\bany time\\b|\\b(?:a day|one day|hours)'?s? notice\\b"
+        ],
+        "none_of": [
+          "\\b(?:21|twenty[- ]one) days\\b|\\bconsent\\b|\\bmutual\\w*|\\b(?:not|never)\\b.{0,15}\\bchang"
+        ],
+        "finding": "Working conditions can be changed without notice."
       }
     ]
   },
@@ -590,6 +1136,74 @@
           "\\bsick\\b|\\bcasual\\b"
         ],
         "finding": "Leave is earned more slowly than one day for every 20 worked."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:leaves?|holidays?|vacation|days off)\\b",
+          "\\b(?:unused|unavailed|not (?:been )?(?:used|availed|taken)|unutili[sz]ed|accumulated|balance|accrued|remaining|outstanding|encash\\w*|earned)\\b",
+          "\\b(?:lapse\\w*|extinguish\\w*|forfeit\\w*|lost|gone|no money|no payment|not (?:be )?(?:encash\\w*|paid|payable|compensated|entitled)|no right|no encash\\w*|no claim|without (?:any )?(?:pay|payment|encashment))\\b",
+          "<<after_end>>|\\b(?:outgoing|departing)\\b|\\bseparation\\b|\\bexit\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b|\\bmaternity|\\bnotice\\b"
+        ],
+        "finding": "Unused leave is lost on exit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:leaves?|holidays?|vacation|days off)\\b",
+          "\\b(?:unused|unavailed|not (?:been )?(?:used|availed|taken)|unutili[sz]ed|accumulated|balance|accrued|remaining|earned|annual|privilege)\\b",
+          "\\b(?:lapse\\w*|extinguish\\w*|forfeit\\w*|lost|gone|not (?:be )?carried|cannot be carried)\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b|\\bmaternity|\\bnot (?:lapse|be forfeited|be lost)"
+        ],
+        "finding": "Unused leave lapses."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:leaves?|holidays?|vacation|days off)\\b",
+          "\\bleft over\\b|\\bunused\\b|\\bnot (?:used|taken)\\b|\\bbalance\\b|\\bunavailed\\b",
+          "\\bno (?:payment|money|pay|cash|encash\\w*)\\b|\\bnot (?:be )?paid\\b|\\bnothing is paid\\b",
+          "\\bresign\\w*|\\bleaves the\\b|\\bexit\\b|\\bquit"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b"
+        ],
+        "finding": "Unused leave is lost on exit."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:leaves?|holidays?|vacation|days off)\\b|\\bleaves?\\b",
+          "\\b(?:not (?:used?|taken)|unused|left over|balance|untaken)\\b",
+          "\\b(?:lost|lapses?|forfeit\\w*|gone|wiped|cancelled|expires?)\\b",
+          "\\b(?:when|once|if|after|on|upon)\\b.{0,12}\\b(?:you|he|she|they|employee)? ?(?:go|leave|leaves|quit|quits|exit|resign\\w*|relieving|last day)\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b|\\bnot (?:be )?(?:lost|lapse|forfeit\\w*)\\b"
+        ],
+        "finding": "Unused leave is lost on exit."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:leaves?|holidays?|vacation|days off)\\b|\\bleave\\b",
+          "\\b(?:no cash value|no (?:money|monetary) value|worth nothing|not (?:be )?(?:encash\\w*|cashed|convert\\w*)|no encashment|cannot be (?:encashed|cashed|converted))\\b",
+          "\\b(?:separation|exit|leaving|resign\\w*|end of (?:service|employment)|terminat\\w*|when)\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b"
+        ],
+        "finding": "Unused leave is lost on exit."
       }
     ],
     "assumptions": [
@@ -634,7 +1248,9 @@
         ],
         "finding": "Gratuity is excluded or optional.",
         "none_of": [
-          "\\b(?:before|less than|until|unless|till)\\b.{0,40}\\b(?:five|5|one|1) years?\\b"
+          "\\b(?:before|less than|until|unless|till)\\b.{0,40}\\b(?:five|5|one|1) years?\\b",
+          "\\bpro[- ]rata\\b|\\byears? of (?:\\w+ )?service\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
         ]
       },
       {
@@ -644,7 +1260,82 @@
           "before": "\\bgratuity\\b.{0,100}?\\b(?:within|after)",
           "more_than_days": 30
         },
+        "finding": "Gratuity is paid after 30 days.",
+        "none_of": [
+          "\\bpro[- ]rata\\b|\\byears? of (?:\\w+ )?service\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ]
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|not|never|without|waives?|excluding|nor|nobody)\\b.{0,50}\\bgratuity\\b|\\bgratuity\\b.{0,70}\\b(?:not|never|option\\w*|discretion\\w*|ex-? ?gratia|goodwill|excluded|waived|nobody|may or may not)\\b"
+        ],
+        "none_of": [
+          "\\b(?:before|less than|until|till|unless|except|later than|exceed\\w*|less|reduc\\w*|withheld|delay\\w*|forfeit\\w*|deduct\\w*|wages for)\\b|\\bnothing in\\b",
+          "\\bpro[- ]rata\\b|\\byears? of (?:\\w+ )?service\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ],
+        "finding": "Gratuity is excluded or optional."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bgratuity\\b"
+        ],
+        "none_of": [
+          "\\b(?:interest|continuous service|pro[- ]rata|years? of (?:\\w+ )?service|appl(?:y|ication))\\b",
+          "\\bpro[- ]rata\\b|\\byears? of (?:\\w+ )?service\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:paid|payable|disburse\\w*|releas\\w*|settle\\w*|clear\\w*)\\b.{0,20}?\\b(?:within|in|after)",
+          "more_than_days": 30
+        },
         "finding": "Gratuity is paid after 30 days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bgratuity\\b",
+          "\\b(?:already )?(?:includes?|including|inclusive of|covers?)\\b.{0,20}\\bgratuity\\b|\\bgratuity\\b.{0,30}\\b(?:included in|part of|covered by|built into)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|in addition|over and above)\\b.{0,20}\\b(?:includ\\w*|salary)\\b|\\bsettlement\\b|\\bdues\\b",
+          "\\bpro[- ]rata\\b|\\byears? of (?:\\w+ )?service\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ],
+        "finding": "Gratuity is excluded or optional."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bgratuity\\b",
+          "\\bonly if\\b.{0,40}\\b(?:agree|approve|decide|wish|want|choose|think|allow|sanction|satisf\\w*|profit\\w*)\\w*\\b|\\b(?:goodwill|ex gratia|as a favou?r|gesture)\\b"
+        ],
+        "none_of": [
+          "\\b(?:dispute)\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ],
+        "finding": "Gratuity is excluded or optional."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bgratuity\\b",
+          "\\b(?:outside|excluded from|not (?:covered|part|a member|included|apply|available)|beyond|exempt\\w*|kept out|does not (?:cover|extend|apply))\\b",
+          "\\b(?:employee|worker|staff|contract|fixed[- ]term|trainee|he|she|you)\\b"
+        ],
+        "none_of": [
+          "\\b(?:in addition|cost to company|settlement)\\b",
+          "\\bin proportion\\b|\\bearns? gratuity\\b"
+        ],
+        "finding": "Gratuity is excluded or optional."
       }
     ]
   },
@@ -697,6 +1388,77 @@
           "\\bnotice\\b"
         ],
         "finding": "Leaving early costs the employee a fixed sum."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:resign\\w*|quits?|leav(?:e|es|ing)|left|discontinu\\w*|abandon\\w*|serve\\w*|failing which|premature\\w*)\\b",
+          "\\b(?:before|minimum|within|at least|lock-in|bond|prior to|less than|failing which|early)\\b.{0,80}\\b(?:months?|years?|period|term)\\b",
+          "\\b(?:pay|pays|payable|reimburse\\w*|recover\\w*|return|refund|give|forfeit\\w*|compensat\\w*|deposit)\\b",
+          "<<sum>>|\\bcosts? of training\\b|\\btraining costs?\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bloan\\b|\\brent\\b|\\bgratuity|\\bwithin (?:two|2) working days"
+        ],
+        "finding": "Leaving early costs the employee a fixed sum."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:exits?|leaves?|resigns?|quits?|bond|joiner|trainee)\\b",
+          "\\b(?:owes?|bond of|bond for|liable for|must give|hands? over)\\b",
+          "<<sum>>",
+          "\\b(?:months?|years?)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bloan\\b|\\brent\\b|\\bsurety\\b|\\bbail\\b"
+        ],
+        "finding": "A service bond requires payment for leaving early."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:bond|surety|undertaking|guarantee)\\b",
+          "\\b(?:serve|service|work|stay|remain|continue)\\b.{0,15}\\b(?:for|until|till)\\b",
+          "<<sum>>",
+          "\\b(?:years?|months?)\\b",
+          "\\b(?:trainee|employee|joiner|worker|nurse|engineer|apprentice|teacher|candidate|he|she)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|lease|loan|borrower|bail)\\b"
+        ],
+        "finding": "A service bond requires payment for leaving early."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:quit|leave|resign|go|exit)s?\\b",
+          "\\b(?:pay|pays|return|refund|give|gives) back\\b|\\brepay\\w*\\b|\\b(?:owe|owes)\\b",
+          "<<sum>>",
+          "\\b(?:first|before|within|inside|in)\\b.{0,15}\\b(?:years?|months?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|loan|deposit|emi|pro[- ]rata)\\b"
+        ],
+        "finding": "A service bond requires payment for leaving early."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\btraining\\b",
+          "\\b(?:refund|repay\\w*|return|reimburse\\w*|pay back|owes?|recover\\w*|bear)\\b",
+          "<<sum>>|\\b(?:cost|expenses?|amount)\\b",
+          "\\b(?:within|before|inside|less than|until|first)\\b.{0,12}\\b(?:years?|months?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:owes nothing|not (?:refund|repay|owe)|pro[- ]rata|proportion\\w*|company pays)\\b"
+        ],
+        "finding": "A service bond requires payment for leaving early."
       }
     ]
   },
@@ -756,6 +1518,128 @@
         ],
         "finding": "Working hours are within 8 a day or 48 a week.",
         "reason": "Section 25 limits a worker to eight hours a day. The 48-hour week comes from the rules made under it."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:9|1\\d|2[0-4]|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen)(?: \\(\\d+\\))? (?:working )?hours?\\b.{0,25}\\b(?:day|daily|shift)\\b|\\b(?:daily|day|shift)\\b.{0,30}\\b(?:9|1\\d|2[0-4]|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen)(?: \\(\\d+\\))? (?:working )?hours?\\b"
+        ],
+        "none_of": [
+          "\\b(?:support|helpdesk|spread|notice|intimation|response|within|rest|break|overtime|maximum including|exceed\\w*|not more)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:49|[5-9]\\d|1[0-6]\\d|fifty(?:-? ?\\w+)?|sixty(?:-? ?\\w+)?|seventy(?:-? ?\\w+)?|eighty(?:-? ?\\w+)?)(?: \\(\\d+\\))? (?:working )?hours?\\b.{0,25}\\bweek|\\bweek\\w*\\b.{0,40}\\b(?:49|[5-9]\\d|1[0-6]\\d|fifty(?:-? ?\\w+)?|sixty(?:-? ?\\w+)?|seventy(?:-? ?\\w+)?|eighty(?:-? ?\\w+)?)(?: \\(\\d+\\))? (?:working )?hours?\\b"
+        ],
+        "none_of": [
+          "\\b(?:support|helpdesk|spread|notice|intimation|response|within|rest|break|overtime|maximum including|exceed\\w*|not more)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:[56](?::\\d\\d)? ?am (?:to|-|till|until) (?:[4-9]|1[01])(?::\\d\\d)? ?pm|7(?::\\d\\d)? ?am (?:to|-|till|until) (?:[5-9]|1[01])(?::\\d\\d)? ?pm|8(?::\\d\\d)? ?am (?:to|-|till|until) (?:[6-9]|1[01])(?::\\d\\d)? ?pm|9(?::\\d\\d)? ?am (?:to|-|till|until) (?:[7-9]|1[01])(?::\\d\\d)? ?pm|10(?::\\d\\d)? ?am (?:to|-|till|until) (?:[89]|1[01])(?::\\d\\d)? ?pm)\\b",
+          "\\b(?:work\\w*|duty|hours|shift|attend\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:visit\\w*|calls?|entry|access|support|recover\\w*|open to)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:9|1[0-9]|2[0-4]|nine|ten|eleven|twelve|fourteen|sixteen)[- ]hours?\\b.{0,20}\\b(?:shifts?|days?|duty|nights?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:notice|support|helpdesk|rest|break|response|within)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bweekly hours\\b|\\bhours (?:a|per|in a|each) week\\b|\\bworking week\\b",
+          "\\b(?:49|[56]\\d|7\\d|8[0-4]|fifty(?:-? ?\\w+)?|sixty(?:-? ?\\w+)?|seventy(?:-? ?\\w+)?|eighty(?:-? ?\\w+)?)\\b"
+        ],
+        "none_of": [
+          "\\bnot exceed|\\bminutes\\b|\\brs\\b|\\bper ?cent|%"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:shifts?|duty|timings?|hours|works?)\\b",
+          "\\b(?:5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 4(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 5(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 5(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|6(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|7(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|8(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?pm?|8(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?pm?|8(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|8(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|8(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|9(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?pm?|9(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|9(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|9(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|10(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?pm?|10(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|10(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|11(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?pm?|11(?:[:.]\\d\\d)? ?am? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?pm?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 4(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 5(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|5(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 5(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|6(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 6(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|7(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|8(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 7(?:[:.]\\d\\d)? ?am?|8(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?am?|8(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|8(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|8(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|9(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 8(?:[:.]\\d\\d)? ?am?|9(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|9(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|9(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|10(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 9(?:[:.]\\d\\d)? ?am?|10(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|10(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?|11(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 10(?:[:.]\\d\\d)? ?am?|11(?:[:.]\\d\\d)? ?pm? (?:to|till|until|-) 11(?:[:.]\\d\\d)? ?am?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:open|support|helpdesk|shop hours|between|office shall remain|gate)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:8|9|7|6|eight|nine|seven|six)\\b.{0,15}\\bmorning\\b.{0,10}\\b(?:to|till|until)\\b.{0,6}\\b(?:7|8|9|10|11|seven|eight|nine|ten|eleven)\\b.{0,12}\\b(?:night|evening)\\b",
+          "\\b(?:works?|duty|shifts?|hours|job)\\b"
+        ],
+        "none_of": [
+          "\\b(?:open|support|shop hours)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:days?|shifts?|duty|week)\\b.{0,15}\\b(?:is|are|lasts?|runs? (?:for|to)|of|means|comprises?)\\b.{0,8}\\b(?:nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|9|1[0-6])(?: and a half)? hours\\b"
+        ],
+        "none_of": [
+          "\\b(?:notice|including (?:a|one)[- ]?hour|support|guest|hire|rental|event)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:two|double|three|2|3|back-to-back) (?:consecutive |continuous |back-to-back )?shifts?\\b",
+          "\\b(?:consecutive|continuous\\w*|together|in a row|back-to-back|same day|a day|whenever|straight|of eight hours)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|runs? in|factory works)\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
       }
     ]
   },
@@ -814,6 +1698,68 @@
         ],
         "finding": "There is a weekly day off.",
         "reason": "Section 26 allows at most six working days in a week."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|without(?: any| a)?|not\\b.{0,30}) (?:weekly |regular |fixed )?(?:holidays?|days? off|offs?|rest days?|days? of rest|weekly off)\\b|\\b(?:all|every) (?:the )?(?:seven|7) days\\b|\\b(?:seven|7) days (?:a|per|in a|of the|in the|every) week\\b|\\bevery day of the week\\b"
+        ],
+        "none_of": [
+          "\\bno (?:work|duty)\\b|\\bservice (?:window|hours)\\b|\\bcompensatory|\\b(?:one|1) day\\b|\\bnotice\\b|\\bsupport\\b|\\bpaid holidays?\\b|\\bwithin (?:seven|7)\\b|\\bpublic holiday|\\bdeduct"
+        ],
+        "finding": "There is no weekly day off."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|without(?: any| a)?) (?:weekly |regular )?(?:break|rest|off|leave day)\\b|\\bincluding sundays\\b",
+          "\\b(?:every day|daily|all days|sundays?|weekly|each week|week)\\b",
+          "\\b(?:works?|duty|attend\\w*|labour|job|worker|employee)\\b"
+        ],
+        "none_of": [
+          "\\bcompensatory|\\bday of rest\\b|\\banother day\\b|\\bcounted\\b|\\bnotice\\b|\\bexcluding\\b|\\bmeal\\b"
+        ],
+        "finding": "There is no weekly day off."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:all|every|each) (?:the )?(?:days?|seven days) (?:of|in) (?:the |a |each )?(?:month|week|year)\\b|\\bseven days a week\\b|\\b365 days\\b",
+          "\\b(?:report\\w*|works?|duty|attend\\w*|present)\\b",
+          "\\b(?:employee|worker|staff|driver|guard|cook|attendant|maid|helper|he|she|you)\\b"
+        ],
+        "none_of": [
+          "\\b(?:working days?|except|weekly off|day of rest|holiday|rotat\\w*|insurance|cover\\w*)\\b"
+        ],
+        "finding": "There is no weekly day off."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:round the clock|24 ?[x/] ?7|24 hours a day|day and night|always on (?:call|duty)|through(?:out)? the week)\\b",
+          "\\b(?:caretaker|guard|employee|worker|maid|cook|driver|nurse|attendant|helper|watchman|staff)\\b",
+          "\\b(?:on call|on duty|available|remains?|works?|present|stays?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rotat\\w*|shifts?|weekly off|day off|support)\\b"
+        ],
+        "finding": "There is no weekly day off."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bweekly (?:off|holiday|rest)\\b|\\bday off\\b|\\brest day\\b",
+          "\\b(?:withdrawn|cancel\\w*|taken away|denied|refused|skipped|forgone|suspended)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|never|not be)\\b|\\bwith (?:a |another )?(?:replacement|compensat\\w*)\\b|\\bcompensatory\\b"
+        ],
+        "finding": "There is no weekly day off."
       }
     ]
   },
@@ -868,6 +1814,45 @@
           "\\b(?:pay|wages?|salar\\w*|remuneration|recruit\\w*|hir\\w*|discriminat\\w*|opportunit\\w*)\\b"
         ],
         "finding": "Pay or hiring does not depend on gender."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:men|males?|gents|boys)\\b",
+          "\\b(?:women|females?|ladies|girls)\\b",
+          "<<pay>>|\\b(?:paid|rates?|grade|rs|rupees|earn\\w*)\\b",
+          "\\b(?:less|lower|higher|more|below|above|greater|half|reduced)\\b|(?:\\brs\\b|₹|\\brupees\\b).{0,60}(?:\\brs\\b|₹|\\brupees\\b)"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|without (?:any )?(?:distinction|discrimination)|irrespective|regardless)\\b|\\b(?:no|not|nor|neither)\\b.{0,25}\\b(?:less|lower|below|discriminat\\w*|distinction)\\b"
+        ],
+        "finding": "Women are paid less than men."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:men|males?|gents)\\b",
+          "\\b(?:women|females?|lad(?:y|ies))\\b",
+          "\\b(?:less|lower|lesser|smaller|reduced|half|higher|more)\\b",
+          "\\brs\\b|₹|\\brupees\\b|\\bper day\\b|\\bwages?\\b|\\bpay\\b|\\bpaid\\b"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|no less|not (?:be )?(?:less|lower|lesser|paid less))\\b"
+        ],
+        "finding": "Women are paid less than men."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:rs|inr)\\.? ?[\\d,]+\\b.{0,25}\\b(?:men|male|males)\\b.{0,40}\\b(?:rs|inr)\\.? ?[\\d,]+\\b.{0,25}\\b(?:women|female|females)\\b|\\b(?:women|female|females)\\b.{0,25}\\b(?:rs|inr)\\.? ?[\\d,]+\\b.{0,40}\\b(?:men|male|males)\\b.{0,25}\\b(?:rs|inr)\\.? ?[\\d,]+\\b"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|same)\\b"
+        ],
+        "finding": "Women are paid less than men."
       }
     ]
   },
@@ -911,6 +1896,81 @@
         ],
         "finding": "A woman loses her job or benefits because of pregnancy.",
         "reason": "An employer may not dismiss a woman while she is absent for maternity, or change her terms to her disadvantage. A dismissal during pregnancy does not take away maternity benefit."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pregnan\\w*|expecting a (?:child|baby)|child-? ?birth|maternity|having a (?:baby|child)|give birth|family way|not (?:to )?(?:conceive|have children|get married|marry))\\b",
+          "\\b(?:resign\\w*|terminat\\w*|cancel\\w*|unpaid|dismiss\\w*|remov\\w*|not (?:to )?(?:conceive|have children|get married|marry)|(?:without|no|loss of|forfeit\\w*) (?:any )?(?:pay|salary|wages|benefits?|maternity\\w*)|must leave|has to leave|have to leave|come to an end|not (?:be )?(?:eligible|entitled|paid|covered|given|available|granted))\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not)\\b.{0,30}\\b(?:be )?(?:dismiss\\w*|terminat\\w*|remov\\w*|discharg\\w*|discriminat\\w*|affect\\w*)|\\bunlawful\\b|\\bprohibited\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:wom[ae]n|female|lady|she|her)\\b",
+          "\\b(?:marr(?:y|ies|ied|iage)|has a (?:child|baby)|have a (?:child|baby)|children|pregnan\\w*|maternity)\\b",
+          "\\b(?:give up|gives up|leave the (?:job|post|service)|lose[sd]?|resign\\w*|terminat\\w*|dismiss\\w*|removed)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|nor|never)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:maternity|pregnan\\w*|childbirth|confinement|miscarriage)\\b",
+          "<<remove>>|\\b(?:cease\\w*|end|ends|discontinu\\w*|replac\\w*|demot\\w*)\\b",
+          "\\b(?:employee|worker|she|her|employment|service|services|post|job|position)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|nor|never|unlawful|without prejudice|nursing break|paid maternity)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bpregnan\\w*|\\bexpecting (?:a )?(?:child|baby|mother)|\\bexpectant\\b",
+          "\\b(?:reliev\\w*|let go|asked to (?:leave|resign|go)|not (?:be )?(?:hired|continued|retained|allowed to (?:work|continue))|end of (?:the )?service|leave the (?:job|company))\\b"
+        ],
+        "none_of": [
+          "\\b(?:relieved (?:of|from) (?:heavy|night|arduous)|shall not|no pregnan\\w*)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:wom[ae]n|female|lady|she|her|girl)\\b",
+          "\\b(?:marriage|marries|married|pregnan\\w*|childbirth)\\b",
+          "\\b(?:ends?|ceases?|terminat\\w*|stops?|lapses?|comes to an end|void|expires?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|nor|never|leave ends?|maternity leave)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:have|having|bear|conceive|plan(?:s|ning)?|start)\\b.{0,15}\\b(?:child|children|baby|family|pregnan\\w*|marry|marriage)\\b",
+          "\\b(?:employment|job|service|contract|post)\\b.{0,25}\\b(?:end\\w*|terminat\\w*|cease\\w*|lost|over|cancel\\w*|withdrawn)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not be (?:ended|terminated)|benefit|creche)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy."
       }
     ]
   },
@@ -951,7 +2011,8 @@
           "\\b(?:deduct\\w*|recover\\w*|taken? (?:out|from)|cut from|borne by the employee|from (?:the |your |his |her )?(?:\\w+ )?(?:pay|salary|wages))\\b"
         ],
         "none_of": [
-          "\\b(?:shall|will|must|may|can) not (?:be )?(?:deduct|recover)|\\bno part\\b|\\b(?:employer|company|firm)\\b.{0,40}\\b(?:shall|will) (?:also )?(?:contribute|pay|make)\\b"
+          "\\b(?:shall|will|must|may|can) not (?:be )?(?:deduct|recover)|\\bno part\\b|\\b(?:employer|company|firm)\\b.{0,40}\\b(?:shall|will) (?:also )?(?:contribute|pay|make)\\b",
+          "\\bemployee'?s (?:own )?(?:share|(?:provident fund|pf|epf|esi) (?:share|contribution)|contribution)\\b(?! and)|\\bas required by law\\b"
         ],
         "finding": "The employer's provident fund share is taken from the employee's pay.",
         "reason": "The employer may not deduct its own contribution from a member's wages."
@@ -968,6 +2029,34 @@
         ],
         "finding": "Only the employee's own provident fund share is deducted, or the employer also contributes.",
         "reason": "The employee's own share may be deducted. The employer must pay its share itself."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:provident fund|epf|pf)\\b",
+          "\\b(?:both|entire|whole|full|employer'?s?|company'?s?|our)\\b.{0,40}\\b(?:share|contribution|part|portion|pf|provident fund|epf)\\b",
+          "\\b(?:borne|paid|met|funded) (?:entirely |wholly |solely )?by (?:the |an )?(?:employee|worker|workman|staff|you)|\\b(?:deduct\\w*|recover\\w*|tak(?:e|en)|cut|debited|adjust\\w*)\\b.{0,70}\\b(?:salary|wages?|pay|remuneration|earnings|employee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:over and above|in addition|separate\\w*|not|no|employee'?s (?:own )?(?:share|contribution|part))\\b",
+          "\\bemployee'?s (?:own )?(?:share|(?:provident fund|pf|epf|esi) (?:share|contribution)|contribution)\\b(?! and)|\\bas required by law\\b"
+        ],
+        "finding": "The employer's provident fund share is taken from the employee's pay."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:both|entire|whole|full|all|employer'?s?|company'?s?)\\b.{0,25}\\b(?:shares?|contributions?|cost|pf|provident|esi|epf)\\b",
+          "\\b(?:provident fund|pf|epf|esi)\\b",
+          "\\b(?:employee|worker|staff|he|she)\\b.{0,15}\\b(?:shall|will|must|agrees to|has to)?\\s?(?:bears?|pays?|meets?|contributes?|funds?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|company shall|employer shall|own share|each)\\b",
+          "\\bemployee'?s (?:own )?(?:share|(?:provident fund|pf|epf|esi) (?:share|contribution)|contribution)\\b(?! and)|\\bas required by law\\b"
+        ],
+        "finding": "The employer's own provident fund or insurance share is taken from wages."
       }
     ]
   },
@@ -1013,6 +2102,20 @@
         ],
         "finding": "The employer claims work made after the job ends.",
         "reason": "Claiming what a person creates after leaving can restrain them from their profession, which section 27 makes void to that extent. Limit it to work that uses the employer's confidential information."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invent\\w*|discover\\w*|designs?|designed|improvements?|creations?|create\\w*|develop\\w*|intellectual property|ideas?|works?)\\b",
+          "<<after_end>>",
+          "\\b(?:belongs?|vest\\w*|property of|exclusive property|owned by|assign\\w*|ours)\\b",
+          "\\b(?:months?|years?|thereafter)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|deliverables|invoice|paid|fees?|solicit\\w*|compet\\w*)\\b"
+        ],
+        "finding": "The employer claims work made after the job ends."
       }
     ]
   },
@@ -1097,6 +2200,84 @@
         },
         "finding": "Probation is within the usual period.",
         "reason": "Probation is six months, and may be extended by up to three months after a review of performance."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|(?:on|initial|under) trial|trial (?:period|basis))\\b"
+        ],
+        "none_of": [
+          "\\bafter\\b.{0,20}\\bprobation|\\bextend\\w*|\\bnotice\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:of|for|be|is|last|lasts|first|period|least|a)",
+          "more_than_days": 275
+        },
+        "finding": "Probation is longer than nine months."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|(?:on|initial|under) trial|trial (?:period|basis))\\b",
+          "\\b(?:for|of|is|lasts?)\\b.{0,8}\\b(?:a|one|full) (?:full |whole |complete )?year\\b"
+        ],
+        "none_of": [
+          "\\bextend\\w*"
+        ],
+        "finding": "Probation is longer than nine months."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|(?:on|initial|under) trial|trial (?:period|basis))\\b",
+          "<<at_will>>|\\bany number\\b|\\bas long as\\b|\\bindefinite\\w*|\\buntil (?:confirmed|he is confirmed|she is confirmed|written confirmation|confirmation|we confirm)\\b"
+        ],
+        "none_of": [
+          "\\bterminat\\w*|\\bdischarg\\w*|\\bend(?:s|ed)?\\b|\\bdispens\\w*|\\bdismiss\\w*|\\bsack|\\bresign"
+        ],
+        "finding": "Probation can be extended without a limit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|(?:on|initial|under) trial|trial (?:period|basis))\\b",
+          "\\b(?:two|three|four|2|3|4) years\\b"
+        ],
+        "none_of": [
+          "\\bexperience\\b|\\bbond\\b"
+        ],
+        "finding": "Probation is longer than nine months."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|trial period|confirm\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:notice|experience|bond|leave|order|booking|goods)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:after|completing|completion of|for|lasts?|of|runs? for|within|is|be|finishes|finishing)",
+          "more_than_days": 275
+        },
+        "finding": "Probation is longer than nine months."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|trial)\\b",
+          "\\b(?:(?:a|one|first) year and a half|year and (?:a half|six months)|one and a half years?|(?:first|full|whole|entire) year)\\b"
+        ],
+        "none_of": [
+          "\\bbond\\b"
+        ],
+        "finding": "Probation is longer than nine months."
       }
     ]
   },
@@ -1146,7 +2327,8 @@
           "\\b(?:without|no|not|need not|dispens\\w*)\\b.{0,50}\\b(?:enquir\\w*|inquir\\w*|hearing|heard|charge-? ?sheet\\w*|opportunity|show-? ?cause|explain\\w*|explanation)\\b"
         ],
         "none_of": [
-          "\\b(?:not|no|never)\\b.{0,40}\\b(?:dismiss|terminat|remov|discharg)\\w*.{0,80}\\b(?:without|unless|until|except)\\b|\\bno (?:worker|employee|person|workman)\\b"
+          "\\b(?:not|no|never)\\b.{0,40}\\b(?:dismiss|terminat|remov|discharg)\\w*.{0,80}\\b(?:without|unless|until|except)\\b|\\bno (?:worker|employee|person|workman)\\b",
+          "\\bafter\\b.{0,40}\\b(?:in|en)quiry\\b|\\bif\\b.{0,40}\\b(?:in|en)quiry\\b"
         ],
         "finding": "A worker can be dismissed for misconduct without an enquiry.",
         "reason": "Dismissal for misconduct needs a charge, a fair enquiry and a chance to answer the proposed penalty. The worker may also appeal within 21 days."
@@ -1164,6 +2346,33 @@
         ],
         "finding": "Dismissal for misconduct comes after an enquiry or a chance to explain.",
         "reason": "The standing orders need a charge, a fair enquiry and a chance to answer. The other steps were not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<misconduct>>",
+          "<<remove>>",
+          "<<no_hearing>>"
+        ],
+        "none_of": [
+          "\\b(?:no|not)\\b.{0,25}\\b(?:be )?(?:dismiss\\w*|remov\\w*|terminat\\w*|discharg\\w*|punish\\w*)\\b|\\bafter\\b.{0,30}\\b(?:in|en)quiry|\\bif\\b.{0,20}\\b(?:in|en)quiry|\\b(?:only|unless)\\b|\\bsubject to\\b|\\bprobation|\\btrial\\b",
+          "\\bafter\\b.{0,40}\\b(?:in|en)quiry\\b|\\bif\\b.{0,40}\\b(?:in|en)quiry\\b"
+        ],
+        "finding": "A worker can be dismissed for misconduct without an enquiry."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<misconduct>>|\\bcharges? of\\b|\\ballegation\\b|\\bsuspicion\\b",
+          "<<remove>>|\\bremoval\\b|\\bdismissal\\b|\\btermination\\b",
+          "\\bimmediate (?:effect|removal|dismissal|termination)\\b|\\bon the same day\\b|\\bwithout (?:delay|more)\\b"
+        ],
+        "none_of": [
+          "\\b(?:in|en)quir(?:y|ies)\\b|\\bhearing\\b|\\bexplain\\w*\\b|\\bproved\\b"
+        ],
+        "finding": "A worker may be dismissed for misconduct with no enquiry."
       }
     ]
   },
@@ -1224,6 +2433,43 @@
         ],
         "finding": "A suspended worker gets a subsistence allowance.",
         "reason": "Section 38 requires 50% of wages for the first 90 days and then 75%. Check the rates in the clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bsuspen(?:d|ded|sion)\\b",
+          "\\b(?:no|not|without|forfeit\\w*|nor|loses?|disentitled)\\b.{0,40}\\b(?:salar(?:y|ies)|wages?|pay|paid|remuneration|emoluments?|compensation|allowances?|payment)\\b"
+        ],
+        "none_of": [
+          "\\bsubsistence allowance (?:shall|will|at|of)|\\bstrike\\b|\\bpunishment\\b|\\bpenalty\\b|\\bservices?\\b.{0,20}\\bsuspend|\\bagreement\\b|\\bexceed|\\bnot be suspended|\\bproject\\b"
+        ],
+        "finding": "A suspended worker gets no allowance."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bsuspen(?:d|ded|sion)\\b",
+          "\\b(?:wages?|salary|pay)\\b.{0,25}\\b(?:stops?|ceases?|ends?|withheld|held back|not payable|frozen)\\b"
+        ],
+        "none_of": [
+          "\\bsubsistence\\b|\\bnot (?:stop|cease)"
+        ],
+        "finding": "A suspended worker gets no allowance."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bsuspen(?:d|ded|sion)\\b",
+          "\\b(?:receives?|gets?|paid|payable|entitled to|given)\\b.{0,8}\\b(?:nothing|no (?:money|amount|salary|wages|pay|allowance|remuneration))\\b|\\bnothing\\b.{0,15}\\b(?:paid|payable)\\b",
+          "\\b(?:employee|worker|staff|he|she|you|employment|workman|inquiry|enquiry)\\b"
+        ],
+        "none_of": [
+          "\\bexcept subsistence\\b"
+        ],
+        "finding": "A suspended worker gets no allowance."
       }
     ]
   },
@@ -1282,6 +2528,96 @@
         ],
         "finding": "The employee can leave by giving notice.",
         "reason": "A notice period, or pay in place of notice, is a usual term and does not restrain the employee after the job ends. State shops and establishments law may set a minimum, which was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:resign\\w*|quit|leave (?:the job|the service|service|employment|this job))\\b",
+          "\\b(?:cannot|can't|not\\b.{0,20}\\b(?:entitled|allowed|permitted|free|at liberty|eligible)|only (?:if|when|upon|on|after)|unless|reject\\w*|refus\\w*|until)\\b",
+          "\\b(?:accept\\w*|agree\\w*|approv\\w*|permi\\w*|allow\\w*|consent\\w*|entitled|refus\\w*|reject\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bbonus|\\bcompet|\\bsolicit|\\bgratuity|\\bsettle"
+        ],
+        "finding": "The employer can refuse a resignation."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|cannot)\\b.{0,20}\\b(?:leave (?:the )?(?:service|job|work|company)|resign|quit)\\b",
+          "\\b(?:until|unless|without)\\b.{0,50}\\b(?:releas\\w*|agree\\w*|permi\\w*|allow\\w*|accept\\w*|approv\\w*|consent\\w*|replacement)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b"
+        ],
+        "finding": "The employer can refuse a resignation."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:originals?|certificates?|passport|degree|mark ?sheets?|aadhaar)\\b",
+          "\\b(?:company|employer|firm|office|we|hr|management|school|hospital)\\b.{0,15}\\b(?:will|shall|may|can|to)?\\s?(?:keep|keeps|hold|holds|retain|retains)\\b|\\b(?:kept|held|retained|deposited|surrendered|submitted) (?:by|with)\\b",
+          "\\b(?:until|till|during|throughout|while|as (?:security|surety|a guarantee)|for the (?:period|term|whole))\\b"
+        ],
+        "none_of": [
+          "\\b(?:copy|copies|photocop\\w*|not|never|no|insurance|share certificates?)\\b"
+        ],
+        "finding": "The employer keeps the employee's original documents.",
+        "reason": "No law lets an employer hold a worker's original papers to stop them leaving, and it can make the consent to stay doubtful (Contract Act section 15 and 16). GUESS. Ask for copies instead.",
+        "section": "15, 16"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:cannot|can't|not|never)\\b.{0,10}\\b(?:leave|quit|resign|go)\\b",
+          "\\b(?:unless|until|before)\\b.{0,25}\\b(?:find|replace\\w*|someone|agree\\w*|approve\\w*|release\\w*|accept\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\b(?:tenant|flat|premises|car|site)\\b"
+        ],
+        "finding": "The employer can refuse a resignation."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:employer|company|management|school|hospital|firm)\\b.{0,15}\\b(?:may|can|shall be free to|will|reserves?)\\b.{0,15}\\b(?:decline|refuse|reject|withhold|delay|postpone|hold back)\\b",
+          "\\b(?:resignation|reliev\\w*|release|relieving letter|experience letter)\\b"
+        ],
+        "none_of": [
+          "\\b(?:lien|security|title|shall not|may not)\\b"
+        ],
+        "finding": "The employer can refuse a resignation."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:passport|original (?:certificates?|degree|mark ?sheets?|documents?)|certificates?|mark ?sheets?)\\b",
+          "\\b(?:company|employer|firm|office|hr|management)(?:'s)?\\b.{0,15}\\b(?:safe|custody|locker|possession|control|file|keeping)\\b"
+        ],
+        "none_of": [
+          "\\b(?:cop(?:y|ies)|not|never|returned on|share certificates?)\\b"
+        ],
+        "finding": "The employer keeps the employee's original documents.",
+        "reason": "No law lets an employer hold a worker's original papers to stop them leaving, and it can make the consent to stay doubtful (Contract Act section 15 and 16). GUESS. Ask for copies instead.",
+        "section": "15, 16"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bresignation\\b",
+          "\\b(?:turned down|refused|declined|rejected|sent back|not accepted|kept pending)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|never)\\b"
+        ],
+        "finding": "The employer can refuse a resignation."
       }
     ]
   },
@@ -1342,6 +2678,20 @@
         ],
         "finding": "Ending the job during probation for unsuitability is allowed.",
         "reason": "The Supreme Court upheld the discharge of a probationer found unsuitable, where it was not a punishment for misconduct."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:probation\\w*|(?:on|initial|under) trial|trial (?:period|basis))\\b|\\bprobationers?\\b",
+          "<<misconduct>>",
+          "<<remove>>",
+          "<<no_hearing>>"
+        ],
+        "none_of": [
+          "\\b(?:no|not)\\b.{0,25}\\b(?:be )?(?:dismiss\\w*|remov\\w*|terminat\\w*|discharg\\w*|punish\\w*)\\b|\\bafter\\b.{0,30}\\b(?:in|en)quiry|\\bif\\b.{0,20}\\b(?:in|en)quiry|\\b(?:only|unless)\\b|\\bsubject to\\b"
+        ],
+        "finding": "A person on probation can be removed for misconduct without an enquiry."
       }
     ]
   }

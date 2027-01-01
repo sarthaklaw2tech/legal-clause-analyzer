@@ -76,6 +76,83 @@
         },
         "absent": "\\bproof of\\b.{0,40}\\b(?:wage|payment)|\\bwage (?:register|record|slip)|\\brecover\\b.{0,80}\\bwages",
         "finding": "Workers are supplied, and the client has no proof of wages or right to recover them."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:workers?|staff|labour\\w*|personnel|guards?|cleaners)\\b",
+          "\\b(?:pf|esi|provident fund|wages|social security|benefits|gratuity)\\b",
+          "\\b(?:no (?:right|claim|entitlement)|not entitled|not responsible|no responsibility|not be liable)\\b",
+          "\\b(?:agency|contractor|contract (?:workers?|labour)|client|outsourced|deployed|anyone|principal)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall pay|will pay|remains? responsible)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:principal|client|company|customer|owner)\\b.{0,25}\\b(?:no (?:liability|responsibility|obligation|duty)|not (?:be )?(?:liable|responsible|answerable|obliged)|(?:bears?|accepts?|assumes?) no)\\b",
+          "\\b(?:wages|salary|salaries|statutory dues|provident fund|pf|esi|social security|benefits|dues)\\b",
+          "\\b(?:contract labour|deployed|personnel|workers?|staff|employees|workmen|manpower)\\b"
+        ],
+        "none_of": [
+          "\\b(?:principal employer shall pay|make good)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:principal|client|company|customer|owner|hospital|school|bank)\\b.{0,15}\\b(?:no (?:liability|responsibility)|not (?:be )?(?:liable|responsible|answerable))\\b",
+          "\\b(?:wages|salary|pf|esi|provident fund|dues)\\b",
+          "\\b(?:guards?|cleaners?|helpers?|drivers?|workers?|staff|labour\\w*|men|people|technicians?|housekeep\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:make good)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:wages|salary|pf|esi|provident fund)\\b",
+          "\\b(?:agency|contractor|supplier|vendor)'?s?\\b.{0,20}\\b(?:alone|only|sole|solely|exclusive\\w*|problem|entirely)\\b",
+          "\\b(?:never|not|no|in no way)\\b.{0,25}\\b(?:company|client|principal|us|our|ours|owner|customer)\\b",
+          "\\b(?:contract (?:staff|workers?|labour)|workers?|staff|guards?|personnel|labour\\w*)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:principal|client|company|customer|owner)\\b.{0,15}\\b(?:no (?:connection|concern|link|role|say|relation)|not (?:be )?concerned|nothing to do)\\b",
+          "\\b(?:wages|salary|pf|esi|provident fund|dues|safety)\\b",
+          "\\b(?:workers?|staff|labour\\w*|guards?|personnel|workmen)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:workmen|workers?|labour\\w*|staff|guards?|personnel)\\b",
+          "\\b(?:no (?:claim|right|recourse)|not (?:claim|look to|approach)|cannot (?:claim|ask))\\b.{0,20}\\b(?:against|from|to|on)\\b.{0,10}\\b(?:principal|client|company|owner)\\b",
+          "\\b(?:pay\\w*|wages|salary|dues|unpaid|pf|esi)\\b"
+        ],
+        "finding": "The principal denies all duty for the contract workers' wages or social security.",
+        "reason": "The principal employer has to see that contract workers get wages and social security if the contractor fails to pay (Code on Wages and Code on Social Security). Say who pays and that the principal will make good any default."
       }
     ]
   },
@@ -164,7 +241,8 @@
         ],
         "none_of": [
           "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b",
-          "\\bhereby accepts?\\b|\\baccepts? the (?:\\w+ )?(?:right|licen[cs]e|appointment|engagement)"
+          "\\bhereby accepts?\\b|\\baccepts? the (?:\\w+ )?(?:right|licen[cs]e|appointment|engagement)",
+          "\\b(?:pay|payment|remit)\\b.{0,40}\\bacceptance\\b"
         ],
         "duration": {
           "before": "\\b(?:has|have|gets?|within|in|after|up to|period of)(?: a)?(?: period of)?(?: up to)?",
@@ -189,6 +267,66 @@
         },
         "finding": "The time to object to the work is within 15 days.",
         "reason": "The Act treats work as accepted on delivery unless the buyer objects in writing within 15 days."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:refuse|reject|turn down|send back|decline)\\b.{0,20}\\b(?:deliverables?|work|goods|results?|output|services?|designs?|reports?)\\b",
+          "<<at_will>>|\\bwhenever\\b|\\bany ?time\\b|\\bfor any reason\\b|\\bwithout (?:giving )?(?:any )?reasons?\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|cannot|defect\\w*|if it does not|written reasons|within)\\b"
+        ],
+        "finding": "The client can reject work without a standard or time limit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:accept\\w*|approv\\w*|reject\\w*|satisf\\w*)\\b",
+          "\\b(?:deliverables?|work|services?|results?|milestones?|goods|reports?|output)\\b",
+          "\\b(?:sole|absolute|own|complete|entire|personal) (?:satisfaction|judge?ment|opinion|discretion)\\b",
+          "\\b(?:client|customer|buyer|company|owner)\\b"
+        ],
+        "none_of": [
+          "\\b(?:criteria|specifications? in|written reasons|terminat\\w*|within \\w+ days)\\b"
+        ],
+        "finding": "The client can reject work without a standard or time limit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:refuse|reject|decline|turn down|send back)\\b.{0,20}\\b(?:work|output|deliverables?|results?|services?|designs?|goods|reports?)\\b",
+          "\\b(?:do(?:es)? not like|not (?:happy|pleased|satisfied)|unhappy|dislikes?|discretion|(?:not|need not|without)\\b.{0,15}\\b(?:stat\\w*|say\\w*|giv\\w*|explain\\w*)\\b.{0,12}\\b(?:why|reasons?))\\b"
+        ],
+        "none_of": [
+          "\\b(?:specification|within \\w+ days|criteria)\\b"
+        ],
+        "finding": "The client can reject work without a standard or time limit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:final say|last word|sole judge|only judge|decides alone|alone (?:shall |will )?decides?)\\b",
+          "\\b(?:work|deliverables?|services?|quality|output|results?|designs?|goods)\\b"
+        ],
+        "finding": "The client can reject work without a standard or time limit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:client|customer|buyer|company|director)\\b",
+          "\\b(?:unsatisfactory|personally (?:happy|satisfied|pleased|likes?)|unacceptable|not good enough)\\b|\\b(?:happy|pleased|satisfied) with the (?:result|work|output|outcome)\\b",
+          "\\b(?:any (?:later )?(?:date|time|stage|point)|only when|only if|until|refund|fee back|money back|later)\\b"
+        ],
+        "none_of": [
+          "\\b(?:specification|criteria|within \\w+ days|agreed standard|consumer|guarantee period)\\b"
+        ],
+        "finding": "The client can reject work without a standard or time limit."
       }
     ]
   }

@@ -42,6 +42,30 @@
           "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b"
         ],
         "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:both|parties|two|all|competitors?|each other|between them|dealers|members|we|manufacturers|suppliers|firms)\\b",
+          "(?:\\b(?:divide|share|split|allocat\\w*|carve)\\b.{0,40}\\b(?:markets?|districts?|areas?|territor\\w*|customers?|regions?|cities|zones?)\\b|\\b(?:same|common|minimum|uniform|agreed) (?:selling |sale )?prices?\\b|\\bnot\\b.{0,30}\\b(?:quote|sell|bid|offer|charge)\\b.{0,30}\\b(?:below|less than|under|in each other)\\b|\\b(?:tenders?|bids?)\\b.{0,50}\\b(?:take turns|rotat\\w*|withdraw|higher quote|let .{0,20}win|agreed)\\b|\\b(?:limit|restrict|reduce|cut)\\b.{0,20}\\b(?:production|output|supply)\\b)"
+        ],
+        "none_of": [
+          "\\b(?:agreed price|contract price|shares? (?:in|of) the company|employee|licensee|resale|resell|dealer shall|distributor shall|tenant|lease|profits?|costs)\\b"
+        ],
+        "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:sellers?|traders?|members?|firms?|companies|producers?|suppliers|parties|manufacturers|dealers|competitors|shops)\\b",
+          "\\b(?:agree\\w*|shall|will|decide|fix\\w*)\\b.{0,25}\\b(?:common|same|uniform|minimum|identical|joint|agreed)\\b.{0,12}\\b(?:prices?|rates?|tariff|discounts?|quote|charges)\\b"
+        ],
+        "none_of": [
+          "\\b(?:minimum wages?|same price as|not|never|exchange rate|interest|mrp|uniform rate of tax|reseller|distributor|landlord)\\b"
+        ],
+        "finding": "Competitors agree on prices, areas, customers or bids."
       }
     ]
   },
@@ -71,7 +95,64 @@
         "all_of": [
           "\\bexclusive (?:distribut\\w+|dealer\\w*|supply|territor\\w+|purchas\\w+|basis)\\b|\\b(?:shall|will|must)(?: \\w+)? not (?:sell|deal in|stock|buy|purchase|market)\\b.{0,80}\\b(?:compet|other|any third)|\\b(?:shall|will|must)(?: \\w+)? not (?:re-?)?sell\\b.{0,60}\\bbelow\\b|\\bminimum (?:resale|retail|selling) price|\\bresale price\\b|\\b(?:shall|must|will) (?:re-?)?sell\\b.{0,40}\\bprices?\\b.{0,40}\\b(?:fixed|set|decided|prescribed)\\b"
         ],
+        "finding": "The clause restricts dealing, territory or resale price.",
+        "none_of": [
+          "\\b(?:its|his|their) own resale price\\b|\\bonly a suggestion\\b|\\brecommended price\\b",
+          "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+        ]
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:dealers?|distributors?|retailers?|shop|stockists?|franchisees?|resellers?|agents?|store|buyer|wholesalers?)\\b",
+          "(?:\\b(?:only|exclusively|solely)\\b.{0,25}\\b(?:our|company'?s?|manufacturer'?s?|supplier'?s?|franchisor'?s?)\\b.{0,15}\\b(?:brands?|products?|goods|items)\\b|\\b(?:rival|other|competing|competitor'?s?|another) (?:brands?|products?|goods|makes?|manufacturers?)\\b|\\bnot\\b.{0,30}\\b(?:resell|sell|offer)\\b.{0,40}\\b(?:below|less than|under|at a discount|outside)\\b|\\bnot\\b.{0,20}\\b(?:sell|supply)\\b.{0,20}\\boutside\\b)"
+        ],
+        "none_of": [
+          "\\b(?:free to|may also|not restrict\\w*|nothing|employee)\\b",
+          "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+        ],
         "finding": "The clause restricts dealing, territory or resale price."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:dealer|distributor|retailer|reseller|stockist|franchisee|shop)\\b",
+          "\\b(?:must|shall|will|has to|may only|can only|agrees to)\\b.{0,10}\\bsell\\b.{0,40}\\b(?:at|for) (?:the|a|such|only the|whatever)?\\s?(?:price|rate|mrp)\\b",
+          "\\b(?:fix\\w*|set|sets|decid\\w*|stat\\w*|notif\\w*|list\\w*|given)\\b"
+        ],
+        "none_of": [
+          "\\b(?:recommended|suggested|maximum|not more than|own price|free to)\\b",
+          "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+        ],
+        "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:retailer|dealer|distributor|reseller|franchisee|stockist|shop|agent|outlet|restaurant)\\b",
+          "\\b(?:only|solely|exclusively|all (?:its|his|their))\\b.{0,35}\\b(?:from|of) (?:the )?(?:company|supplier|manufacturer|franchisor|seller|us|brand)\\b|\\b(?:no|not|never)\\b.{0,20}\\b(?:other|another|rival|competing) (?:suppliers?|brands?|makes?|manufacturer|company|source)\\b"
+        ],
+        "none_of": [
+          "\\b(?:may (?:buy|purchase|sell) from any|free to|invoice|payment|instructions|written consent of the company only)\\b"
+        ],
+        "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:take|accept|do|undertake|provide|handle)\\b.{0,6}\\bno\\b.{0,12}\\b(?:work|business|orders?|assignment|services?)\\b.{0,15}\\b(?:from|for)\\b.{0,10}\\b(?:any |an)?other\\b"
+        ],
+        "none_of": [
+          "\\b(?:salary|employee)\\b"
+        ],
+        "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
       }
     ]
   },
@@ -169,6 +250,18 @@
           "\\b(?:security|refundable|advance|interest-free) deposit\\b"
         ],
         "finding": "Check whether the security deposit is excessive."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:deposit\\w*|advance|security)\\b",
+          "\\b(?:[3-9]|1\\d|2\\d|three|four|five|six|seven|eight|nine|ten|eleven|twelve|eighteen|twenty-? ?\\w*)(?: \\(\\d+\\))? (?:months?|years?)'?s?'? (?:\\w+ )?(?:charges?|fees?|rent|subscription|bills?|payments?|value)\\b|\\b(?:three|four|five|six|ten|\\d+) times\\b"
+        ],
+        "none_of": [
+          "\\b(?:refund\\w* in|not exceed\\w*|no (?:security|deposit))\\b"
+        ],
+        "finding": "Check whether the security deposit is excessive."
       }
     ]
   },
@@ -203,6 +296,19 @@
         "all_of": [
           "\\bpenalt(?:y|ies)\\b|\\bliquidated damages\\b|\\bforfeit",
           "\\b(?:pay|pays|paid|payable|liable|forfeit\\w*)\\b"
+        ],
+        "finding": "Check whether the penalty is out of proportion to the loss."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:fines?|penalt(?:y|ies)|late fees?|forfeit\\w*|surcharge)\\b",
+          "<<sum>>|%|\\bper ?cent|\\btwice\\b|\\bdouble\\b|\\bwhole\\b|\\bentire\\b",
+          "<<breach>>|\\bcancel\\w*"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|without) (?:\\w+ ){0,2}(?:fine|penalty|late fee)|\\bcompany shall pay\\b|\\bnot exceed\\w*"
         ],
         "finding": "Check whether the penalty is out of proportion to the loss."
       }
@@ -241,9 +347,36 @@
           "\\b(?:not|no|never)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
         ],
         "none_of": [
-          "\\bno (?:charge|fee|penalty|pre-?payment (?:charge|fee|penalty))|\\bnot (?:be )?(?:charge|liable|levied)"
+          "\\bno (?:charge|fee|penalty|pre-?payment (?:charge|fee|penalty))|\\bnot (?:be )?(?:charge|liable|levied)",
+          "\\bwithout (?:any )?(?:charge|fee|penalty|cost)\\b",
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
         ],
         "finding": "Early repayment is refused."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:not|never|cannot|no|can't)\\b.{0,50}\\b(?:repay\\w*|close|pre-?pay\\w*|pay off|clear|foreclose|pre-?clos\\w*)\\b.{0,50}\\b(?:before|early|ahead|prior|until|in advance)\\b|\\b(?:pre-?payment|early repayment|early closure|foreclosure)\\b.{0,40}\\b(?:not (?:be )?(?:allowed|permitted|accepted)|prohibited|refused|barred)\\b|\\bno (?:pre-?payment|early repayment|early closure)\\b"
+        ],
+        "none_of": [
+          "\\b(?:charges?|fees?|penalty|cost)\\b",
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
+        ],
+        "finding": "Early repayment is refused."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bloans?\\b.{0,20}\\b(?:cannot|can not|may not|shall not|must not)\\b.{0,10}\\b(?:be )?(?:repaid|closed|paid (?:off|back)|cleared|prepaid|foreclosed)\\b",
+          "\\b(?:before|early|ahead|until)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b",
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
+        ],
+        "finding": "Early repayment of the loan is barred or penalised."
       }
     ]
   },
@@ -295,6 +428,32 @@
           "\\b(?:either|any) party\\b|\\bboth parties\\b"
         ],
         "finding": "One side can terminate without cause. Check which side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:discontinu\\w*|cancel\\w*|end|terminat\\w*|withdraw\\w*|stop|suspend|close)\\b",
+          "\\b(?:membership|services?|subscription|agreement|contract|account|booking|connection|plan)\\b",
+          "\\bwithout\\b.{0,25}\\b(?:reasons?|cause)\\b|\\bwhen(?:ever)? (?:it|we|they|the \\w+) (?:likes?|wants?|wish\\w*|chooses?)|\\bat (?:its|our) (?:sole |absolute )?(?:discretion|will|option)\\b|\\bfor no reason\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|consumer may|customer may|you may|you can|subscriber may|either party)\\b"
+        ],
+        "finding": "One side can terminate without cause. Check which side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:may|can|could|will|reserves?)\\b.{0,15}\\b(?:cancel\\w*|terminat\\w*|clos\\w*|end|suspend|revoke|withdraw)\\b",
+          "\\b(?:admission|membership|account|subscription|booking|order|ticket|service|enrol\\w*|policy|reservation|registration|contract)\\b",
+          "\\b(?:without|no)\\b.{0,20}\\b(?:reasons?|cause|refund|explanation)\\b|\\bany reason\\b"
+        ],
+        "none_of": [
+          "\\b(?:you (?:may|can)|customer (?:may|can)|consumer (?:may|can)|student (?:may|can)|buyer (?:may|can)|non-?payment|breach|misconduct|shall not|may not|notice and)\\b"
+        ],
+        "finding": "The business can end the contract without a reasonable cause."
       }
     ]
   },
@@ -331,9 +490,36 @@
           "\\bwithout\\b.{0,60}\\bconsent\\b"
         ],
         "none_of": [
-          "\\b(?:data|information)\\b"
+          "\\b(?:data|information)\\b",
+          "\\b(?:shall|may|will|can|must) not\\b|\\bcannot\\b|\\bnever\\b"
         ],
         "finding": "The business can assign without the consumer's consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:transfer\\w*|assign\\w*|hand\\b.{0,20}\\b(?:over|to)|sell|novat\\w*|hand your)\\b",
+          "\\b(?:contract|agreement|rights?|obligations?|loan|policy|account)\\b",
+          "\\bwithout\\b.{0,40}\\b(?:consent|asking|approval|permission|notice|telling|reference)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|not (?:be )?(?:transfer|assign)\\w*|neither|consumer shall|customer shall|allottee shall|you (?:shall|must|may) not)\\b",
+          "\\b(?:shall|may|will|can|must) not\\b|\\bcannot\\b|\\bnever\\b"
+        ],
+        "finding": "The business can assign without the consumer's consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:move|shift|pass|hand)\\b.{0,25}\\b(?:policy|contract|account|loan|membership|agreement|booking)\\b.{0,20}\\bto\\b",
+          "\\bwithout\\b.{0,30}\\b(?:telling|asking|consent|informing|notice|approval)\\b"
+        ],
+        "finding": "The business can assign without the consumer's consent.",
+        "none_of": [
+          "\\b(?:shall|may|will|can|must) not\\b|\\bcannot\\b|\\bnever\\b"
+        ]
       }
     ]
   },
@@ -369,6 +555,57 @@
           "\\b(?:charge|fee|amount|price)s?\\b.{0,80}\\b(?:sole discretion|as it (?:deems|thinks) fit|without (?:prior )?notice|from time to time)|\\b(?:sole discretion|without (?:prior )?notice)\\b.{0,80}\\b(?:charge|fee|price)s?\\b"
         ],
         "finding": "The business can add or change charges on its own."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:charges?|fees?|prices?|tariffs?|subscription|rates?)\\b",
+          "\\b(?:levy|levied|impos\\w*|put up|increas\\w*|rais\\w*|add(?:ed|itional)?|revis\\w*|chang\\w*|introduc\\w*|hik\\w*)\\b",
+          "<<at_will>>|<<no_notice>>|\\bhave to pay it\\b"
+        ],
+        "none_of": [
+          "\\b(?:no (?:further|other|additional|extra)|shall not|may not|fixed for|only with|not (?:be )?(?:increas\\w*|rais\\w*|chang\\w*))\\b"
+        ],
+        "finding": "The business can add or change charges on its own."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:extra|additional|more|new|further|other|hidden)\\b.{0,10}\\b(?:fees?|charges?|amounts?|costs?)\\b",
+          "\\b(?:can|may|will|could)\\b.{0,12}\\b(?:charge|add|ask for|collect|levy|impose|demand)\\b",
+          "\\b(?:after (?:booking|purchase|payment|the order|delivery|sign\\w*|admission|enrol\\w*|you (?:book|pay|order))|later|at any (?:time|stage)|as we (?:like|wish|see fit))\\b"
+        ],
+        "none_of": [
+          "\\b(?:agree\\w*|consent|only if|unless|not|never|at your request|you (?:ask|request|choose))\\b"
+        ],
+        "finding": "The business can add charges after the deal is made."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:we|company|builder|school|operator|seller|provider|gym|club|hotel)\\b.{0,15}\\b(?:may|can|will|could)\\b.{0,10}\\b(?:add|charge|raise|increase|levy)\\b",
+          "\\b(?:charges?|fees?|price|costs?|amounts?)\\b",
+          "\\b(?:later|afterwards|at any (?:time|stage)|after (?:you|booking|sign\\w*|payment)|midway|mid-?term)\\b"
+        ],
+        "none_of": [
+          "\\b(?:agree\\w*|consent|not|never|only if|notice)\\b"
+        ],
+        "finding": "The business can add charges after the deal is made."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:may|can|will|could)\\b.{0,10}\\b(?:levy|charge|add|impose|collect|demand|raise)\\b.{0,15}\\b(?:surcharge|charges?|fees?|cess|levy|amount|cost)\\b",
+          "\\bafter\\b.{0,20}\\b(?:booked|booking|paid|payment|signed|signing|ordered|sale|purchase|admission|joined|joining|confirm\\w*|issued?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|agree\\w*|consent|tax imposed|government)\\b"
+        ],
+        "finding": "The business can add charges after the deal is made."
       }
     ]
   },
@@ -429,6 +666,29 @@
           "\\bnot\\b"
         ],
         "finding": "Defective goods or services can be refunded, returned or replaced."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|not|non|never|nor|cannot)\\b.{0,50}\\b(?:refund\\w*|money back|returned|taken back|exchang\\w*|return|replac\\w*|refundable)\\b|\\bnon-?refundable\\b",
+          "\\b(?:defect\\w*|faulty|fault|not work\\w*|damaged|broken|deficien\\w*|wrong (?:item|goods|product)|does not work|do not work)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|other than|only if|misus\\w*|caused by the (?:customer|buyer)|delay)\\b"
+        ],
+        "finding": "Refunds or returns are refused even for defects."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:no|not|non|never|nor|cannot)\\b.{0,50}\\b(?:refund\\w*|money back|returned|taken back|exchang\\w*|return|replac\\w*|refundable)\\b|\\bnon-?refundable\\b"
+        ],
+        "none_of": [
+          "\\b(?:defect\\w*|faulty|fault|not work\\w*|damaged|broken|deficien\\w*|wrong (?:item|goods|product)|does not work|do not work)\\b|\\b(?:unless|except|save|other than|within|deposit|days)\\b"
+        ],
+        "finding": "Refunds or returns are refused. Check that defects are excepted."
       }
     ]
   },
@@ -461,6 +721,18 @@
         "all_of": [
           "\\bterminat",
           "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
+        ],
+        "finding": "The contract can be ended because the other side enters insolvency."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:insolven\\w*|bankrupt\\w*|liquidat(?:ion|or)|winding[- ]up|wound up|moratorium|resolution professional|cirp)\\b",
+          "\\b(?:terminat\\w*|ends?|cancel\\w*|over|cease\\w*|come to an end)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|liquidated damages|nothing|means|definition\\w*)\\b"
         ],
         "finding": "The contract can be ended because the other side enters insolvency."
       }
@@ -652,6 +924,30 @@
         ],
         "finding": "The business excludes liability for its own negligence, defects or injury.",
         "reason": "Negligence that causes loss or injury to a consumer is a \"deficiency\" (section 2(11)). A term that changes the consumer's rights to their disadvantage can be declared an unfair contract (section 2(46))."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "(?:\\b(?:no|not|never|disclaims?|excludes?|without|nor)\\b.{0,50}\\b(?:liab\\w*|responsib\\w*|answerable)\\b|\\b(?:your|his|her|customer'?s?|guest'?s?) (?:own )?(?:problem|risk|responsibility)\\b|\\bown risk\\b)",
+          "\\b(?:injur\\w*|hurt|negligen\\w*|defect\\w*|death|carelessness|unsafe|accident\\w*|because of us|our fault|mistakes? of)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|other than|but not|nothing)\\b|\\bcaused by (?:the )?(?:customer|guest|patient|buyer)"
+        ],
+        "finding": "The business excludes liability for its own negligence, defects or injury."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not (?:be )?(?:liable|responsible|answerable)|no (?:liability|responsibility)|(?:accepts?|takes?) no)\\b",
+          "\\b(?:its|our|their) own (?:fault|mistake|negligence|carelessness|error|act)\\b|\\b(?:its|our|their) (?:staff|employees?|drivers?|doctors?|agents?)\\b.{0,15}\\b(?:fault|mistake|negligence|carelessness|error)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|excluding|other than)\\b"
+        ],
+        "finding": "The business excludes liability for its own fault."
       }
     ]
   },
@@ -723,6 +1019,18 @@
           "\\bnothing (?:in|contained|here)\\b|\\b(?:not|without)\\b.{0,30}\\b(?:affect|limit|take away|exclud\\w*|prevent|restrict|prejudice)|\\bmay (?:approach|file|complain|go to)"
         ],
         "finding": "The consumer can still go to a Consumer Commission."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bconsumer (?:forums?|fora|courts?|commissions?|protection|disputes?|complaints?|authorit\\w*|law\\w*|redressal)\\b|\\b(?:district|state|national) (?:consumer )?commission\\b",
+          "\\b(?:not|never|no|cannot|waives?|gives? up|nobody|barred|refrain\\w*|forgo\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:nothing|not (?:affect|limit|take away|exclude|prevent|restrict|stop)|without prejudice|nor does)\\b"
+        ],
+        "finding": "The consumer gives up the right to go to a Consumer Commission."
       }
     ]
   }

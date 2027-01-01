@@ -25,12 +25,51 @@
         "all_of": [
           "\\ba minor\\b(?! (?:breach|default|repair|change|error|variation|defect|deviation))|\\baged (?:about )?(?:[1-9]|1[0-7]) years?\\b"
         ],
-        "finding": "A party may be a minor."
+        "finding": "A party may be a minor.",
+        "none_of": [
+          "\\brepresented by\\b|\\bthrough (?!no ).{0,30}\\b(?:father|mother|guardian|parents?)\\b|\\b(?:father|mother|guardian|parent)\\b.{0,30}\\b(?:sign\\w*|acting|on behalf)\\b"
+        ]
       },
       {
         "type": "missing",
         "absent": "\\bincorporated\\b|\\b(?:son|daughter|wife) of\\b|\\b[sdw]/o\\b|\\baged\\b|\\bresid(?:ing|ent)\\b|\\bregistered office\\b|\\bpartnership\\b|\\bproprietor|\\bllp\\b|\\blimited\\b",
         "finding": "The contract does not say who the parties are in law, such as a company, a partnership or an adult individual."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:aged|age of|is|am) (?:about |only )?(?:[89]|1[0-7]|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)\\b(?: years?)?(?! ?(?:%|days?|months?|per|hours?|lakhs?|weeks?|years? (?:from|after|of service|and above)|,?\\d))",
+          "\\b(?:signs?|signed|enters?|party|executes?|agrees?|borrower|tenant|singer|employee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:guardian|father|mother|parents?|children|admission|minimum|maximum|clause|article|section|rs|below|under)\\b"
+        ],
+        "finding": "A party may be a minor."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:boy|girl|child|minor|student)\\b.{0,10}\\b(?:of|aged)\\b.{0,5}\\b(?:[89]|1[0-7])\\b",
+          "\\b(?:signs?|signed|party|agrees?|enters?|executes?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:guardian|father|mother|parents?)\\b"
+        ],
+        "finding": "A party may be a minor."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:[89]|1[0-7]|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen) years? old\\b",
+          "\\b(?:sign\\w*|party|contract|agreement|player|actor|artist|borrower|tenant|buyer|model)\\b"
+        ],
+        "none_of": [
+          "\\b(?:guardian|father|mother|parents?|building|machine|car|vehicle|house|guests?|under|over|above|below)\\b"
+        ],
+        "finding": "A party may be a minor."
       }
     ]
   },
@@ -62,6 +101,79 @@
         ],
         "none_of": [
           "\\b(?:shall|will|must|has|have|agrees?|does|do)(?: \\w+)? not\\b|\\bno (?:party|bribe|person)\\b|\\bprohibit|\\banti-|\\bcompl(?:y|iance)\\b|\\brefrain\\b|\\bneither\\b|\\bagainst\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:official|officials|inspector|public servant|government officers?|minister|police|licensing|municipal|department)\\b",
+          "\\b(?:facilitation|speed money|give something|bribe\\w*|grease|under the table|kickback\\w*|illegal gratification|token of appreciation|(?:gifts?|commission) to|unofficial payment)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|neither|never|refrain\\w*|prohibit\\w*|anti-?\\w*|without|official receipt)\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:unaccounted|black money|undeclared (?:cash|income)|off the books|under-?(?:valu|declar|stat)\\w*|evade\\w*|avoid (?:paying )?(?:tax|gst|stamp duty)|(?:lower|lesser|smaller) (?:value|price|amount)\\b.{0,40}\\b(?:deed|invoice|papers|document)|fake (?:bills?|invoices?)|without (?:a )?bill to save)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|neither|never|refrain\\w*|prohibit\\w*)\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bpay\\w*\\b.{0,25}\\b(?:officers?|officials?|inspector|clerk|police|minister|councillor)\\b",
+          "\\b(?:to (?:pass|clear|approve|get|speed|overlook|release|sanction|push|ignore)|so that|in return)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|neither|official fee|receipt|prescribed fee|statutory fee)\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:gifts?|favou?rs?|money|cash|cut|share|holiday|commission)\\b",
+          "\\b(?:to|for)\\b.{0,8}\\b(?:the |a |any )?(?:tender|public|government|municipal|customs|tax|police|purchase|bank|licensing|procurement) (?:officers?|officials?|manager|inspector|clerk|servant|committee)\\b",
+          "\\b(?:give|gives|pay|pays|offer|offers|arrange|arranges|send|hand)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|neither|nor|receipt|prescribed|loan|tax due|advance)\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:gifts?|favou?rs?|presents?|money|sweets|liquor|commission|percentage|cut)\\b",
+          "\\b(?:officers?|officials?|inspector|minister|babu|clerk|police|public servant|councillor|engineer of the (?:department|municipality))\\b",
+          "\\b(?:happy|so that|in return|to (?:move|push|clear|pass|get|speed|secure|win|obtain|influence)|moves?|smooth\\w*|look the other way|quick\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|neither|nor|receipt|prescribed|statutory fee)\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:part|share|portion|percentage|cut|%|some) of\\b.{0,20}\\b(?:fee|price|money|payment|amount|contract value|bill)\\b",
+          "\\b(?:goes?|paid|given|passed|pass|kept|set aside|reach\\w*)\\b.{0,15}\\b(?:to|for)\\b.{0,10}\\b(?:officers?|officials?|inspector|minister|clerk|councillor|engineer in charge|police|judge)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never)\\b"
         ],
         "finding": "The purpose or a payment looks unlawful."
       }
@@ -104,7 +216,8 @@
         ],
         "none_of": [
           "\\bgood-? ?will\\b",
-          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
         ],
         "finding": "The restriction on competing after the contract ends is void.",
         "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
@@ -119,7 +232,9 @@
           "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service)|\\bwhile (?:employed|in (?:the )?(?:employment|service))",
           "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
           "\\bgood-? ?will\\b",
-          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b",
+          "\\b(?:subsistence|currency|continuance|course|tenure|pendency) of\\b|\\bwhile\\b|\\bso long as\\b|\\bduring\\b|\\bfor as long as\\b|\\bthroughout\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
         ],
         "finding": "This restriction on competing does not say when it applies.",
         "reason": "If it continues after the contract ends, section 27 makes it void to that extent. State that it applies only during the contract."
@@ -133,10 +248,110 @@
         ],
         "none_of": [
           "\\bgood-? ?will\\b",
-          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bwithout\\b.{0,20}\\b(?:disclos|us(?:e|ing))"
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bwithout\\b.{0,20}\\b(?:disclos|us(?:e|ing))",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
         ],
         "finding": "The restriction on competing after the contract ends is void.",
         "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<after_end>>|\\b(?:months?|years?|period)\\b.{0,25}\\b(?:after|following|from)\\b.{0,40}\\b(?:cessation|terminat\\w*|leaving|reliev\\w*|expiry|exit|separation)\\b",
+          "\\b(?:not|never|cannot|can't|refrain\\w*|prohibited|barred|restrained|abstain\\w*|forbidden|no)\\b",
+          "\\b(?:compet\\w*|rivals?|(?:similar|same|like|identical) (?:line|kind|nature|business|work|trade|profession|restaurant|shop|services?|\\w+)|(?:join|open|start|run|set up|work for|work in|work with) (?:another|any other|his own|her own|a|any)\\b)"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|trade secrets?|solicit\\w*|entice\\w*|goodwill|free to|complaint|court|claim|notice|rent|premises|tenant|lessee|lender|borrower|disclose|invoice|warranty)\\b|\\bcompetent\\b|\\bnothing\\b|\\bnot (?:be )?(?:prevent|restrict|stop|prohibit|bar)\\w*|\\b(?:hire|poach|engage|employ) (?:any |the |our )?(?:staff|employees?|personnel)",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<after_end>>",
+          "\\b(?:not|never|cannot|no)\\b.{0,30}\\b(?:practi[sc]e|teach|work|serve|act|set up|open|trade|sell|provide|offer|join|start|be employed|take (?:up )?(?:a )?(?:job|employment))\\b",
+          "\\b(?:\\d+ ?(?:km|kilomet\\w*|miles)|within \\w+ kilomet\\w*|(?:any|another) other|another|district|city|area|town|same|similar|rival|compet\\w*|nearby|sector|industry|field)\\b",
+          "\\b(?:months?|years?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|secret|goodwill|free to|premises|tenant|lessee|lender|borrower|warranty|nothing|bound|notice|invoice|property)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:former|ex-|outgoing|retiring|departed|departing|past)\\b",
+          "\\b(?:stay out of|keep out of|stay away from|keep away from|remain outside|avoid)\\b.{0,25}\\b(?:trade|business|industry|sector|market|profession|field|line)\\b"
+        ],
+        "none_of": [
+          "\\bgoodwill\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:departing|outgoing|former|ex-|retiring|leaving|exiting)\\b",
+          "\\b(?:not|never|cannot|no)\\b.{0,30}\\b(?:practi[sc]e|teach|work|serve|act|open|trade|sell|offer|join|start|compete|carry on)\\b",
+          "\\b(?:for \\w+ (?:months?|years?)|for a year|ever|in (?:any|the same) (?:city|town|district))\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|secret|goodwill|tenant|lessee|data)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:not|never|cannot)\\b.{0,25}\\b(?:build|make|sell|create|supply|provide|offer|design|develop|produce|run|start)\\b",
+          "\\b(?:similar|same|competing|like|rival|comparable)\\b",
+          "\\b(?:for|within)\\b.{0,10}\\b(?:months?|years?)\\b.{0,15}\\b(?:after|from|following)\\b.{0,20}\\b(?:project|contract|agreement|work|job|end|leaving|leave|exit|termination|expiry|completion)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|goodwill|using (?:the|our)|notice|warranty)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:not|never|cannot)\\b.{0,15}\\b(?:advise|assist|consult|help|represent|work|act|serve|train|coach|treat|supply)\\b.{0,20}\\b(?:any|another|other)\\b",
+          "\\b(?:sector|industry|field|business|trade|company|firm|compet\\w*|profession|team|hospital|school|clinic)\\b",
+          "\\b(?:for|within|until)\\b.{0,10}\\b(?:months?|years?)\\b.{0,12}\\b(?:after|from|following)\\b.{0,25}\\b(?:assignment|contract|agreement|term|end|expiry|termination|employment|engagement|leaving|project|service|date)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|goodwill|using (?:the|our)|notice|warranty|without (?:the )?(?:prior )?(?:written )?consent of the lessor|tenant)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:on|after|upon|once|when)\\b.{0,10}\\b(?:moving on|leaving|exit|departure|parting|separation|they part)\\b|\\bex-?employee\\b|\\bformer (?:employee|partner|consultant)\\b",
+          "\\b(?:sit out|stay out|keep away|cool(?:ing)?[- ]off|garden leave|joins?|abstain|refrain|stay away)\\b",
+          "\\b(?:sector|industry|field|business|trade|rivals?|competitors?|competing|market|profession)\\b",
+          "\\b(?:year|years|months?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|secret|goodwill|free to|may join|paid|full pay)\\b",
+          "\\b(?:there is |has |have )?no non-?compete\\b|\\bno (?:restriction|bar|ban)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void."
       }
     ]
   },
@@ -286,7 +501,10 @@
           "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?|rights?|sue)\\b.{0,160}\\b(?:brought|filed|instituted|commenced|barred|extinguished|discharged|waived|lapses?|lost|forfeited)\\b|\\bmust (?:sue|file|bring)\\b"
         ],
         "none_of": [
-          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside"
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
@@ -302,13 +520,107 @@
           "\\b(?:right|claim|remedy)\\b.{0,50}\\b(?:gone|lost|ends?|extinguish\\w*|expires?|waived|barred|lapses?|forfeit\\w*|cease)\\b|\\b(?:failing which|otherwise|or else)\\b.{0,60}\\b(?:no (?:claim|right)|waived|barred|lost|gone|forfeit\\w*)"
         ],
         "none_of": [
-          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b"
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
         ],
         "duration": {
           "before": "\\b(?:within|in|after|before|inside)(?: a)?(?: period of)?",
           "at_most_days": 1094
         },
         "finding": "The clause cuts short the time to enforce rights under the contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "(?:\\btake\\b.{0,20}\\bto court\\b|\\bgo(?:ing)? to court\\b|\\bsue\\b|\\bsuits?\\b|\\blegal (?:action|proceedings?)\\b|\\bproceedings\\b|\\bcourt case\\b|\\bcase\\b.{0,15}\\bcourt\\b)",
+          "\\b(?:only|unless|must|have|has|no|not|lose[sd]?|lost|barred|forfeit\\w*|waived|extinguish\\w*|after which|within)\\b"
+        ],
+        "none_of": [
+          "\\b(?:force majeure|natural|guarantee|arbitral award|set aside|appeal|mediat\\w*|negotiat\\w*|warranty|repair\\w*|replac\\w*|deposit|limitation (?:act|law|period)|period of limitation)\\b|\\bnotice\\b|\\b(?:pending|stay|insolvency|winding)\\b|\\bagainst the (?:agency|company|party) (?:is|has)\\b|\\bdismissed\\b|\\bvacated\\b|\\bdischarged\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:have|has|within|only|after|until|for)",
+          "at_most_days": 1094
+        },
+        "finding": "The clause cuts short the time to enforce rights under the contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:claims?|complain\\w*|rights?|remed(?:y|ies)|demand)\\b",
+          "\\b(?:loses?|lost|barred|forfeit\\w*|waived?|waiver|extinguish\\w*|forget|no longer|cannot (?:claim|complain)|time-barred|void|lapses?|deemed (?:waived|abandoned|given up)|not be (?:entertained|considered|accepted|allowed))\\b"
+        ],
+        "none_of": [
+          "\\b(?:force majeure|natural|guarantee|arbitral award|set aside|appeal|mediat\\w*|negotiat\\w*|warranty|repair\\w*|replac\\w*|deposit|limitation (?:act|law|period)|period of limitation)\\b|\\barbitrat|\\bleave\\b|\\bdefects?\\b|\\bpayment\\b.{0,30}\\bwithin\\b|\\bsecurity\\b|\\baccept\\w*.{0,20}\\bdeem",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|after|unless.{0,40}within|in)",
+          "at_most_days": 1094
+        },
+        "finding": "The clause cuts short the time to enforce rights under the contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bno (?:claim|suit|complaint|action|case)\\b.{0,30}\\b(?:made|brought|filed|entertained|accepted|lie|heard|raised|allowed|started)\\b",
+          "\\b(?:more than|later than|after|beyond|past)\\b"
+        ],
+        "none_of": [
+          "\\b(?:warranty|defect\\w*|damage in transit|visible|arbitrat\\w*|three years|insur\\w*|refund)\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:more than|later than|after|beyond|past)",
+          "at_most_days": 1094
+        },
+        "finding": "The time to sue or claim is cut short, or rights end if no claim is made in time."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bclaims?\\b|\\bsue\\b|\\bcomplaint\\b",
+          "\\b(?:after which|after that|then|later)\\b.{0,25}\\b(?:gone|lost|ends?|dead|lapses?|barred|nothing|no claim|too late|expires?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:warranty|arbitrat\\w*|refund|insur\\w*|offer)\\b",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bnot barred\\b"
+        ],
+        "duration": {
+          "before": "",
+          "at_most_days": 1094
+        },
+        "finding": "The time to sue or claim is cut short, or rights end if no claim is made in time."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:claims?|suit|sue)\\b",
+          "\\b(?:or|failing which|else|otherwise)\\b.{0,15}\\b(?:gives? up|lose[sd]?|forfeit\\w*|waive\\w*|forgo\\w*|barred|lapses?|dies?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:arbitrat\\w*|warranty|insur\\w*|interest|refund|shipping|carrier)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|inside|after)",
+          "at_most_days": 1094
+        },
+        "finding": "The time to sue or claim is cut short, or rights end if no claim is made in time."
       }
     ]
   },
@@ -340,7 +652,9 @@
         ],
         "none_of": [
           "\\barbitrat",
-          "\\b(?:unless|until|before|without|mediat\\w*|within|later than|after|jury|class action|other court|any court other)\\b"
+          "\\b(?:unless|until|before|without|mediat\\w*|within|later than|after|jury|class action|other court|any court other)\\b",
+          "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       },
@@ -370,6 +684,110 @@
         ],
         "finding": "One side's own decision is final.",
         "reason": "A term that makes one side the final judge can stop the other from enforcing its rights. It is void to the extent that it shuts out the courts (section 28). Say that the decision can be questioned through the dispute clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|not|never|cannot|waives?|gives? up|relinquish\\w*|nobody|barred from|refrain from)\\b(?:(?!\\bof\\b.{0,25}\\bcourt fees).){0,60}\\b(?:recourse|courts?|judicial|legal (?:action|proceedings?|remed(?:y|ies))|sue|suits?|litigat\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\barbitra\\w*|\\bmediat\\w*|\\b(?:jurisdiction|interim|third part\\w*|until|before (?:trying|attempting|the)|order|decree|pending|competent|insolven\\w*|winding|lender|limitation|aware of|threatened|outstanding|attach\\w*|stay\\w*|void|unenforceable|invalid|held|settle|compromise|indemnif\\w*|relating to)\\b|\\bwithout (?:recourse|going|approaching|intervention)|\\b(?:within|days|months|years?)\\b|\\bnothing\\b|\\bother than\\b|\\bnot (?:prevent|stop|affect|limit|restrict)",
+          "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
+        ],
+        "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "(?:\\b(?:decisions?|rulings?|opinion|interpretation|determination|judg(?:e)?ment|view|assessment|calculation)\\b|\\bwhat(?:ever)?\\b.{0,25}\\b(?:says?|decides?)\\b)",
+          "<<business>>",
+          "\\b(?:final|conclusive|prevail\\w*|binding|binds?|must (?:accept|follow|obey)|have to accept|not be (?:questioned|challenged|disputed)|nobody can|cannot be (?:questioned|challenged|disputed))\\b"
+        ],
+        "none_of": [
+          "\\b(?:arbitra\\w*|award|courts?|tribunal|expert|mutual\\w*|both (?:the )?parties|auditors?|unless|prima facie|manifest error|judicial|contract|agreement) (?:decision|shall|will|is|and|of|error)\\b|\\barbitra\\w*|\\bcourts?\\b|\\b(?:this|the) (?:agreement|contract|deed) (?:shall|is|will)|\\bbinding (?:agreement|contract|obligation)|\\bfinal (?:submission|report|payment|deliver\\w*|document|bill|approval|settlement|stage|version)|\\bconclusive (?:evidence|proof)|\\bsuccessors\\b|\\bindependent\\b|\\bsubject to\\b"
+        ],
+        "finding": "One side's own decision is final.",
+        "reason": "A term that makes one side the final judge can stop the other from enforcing its rights. It is void to the extent that it shuts out the courts (section 28). Say that the decision can be questioned through the dispute clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "(?:\\b(?:decisions?|rulings?|opinion|interpretation|determination|judg(?:e)?ment|view|assessment|calculation)\\b|\\bwhat(?:ever)?\\b.{0,25}\\b(?:says?|decides?)\\b)",
+          "<<business>>",
+          "\\b(?:no|not|never|cannot|nor)\\b.{0,50}\\b(?:question\\w*|challeng\\w*|dispute[ds]?|call\\w* in(?:to)? question|review\\w*|appeal\\w*)\\b.{0,50}\\b(?:courts?|judicial|tribunal|legal|forum)\\b"
+        ],
+        "none_of": [
+          "\\barbitra\\w*|\\baward\\b"
+        ],
+        "finding": "A decision of one side cannot be questioned in court."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:no|neither|not|never|cannot)\\b.{0,30}\\b(?:file|bring|start|institute|begin|lodge|raise)\\b.{0,25}\\b(?:case|suit|action|proceedings?|claim)\\b.{0,30}\\b(?:courts?|law)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\barbitra\\w*|\\bmediat\\w*|\\b(?:until|before|within|days|months|years?|other than|third part\\w*|third-party|insolven\\w*|void)\\b",
+          "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
+        ],
+        "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:company|employer|management|bank|lender|owner|landlord|lessor|client|buyer|seller|manager|director|our|authority|board|boss|college|school|society|committee)'s (?:word|say|view|reading|answer|record\\w*)\\b",
+          "\\b(?:final|conclusive|binding|prevail\\w*|accepted)\\b"
+        ],
+        "none_of": [
+          "\\barbitra\\w*|\\bcourts?\\b|\\bsubject to\\b"
+        ],
+        "finding": "One side's own decision is final.",
+        "reason": "A term that makes one side the final judge can stop the other from enforcing its rights. It is void to the extent that it shuts out the courts (section 28). Say that the decision can be questioned through the dispute clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:certificate|statement|records?|books|accounts?|calculation|computation|report)\\b",
+          "\\b(?:of|by|from|signed by|issued by|maintained by) (?:the |its )?(?:\\w+ )?(?:company|bank|lender|lessor|landlord|owner|client|employer|seller|buyer|franchisor)\\b|\\b(?:company|bank|lender|lessor|client|employer)'s (?:certificate|statement|records?|books|accounts?|calculation)\\b",
+          "\\b(?:conclusive|final)\\b.{0,40}\\b(?:not|binding|borrower|accept\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:manifest error|prima facie|arbitra\\w*|auditor|completion certificate|guarantee|guarantor)\\b"
+        ],
+        "finding": "One side's own decision is final.",
+        "reason": "A term that makes one side's own figures final can stop the other from disputing a wrong amount. Say that the figures are correct unless an error is shown, and that disputes go through the dispute clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:engineer|architect|manager|officer|director|surveyor|inspector|chairman|company|employer|client|bank|lender|owner|buyer|principal|franchisor)'?s?'? (?:measurements?|finding|report|valuation|inspection|records?|count|figures?|test|verdict|call)\\b",
+          "\\b(?:final|conclusive|binding|not (?:be )?(?:questioned|disputed|challenged))\\b"
+        ],
+        "none_of": [
+          "\\b(?:arbitra\\w*|courts?|independent|joint\\w*|subject to|unless|both parties|third[- ]party|auditor)\\b|\\bfinal (?:report|inspection|test|payment|bill)\\b"
+        ],
+        "finding": "One side's own decision is final.",
+        "reason": "A term that makes one side the final judge can stop the other from enforcing its rights. It is void to the extent that it shuts out the courts (section 28). Say that the decision can be questioned through the dispute clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:keep away from|stay out of|stay away from|avoid|shun|never (?:use|go to))\\b.{0,10}\\bcourts?\\b"
+        ],
+        "none_of": [
+          "\\barbitra\\w*|\\bmediat\\w*"
+        ],
+        "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       }
     ]
   },
@@ -403,6 +821,31 @@
           "\\bfail|\\bcannot agree|\\bdo not agree|\\barbitrat|\\bmarket (?:rate|price)|\\bformula|\\bindex"
         ],
         "finding": "A key term is left to be agreed later, with no method for fixing it."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:price|prices|fees?|remuneration|rent|amount|term|duration|rate|scope|consideration|salary|payment|cost|quantity|compensation|period)\\b",
+          "\\b(?:agree\\w*|decid\\w*|settl\\w*|discuss\\w*|talk|fix(?:ed)?|finali[sz]\\w*|determin\\w*|mutual\\w*|negotiat\\w*)\\b",
+          "\\b(?:later|hereafter|in due course|in (?:the )?future|subsequently|at a (?:later|future)|after signing|afterwards|as and when|to be (?:agreed|decided|discussed|finali[sz]ed|settled)|(?:may|shall|will) (?:be )?mutually (?:decide|agree)d?(?: upon)?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:renew\\w*|extend\\w*|extension|disputes?|arbitra\\w*|benchmark|index|expert|formula|per ?cent|interest|not later|no later|whichever|terminat\\w*|notice|variation|additional work|change request|later than|later of)\\b|%|\\brs\\b"
+        ],
+        "finding": "A key term is left to be agreed later, with no method for fixing it."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:royalty|price|fees?|rent|rate|salary|consideration|commission|charges|remuneration)\\b",
+          "\\b(?:to be|shall be|will be|is|are)\\b.{0,35}\\b(?:agreed|settled|decided|fixed|negotiated|discussed|worked out|finali[sz]ed)\\b.{0,15}\\b(?:after|later|then|in (?:the )?future|subsequently|at (?:that|the) time|when|in due course|on a later date)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|arbitra\\w*|valuer|index|formula|market (?:rate|price)|unless|failing|expert)\\b"
+        ],
+        "finding": "The price is left to a future agreement."
       }
     ]
   },
@@ -436,7 +879,8 @@
         "none_of": [
           "\\bpenal interest|\\bpre-?pay|\\bsalary\\b|\\bleave\\b",
           "\\bforce majeure|\\bact of god|\\brepresent\\w* and warrant|\\brepresents\\b|\\bwarrants\\b|\\bmeans\\b|\\b(?:no|without(?: any)?|not (?:be )?(?:liable|levied|subject)\\b.{0,30}) (?:penalty|liquidated damages|forfeiture)",
-          "\\badjusting\\b|\\bless any\\b"
+          "\\badjusting\\b|\\bless any\\b",
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full.",
         "reason": "The injured party gets reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
@@ -449,7 +893,8 @@
           "\\b(?:loses?|forfeits?|not be paid|no payment|shall not be entitled|gives? up)\\b.{0,60}\\b(?:whole|entire|full|total|all)\\b.{0,20}\\b(?:contract price|price|fees?|payment|consideration|amount|sum|contract value)\\b"
         ],
         "none_of": [
-          "\\bloan\\b|\\binstal"
+          "\\bloan\\b|\\binstal",
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
         ],
         "finding": "The whole price is lost for a breach, however small.",
         "reason": "Section 74 gives reasonable compensation for loss, up to the sum named. Losing the whole price for any breach is likely to be treated as a penalty."
@@ -463,10 +908,77 @@
           "\\b(?:up to|maximum|cap(?:ped)?|not exceed\\w*|subject to|no more than|ceiling)\\b"
         ],
         "none_of": [
-          "\\binterest\\b|\\brent\\b|\\bpenal\\b|\\bemi\\b"
+          "\\binterest\\b|\\brent\\b|\\bpenal\\b|\\bemi\\b",
+          "\\bwithout (?:any )?(?:ceiling|limit|cap|maximum|upper)|\\bunlimited\\b|\\bno (?:ceiling|limit|cap)\\b"
         ],
         "finding": "The sum for delay is a rate with an upper limit.",
         "reason": "A rate that grows with the delay and stops at a limit looks like a fair estimate of loss under section 74. Whether the figure is fair was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:liquidated damages|penalt(?:y|ies)|fines?|damages (?:at|of))\\b",
+          "(?:\\brs\\b|₹|\\brupees\\b|%|\\bper ?cent|\\blakhs?\\b|\\btwice\\b|\\bdouble\\b|\\btimes\\b)",
+          "<<breach>>"
+        ],
+        "none_of": [
+          "\\b(?:penal interest|salary|leave|force majeure|act of god|tax\\w*|gst|statut\\w*|government|law|adjusting|maximum|up to|cap(?:ped)?|not exceed\\w*|ceiling of|subject to)\\b|\\b(?:no|not|without(?: any)?) (?:penalty|liquidated|fine)",
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:break|breaks|breach\\w*|violat\\w*|back out|backs out|cancel\\w*)\\b",
+          "\\b(?:owes?|must (?:pay|give)|(?:has|have) to (?:pay|give)|pays?|hands? over|is fined|be fined|forfeits?)\\b",
+          "<<sum>>"
+        ],
+        "none_of": [
+          "\\b(?:actual loss|rent|reasonable|not (?:pay|owe)|refund\\w*|returns?)\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<sum>>",
+          "\\b(?:without (?:any )?proof of (?:loss|damage)|whether or not (?:any )?(?:loss|damage)|even if (?:there is )?no (?:loss|damage)|irrespective of (?:the )?(?:actual )?(?:loss|damage)|regardless of (?:actual )?(?:loss|damage)|whatever the loss|no need to prove)\\b"
+        ],
+        "none_of": [
+          "\\b(?:insur\\w*|reasonable compensation)\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:late|delay\\w*|non-?performance|breach\\w*|default\\w*|cancel\\w*|fails?)\\b",
+          "\\b(?:pays?|recoverable|payable|owes?|liable)\\b",
+          "<<sum>>|\\b(?:twice|double|three times|two times) the\\b",
+          "\\b(?:twice|double|three times|two times) the\\b|\\beven (?:one|a|a single) day\\b|\\bone day late\\b"
+        ],
+        "none_of": [
+          "\\b(?:wages|salary|overtime|bonus|actual loss)\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:leaves?|walks? (?:out|away)|withdraws?|pulls? out|stops?|exits?|quits?)\\b.{0,15}\\b(?:midway|early|before|halfway|mid-?term|contract|project|deal|agreement)\\b",
+          "\\b(?:pays?|forfeits?|owes?)\\b",
+          "\\b(?:rs|inr)\\b ?[\\d,]+|₹|\\b(?:lakhs?|crores?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:employee|notice|rent|loan|actual|refund)\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full."
       }
     ]
   },
@@ -495,6 +1007,18 @@
         "verdict": "needs_review",
         "all_of": [
           "\\bwithout (?:any )?consideration\\b|\\bfor no consideration\\b|\\bgratuitous"
+        ],
+        "finding": "A promise is made without consideration."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:promis\\w*|agrees?|undertakes?|will|shall|gives?)\\b",
+          "\\b(?:nothing in (?:return|exchange)|without (?:receiving|getting|taking|any|asking for) ?(?:anything|any)?(?: in)? ?(?:consideration|return|anything)|without (?:any )?consideration|no consideration|out of (?:love|goodwill|gratitude|affection|kindness)|gratuitous\\w*|expects? nothing)\\b"
+        ],
+        "none_of": [
+          "\\b(?:delay|modification|amend\\w*|invalid|void|assign\\w*|unless|except)\\b"
         ],
         "finding": "A promise is made without consideration."
       }
@@ -586,6 +1110,30 @@
         "type": "missing",
         "absent": "\\bstamp",
         "finding": "The contract says nothing about stamp duty, and shows no e-stamp certificate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bstamp\\w*",
+          "\\b(?:only (?:if|when)|if (?:a|any) dispute|when (?:needed|required|a dispute)|not\\b.{0,30}\\bstamp\\w*|without (?:any )?stamp\\w*|avoid\\w*\\b.{0,20}\\bstamp|unstamped|plain paper|save (?:cost|money|duty)|after (?:signing|execution)|stamp\\w*\\b.{0,20}\\b(?:later|afterwards))\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|admissib\\w*|borne|before or|liable for|rubber stamp|postage|not (?:be )?(?:responsible|liable|included)|shall not use|insufficien\\w*)\\b"
+        ],
+        "finding": "The document is to be stamped after signing, or not at all."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:stamp paper|stamp duty|stamps?|stamping)\\b",
+          "\\b(?:skip|avoid|save|do without|not (?:bother|needed|use|buy|pay)|no need|leave out|ignore|dispense with|plain paper)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rubber|postage|exempt\\w*|shall not avoid)\\b"
+        ],
+        "finding": "The parties plan to leave the document unstamped."
       }
     ]
   },
@@ -730,6 +1278,19 @@
         },
         "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
         "finding": "The lease runs for more than one year and has no registration clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:lease|let|leased|tenancy|rented)\\b",
+          "\\b(?:[2-9]|[1-9]\\d|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)(?: \\(\\d+\\))? years?\\b",
+          "\\bunregistered\\b|\\b(?:not|no|never|without|avoid\\w*|skip)\\b.{0,40}\\b(?:regist\\w+)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|until|if|without delay|not later|registered (?:office|post|under)|trade ?marks?|no later|shall not (?:be )?(?:valid|effective|hand)|gst|stop\\w*|prevent\\w*|delay|not been registered|registered owner)\\b|\\beleven\\b|\\b11\\b"
+        ],
+        "finding": "A lease of more than one year is not to be registered."
       }
     ]
   },
@@ -792,6 +1353,19 @@
         },
         "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
         "finding": "The contract deals with immovable property and has no registration clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:land|flat|house|plot|property|apartment|building|shop)\\b",
+          "\\b(?:sold|sale|sells?|agreement to sell|possession|transfer\\w*|gift\\w*|convey\\w*|mortgag\\w*)\\b",
+          "\\bunregistered\\b|\\b(?:not|no|never|without|avoid\\w*|skip)\\b.{0,40}\\b(?:regist\\w+)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|until|if|without delay|not later|registered (?:office|post|under)|trade ?marks?|no later|shall not (?:be )?(?:valid|effective|hand)|gst|stop\\w*|prevent\\w*|delay|not been registered|registered owner)\\b|\\beleven\\b|\\b11\\b"
+        ],
+        "finding": "A transfer of immovable property is not to be registered."
       }
     ]
   },
@@ -823,6 +1397,22 @@
         ],
         "duration": {
           "before": "\\bregist(?:er|ered|ration)\\b.{0,100}?\\b(?:within|after)(?: a period of)?",
+          "more_than_days": 124
+        },
+        "finding": "Registration is set for more than four months after signing."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bregist\\w*",
+          "\\b(?:deed|sale|lease|document|agreement|gift|mortgage)\\b"
+        ],
+        "none_of": [
+          "\\b(?:trade ?mark|company|gst|births?|complaint)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:present\\w*|regist\\w*|lodg\\w*)\\b.{0,50}?\\b(?:within|after|in)",
           "more_than_days": 124
         },
         "finding": "Registration is set for more than four months after signing."
@@ -1033,6 +1623,81 @@
         ],
         "finding": "Changes need the agreement of both sides.",
         "reason": "Section 62 works by agreement between the parties, and this clause asks for it."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<power>>.{0,90}\\b(?:chang\\w*|amend\\w*|revis\\w*|modif\\w*|alter\\w*|var(?:y|ied|iation)|rewrit\\w*|replac\\w*|reduc\\w*|withdraw\\w*|enlarg\\w*|curtail\\w*|increas\\w*|decreas\\w*|add to|expand\\w*|cancel\\w*|updat\\w*)\\b",
+          "\\b(?:chang\\w*|amend\\w*|revis\\w*|modif\\w*|alter\\w*|var(?:y|ied|iation)|rewrit\\w*|replac\\w*|reduc\\w*|withdraw\\w*|enlarg\\w*|curtail\\w*|increas\\w*|decreas\\w*|add to|expand\\w*|cancel\\w*|updat\\w*)\\b.{0,70}\\b(?:terms?|conditions?|provisions?|clauses?|agreement|contract|rules?|scope|structure|fees?|prices?|pay|salary|remuneration|compensation|benefits?|dut(?:y|ies)|polic(?:y|ies)|specifications?|deliverables|services|charges|plans?|designation|workplace)\\b",
+          "<<at_will>>|<<no_notice>>|\\bwithout\\b.{0,40}\\b(?:consent|agreement|approval|adjust\\w*|sign\\w*|compensation)\\b|\\b(?:have|has) to (?:follow|accept|obey)|\\bmust (?:follow|accept)|\\bposting\\b|\\bwebsite\\b|\\b(?:deemed|be) bound\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|both|each party|either party|written (?:consent|agreement)|only if|unless|only (?:with|by)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval)|parties may|parties (?:agree|can)|interest|emi|instal\\w*|rent|lender|borrower|law|statute|as (?:may be )?amended|shift|tenant|no party|neither|nothing)\\b|\\b(?:may|can|shall|will) not\\b|\\bcannot\\b"
+        ],
+        "finding": "One party can change the terms alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<power>>.{0,50}\\b(?:add|give|assign|move|shift|drop|remove|cut|cancel|stop)\\b.{0,40}\\b(?:tasks?|work|duties|scope|services?|benefits?|terms?|conditions?|items?|responsibilities)\\b",
+          "<<at_will>>|\\bfor the same (?:fee|price|pay|salary)\\b|\\bwithout (?:extra|additional|more|any extra) (?:pay|payment|fee|cost|charge)\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|both|agreed|unless|only if|consent|assign this|lender|borrower|notice|tenant|defective|court|subcontract\\w*|neither|assign its)\\b|\\b(?:may|shall|can|will) not\\b"
+        ],
+        "finding": "One party can change the terms alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:terms|conditions|rules|policy|fees?|prices?|plan|contract)\\b.{0,15}\\b(?:can|may|could)\\b.{0,10}\\b(?:change|be changed|be revised|be altered|be updated)\\b",
+          "\\b(?:any ?time|without notice|whenever|from time to time|at will)\\b"
+        ],
+        "none_of": [
+          "\\b(?:both|mutual\\w*|agree\\w* in writing|written consent|only (?:by|with|if)|rent|interest)\\b"
+        ],
+        "finding": "One party can change the terms alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<power>>.{0,10}\\b(?:revis\\w*|chang\\w*|alter\\w*|amend\\w*|modif\\w*|vary|increase|reduce)\\b.{0,40}\\b(?:royalty|rates?|fees?|prices?|terms|commission|scope|charges|conditions|benefits|policy|policies|targets?)\\b",
+          "\\b(?:on its own|by itself|alone|unilateral\\w*|by (?:mere |simple )?(?:notice|email|circular) (?:only|alone)|without (?:asking|consulting|the (?:consent|agreement|approval)))\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|interest|rent)\\b"
+        ],
+        "finding": "One party can change the terms alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:scope|work|tasks?|duties|fees?|price|salary|commission)\\b",
+          "\\b(?:absorb\\w*|at no (?:extra|additional) (?:cost|charge|fee)|free of (?:charge|cost)|for the same fee|at the (?:agreed|same|fixed) (?:fee|price))\\b",
+          "\\b(?:added|additional|extra|more|grow\\w*|expand\\w*|new|increase\\w*|change\\w*)\\b",
+          "\\b(?:agency|vendor|supplier|contractor|consultant|service provider|developer|designer|freelancer|employee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:change order|warranty|defects?|agreed in writing|correct\\w*|errors?)\\b"
+        ],
+        "finding": "One party can change the terms alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<power>>.{0,10}\\b(?:bring down|lower|cut|slash|reduc\\w*|drop|trim)\\b.{0,25}\\b(?:fees?|price|salary|commission|payment|rates?|remuneration|wages|pay)\\b",
+          "<<at_will>>|\\bwithout (?:prior )?(?:notice|consent|asking)\\b|\\bby (?:sending )?(?:an? )?(?:email|letter|notice)\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|agree\\w*|consent of|interest|only if|may not|shall not|defect\\w*)\\b"
+        ],
+        "finding": "One party can change the terms alone."
       }
     ]
   },
@@ -1093,6 +1758,31 @@
         ],
         "finding": "Choosing courts for disputes is allowed.",
         "reason": "Section 28 does not bar a clause that sends disputes to particular courts, if those courts are already competent to hear them. Whether the named court is competent was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:governed|ruled|decided|subject|construed|interpreted)\\b",
+          "\\b(?:law|laws|courts?)\\b.{0,10}\\bof (?:england|singapore|dubai|the uae|new york|delaware|california|hong kong|switzerland|mauritius|the usa|the united (?:states|kingdom|arab emirates)|germany|france|ireland|the cayman islands)\\b",
+          "\\b(?:two|both)\\b.{0,12}\\b(?:indian|companies|parties|based in india|in india)\\b"
+        ],
+        "none_of": [
+          "\\bforeign party\\b"
+        ],
+        "finding": "A foreign law or foreign court is chosen."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:laws?|courts?)\\b.{0,15}\\b(?:of|in)\\b.{0,6}\\b(?:london|england|singapore|dubai|the uae|new york|delaware|california|hong kong|switzerland|geneva|paris|mauritius|germany|france)\\b",
+          "\\b(?:both|two)\\b.{0,15}\\b(?:companies|parties|firms|indian|registered|based|residents?)\\b"
+        ],
+        "none_of": [
+          "\\bforeign party\\b"
+        ],
+        "finding": "A foreign law or foreign court is chosen."
       }
     ]
   },
@@ -1128,7 +1818,8 @@
           "\\b(?:own|sole)\\b.{0,30}\\b(?:fraud\\w*|wilful\\w*|willful\\w*|gross(?:ly)? negligen\\w*|negligen\\w*|misconduct|default|fault|breach\\w*|dishonest\\w*)|\\b(?:regardless|irrespective) of\\b.{0,40}\\b(?:fault|cause|negligen\\w*)|\\bwhether or not\\b.{0,60}\\b(?:fault|caused|negligen\\w*|due)|\\beven (?:if|where|when)\\b.{0,80}\\b(?:caused|fault|negligen\\w*|responsible)"
         ],
         "none_of": [
-          "\\b(?:except|excluding|save|other than|unless|to the extent|but not|not (?:apply|extend|cover))\\b"
+          "\\b(?:except|excluding|save|other than|unless|to the extent|but not|not (?:apply|extend|cover))\\b",
+          "\\beach (?:party|side)\\b|\\b(?:caused|arising|resulting)\\b.{0,15}\\b(?:by|from|out of) (?:its|his|her|their) own\\b(?<!even)"
         ],
         "finding": "One side must cover loss that the other side causes by its own fault.",
         "reason": "Section 124 covers a promise to save another from loss. A promise to cover the other side's own fraud or deliberate wrong can fail under section 23 as against public policy. Limit the indemnity to loss caused by the party giving it.",
@@ -1146,6 +1837,67 @@
         ],
         "finding": "The indemnity is tied to a stated cause.",
         "reason": "Section 124 allows a promise to save the other party from loss caused by the promisor or another person."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:indemnif\\w*|indemnity|harmless|cover\\w*|make good|reimburse\\w*|compensate|bear|pay for|protect)\\b",
+          "(?:\\b(?:even|including|whether or not|whether|regardless|irrespective|notwithstanding|howsoever|however)\\b.{0,70}\\b(?:own|owner|client|company|customer|buyer|lender|lessor|landlord|employer|indemnified party|principal|we|us|our|its|authority)\\b.{0,30}\\b(?:fault|negligen\\w*|default|breach|acts?|omissions?|misconduct|wrong\\w*|mistakes?)\\b|\\b(?:regardless|irrespective) of (?:the )?(?:cause|fault|who)\\b|\\bwho(?:ever|soever)? (?:is|was) at fault\\b)"
+        ],
+        "none_of": [
+          "\\b(?:each (?:party|side)|insur\\w*|not (?:be )?(?:liable|required|obliged|indemnif\\w*|cover\\w*)|shall not|except|excluding|save|other than|to the extent|rent)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:indemnif\\w*|harmless|cover\\w*|make good|reimburse\\w*|pays?|bear\\w*|responsible for)\\b.{0,40}\\b(?:loss\\w*|damages?|claims?|costs?)\\b",
+          "\\b(?:even|including|also)\\b.{0,50}\\b(?:causes?|caused|brings?|creat\\w*|due to|made)\\b.{0,30}\\b(?:itself|himself|themselves|ourselves|by the (?:client|owner|company|buyer|employer|lessor|lender)|by us)\\b"
+        ],
+        "none_of": [
+          "\\b(?:each party|not|except|excluding)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:make good|indemnif\\w*|cover\\w*|bear\\w*|pays? for|responsible for|liable for|compensat\\w*|reimburse\\w*)\\b",
+          "\\b(?:loss\\w*|damages?|claims?)\\b",
+          "\\b(?:who(?:so)?ever|whomever|however|whatever)\\b.{0,15}\\b(?:caused?|causes|fault|arising|arose|responsible|to blame|cause)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|nor|never|insurer|except)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:defend|indemnif\\w*|cover\\w*|protect|compensate|pay for|harmless|make good)\\b",
+          "\\b(?:including|even|also|and)\\b.{0,25}\\b(?:client|owner|company|buyer|employer|principal|lessor|bank|customer)'s (?:own )?(?:mistakes?|negligence|fault|default|acts?|omissions?|errors?|breach|carelessness|conduct)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|excluding|other than|unless|not)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:liable|responsible|answerable|pays?)\\b.{0,12}\\b(?:all|any|every)\\b.{0,15}\\b(?:loss\\w*|damages?|claims?|injur\\w*|accidents?)\\b",
+          "\\b(?:including|even)\\b.{0,40}\\b(?:caused by|due to|made by|from)\\b.{0,10}\\b(?:the )?(?:client|owner|company|buyer|employer|principal|lessor|landlord|customer)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|except|excluding|unless)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
       }
     ]
   },
@@ -1184,7 +1936,8 @@
           "\\b(?:even|including|whether)\\b.{0,80}\\b(?:fraud\\w*|wilful\\w*|willful\\w*|gross\\w* negligen\\w*|death|injur\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b"
+          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b",
+          "\\bneither party (?:excludes|limits)\\b"
         ],
         "finding": "Liability is excluded even for fraud, deliberate wrong or serious harm.",
         "reason": "An agreement that allows fraud, or injury to a person, has an unlawful object and is void (section 23). Carve these out of the exclusion."
@@ -1200,7 +1953,8 @@
           "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b",
           "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|(?<!not )limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*",
           "\\b(?:indirect|consequential|special|incidental|punitive|loss of profits?)\\b|\\bin respect of\\b|\\bif\\b|\\bstamp|\\btax|\\bforce majeure|\\bbeyond\\b.{0,20}\\bcontrol",
-          "\\brelieve|\\bwithout affecting\\b|\\bincrease (?:the )?liabilit|\\breleased from (?:its|his|their) liab|\\bguarantee\\b"
+          "\\brelieve|\\bwithout affecting\\b|\\bincrease (?:the )?liabilit|\\breleased from (?:its|his|their) liab|\\bguarantee\\b",
+          "\\bneither party (?:excludes|limits)\\b"
         ],
         "unless_clause": [
           "\\bforce majeure\\b|\\bact of god\\b"
@@ -1233,6 +1987,72 @@
         ],
         "finding": "Leaving out indirect loss is generally allowed.",
         "reason": "Section 73 itself does not give damages for remote and indirect loss."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|no|nor|neither|nil|without|excludes?|disclaims?|waives?|free from)\\b.{0,50}\\b(?:liab\\w*|responsib\\w*|answerable|accountable)\\b|\\b(?:liab\\w*|responsib\\w*|answerable|accountable)\\b.{0,40}\\b(?:excluded|disclaimed|nil|waived)\\b",
+          "\\b(?:any|all|every|whatsoever|howsoever|whatever|anything|any kind|no circumstances|no event|entirely|fullest|at all)\\b.{0,40}\\b(?:loss\\w*|damages?|injur\\w*|claims?|nature|kind|wrong|happens?|harm|whatsoever|liab\\w*|responsib\\w*|extent|manner|reason|cause|default)\\b|\\bwhatsoever\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|but not|nothing in|exceed\\w*|limited to|restricted to|cap|capped|maximum|ceiling|more than|greater than|indirect|consequential|special|incidental|punitive|loss of profits?|stamp\\w*|tax\\w*|force majeure|control|relieve\\w*|affect\\w*|guarantee|taxes|released|third part\\w*|other party|successors?)\\b|\\bin respect of\\b|\\bif\\b|\\bto the extent\\b",
+          "\\bneither party (?:excludes|limits)\\b"
+        ],
+        "unless_clause": [
+          "\\bforce majeure\\b|\\bact of god\\b"
+        ],
+        "finding": "One side excludes all liability."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|no|nor|neither|nil|without|excludes?|disclaims?|waives?|free from)\\b.{0,50}\\b(?:liab\\w*|responsib\\w*|answerable|accountable)\\b|\\b(?:liab\\w*|responsib\\w*|answerable|accountable)\\b.{0,40}\\b(?:excluded|disclaimed|nil|waived)\\b",
+          "\\b(?:fraud\\w*|wil+ful\\w*|deliberate\\w*|gross\\w* negligen\\w*|death)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in|limit\\w* or exclud\\w*|exclude or limit|to the extent|caused by the (?:employee|tenant|client|customer|borrower))\\b",
+          "\\bneither party (?:excludes|limits)\\b"
+        ],
+        "finding": "Liability is excluded even for fraud, deliberate wrong or serious harm."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:waives?|gives? up|releases?|surrenders?)\\b.{0,30}\\b(?:all|any|every)\\b.{0,20}\\b(?:claims?|rights? (?:to|of) (?:claim|compensation|recover\\w*))\\b",
+          "\\b(?:loss\\w*|damages?|injur\\w*|harm)\\b"
+        ],
+        "none_of": [
+          "\\b(?:subrogation|settlement|except|unless|save|on full payment|upon receipt|third part\\w*|insur\\w*|terminat\\w*|force majeure|control)\\b",
+          "\\bneither party (?:excludes|limits)\\b"
+        ],
+        "finding": "One side excludes all liability."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not (?:be )?(?:answerable|liable|responsible|accountable)|no (?:liability|responsibility)|(?:the )?most\\b.{0,40}\\bpay|liability\\b.{0,30}\\b(?:limited|capped|not exceed))\\b",
+          "\\beven\\b.{0,20}\\b(?:for |if |when |in case of )?.{0,15}\\b(?:fraud\\w*|carelessly|careless\\w*|on purpose|deliberate\\w*|negligen\\w*|wilful\\w*|intentional\\w*|gross)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|unless|save|other than)\\b"
+        ],
+        "finding": "One side excludes all liability."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:bears?|has|have|takes?|accepts?|assumes?|owes?)\\b.{0,6}\\bno (?:responsibility|liability)\\b",
+          "\\b(?:loss\\w*|damages?|injur\\w*|harm|errors?|claims?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|not caused|third part\\w*|force majeure|act of god|misuse|beyond)\\b"
+        ],
+        "finding": "One side excludes all liability."
       }
     ]
   },
@@ -1306,6 +2126,42 @@
         "finding": "A duty to keep information confidential is allowed.",
         "reason": "A duty of confidence does not stop a person from working or trading, so section 27 does not make it void, even after the contract ends.",
         "section": "27"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|cannot|refrain from|prohibited from|no)\\b.{0,90}\\b(?:communicat\\w*|go|goes|going|lodge|file|report\\w*|complain\\w*|inform|tell|approach\\w*|cooperat\\w*|speak|write|contact|whistle\\w*|raise|disclose)\\b.{0,70}<<authority>>",
+          "\\b(?:irregularit\\w*|complain\\w*|anything|violations?|matter|report\\w*|wrong\\w*|go|going|illegal\\w*|offences?|unsafe|safety|breach\\w*|corrupt\\w*|approach\\w*|inform|contact|cooperat\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|required by|other than|nothing|bribe\\w*|payments?|gift\\w*|tax return|prevent\\w*|stops?|restrict\\w*|lender|borrower|supplier shall not|delay)\\b"
+        ],
+        "finding": "The clause stops a person from reporting to the authorities."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|cannot|no)\\b.{0,15}\\b(?:report\\w*|complain\\w*|tell|inform|speak|talk|write|disclose)\\b.{0,60}\\b(?:inspector|police|labour office\\w*|court|authorit\\w*|regulator|government|press and police|tax office\\w*|department)\\b",
+          "\\b(?:safety|problems?|violations?|accidents?|wrong\\w*|illegal\\w*|unpaid|conditions|complaints?|crimes?|offences?|incidents?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|nothing|prevent|stop|delay)\\b"
+        ],
+        "finding": "The clause stops a person from reporting to the authorities."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:complain\\w*|harassment|grievances?|violations?|wrongdoing|safety|unpaid wages|illegal\\w*)\\b",
+          "\\b(?:no outside (?:body|agency|person|authority)|not (?:go|take|refer|report) (?:it |them )?(?:to )?(?:outside|any outside|anyone outside|any (?:other )?(?:body|authority|agency|court))|only (?:with|to|before) (?:the )?(?:hr|management|manager|company|director|employer))\\b"
+        ],
+        "none_of": [
+          "\\b(?:internal committee|may also|in addition)\\b"
+        ],
+        "finding": "The clause stops a person from reporting to the authorities."
       }
     ]
   },
@@ -1365,6 +2221,54 @@
         ],
         "finding": "The ban on approaching clients or staff applies only while the contract runs.",
         "reason": "A restriction that operates during the contract is generally not a restraint of trade under section 27."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<after_end>>|\\bpost-? ?(?:expiry|termination)|\\b(?:months?|years?) (?:after|following|post|from)\\b",
+          "\\b(?:not|never|cannot|refrain\\w*|prohibited|barred|restrained|no)\\b",
+          "\\b(?:solicit\\w*|entic\\w*|approach\\w*|call|contact|poach\\w*|hire|engage|employ|recruit|canvass\\w*|deal with|lure|induce|take away|divert|serve|work with)\\b.{0,50}\\b(?:clients?|customers?|staff|employees?|personnel|suppliers?|workers?|people)\\b"
+        ],
+        "none_of": [
+          "\\b(?:data|recover\\w*|claims?|wages|dues|nothing|free to|lender|borrower|tenant)\\b"
+        ],
+        "finding": "A ban on approaching clients or staff continues after the contract ends."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:keep|stay) away from\\b.{0,40}\\b(?:clients?|customers?|staff|employees?|suppliers?)\\b",
+          "\\b(?:after|following|post|once)\\b"
+        ],
+        "finding": "A ban on approaching clients or staff continues after the contract ends."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|cannot)\\b.{0,15}\\b(?:take|approach|contact|call|poach|hire|serve|deal with|work with|lure|steal)\\b.{0,15}\\b(?:our|the company's|the client's|its|any|his|her)\\b.{0,15}\\b(?:clients?|customers?|staff|people|workers|employees?)\\b",
+          "\\b(?:after|once|when)\\b.{0,15}\\b(?:you )?(?:leave|leaves|leaving|quit|go|end\\w*|terminat\\w*|contract|exit)\\b"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w* information|lender|borrower)\\b"
+        ],
+        "finding": "A ban on approaching clients or staff continues after the contract ends."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:clients?|customers?|staff|employees?|suppliers?)\\b",
+          "\\b(?:off[- ]limits|out of bounds|not (?:be )?(?:touched|contacted|approached|dealt with|served|engaged)|barred)\\b",
+          "\\b(?:after|following|post|once)\\b",
+          "\\b(?:years?|months?)\\b"
+        ],
+        "none_of": [
+          "\\bconfidential information\\b"
+        ],
+        "finding": "A ban on approaching clients or staff continues after the contract ends."
       }
     ]
   },
@@ -1407,7 +2311,8 @@
           "\\bforce majeure|\\bact of god|\\bbeyond\\b.{0,30}\\bcontrol",
           "\\binterest\\b|\\bexcept\\b|\\bunless\\b|\\bsave\\b",
           "\\bliquidated",
-          "\\bindemnif|\\bsettle\\b|\\bwithheld\\b|\\boffsetting\\b|\\bthird part"
+          "\\bindemnif|\\bsettle\\b|\\bwithheld\\b|\\boffsetting\\b|\\bthird part",
+          "\\band to (?:\\w+ )?(?:compensation|damages|costs?)\\b"
         ],
         "unless_clause": [
           "\\bforce majeure\\b|\\bact of god\\b|\\bbeyond\\b.{0,30}\\bcontrol\\b"
@@ -1428,6 +2333,93 @@
         ],
         "finding": "The party that suffers from a delay can claim its costs.",
         "reason": "Sections 55 and 73 give compensation for loss caused by the other side's delay."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:delay\\w*|hindrance\\w*|late (?:handing|delivery|possession|supply|approval|release)\\w*|hold(?:s|ing)? up|held up|idle|suspen(?:d|ds|sion))\\b",
+          "\\b(?:no|not|nor|never|without|nothing)\\b.{0,60}\\b(?:money|monetary|damages|compensat\\w*|claims?|costs?|extra (?:payment|money)|idle charges|escalation)\\b",
+          "\\b(?:owner|client|employer|department|customer|authority|buyer|company|we|us|site|drawings?|principal|attributable)\\b"
+        ],
+        "none_of": [
+          "\\b(?:force majeure|act of god|control|interest|except|unless|save|liquidated|indemnif\\w*|settle|withheld|offsetting|third part\\w*|salary|wages|worker|workman|employee|passenger|invoice|payment of|rent)\\b|\\bno delay\\b",
+          "\\band to (?:\\w+ )?(?:compensation|damages|costs?)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:no|not|cannot|never)\\b.{0,25}\\b(?:ask for|claim|seek|demand|get|receive|entitled to|be paid)\\b.{0,25}\\b(?:money|compensation|damages|costs?|payment|extra)\\b",
+          "\\b(?:client|owner|buyer|employer|department|company|customer|we|us)\\b.{0,15}\\b(?:is|are|be) (?:late|slow|delayed)\\b|\\b(?:late|slow) in (?:giving|handing|providing|approv\\w*|supply\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|salary|wages|rent)\\b",
+          "\\band to (?:\\w+ )?(?:compensation|damages|costs?)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:late|delay\\w*|hold-?up)\\b",
+          "\\b(?:extra|more|additional|extended|extension of) time\\b",
+          "\\b(?:but|and|only|without|not)\\b.{0,20}\\b(?:no|not|any)?\\s?(?:money|compensation|costs?|payment|damages)\\b"
+        ],
+        "none_of": [
+          "\\b(?:and (?:its|his|her|their|the) (?:extra |additional )?costs?|plus|as well as|buyer|wages|salary)\\b",
+          "\\band to (?:\\w+ )?(?:compensation|damages|costs?)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:we|us|client|owner|employer|company|customer|buyer)\\b.{0,15}\\b(?:hold up|holds? up|delay\\w*|slow\\w*|late|stop\\w*)\\b",
+          "\\b(?:more|extra|additional)\\b.{0,10}\\b(?:days?|time|weeks?)\\b",
+          "\\bno\\b.{0,10}\\b(?:extra |more |additional )?(?:pay|money|payment|costs?|compensation)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:waives?|gives? up|no|not|surrenders?|abandons?)\\b.{0,30}\\b(?:claims?|compensation|charges|costs?|payment|demand)\\b",
+          "\\b(?:idle|idling|waiting|standby|downtime|delay\\w*|stoppage|hindrance)\\b",
+          "\\b(?:caused|due|owing|attributable|because|on account)\\b.{0,12}\\b(?:by|to|of)\\b.{0,12}\\b(?:client|owner|employer|buyer|company|customer|department|principal)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|wages|salary)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:client|owner|employer|company|customer|buyer|principal)'?s?\\b.{0,25}\\b(?:late|delay\\w*|slow|overdue|held up)\\b",
+          "\\b(?:at its own (?:cost|expense)|bear the cost|without (?:extra |additional )?(?:charge|pay|payment|cost|compensation)|free of charge)\\b",
+          "\\b(?:hold|wait\\w*|idle|standby|ready|available|team|staff|workers|equipment)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|no|never|cannot)\\b.{0,10}\\b(?:charge|bill|claim|ask|demand|payment|invoice)\\b",
+          "\\b(?:waiting|idle|standby|stoppage|downtime|lost) (?:time|days?|hours|charges)?\\b",
+          "\\b(?:client|owner|employer|buyer|company|customer|department|principal)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|salary|wages)\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side."
       }
     ]
   },
