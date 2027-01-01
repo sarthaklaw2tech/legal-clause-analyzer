@@ -11,7 +11,7 @@ File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 2 | 7 | No rule looked at it. This is not a pass. Read it yourself. |
+| Not checked | 2 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 7. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -33,17 +33,14 @@ These were given by the person who ran the report. They were not checked against
 | Part of the contract | Result | Finding |
 | --- | --- | --- |
 | Title and opening | Not checked | - |
-| Recitals (A) | Not checked | - |
-| Recitals (B) | Not checked | - |
+| Recitals (2 parts) | Not checked | - |
 | Clause 1. Definitions | Not checked | - |
 | Clause 2. Services | Not checked | - |
 | Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 4. Confidentiality | No issue found | A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
 | Clause 5. Intellectual Property | Needs review | This assignment of rights does not say where it applies or for how long. (Copyright Act, 1957, sections 19(5), 19(6)) |
 | Clause 6. Dispute Resolution | No issue found | Disputes must go to arbitration. (Arbitration and Conciliation Act, 1996, section 7)<br>The seat of arbitration is named. (Arbitration and Conciliation Act, 1996, section 20) |
-| ANNEXURE A | Not checked | - |
-| ANNEXURE A 1 | Not checked | - |
-| ANNEXURE A 2 | Not checked | - |
+| ANNEXURE A (3 parts) | Not checked | - |
 | Signatures | Not checked | - |
 
 ### Clause 3. Fees and Taxes: No issue found

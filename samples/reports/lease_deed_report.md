@@ -11,7 +11,7 @@ File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 7 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 1 | 5 | No rule looked at it. This is not a pass. Read it yourself. |
+| Not checked | 1 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -31,8 +31,7 @@ These were given by the person who ran the report. They were not checked against
 | Part of the contract | Result | Finding |
 | --- | --- | --- |
 | Title and opening | Not checked | - |
-| Recitals. WHEREAS the Lessor is the absolute ... | Not checked | - |
-| Recitals. AND WHEREAS the Lessee has approached ... | Not checked | - |
+| Recitals (2 parts) | Not checked | - |
 | Clause 1 | No issue found | The lease is to be registered. (Registration Act, 1908, sections 17(1)(d), 49) |
 | Clause 2 | No issue found | The rent increase is a fixed rate. (Indian Contract Act, 1872, section 29)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 3 | Not checked | - |

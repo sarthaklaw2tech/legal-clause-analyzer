@@ -9,6 +9,9 @@ from contract_reader import Contract, ContractReadError, read_contract
 from contract_reader.model import MAIN
 from rulebook import check_clause, check_whole_contract, load_rules, load_suggestions
 
+DEFINITIONS = re.compile(r"\bdefinitions?\b|\binterpretation\b", re.I)
+LONG = 900  # characters of a clause that are shown in full
+
 
 @dataclass
 class Part:
@@ -17,6 +20,7 @@ class Part:
     name: str
     text: str
     is_clause: bool = False
+    section: str = ""           # the schedule, or the recitals, that it belongs to
     status: str = "not_covered"
     findings: list[dict] = field(default_factory=list)  # each has "where" and "quote" added
 
@@ -60,10 +64,13 @@ def build_report(source, facts=None, as_of=None) -> Report:
         raise ContractReadError(f"No clauses were found in {contract.source}, so there is nothing to check.")
     for part, clause in pairs:
         result = check_clause(part.text, facts, rules, as_of)
+        if clause and DEFINITIONS.search(clause.heading):
+            result = _each_definition_alone(result, part.text, facts, rules, as_of)
         part.status = result["status"]
         for finding in result["findings"]:
             rule = by_id[finding["rule_id"]]
             finding["where"], finding["quote"] = _locate(contract, part, clause, finding, rule, facts, as_of)
+            finding["passage"] = _passage(finding["quote"], finding["evidence"])
             finding["applies"], finding["looks_for"] = rule["applies"], rule["looks_for"]
             finding["suggestion"] = suggestions.get(finding["rule_id"], "")
             part.findings.append(finding)
@@ -76,7 +83,7 @@ def build_report(source, facts=None, as_of=None) -> Report:
         finding["evidence"] = [_whole_words(e, pairs) for e in finding["evidence"]]
     notes = list(contract.warnings)
     notes += [f"{_name(c)}: {g}" for c in contract.clauses for g in c.guesses]
-    return Report(contract.source, contract.title or contract.source, as_of, facts, [p for p, _ in pairs],
+    return Report(contract.source, contract.title or contract.source, as_of, facts, _join_unchecked([p for p, _ in pairs]),
                   sorted(whole["missing"], key=severity_rank), sorted(whole["manual"], key=severity_rank),
                   whole["facts_needed"], notes, sum(r["review"] == "approved" for r in rules), len(rules))
 
@@ -95,10 +102,59 @@ def _parts(contract):
         pairs.append((Part("Title and opening", opening), None))
     for clause in contract.clauses:
         if clause.level == 1:
-            pairs.append((Part(_name(clause), contract.full_text(clause), clause.part == MAIN), clause))
+            pairs.append((Part(_name(clause), contract.full_text(clause), clause.part == MAIN,
+                               "" if clause.part == MAIN else clause.part), clause))
     if contract.closing:
         pairs.append((Part("Signatures", contract.closing), None))
     return pairs
+
+
+def _each_definition_alone(result, text, facts, rules, as_of):
+    """Definitions stand side by side without full stops, so words from two of them can look
+    like one term. Keep a finding only if one line gives it by itself."""
+    alone = {f["rule_id"] for line in text.split("\n") for f in check_clause(line, facts, rules, as_of)["findings"]}
+    kept = [f for f in result["findings"] if f["rule_id"] in alone]
+    return {"status": kept[0]["verdict"] if kept else "not_covered", "findings": kept}
+
+
+def _join_unchecked(parts):
+    """Show neighbouring unchecked pieces of one schedule as one part. A table can give dozens."""
+    out, size = [], 1
+    for part in parts:
+        last = out[-1] if out else None
+        if last and part.section and part.section == last.section and part.status == last.status == "not_covered":
+            size += 1
+            out[-1] = Part(f"{_capital(part.section)} ({size} parts)", last.text + "\n" + part.text, section=part.section)
+        else:
+            out.append(part)
+            size = 1
+    return out
+
+
+def _passage(quote, evidence):
+    """The words around what the rule found, if the clause is too long to read at a glance."""
+    text = " ".join(quote.split())
+    if len(text) <= LONG:
+        return ""
+    plain = text.lower().translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-"})
+    spans = []
+    for at, words in sorted((plain.find(e), e) for e in evidence):
+        if at < 0:
+            continue
+        start, end = max(at - 200, 0), min(at + len(words) + 200, len(text))
+        start = text.find(" ", start) + 1 if start else 0
+        end = text.rfind(" ", 0, end) if end < len(text) else end
+        if spans and start <= spans[-1][1]:
+            spans[-1][1] = max(end, spans[-1][1])
+        else:
+            spans.append([start, end])
+    if not spans:
+        return ""
+    return (" ".join(("… " if a else "") + text[a:b] for a, b in spans) + (" …" if spans[-1][1] < len(text) else ""))
+
+
+def _capital(part):
+    return part if part.isupper() else part.capitalize()
 
 
 def _name(clause):
@@ -107,9 +163,11 @@ def _name(clause):
         if number and not number[0].isalpha():
             number = f"Clause {number}"
     else:
-        part = clause.part if clause.part.isupper() else clause.part.capitalize()
-        number = f"{part} {number}".strip()
-    heading = "" if clause.heading.lower() in number.lower() else clause.heading
+        number = f"{_capital(clause.part)} {number}".strip()
+    # "ARTICLE 7: FEES" under number 7 becomes "Clause 7. FEES".
+    heading = re.sub(rf"^(?:article|clause|section)\s+{re.escape(clause.number)}\s*[:.–-]+\s*", "", clause.heading, flags=re.I) \
+        if clause.number else clause.heading
+    heading = "" if heading.lower() in number.lower() else heading
     if not clause.number and not clause.heading:
         words = clause.text.split()
         heading = " ".join(words[:6]) + (" ..." if len(words) > 6 else "")

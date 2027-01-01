@@ -142,6 +142,7 @@ summary { cursor: pointer; }
 details > summary { font-size: 15px; }
 details p, details li { font-size: 15px; max-width: 76ch; overflow-wrap: anywhere; }
 details > p { margin-top: 8px; white-space: pre-line; }
+details.whole { margin: 0 0 12px; }
 details.row { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
 details.row > summary { font-size: 16px; }
 .facts { padding-left: 20px; }

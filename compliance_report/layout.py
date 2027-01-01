@@ -99,7 +99,7 @@ def _clauses(report):
                 ("Applies to", f["applies"]),
                 *_depends(f),
                 ("Where", f["where"]),
-                ("Wording", f["quote"]),
+                ("Wording", f"{f['passage']}\n(Part of a long clause)" if f["passage"] else f["quote"]),
                 *_common(f)]))
     return blocks
 

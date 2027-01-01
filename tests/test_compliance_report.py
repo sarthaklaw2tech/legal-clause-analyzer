@@ -180,3 +180,35 @@ def test_mistakes_are_explained(args, message, capsys):
     with pytest.raises(SystemExit) as stop:
         main(args)
     assert message in f"{stop.value}{capsys.readouterr().err}"
+
+
+def test_unchecked_rows_of_a_schedule_are_one_part():
+    rows = [Clause(str(n), "", f"Item {n}", 1, part="SCHEDULE A") for n in range(1, 30)]
+    c = Contract("made_up.docx", clauses=[Clause("1", "", "Text.", 1), *rows])
+    report = build_report(c, {}, AS_OF)
+    assert [(p.name, p.status) for p in report.parts] == [("Clause 1", "not_covered"), ("SCHEDULE A (29 parts)", "not_covered")]
+    assert report.parts[1].text.count("Item") == 29
+
+
+def test_two_definitions_are_not_read_as_one_term():
+    words = ['"Term" means the term of this Agreement', '"Laws" means laws that may be amended, modified or replaced from time to time']
+    def status(heading):
+        c = Contract("made_up.docx", clauses=[Clause("1", heading, "", 1), *[Clause("", "", w, 2, parent=0) for w in words]])
+        return build_report(c, {}, AS_OF).parts[0].status
+    assert status("Definitions") == "not_covered"
+    c = contract("The Buyer shall pay each invoice within 120 days.")
+    c.clauses[0].heading = "Definitions and payment"
+    assert build_report(c, {"supplier_size": "small"}, AS_OF).parts[0].status == "non_compliant"
+
+
+def test_a_repeated_number_is_left_out_of_the_name():
+    c = Contract("made_up.docx", clauses=[Clause("7", "ARTICLE 7: FEES", "Text.", 1)])
+    assert build_report(c, {}, AS_OF).parts[0].name == "Clause 7. FEES"
+
+
+def test_a_long_clause_shows_the_words_that_matter():
+    filler = "The parties will meet each month to talk about the work. " * 40
+    report = build_report(contract(filler + "The Buyer shall pay each invoice within 120 days. " + filler),
+                          {"supplier_size": "small"}, AS_OF)
+    passage = report.parts[0].findings[0]["passage"]
+    assert "within 120 days" in passage and passage.startswith("… ") and len(passage) < 600
