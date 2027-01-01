@@ -1,0 +1,262 @@
+[
+  {
+    "id": "ICA-27-AFTER-TERM",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b)[^.;]){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+        "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b[^.;]{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b"
+      ],
+      "none_of": [
+        "\\bgood-? ?will\\b",
+        "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+      ]
+    },
+    "verdict": "non_compliant",
+    "finding": "The restriction on competing after the contract ends is void.",
+    "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. The only exception in the section is the sale of goodwill, which this clause does not mention.",
+    "assumptions": [
+      "Only the restriction is void. The rest of the contract can stand.",
+      "A short period or small territory does not save the clause, because the section has no reasonableness test outside the goodwill exception."
+    ]
+  },
+  {
+    "id": "ICA-27-GOODWILL",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27, Exception 1",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b)[^.;]){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+        "\\bgood-? ?will\\b"
+      ],
+      "none_of": [
+        "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+      ]
+    },
+    "verdict": "needs_review",
+    "finding": "This non-compete may be saved by the goodwill exception.",
+    "reason": "Exception 1 lets a seller of goodwill agree not to carry on a similar business within specified local limits, while the buyer carries on a like business there, if a court finds the limits reasonable. Check that goodwill is really being sold and that local limits are stated."
+  },
+  {
+    "id": "ICA-27-DURING-TERM",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "source_url": "https://api.sci.gov.in/supremecourt/2014/40179/40179_2014_9_1503_61700_Judgement_14-May-2025.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b)[^.;]){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+        "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of)|\\bwhile (?:employed|in (?:the )?(?:employment|service))"
+      ],
+      "none_of": [
+        "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b[^.;]{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
+        "\\bgood-? ?will\\b",
+        "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+      ]
+    },
+    "verdict": "no_issue_found",
+    "finding": "The restriction on competing applies only while the contract runs.",
+    "reason": "The Supreme Court treats a restriction that operates during employment as generally not a restraint of trade under section 27 (Vijaya Bank v. Prashant B. Narnaware, 2025 INSC 691, paragraphs 13 to 15).",
+    "assumptions": [
+      "The Court leaves room to strike down a restriction that is unconscionable, excessively harsh or one-sided. That is not assessed here.",
+      "GUESS: the same view is taken of contracts other than employment, such as distribution."
+    ]
+  },
+  {
+    "id": "ICA-27-PERIOD-UNCLEAR",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b)[^.;]){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)"
+      ],
+      "none_of": [
+        "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of)|\\bwhile (?:employed|in (?:the )?(?:employment|service))",
+        "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b[^.;]{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
+        "\\bgood-? ?will\\b",
+        "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+      ]
+    },
+    "verdict": "needs_review",
+    "finding": "This restriction on competing does not say when it applies.",
+    "reason": "If it continues after the contract ends, section 27 makes it void to that extent. State that it applies only during the contract."
+  },
+  {
+    "id": "MSMED-15-OVER-45-DAYS",
+    "area": "money_tax",
+    "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+    "section": "15",
+    "source_url": "https://dcmsme.gov.in/old/MSMED2006.pdf",
+    "verified_on": "2027-01-01",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "match": {
+      "duration": {
+        "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+        "more_than_days": 45
+      }
+    },
+    "verdict": "non_compliant",
+    "finding": "The payment period is longer than the 45 days the law allows.",
+    "reason": "The proviso to section 15 says the period agreed in writing between a buyer and a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest with monthly rests at three times the RBI bank rate under section 16, despite any agreement to the contrary.",
+    "assumptions": [
+      "The supplier must fall within the Act's definition of supplier in section 2(n). Medium enterprises are not covered by it.",
+      "GUESS: months are counted as 30 days."
+    ]
+  },
+  {
+    "id": "MSMED-15-WITHIN-45-DAYS",
+    "area": "money_tax",
+    "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+    "section": "15",
+    "source_url": "https://dcmsme.gov.in/old/MSMED2006.pdf",
+    "verified_on": "2027-01-01",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "match": {
+      "duration": {
+        "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b)[^.;]){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+        "at_most_days": 45
+      }
+    },
+    "verdict": "no_issue_found",
+    "finding": "The payment period is within the 45-day limit.",
+    "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier.",
+    "assumptions": [
+      "GUESS: the clause's start date, such as the invoice date, is not later than acceptance. If it starts later, the true period may pass 45 days."
+    ]
+  },
+  {
+    "id": "MSMED-16-INTEREST-WAIVED",
+    "area": "money_tax",
+    "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+    "section": "16",
+    "source_url": "https://dcmsme.gov.in/old/MSMED2006.pdf",
+    "verified_on": "2027-01-01",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "match": {
+      "all_of": [
+        "\\bno interest\\b|\\bwithout (?:any )?interest\\b|\\bnot (?:be )?(?:liable|entitled|required)[^.;]{0,60}\\binterest\\b|\\bwaives?\\b[^.;]{0,60}\\binterest\\b",
+        "\\b(?:delay\\w*|late|overdue|outstanding)\\b"
+      ]
+    },
+    "verdict": "non_compliant",
+    "finding": "The clause takes away interest the supplier is entitled to by law.",
+    "reason": "Section 16 makes the buyer liable for compound interest with monthly rests at three times the RBI bank rate on late payment, notwithstanding anything in the agreement."
+  },
+  {
+    "id": "ICA-28-SHORT-TIME-LIMIT",
+    "area": "disputes",
+    "act": "Indian Contract Act, 1872",
+    "section": "28",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?)\\b[^.;]{0,120}\\b(?:brought|filed|instituted|commenced|barred|extinguished)\\b"
+      ],
+      "none_of": [
+        "\\bguarantee\\b|\\bmediat|\\bnegotiat"
+      ],
+      "duration": {
+        "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+        "at_most_days": 1094
+      }
+    },
+    "verdict": "non_compliant",
+    "finding": "The clause cuts short the time to enforce rights under the contract.",
+    "reason": "Section 28 makes an agreement void to the extent it limits the time within which a party may enforce their rights, or extinguishes those rights after a set period.",
+    "assumptions": [
+      "GUESS: the ordinary limitation period is taken as three years. The Limitation Act has not been checked for this rule.",
+      "Bank and financial institution guarantees are left out, because Exception 3 allows a period of one year or more."
+    ]
+  },
+  {
+    "id": "ICA-74-FIXED-SUM",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "\\bpenalt(?:y|ies)\\b|\\bliquidated damages\\b",
+        "\\b(?:pay|pays|paid|payable|liable)\\b"
+      ]
+    },
+    "verdict": "needs_review",
+    "finding": "The fixed sum for breach may not be recoverable in full.",
+    "reason": "Section 74 gives the injured party reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
+  },
+  {
+    "id": "CPA-2-46-TERMINATION",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "source_url": "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf",
+    "verified_on": "2027-01-01",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "match": {
+      "all_of": [
+        "\\bterminate\\b",
+        "\\bwithout (?:assigning |giving |stating )?(?:any |a )?(?:reasonable )?(?:reasons?|cause)\\b|\\b(?:sole|absolute) discretion\\b"
+      ],
+      "none_of": [
+        "\\b(?:either|any) party\\b|\\bboth parties\\b"
+      ]
+    },
+    "verdict": "needs_review",
+    "finding": "One-sided termination without cause may make this an unfair contract.",
+    "reason": "Section 2(46) lists a term entitling one party to terminate unilaterally, without reasonable cause, as an example of an unfair consumer contract. It must also cause a significant change in the consumer's rights. The State and National Commissions can declare such terms void under sections 49(2) and 59(2).",
+    "assumptions": [
+      "GUESS: the party with the right to terminate is the business, not the consumer."
+    ]
+  },
+  {
+    "id": "ICA-56-FORCE-MAJEURE",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "56",
+    "source_url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+    "verified_on": "2027-01-01",
+    "match": {
+      "all_of": [
+        "\\bforce majeure\\b|\\bacts? of god\\b"
+      ]
+    },
+    "verdict": "no_issue_found",
+    "finding": "This is a force majeure clause, which the law allows.",
+    "reason": "Parties may agree what happens if an uncertain future event occurs (section 32). If performance becomes impossible through an event outside the clause, section 56 makes the contract void from that point.",
+    "assumptions": [
+      "GUESS: the list of events and the notice terms are not assessed."
+    ]
+  }
+]
