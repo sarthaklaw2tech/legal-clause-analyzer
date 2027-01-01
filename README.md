@@ -154,37 +154,45 @@ The fairest figures come from 240 invented clauses that the rule writers did not
 see. They cover employment, services, lease and loan agreements, half in formal
 and half in everyday wording. "Flagged" means `non_compliant` or `needs_review`.
 These results use the rules and the everyday-wording reader together, as the page
-and the report do (version 8316051, 2 January 2027):
+and the report do (version 952e365, 2 January 2027):
 
 | Unseen clauses | All | Formal | Everyday |
 |---|---|---|---|
-| Clauses that break the law, flagged | 67 of 88 (76%) | 34 of 44 | 33 of 44 |
-| of these, called non-compliant outright | 39 | 25 | 14 |
-| Clauses that break the law, shown as not checked | 21 of 88 | 10 of 44 | 11 of 44 |
-| Risky clauses, flagged | 22 of 40 (55%) | 13 of 20 | 9 of 20 |
+| Clauses that break the law, flagged | 69 of 88 (78%) | 35 of 44 | 34 of 44 |
+| of these, called non-compliant outright | 40 | 27 | 13 |
+| Clauses that break the law, shown as not checked | 19 of 88 | 9 of 44 | 10 of 44 |
+| Risky clauses, flagged | 24 of 40 (60%) | 14 of 20 | 10 of 20 |
 | Lawful clauses called non-compliant | 0 of 112 | 0 of 56 | 0 of 56 |
-| Lawful clauses sent for review needlessly | 4 of 112 | 0 of 56 | 4 of 56 |
+| Lawful clauses sent for review needlessly | 3 of 112 | 0 of 56 | 3 of 56 |
 | Lawful clauses shown as not checked | 63 of 112 | 23 of 56 | 40 of 56 |
 
-**So about 1 in 4 unlawful clauses and nearly half of the risky ones are not
-flagged.** Most of those say "Not checked", which is why that result must be read
-as "read it yourself". Without the reader, 48 of the 88 are flagged.
+**So about 1 in 5 unlawful clauses and 2 in 5 of the risky ones are not
+flagged.** All of those say "Not checked", which is why that result must be read
+as "read it yourself". Without the reader, 50 of the 88 are flagged.
 
 How independent this is: 160 of the clauses were fixed before the rules were
-widened, and the rules then caught 17 of their 64 violations. After the rules
-were widened, six kinds of wrong flag on that set were described to the rule
-writer, without the clauses, and fixed. So 80 fresh clauses were added. On those
-alone, 17 of 24 violations were flagged, and of 48 lawful clauses none was called
-non-compliant and 2 were sent for review. Claude wrote both the
-clauses and the rules, in separate sessions, and no label has had legal review.
-See
+widened, and 21 of their 64 violations were flagged then. Later, some kinds of
+wrong flag and missed problem were described to the rule writer, without the
+clauses, and fixed. The cleanest figure is therefore the first score of the 80
+clauses added last: 17 of 24 violations flagged, and of 48 lawful clauses none
+called non-compliant and 2 sent for review. Claude wrote both the clauses and the
+rules, in separate sessions, and no label has had legal review. See
 [data/TEST_CLAUSES.md](data/TEST_CLAUSES.md) to run the measurement.
 
-**On real drafting, expect more wrong flags.** The same version was run on five
-contract forms that government bodies publish online. The rules made 10 findings,
-and 9 look fair on a first reading. The everyday-wording reader added 9 more, and
-only 2 of those look fair. Treat a finding marked "spotted from the meaning of the
-words" as a hint. No lawyer has checked these readings.
+**On real documents, expect many wrong flags.** Real clauses are longer. Each row
+below is a set of documents that government bodies publish online, scored the first
+time the checker saw them. The faults found in one set were fixed before the next:
+
+| Government documents, on first sight | Findings that look fair | "Non-compliant" findings that look fair |
+|---|---|---|
+| 4 forms and tenders (version e6e7c86) | 15 of 27 | 1 of 6 |
+| 4 other forms and tenders (version f869040) | 6 of 14 | 0 of 1 |
+
+So on real documents only about half of the findings were fair, and a
+"non-compliant" result ("Likely violation" on the page) needs as much checking as any
+other. Claude judged
+which findings look fair, and no lawyer has checked that. The table does not show how
+many real problems were missed.
 
 The other figures below come from clauses whose author also worked on the rules
 or the reader, so they are higher than you should expect.

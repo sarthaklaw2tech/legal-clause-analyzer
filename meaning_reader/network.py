@@ -5,9 +5,14 @@ are in model/weights.npz. See README.md for where they come from.
 """
 import json
 import math
+import os
 import unicodedata
 
-import numpy as np
+# numpy's own threads stall for minutes when two contracts are checked at once.
+# One thread is as fast for a model this small. This must come before numpy loads.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
+import numpy as np  # noqa: E402
 
 MAX_PIECES = 256
 
