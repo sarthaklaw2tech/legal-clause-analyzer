@@ -80,7 +80,7 @@ python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease
 5. Points that a person must check by hand
 
 "Not checked" means that no rule looked at the clause. It is not a pass. In
-the four sample reports, 8 of the 27 numbered clauses are "Not checked". Some
+the four sample reports, 7 of the 27 numbered clauses are "Not checked". Some
 are real terms, such as probation, hours of work and leave, so read those
 yourself.
 
@@ -90,6 +90,8 @@ read yet. See [contract_reader/README.md](contract_reader/README.md).
 ## How It Works
 - `contract_reader/` splits the contract into clauses
 - `rulebook/` checks them, using the facts about the contract
+- `meaning_reader/` looks for the same problems in everyday wording. It is a small
+  language model that runs on your computer, and it only ever says `needs_review`
 - `compliance_report/` asks for the facts and writes the report. Its `web.py`
   and `page/` are the upload page
 - Checks each clause against the rules in `rulebook/rules/`, and takes the
@@ -155,7 +157,8 @@ clauses. Here "flagged" means `non_compliant` or `needs_review`:
 |---|---|---|---|
 | Usual wording, before the agreement rules | 4 of 48 | 2 of 32 | 1 |
 | Usual wording, now | 48 of 48 | 32 of 32 | 0 |
-| Unusual wording, now | 4 of 21 | 2 of 7 | 0 |
+| Unusual wording, rules alone | 4 of 21 | 2 of 7 | 0 |
+| Unusual wording, with the everyday-wording reader | 18 of 21 | 2 of 7 | 0 |
 
 **Do not read 48 of 48 as the accuracy on a real contract.** The same author
 wrote those clauses and the rules, and had seen the clauses first.
@@ -180,12 +183,26 @@ in a clause that names no sum. Those were fixed, so the forms are no longer a
 fair test. What the rules still flag there looks right on a first reading, such
 as one side choosing the only arbitrator. No lawyer has checked this.
 
-The test labels have not had legal review either. The rules look for set
-wording, so a problem written in an unusual way can be missed.
+The figures above are for the rules alone, except where the table says otherwise.
+The everyday-wording reader was scored on 266 other invented clauses that it had
+not seen:
+
+| Everyday wording | Problems flagged | Acceptable clauses wrongly flagged |
+|---|---|---|
+| Rules alone | 50 of 144 | 2 of 122 |
+| Rules and the reader | 132 of 144 | 3 of 122 |
+
+One author wrote those clauses and the examples it learned from, so expect less
+on a real contract. See [meaning_reader/README.md](meaning_reader/README.md) for
+its limits and the other methods that were compared.
+
+The test labels have not had legal review either.
 
 ## Tools Used
 - Python 3.9 or later
 - The rulebook uses only the standard library
+- numpy, and a small model trained from BAAI/bge-small-en-v1.5 (MIT licence), for
+  the everyday-wording reader
 - pdfplumber and python-docx to read contracts and write reports
 - Pandas, Matplotlib and PyPDF2 for the notebook
 - pytest for the tests
@@ -196,6 +213,7 @@ wording, so a problem written in an unusual way can be missed.
 - contract_reader/: reads PDF and Word contracts
 - samples/: made-up contracts, and their reports in `samples/reports/`
 - rulebook/: the rules (`rules/`), suggestions, State stamp rates and the code that applies them
+- meaning_reader/: the everyday-wording reader, its model and the examples it learned from
 - scripts/: measure accuracy on the test clauses in `data/`
 - tests/: tests for every part
 - notebooks/: Jupyter notebook with worked examples

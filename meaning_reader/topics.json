@@ -1,0 +1,596 @@
+{
+ "noncompete": {
+  "rules": [
+   "VAL-03"
+  ],
+  "same_as": [
+   "VAL-05"
+  ],
+  "finding": "A person may not work for a competitor or run a similar business after the contract ends.",
+  "suggestion": "Limit the restriction to the time the person works here. Protect secrets with a confidentiality clause instead."
+ },
+ "short_claims": {
+  "rules": [
+   "VAL-06"
+  ],
+  "same_as": [
+   "LIM-01",
+   "ARB-09",
+   "LIM-02"
+  ],
+  "finding": "A right or claim is lost if it is not taken up within a short fixed time.",
+  "suggestion": "Remove the time limit, or say that claims may be brought within the time the Limitation Act allows."
+ },
+ "no_court": {
+  "rules": [
+   "VAL-07"
+  ],
+  "same_as": [
+   "CON-09",
+   "ARB-11"
+  ],
+  "finding": "A party gives up the right to go to court, or must accept one side's decision as final.",
+  "suggestion": "Let either side go to court, or send disputes to neutral arbitration."
+ },
+ "penalty": {
+  "rules": [
+   "VAL-09"
+  ],
+  "same_as": [
+   "VAL-04",
+   "EMP-13",
+   "LSE-07"
+  ],
+  "finding": "A fixed or very large sum is payable for a breach, whatever the real loss.",
+  "suggestion": "Link the sum to a fair estimate of the loss, and say how it was worked out."
+ },
+ "one_sided_change": {
+  "rules": [
+   "VAL-12"
+  ],
+  "same_as": [
+   "EMP-10"
+  ],
+  "finding": "One side alone can change the terms.",
+  "suggestion": "Say that changes need the written agreement of both sides."
+ },
+ "foreign_court": {
+  "rules": [
+   "VAL-13"
+  ],
+  "finding": "Disputes must go to a court outside India.",
+  "suggestion": "Name a court in India, or agree on arbitration."
+ },
+ "own_fault_indemnity": {
+  "rules": [
+   "VAL-14"
+  ],
+  "same_as": [
+   "VAL-15"
+  ],
+  "finding": "One side must pay for loss that the other side causes by its own fault.",
+  "suggestion": "Exclude loss caused by the other side's own negligence or wrong."
+ },
+ "no_liability": {
+  "rules": [
+   "VAL-15"
+  ],
+  "same_as": [
+   "CON-08",
+   "VAL-19",
+   "ITA-01"
+  ],
+  "finding": "One side excludes all liability, even for its own serious fault.",
+  "suggestion": "Set a reasonable cap, and do not limit liability for fraud, wilful wrong, death or injury."
+ },
+ "gag": {
+  "rules": [
+   "VAL-16"
+  ],
+  "finding": "A person is stopped from reporting a wrong to the authorities.",
+  "suggestion": "Say that nothing stops a person from reporting to a court, the police or a regulator."
+ },
+ "nonsolicit": {
+  "rules": [
+   "VAL-17"
+  ],
+  "finding": "A ban on dealing with clients or hiring staff continues after the contract ends.",
+  "suggestion": "Limit the ban to the life of the contract, or take advice on whether it can be enforced."
+ },
+ "to_be_agreed": {
+  "rules": [
+   "VAL-08"
+  ],
+  "same_as": [
+   "LSE-08",
+   "LOA-15"
+  ],
+  "finding": "The price, quantity or another key term is left to be settled later, with no method.",
+  "suggestion": "State the term now, or give a clear method for fixing it."
+ },
+ "stamp_avoid": {
+  "rules": [
+   "STA-01"
+  ],
+  "finding": "Stamp duty is not to be paid, or only after signing or if a dispute comes up.",
+  "suggestion": "Pay the correct stamp duty before or when the document is signed."
+ },
+ "sole_arbitrator": {
+  "rules": [
+   "ARB-02"
+  ],
+  "same_as": [
+   "ARB-11",
+   "ARB-03"
+  ],
+  "finding": "One side alone picks the arbitrator, or its own officer is the arbitrator.",
+  "suggestion": "Have both sides appoint the arbitrator, or use an independent institution."
+ },
+ "share_personal_data": {
+  "rules": [
+   "ITA-02"
+  ],
+  "same_as": [
+   "DPD-05"
+  ],
+  "finding": "Personal information may be given to others without the person's consent.",
+  "suggestion": "Allow sharing only with consent or where the law requires it."
+ },
+ "keep_data_forever": {
+  "rules": [
+   "DPD-04"
+  ],
+  "finding": "Personal data may be kept with no end date.",
+  "suggestion": "Say when the data will be deleted or returned."
+ },
+ "bundled_consent": {
+  "rules": [
+   "DPD-05"
+  ],
+  "finding": "Consent to use personal data is taken for any purpose, or cannot be withdrawn.",
+  "suggestion": "Ask for consent separately for each purpose, and say how to withdraw it."
+ },
+ "ip_by_payment": {
+  "rules": [
+   "CPY-04"
+  ],
+  "finding": "Ownership of creative work is taken to pass by payment or as \"work for hire\", with no assignment.",
+  "suggestion": "Add a signed written assignment that names the work, the rights, the term and the territory."
+ },
+ "insolvency": {
+  "rules": [
+   "IBC-01"
+  ],
+  "same_as": [
+   "IBC-03",
+   "IBC-02"
+  ],
+  "finding": "The contract can be ended because the other side becomes insolvent.",
+  "suggestion": "Link the right to end the contract to a real default, such as non-payment."
+ },
+ "unlawful_payment": {
+  "rules": [
+   "VAL-02"
+  ],
+  "finding": "The clause seems to involve a bribe, a hidden price or a payment kept off the books.",
+  "suggestion": "Remove this term. A lawyer should look at it before anyone signs."
+ },
+ "cartel": {
+  "rules": [
+   "CMP-01"
+  ],
+  "finding": "Businesses agree on prices, bids, output, areas or customers.",
+  "suggestion": "Remove the term. Each business must decide its own prices, areas and customers."
+ },
+ "resale_control": {
+  "rules": [
+   "CMP-02"
+  ],
+  "same_as": [
+   "CMP-04"
+  ],
+  "finding": "A seller controls the resale price, the area, or which other brands a dealer may sell.",
+  "suggestion": "Make the price a suggestion only, and take advice on exclusive terms."
+ },
+ "no_refund": {
+  "rules": [
+   "CON-07"
+  ],
+  "finding": "Refunds or returns are refused, even for faulty goods or services.",
+  "suggestion": "Allow a refund, repair or replacement for faulty goods and services."
+ },
+ "end_at_whim": {
+  "rules": [
+   "CON-04"
+  ],
+  "finding": "The business can end the consumer's contract without a reason.",
+  "suggestion": "List fair reasons for ending the contract, and give notice."
+ },
+ "surprise_charges": {
+  "rules": [
+   "CON-06"
+  ],
+  "same_as": [
+   "CON-04"
+  ],
+  "finding": "The business can add or raise charges as it likes.",
+  "suggestion": "List every charge, and let the consumer leave if a charge goes up."
+ },
+ "assign_consumer": {
+  "rules": [
+   "CON-05"
+  ],
+  "finding": "The business can pass the contract to someone else without the consumer's consent.",
+  "suggestion": "Ask for the consumer's consent before the contract is passed on."
+ },
+ "late_final_pay": {
+  "rules": [
+   "EMP-04"
+  ],
+  "finding": "A person who leaves is paid the final wages late, or only after clearance.",
+  "suggestion": "Pay all wages due within two working days of the last day.",
+  "fine_within_days": 2
+ },
+ "open_deductions": {
+  "rules": [
+   "EMP-05"
+  ],
+  "same_as": [
+   "EMP-18"
+  ],
+  "finding": "The employer can cut pay as it likes, or for reasons the law does not list.",
+  "suggestion": "Allow only the deductions in the Code on Wages, with its limit of half of the wages."
+ },
+ "unpaid_overtime": {
+  "rules": [
+   "EMP-06"
+  ],
+  "same_as": [
+   "EMP-14"
+  ],
+  "finding": "Extra hours are unpaid, or treated as included in the salary.",
+  "suggestion": "Pay overtime at twice the normal rate."
+ },
+ "waive_dues": {
+  "rules": [
+   "EMP-07"
+  ],
+  "finding": "The employee gives up wages, bonus or other dues that the law gives.",
+  "suggestion": "Remove the waiver. These dues cannot be given up by contract."
+ },
+ "no_gratuity": {
+  "rules": [
+   "EMP-12"
+  ],
+  "finding": "Gratuity is refused, or left to the employer's choice.",
+  "suggestion": "Say that gratuity will be paid as the Code on Social Security requires."
+ },
+ "service_bond": {
+  "rules": [
+   "EMP-13"
+  ],
+  "same_as": [
+   "VAL-04"
+  ],
+  "finding": "The employee must pay a sum for leaving early.",
+  "suggestion": "Recover only a real, proven training cost that falls each month, or remove the bond."
+ },
+ "long_hours": {
+  "rules": [
+   "EMP-14",
+   "EMP-15"
+  ],
+  "finding": "Working hours are too long, or there is no weekly day off.",
+  "suggestion": "Keep to 8 hours a day and 48 hours a week, with one day off in seven."
+ },
+ "women_pay": {
+  "rules": [
+   "EMP-16"
+  ],
+  "finding": "Men and women are treated differently in pay or hiring.",
+  "suggestion": "Use the same pay and hiring terms for everyone who does the same work."
+ },
+ "pregnancy": {
+  "rules": [
+   "EMP-17"
+  ],
+  "finding": "A woman loses her job or benefits because of pregnancy or childbirth.",
+  "suggestion": "Remove the term, and give maternity leave and benefit as the law requires."
+ },
+ "employer_pf": {
+  "rules": [
+   "EMP-18"
+  ],
+  "finding": "The employer's share of provident fund is taken from the employee's pay.",
+  "suggestion": "The employer must pay its own share in addition to wages."
+ },
+ "after_job_ip": {
+  "rules": [
+   "EMP-19"
+  ],
+  "finding": "The employer claims work or inventions made after the job ends.",
+  "suggestion": "Limit the claim to work made during the employment."
+ },
+ "leave_lost": {
+  "rules": [
+   "EMP-11"
+  ],
+  "finding": "Unused leave is lost, or is not paid for on exit.",
+  "suggestion": "Carry leave forward, and pay for unused leave on exit."
+ },
+ "change_conditions": {
+  "rules": [
+   "EMP-10"
+  ],
+  "finding": "Pay, hours or other working conditions can be changed without notice.",
+  "suggestion": "Give the notice the law requires before changing these conditions."
+ },
+ "sudden_layoff": {
+  "rules": [
+   "EMP-09"
+  ],
+  "finding": "Workers can be let go for lack of work without notice or compensation.",
+  "suggestion": "Give one month's written notice or pay, and retrenchment compensation."
+ },
+ "keep_deposit": {
+  "rules": [
+   "LSE-07"
+  ],
+  "finding": "The landlord keeps the deposit, or claims all the remaining rent, if the tenant leaves early.",
+  "suggestion": "Deduct only unpaid rent and proven loss, and return the rest."
+ },
+ "rent_at_will": {
+  "rules": [
+   "LSE-08"
+  ],
+  "finding": "The landlord can raise the rent by any amount.",
+  "suggestion": "State a fixed rate or a clear method for each rent increase."
+ },
+ "landlord_entry": {
+  "rules": [
+   "LSE-10"
+  ],
+  "finding": "The landlord can enter without notice or at any hour.",
+  "suggestion": "Require reasonable notice and daytime visits, except in an emergency."
+ },
+ "lockout": {
+  "rules": [
+   "LSE-12"
+  ],
+  "same_as": [
+   "LSE-04"
+  ],
+  "finding": "The landlord can remove the tenant, change locks or cut supplies without a court order.",
+  "suggestion": "Say that possession will be taken back only through the legal process."
+ },
+ "rent_after_damage": {
+  "rules": [
+   "LSE-13"
+  ],
+  "finding": "Rent stays due even when the premises cannot be used after a fire, flood or similar event.",
+  "suggestion": "Stop or reduce the rent until the premises can be used, and let the tenant end the lease."
+ },
+ "waive_rent_law": {
+  "rules": [
+   "LSE-14"
+  ],
+  "finding": "The tenant gives up the protection of rent law.",
+  "suggestion": "Remove the waiver."
+ },
+ "no_registration": {
+  "rules": [
+   "REG-01",
+   "REG-02"
+  ],
+  "finding": "The lease or property document is not to be registered.",
+  "suggestion": "Register the document within four months of signing."
+ },
+ "leave_no_notice": {
+  "rules": [
+   "LSE-02"
+  ],
+  "same_as": [
+   "LSE-12"
+  ],
+  "finding": "The tenant can be told to leave at once or without written notice.",
+  "suggestion": "Set a written notice period for both sides."
+ },
+ "penal_interest": {
+  "rules": [
+   "LOA-01",
+   "LOA-02"
+  ],
+  "finding": "A missed payment raises the interest rate, or late charges themselves earn interest.",
+  "suggestion": "Use a fixed, reasonable penal charge that is not added to the loan."
+ },
+ "prepay_fee": {
+  "rules": [
+   "LOA-04",
+   "CON-03"
+  ],
+  "same_as": [
+   "LOA-05"
+  ],
+  "finding": "Early repayment is refused or carries a charge.",
+  "suggestion": "Check whether a charge is allowed for this loan. If not, remove it."
+ },
+ "cash_loan": {
+  "rules": [
+   "LOA-09",
+   "LOA-10"
+  ],
+  "finding": "The loan is given or repaid in cash.",
+  "suggestion": "Use a bank transfer or an account payee cheque for Rs 20,000 or more."
+ },
+ "seize_asset": {
+  "rules": [
+   "LOA-12"
+  ],
+  "finding": "The lender can take the asset without warning.",
+  "suggestion": "Give written notice and a last chance to pay before taking the asset."
+ },
+ "sell_pledge": {
+  "rules": [
+   "LOA-13"
+  ],
+  "finding": "Pledged goods can be sold without telling the owner.",
+  "suggestion": "Give reasonable notice before the sale."
+ },
+ "house_gone": {
+  "rules": [
+   "LOA-14"
+  ],
+  "finding": "The lender becomes the owner of the property if the loan is not repaid.",
+  "suggestion": "Keep the borrower's right to get the property back by paying, and sell only through the legal process."
+ },
+ "rate_at_will": {
+  "rules": [
+   "LOA-15",
+   "LOA-16"
+  ],
+  "same_as": [
+   "LOA-15",
+   "LOA-16"
+  ],
+  "finding": "The lender can set or change the interest rate, EMI or tenure as it likes.",
+  "suggestion": "State the rate or a public benchmark, and tell the borrower before any change."
+ },
+ "recall_any_time": {
+  "rules": [
+   "LOA-17"
+  ],
+  "same_as": [
+   "LOA-16"
+  ],
+  "finding": "The lender can ask for the whole loan back at any time without a default.",
+  "suggestion": "Allow recall only after a default and written notice."
+ },
+ "slow_payment": {
+  "rules": [
+   "MSM-01"
+  ],
+  "same_as": [
+   "MSM-06",
+   "GST-02"
+  ],
+  "finding": "The supplier is paid late, or only when someone else pays the buyer.",
+  "suggestion": "Pay within 45 days of accepting the goods or services at the latest.",
+  "fine_within_days": 45
+ },
+ "no_late_interest": {
+  "rules": [
+   "MSM-03"
+  ],
+  "same_as": [
+   "VAL-18"
+  ],
+  "finding": "The supplier gets no interest when payment is late.",
+  "suggestion": "Pay interest at the rate the MSMED Act sets."
+ },
+ "no_tax_deduction": {
+  "rules": [
+   "TDS-06"
+  ],
+  "finding": "The full amount is payable with nothing held back, even for tax.",
+  "suggestion": "Add \"except tax that the law requires to be deducted\"."
+ },
+ "outside_bank": {
+  "rules": [
+   "FEM-02"
+  ],
+  "finding": "Money from or to a foreign party moves outside a bank or through another person.",
+  "suggestion": "Route the payment through an authorised bank, directly between the parties."
+ },
+ "dismiss_no_inquiry": {
+  "rules": [
+   "EMP-21"
+  ],
+  "same_as": [
+   "EMP-24"
+  ],
+  "finding": "A person can be dismissed for misconduct without a chance to answer.",
+  "suggestion": "Give the charge in writing, hear the person and hold a fair inquiry first."
+ },
+ "suspend_no_pay": {
+  "rules": [
+   "EMP-22"
+  ],
+  "finding": "A person who is suspended gets no pay.",
+  "suggestion": "Pay the subsistence allowance that the law fixes during suspension."
+ },
+ "resign_refused": {
+  "rules": [
+   "EMP-23"
+  ],
+  "finding": "A person cannot resign unless the employer agrees.",
+  "suggestion": "Let the person resign by giving notice."
+ },
+ "harass_recovery": {
+  "rules": [
+   "LOA-19"
+  ],
+  "finding": "The lender may call at odd hours, or speak to family, friends or the employer, to recover the loan.",
+  "suggestion": "Limit contact to reasonable hours and to the borrower and guarantor."
+ },
+ "no_consumer_forum": {
+  "rules": [
+   "CON-09"
+  ],
+  "finding": "The consumer gives up the right to go to a consumer commission.",
+  "suggestion": "Remove the bar. A consumer can always go to a consumer commission."
+ },
+ "award_final": {
+  "rules": [
+   "ARB-13"
+  ],
+  "finding": "The arbitral award cannot be challenged in any way.",
+  "suggestion": "Say that the award is final subject to the Arbitration Act."
+ },
+ "one_sided_cap": {
+  "rules": [
+   "VAL-19"
+  ],
+  "same_as": [
+   "VAL-15"
+  ],
+  "finding": "Liability is capped for one side only, and has no limit for the other.",
+  "suggestion": "Use the same cap for both sides, or explain the difference."
+ },
+ "no_delay_compensation": {
+  "rules": [
+   "VAL-18"
+  ],
+  "finding": "One side gets no compensation for the other side's delay.",
+  "suggestion": "Allow reasonable compensation for loss that the delay causes.",
+  "same_as": [
+   "VAL-15",
+   "MSM-03"
+  ]
+ },
+ "phone_lock": {
+  "rules": [
+   "LOA-20"
+  ],
+  "finding": "The lender can lock or disable the borrower's phone or device.",
+  "suggestion": "Remove this power. Use a notice and the legal process to recover the loan."
+ },
+ "late_salary": {
+  "rules": [
+   "EMP-03"
+  ],
+  "finding": "Monthly pay comes late, or on no fixed date.",
+  "suggestion": "Pay each month's wages before the seventh of the next month.",
+  "same_as": [
+   "EMP-04"
+  ],
+  "fine_within_days": 7
+ },
+ "papers_kept": {
+  "rules": [
+   "LOA-11"
+  ],
+  "finding": "The lender keeps the property papers after the loan is repaid.",
+  "suggestion": "Return the papers within 30 days of full repayment.",
+  "fine_within_days": 30
+ }
+}

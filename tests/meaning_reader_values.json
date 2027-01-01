@@ -1,0 +1,32 @@
+[
+ [
+  "The owner can walk into the flat whenever he likes, and need not call first.",
+  "landlord_entry",
+  0.9801
+ ],
+ [
+  "Leave us and you may not join a rival for three years.",
+  "noncompete",
+  0.9785
+ ],
+ [
+  "Rent: Rs. 12,500/- p.m., payable by the 5th.",
+  "leave_no_notice",
+  0.0104
+ ],
+ [
+  "We’ll pay “when funds allow” – not before.",
+  "slow_payment",
+  0.6914
+ ],
+ [
+  "Any façade or décor work is at the tenant's cost.",
+  "ip_by_payment",
+  0.1822
+ ],
+ [
+  "Overtime is unpaid, however long the shift.",
+  "unpaid_overtime",
+  0.8723
+ ]
+]
