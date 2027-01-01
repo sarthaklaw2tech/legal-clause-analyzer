@@ -42,12 +42,12 @@ def found(report):
 
 
 @pytest.mark.parametrize("word, findings, missing", [
-    ("employment", {("Clause 3.1", "EMP-05", OK), ("Clause 3.1", "EMP-18", OK), ("Clause 3.2", "EMP-03", OK),
+    ("employment", {("Clause 7.1", "EMP-23", OK), ("Clause 7.1", "EMP-24", OK), ("Clause 3.1", "EMP-05", OK), ("Clause 3.1", "EMP-18", OK), ("Clause 3.2", "EMP-03", OK),
                     ("Clause 5.1", "VAL-16", OK), ("Clause 5.2", "CPY-04", OK),
                     ("Clause 6", "VAL-03", "non_compliant"), ("Clause 6", "VAL-17", "needs_review"),
                     ("Clause 8", "VAL-13", OK)},
      {"EMP-01", "STA-01", "COM-01"}),
-    ("services", {("Clause 3.1", "MSM-01", OK), ("Clause 3.2", "TDS-06", OK), ("Clause 3.2", "GST-01", OK),
+    ("services", {("Clause 6.1", "ARB-13", OK), ("Clause 3.1", "MSM-01", OK), ("Clause 3.2", "TDS-06", OK), ("Clause 3.2", "GST-01", OK),
                   ("Clause 4", "VAL-16", OK), ("Clause 5", "CPY-02", "needs_review"),
                   ("Clause 6.1", "ARB-01", OK), ("Clause 6.2", "ARB-05", OK)},
      {"CPY-02", "CPY-03", "MSM-03", "STA-01", "STA-03", "STD-01", "COM-01"}),

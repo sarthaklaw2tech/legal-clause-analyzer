@@ -7,16 +7,16 @@
     "citation": "Arbitration Act s.7; Nagreeka v. Cargocare, SC",
     "sources": [
       {
-        "name": "Arbitration Act s.7",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+        "name": "Nagreeka Indcon v. Cargocare, 2026 INSC 384",
+        "url": "https://api.sci.gov.in/supremecourt/2023/23511/23511_2023_11_1501_70192_Judgement_17-Apr-2026.pdf"
       },
       {
-        "name": "Nagreeka v. Cargocare, SC",
-        "url": "https://www.scobserver.in/journal/sco-review-2026-arbitration/"
+        "name": "Arbitration Act s.7",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (case)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Critical",
     "applies": "Arbitration clause",
@@ -31,7 +31,8 @@
           "\\b(?:may|can|could)(?: (?:be|mutually|also|jointly|then|choose to|elect to|opt to|agree to|decide to))* (?:refer|submit|settle|resolve|go to)\\w*\\b.{0,80}\\barbitrat|\\barbitrat\\w*.{0,60}\\bif (?:both )?(?:the )?parties (?:so |mutually |then )?(?:agree|decide|wish)"
         ],
         "none_of": [
-          "\\bshall be (?:finally )?(?:referred|settled|resolved|submitted)"
+          "\\bshall be (?:finally )?(?:referred|settled|resolved|submitted)",
+          "\\b(?:either|any) (?:party|side|of the parties)\\b.{0,60}\\b(?:may|can)\\b"
         ],
         "finding": "Arbitration is optional, not binding."
       },
@@ -132,12 +133,20 @@
     "citation": "CORE v. ECI-SPIC, SC Constitution Bench",
     "sources": [
       {
-        "name": "CORE v. ECI-SPIC, SC Constitution Bench",
-        "url": "https://taxguru.in/corporate-law/unilateral-arbitrator-appointment-violates-equal-participation-supreme-court.html"
+        "name": "Delhi High Court, FAO (COMM) 170/2023, quoting CORE para 169",
+        "url": "https://delhihighcourt.nic.in/app/showFileJudgment/68731052025FAOC1702023_093626.pdf"
+      },
+      {
+        "name": "CORE v. ECI-SPIC, 2024 INSC 857",
+        "url": "https://api.sci.gov.in/supremecourt/2019/28531/28531_2019_1_1502_57055_Judgement_08-Nov-2024.pdf"
+      },
+      {
+        "name": "Bhadra International v. AAI, 2026 INSC 6",
+        "url": "https://api.sci.gov.in/supremecourt/2025/25327/25327_2025_7_1502_67143_Judgement_05-Jan-2026.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Contract with a public sector body",
@@ -200,16 +209,20 @@
     "citation": "Arbitration Act s.20; 2026 seat cases",
     "sources": [
       {
-        "name": "Arbitration Act s.20",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+        "name": "J&K Economic Reconstruction Agency v. Rash Builders, 2026 INSC 368",
+        "url": "https://api.sci.gov.in/supremecourt/2025/44792/44792_2025_6_1501_70119_Judgement_15-Apr-2026.pdf"
       },
       {
-        "name": "2026 seat cases",
-        "url": "https://www.scobserver.in/journal/sco-review-2026-arbitration/"
+        "name": "Arcis Clean Energy v. Parshva Innovation, 2026 INSC 1109",
+        "url": "https://api.sci.gov.in/supremecourt/2025/70711/70711_2025_9_1501_75207_Judgement_12-Oct-2026.pdf"
+      },
+      {
+        "name": "Arbitration Act s.20",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (cases)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Arbitration clause",
@@ -386,16 +399,12 @@
     "citation": "Commercial Courts Act s.12A; Patil Automation, applied by Delhi HC",
     "sources": [
       {
-        "name": "Commercial Courts Act s.12A",
-        "url": "https://www.casemine.com/act/in/5a979da34a93263ca60b71a5"
-      },
-      {
-        "name": "Patil Automation, applied by Delhi HC",
-        "url": "https://delhihighcourt.nic.in/app/showFileJudgment/59604082025SC3992025_104127.pdf"
+        "name": "Commercial Courts Act, as amended to 3 May 2018",
+        "url": "https://cdnbbsr.s3waas.gov.in/s32e45f93088c7db59767efef516b306aa/uploads/2025/04/202504091204980039.pdf"
       }
     ],
-    "source_check": "Copy (Act); official (case)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Commercial dispute of ₹3 lakh or more going to court",
@@ -452,12 +461,12 @@
     "citation": "Commercial Courts Act s.2(1)(c), s.2(1)(i)",
     "sources": [
       {
-        "name": "Commercial Courts Act s.2(1)(c), s.2(1)(i)",
-        "url": "https://www.casemine.com/act/in/5a979da34a93263ca60b71a5"
+        "name": "Commercial Courts Act, as amended to 3 May 2018",
+        "url": "https://cdnbbsr.s3waas.gov.in/s32e45f93088c7db59767efef516b306aa/uploads/2025/04/202504091204980039.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Commercial dispute going to court",
@@ -588,6 +597,212 @@
           "\\boral|\\bverbal|\\bunsigned\\b|\\bnot (?:be )?signed|\\bafter\\b.{0,40}\\b(?:limitation|expir)"
         ],
         "finding": "The debt is acknowledged in a signed document."
+      }
+    ]
+  },
+  {
+    "id": "ARB-10",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "11(6), 18",
+    "citation": "Arbitration and Conciliation Act, 1996, section 11(6), 18",
+    "sources": [
+      {
+        "name": "Hindustan Construction Co. v. BRPNNL, Supreme Court, 2025 INSC 1365 (commentary)",
+        "url": "https://www.casemine.com/commentary/in/severability-of-“no-appointment-no-arbitration”-clauses-and-limits-on-review-of-section-11-orders:-commentary-on-hindustan-construction-co.-ltd.-v.-brpnnl-(2025-insc-1365)/view"
+      },
+      {
+        "name": "Pathological arbitration clauses (commentary)",
+        "url": "https://www.scconline.com/blog/post/2026/09/14/pathological-arbitration-clauses-limits-of-judicial-cure-in-india/"
+      }
+    ],
+    "source_check": "Secondary (judgment)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Agreements with an arbitration clause",
+    "looks_for": "No arbitration unless one side's nominee acts",
+    "law": "One side cannot decide whether arbitration happens.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bno arbitration\\b|\\bnot (?:be )?(?:referred|refer|go) to arbitration\\b|\\bno reference to arbitration|\\barbitration (?:clause|agreement)\\b.{0,40}\\b(?:lapse\\w*|ceases?|void|fall\\w*|ends?)\\b",
+          "\\b(?:appoint\\w*|nominat\\w*|unable|unwilling|fail\\w*|not possible|refus\\w*|person other than)\\b"
+        ],
+        "finding": "There is no arbitration if one side does not appoint the arbitrator.",
+        "reason": "The Supreme Court held that the \"no arbitration at all\" part is void. The agreement to arbitrate survives, and a court can appoint an independent arbitrator."
+      }
+    ]
+  },
+  {
+    "id": "ARB-11",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "7",
+    "citation": "Arbitration and Conciliation Act, 1996, section 7",
+    "sources": [
+      {
+        "name": "South Delhi Municipal Corporation v. SMS Limited, Supreme Court, 2025 INSC 693",
+        "url": "https://api.sci.gov.in/supremecourt/2017/17401/17401_2017_2_1501_61775_Judgement_15-May-2025.pdf"
+      },
+      {
+        "name": "Arbitration and Conciliation Act, 1996",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All agreements",
+    "looks_for": "An officer of one side decides disputes finally",
+    "law": "Arbitration needs a clear intent, a binding decision and a neutral process.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:disputes?|differences?|controvers\\w*|disagreements?|claims?)\\b",
+          "\\b(?:referred|refer|decided|settled|resolved|submitted|determined|placed)\\b.{0,40}\\b(?:to|by|before)\\b.{0,20}\\b(?:chief engineer|engineer(?:-in-charge)?|commissioner|managing director|chairman|director|general manager|secretary|officer|head of \\w+|principal|ceo|vice chancellor|president|architect)\\b",
+          "\\b(?:final|binding|conclusive)\\b"
+        ],
+        "none_of": [
+          "\\barbitrat"
+        ],
+        "finding": "One side's own officer decides disputes, and the decision is final.",
+        "reason": "This is not an arbitration agreement. The Supreme Court said that a clause like this names no arbitration, gives no fair hearing and lacks a neutral decision-maker (South Delhi Municipal Corporation v. SMS Limited, 2025, paragraphs 38 to 51). Use a proper arbitration clause, or leave the courts open."
+      }
+    ]
+  },
+  {
+    "id": "ARB-12",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "7",
+    "citation": "Arbitration and Conciliation Act, 1996, section 7",
+    "sources": [
+      {
+        "name": "Pathological arbitration clauses (commentary)",
+        "url": "https://www.scconline.com/blog/post/2026/09/14/pathological-arbitration-clauses-limits-of-judicial-cure-in-india/"
+      },
+      {
+        "name": "Arbitration and Conciliation Act, 1996",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Secondary (judgments)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Agreements with an arbitration clause",
+    "looks_for": "Arbitration and courts for the same disputes",
+    "law": "Arbitration must be the agreed way to decide the dispute, not one of two.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat",
+          "\\bcourts?\\b.{0,80}\\b(?:also|either|alternatively|or)\\b.{0,60}\\b(?:decide|try|settle|resolve|adjudicat\\w*|hear|jurisdiction|power)|\\b(?:arbitration or (?:by |in |before |through )?(?:the |a |any )?(?:\\w+ )?courts?|courts? or (?:by |to |through )?arbitrat)"
+        ],
+        "none_of": [
+          "\\binterim\\b|\\binjunct|\\bset aside|\\bsection (?:9|11|34|37)|\\benforce|\\bsupervis|\\bsubject to (?:the )?arbitrat|\\bseat\\b|\\baward\\b|\\bappoint"
+        ],
+        "finding": "The same disputes can go to arbitration or to a court.",
+        "reason": "A clause that offers both can be read as no binding agreement to arbitrate (Wellington Associates v. Kirit Mehta, 2000). Choose one. If it is arbitration, leave the courts only interim relief and supervision."
+      }
+    ]
+  },
+  {
+    "id": "ARB-13",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "34, 35",
+    "citation": "Arbitration and Conciliation Act, 1996, section 34, 35",
+    "sources": [
+      {
+        "name": "Arbitration and Conciliation Act, 1996",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Agreements with an arbitration clause",
+    "looks_for": "A ban on challenging the award, and basic terms of the arbitration",
+    "law": "A court may set an award aside on limited grounds, which the contract cannot remove.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: that the right under section 34 cannot be given up in advance. The Act does not say so in those words."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\baward\\b",
+          "\\b(?:not|no|never|waives?|neither)\\b.{0,60}\\b(?:challeng\\w*|appeal\\w*|question\\w*|set aside|contest\\w*|objection\\w*|recourse|dispute[sd]?)\\b",
+          "\\b(?:court|ground|whatsoever|any|section 34)\\b"
+        ],
+        "none_of": [
+          "\\bexcept\\b|\\bunless\\b|\\bsave\\b|\\bother than\\b|\\bin accordance with\\b|\\bsubject to\\b|\\bas (?:provided|permitted)"
+        ],
+        "finding": "The award cannot be challenged in court at all.",
+        "reason": "An award is final and binding subject to Part I of the Act (section 35), and that Part lets a court set an award aside on limited grounds (section 34)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\baward\\b",
+          "\\bfinal\\b|\\bbinding\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|waives?|neither)\\b.{0,60}\\b(?:challeng\\w*|appeal\\w*|question\\w*|set aside|contest\\w*|objection\\w*|recourse|dispute[sd]?)\\b"
+        ],
+        "finding": "The award is final and binding.",
+        "reason": "Section 35 says the same. A party can still ask a court to set the award aside on the limited grounds in section 34."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\binterim\\b",
+          "\\bcourts?\\b",
+          "\\barbitrat",
+          "\\b(?:may|can|entitled|nothing|right|power)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|may|will) not\\b|\\bwaive"
+        ],
+        "finding": "Courts can still give interim relief.",
+        "reason": "Going to a court for interim relief does not conflict with the arbitration agreement (section 9).",
+        "section": "9"
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:three|3|sole|one|single|odd number of)\\b(?: \\(\\w+\\))? arbitrators?\\b|\\bthird arbitrator\\b|\\bpresiding arbitrator\\b"
+        ],
+        "none_of": [
+          "\\b(?:company|employer|lender|bank|client|owner|landlord|lessor|contractor|supplier|director|chairman)\\b.{0,40}\\b(?:appoint|nominat|select|choos)|\\bappointed by (?:the )?(?:company|employer|lender|bank|client|owner|landlord|lessor|contractor|supplier|director|chairman)\\b"
+        ],
+        "finding": "The number of arbitrators is odd.",
+        "reason": "The parties may choose any number that is not even (section 10).",
+        "section": "10"
       }
     ]
   }

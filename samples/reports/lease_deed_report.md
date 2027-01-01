@@ -2,7 +2,7 @@
 
 File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 180. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -101,9 +101,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Leases and licences |
 | **Where** | Clause 4(iii) |
 | **Wording** | Not to sublet the said shop or any part of it without written consent; and |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
-| **Rule** | LSE-09. Not yet reviewed. Source checked: Copy |
-| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | LSE-09. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 | | |
 |---|---|
@@ -115,9 +115,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Leases and licences |
 | **Where** | Clause 4(iv) |
 | **Wording** | To use the said shop only for lawful trade. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
-| **Rule** | LSE-16. Not yet reviewed. Source checked: Copy |
-| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | LSE-16. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 ### Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS: No issue found
 
@@ -131,9 +131,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Leases and licences |
 | **Where** | Clause 5(i) |
 | **Wording** | That the Lessee shall have quiet enjoyment of the said shop; and |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
-| **Rule** | LSE-11. Not yet reviewed. Source checked: Copy |
-| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | LSE-11. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 ### Clause 6: No issue found
 
@@ -147,9 +147,8 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | The lease does not set a notice period |
 | **Where** | Clause 6 |
 | **Wording** | PROVIDED ALWAYS and it is agreed that if the rent is unpaid for two months, the Lessor may end this lease by a notice of 15 days under section 106 of the Transfer of Property Act, 1882, and re-enter the said shop. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | LSE-02. Not yet reviewed. Source checked: Copy |
-| **Source** | Transfer of Property Act s.106: https://future.indiankanoon.org/doc/80042 |
+| **Rule** | LSE-02. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 | | |
 |---|---|
@@ -161,9 +160,8 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | The landlord wants to end the lease for breach |
 | **Where** | Clause 6 |
 | **Wording** | PROVIDED ALWAYS and it is agreed that if the rent is unpaid for two months, the Lessor may end this lease by a notice of 15 days under section 106 of the Transfer of Property Act, 1882, and re-enter the said shop. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | LSE-04. Not yet reviewed. Source checked: Secondary |
-| **Source** | Transfer of Property Act s.111(g): https://blog.ipleaders.in/lease-under-tpa-1882/ |
+| **Rule** | LSE-04. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 ### Clause 7: No issue found
 
@@ -192,9 +190,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | All agreements |
 | **Where** | Clause 8 |
 | **Wording** | That disputes shall be decided by the courts at New Delhi. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
-| **Rule** | VAL-13. Not yet reviewed. Source checked: Official (Act); secondary (case) |
-| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report): https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852 |
+| **Notes** | This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
+| **Rule** | VAL-13. Not yet reviewed. Source checked: Official |
+| **Source** | Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473: https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
 
 ## 4. Terms that may be missing
 
@@ -206,11 +204,10 @@ No part of the contract that could be read has wording the rule expects. All of 
 |---|---|
 | **Result** | Needs review. Severity: Medium |
 | **Law** | Transfer of Property Act, 1882, section 116 |
-| **Reason** | Accepting rent can continue the tenancy |
+| **Reason** | If the landlord accepts rent or agrees to the tenant staying on, the lease renews month to month or year to year, unless the contract says otherwise. |
 | **Applies to** | The tenant may stay after the term ends |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | LSE-03. Not yet reviewed. Source checked: Secondary |
-| **Source** | Transfer of Property Act s.116: https://blog.ipleaders.in/lease-under-tpa-1882/ |
+| **Rule** | LSE-03. Not yet reviewed. Source checked: Official |
+| **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 ### Rent is payable and the contract has no TDS clause.
 

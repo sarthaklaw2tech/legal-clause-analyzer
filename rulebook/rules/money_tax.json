@@ -44,7 +44,10 @@
           "more_than_days": 45
         },
         "finding": "The payment period is longer than the 45 days the law allows.",
-        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16."
+        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16.",
+        "none_of": [
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed"
+        ]
       },
       {
         "type": "clause",
@@ -54,7 +57,10 @@
           "at_most_days": 45
         },
         "finding": "The payment period is within the 45-day limit.",
-        "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier."
+        "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier.",
+        "none_of": [
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed|\\bnotice\\b"
+        ]
       },
       {
         "type": "clause",
@@ -63,7 +69,8 @@
           "\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b"
         ],
         "none_of": [
-          "\\bnotice\\b|\\bterminat|\\binterest\\b"
+          "\\bnotice\\b|\\bterminat|\\binterest\\b",
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed"
         ],
         "duration": {
           "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
@@ -79,7 +86,8 @@
           "\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b"
         ],
         "none_of": [
-          "\\bnotice\\b|\\bterminat|\\binterest\\b"
+          "\\bnotice\\b|\\bterminat|\\binterest\\b",
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed|\\bnotice\\b"
         ],
         "duration": {
           "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
@@ -264,16 +272,20 @@
     "citation": "MSMED Amendment Act 2026, s.15A; start date",
     "sources": [
       {
-        "name": "MSMED Amendment Act 2026, s.15A",
-        "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf"
+        "name": "MSMED (Amendment) Act, 2026",
+        "url": "https://www.msme.gov.in/static/uploads/2026/09/96a576af2b06519ec2f248c310fcfdfb.pdf"
       },
       {
-        "name": "start date",
-        "url": "https://taxguru.in/corporate-law/msme-amendment-act-2026-sections-effective-15-october-15-december.html"
+        "name": "PIB release quoting S.O. 5575(E) of 12 October 2026",
+        "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355993&reg=48&lang=2"
+      },
+      {
+        "name": "MSMED Amendment Act 2026, s.15A",
+        "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (date)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Buyer is a Central public sector enterprise",
@@ -762,7 +774,7 @@
     "looks_for": "Invoice timing that conflicts with the law",
     "law": "For goods, invoice at or before removal or delivery. For services, within the prescribed period.",
     "assumptions": [
-      "GUESS: 30 days is used as the prescribed period for services. The Rules were not read."
+      "Services must be invoiced within 30 days. Banks, insurers and NBFCs get 45 days (rule 47), so clauses that name them are left out."
     ],
     "checks": [
       {
@@ -775,7 +787,10 @@
           "before": "\\binvoices?\\b.{0,80}?\\b(?:within|after)",
           "more_than_days": 30
         },
-        "finding": "The invoice may be issued too late."
+        "finding": "The invoice may be issued too late.",
+        "none_of": [
+          "\\bbank|\\binsur|\\bnbfc|\\bfinancial institution"
+        ]
       },
       {
         "type": "clause",
@@ -798,12 +813,12 @@
     "citation": "CGST Act s.15(3)(b)",
     "sources": [
       {
-        "name": "CGST Act s.15(3)(b)",
-        "url": "https://taxguru.in/goods-and-service-tax/gst-post-sale-discounts-prior-agreement-requirement-removed-1-november-2026.html"
+        "name": "CGST Act s.15 (CBIC)",
+        "url": "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter4/section15_v1.00.html"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Discount after supply",
@@ -864,16 +879,20 @@
     "citation": "FEMA s.8; 2026 export and import rules",
     "sources": [
       {
-        "name": "FEMA s.8",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf"
+        "name": "FEM (Export and Import of Goods and Services) Regulations, 2026 (RBI)",
+        "url": "https://www.rbi.org.in/scripts/BS_FemaNotifications.aspx?Id=13277"
       },
       {
-        "name": "2026 export and import rules",
-        "url": "https://www.corplawupdates.in/updates/rbi-fema-23r-export-import-amendment-regulations-2026"
+        "name": "First amendment, 22 September 2026 (RBI)",
+        "url": "https://m.rbi.org.in/scripts/BS_FemaNotifications.aspx?Id=13714"
+      },
+      {
+        "name": "FEMA s.8",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (periods)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Indian party exports goods or services",
@@ -886,7 +905,7 @@
     },
     "in_force_from": "2026-10-01",
     "assumptions": [
-      "GUESS: nine months is counted as 270 days and twelve months as 360."
+      "Nine months is counted as 276 days and twelve months as 366, so that a term just inside the limit is not flagged."
     ],
     "checks": [
       {
@@ -897,7 +916,7 @@
         ],
         "duration": {
           "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
-          "more_than_days": 360
+          "more_than_days": 366
         },
         "finding": "Export money is due later than any permitted period."
       },
@@ -909,7 +928,7 @@
         ],
         "duration": {
           "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
-          "more_than_days": 270
+          "more_than_days": 276
         },
         "finding": "Export money is due later than nine months."
       },
@@ -933,7 +952,7 @@
         ],
         "duration": {
           "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
-          "at_most_days": 270
+          "at_most_days": 276
         },
         "finding": "Export money is due within the permitted period."
       }
@@ -998,12 +1017,12 @@
     "citation": "2026 export and import rules",
     "sources": [
       {
-        "name": "2026 export and import rules",
-        "url": "https://jivaca.com/insights/fema-export-import-regulations-2026"
+        "name": "FEM (Export and Import of Goods and Services) Regulations, 2026 (RBI)",
+        "url": "https://www.rbi.org.in/scripts/BS_FemaNotifications.aspx?Id=13277"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Indian party both exports to and imports from the same group",

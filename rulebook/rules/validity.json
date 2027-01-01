@@ -169,7 +169,7 @@
     "law": "Generally allowed during the job. Check that the bond amount is a reasonable estimate of loss.",
     "assumptions": [
       "The Court leaves room to strike down a restriction that is unconscionable, excessively harsh or one-sided. That is not assessed here.",
-      "GUESS: the same view is taken of contracts other than employment, such as distribution."
+      "Courts have applied the same view to other agreements during their own term (Neosky, Delhi High Court, 2025). Distribution contracts were not covered."
     ],
     "checks": [
       {
@@ -261,6 +261,10 @@
       {
         "name": "Contract Act s.28",
         "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "H P Spinning Mills v. United India Insurance, Delhi High Court, 13 October 2025",
+        "url": "https://delhihighcourt.nic.in/app/showFileJudgment/68013102025FAOOS4262009_140932.pdf"
       }
     ],
     "source_check": "Official",
@@ -269,9 +273,10 @@
     "severity": "Critical",
     "applies": "Every contract",
     "looks_for": "Claims must be brought within a period shorter than the law allows, or rights end if no claim is made by then",
-    "law": "Void to that extent. Exceptions cover arbitration, and certain bank guarantees with a claim period of at least one year.",
+    "law": "Void to that extent, also when the dispute goes to arbitration. An exception covers certain bank guarantees with a claim period of at least one year.",
     "assumptions": [
-      "Bank and financial institution guarantees are left out, because Exception 3 allows a period of one year or more."
+      "Bank and financial institution guarantees are left out, because Exception 3 allows a period of one year or more.",
+      "Three years is used as the period the law allows. That is right for most contract claims, but mortgage money and possession by a landlord get 12 years."
     ],
     "checks": [
       {
@@ -281,7 +286,7 @@
           "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?|rights?|sue)\\b.{0,160}\\b(?:brought|filed|instituted|commenced|barred|extinguished|discharged|waived|lapses?|lost|forfeited)\\b|\\bmust (?:sue|file|bring)\\b"
         ],
         "none_of": [
-          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat"
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside"
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
@@ -297,7 +302,7 @@
           "\\b(?:right|claim|remedy)\\b.{0,50}\\b(?:gone|lost|ends?|extinguish\\w*|expires?|waived|barred|lapses?|forfeit\\w*|cease)\\b|\\b(?:failing which|otherwise|or else)\\b.{0,60}\\b(?:no (?:claim|right)|waived|barred|lost|gone|forfeit\\w*)"
         ],
         "none_of": [
-          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b"
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b"
         ],
         "duration": {
           "before": "\\b(?:within|in|after|before|inside)(?: a)?(?: period of)?",
@@ -338,6 +343,33 @@
           "\\b(?:unless|until|before|without|mediat\\w*|within|later than|after|jury|class action|other court|any court other)\\b"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:decision|opinion|determination|certificate|ruling)\\b",
+          "\\b(?:final|conclusive|binding)\\b|\\bnot\\b.{0,20}\\bquestion",
+          "\\b(?:shall|will|may|can)(?: \\w+)? ?not\\b.{0,60}\\b(?:question\\w*|challeng\\w*|contest\\w*|disput\\w*|call\\w* in question)\\b.{0,60}\\b(?:courts?|court of law|legal proceedings?|suits?|anywhere|forum)\\b"
+        ],
+        "none_of": [
+          "\\barbitrat|\\baward\\b"
+        ],
+        "finding": "A decision of one side cannot be questioned in court.",
+        "reason": "An agreement that fully stops a party from enforcing its rights through the courts is void (section 28)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:decision|opinion|determination|interpretation|discretion) of (?:the )?(?:\\w+ ){0,3}?(?:company|employer|bank|lender|corporation|client|customer|owner|landlord|lessor|licensor|authority|board|management|institute|society|department|government|director|chairman|ceo|secretary|principal|buyer|seller|franchisor|nbfc|trust|university|council|mission)\\b|\\b(?:company|employer|bank|lender|corporation|client|owner|landlord|lessor|licensor|authority|institute|society|department|director|buyer|seller|management)(?:'s)? decision\\b",
+          "\\b(?:final|conclusive)\\b"
+        ],
+        "none_of": [
+          "\\barbitrat|\\baward\\b|\\bcourts? (?:shall|will) be\\b|\\bof the (?:\\w+ )?court\\b"
+        ],
+        "finding": "One side's own decision is final.",
+        "reason": "A term that makes one side the final judge can stop the other from enforcing its rights. It is void to the extent that it shuts out the courts (section 28). Say that the decision can be questioned through the dispute clause."
       }
     ]
   },
@@ -398,11 +430,13 @@
         "type": "clause",
         "verdict": "needs_review",
         "all_of": [
-          "\\bpenalt(?:y|ies)\\b|\\bliquidated damages\\b|\\bforfeit|\\b(?:for|on) (?:each|every|any)\\b.{0,30}\\bdelay|\\bfor late (?:delivery|completion|performance)",
+          "\\bliquidated damages\\b.{0,120}(?:(?:\\brs\\b|₹|\\brupees\\b|%|\\bper ?cent|\\blakhs?\\b|\\bsum\\b|\\bamount\\b|\\brate of\\b)|\\b(?:pay\\w*|liable|deduct\\w*|recover\\w*|lev(?:y|ied))\\b)|\\b(?:pay\\w*|liable|deduct\\w*|recover\\w*|lev(?:y|ied)|impos\\w*)\\b.{0,80}\\b(?:liquidated damages|penalt(?:y|ies))\\b|\\bpenalt(?:y|ies)\\b.{0,80}(?:\\brs\\b|₹|\\brupees\\b|%|\\bper ?cent|\\blakhs?\\b|\\bsum\\b|\\bamount\\b|\\brate of\\b)|\\bforfeit\\w*.{0,100}\\b(?:deposit|money|sum|amount|price|fees?|payments?|rs|rupees|advance)\\b|\\b(?:deposit|money|sum|amount|price|advance)\\b.{0,80}\\bforfeit|\\b(?:for|on) (?:each|every|any)\\b.{0,30}\\bdelay.{0,120}(?:\\brs\\b|₹|\\brupees\\b|%|\\bper ?cent|\\blakhs?\\b|\\bsum\\b|\\bamount\\b|\\brate of\\b)|(?:\\brs\\b|₹|\\brupees\\b|%|\\bper ?cent|\\blakhs?\\b|\\bsum\\b|\\bamount\\b|\\brate of\\b).{0,120}\\b(?:for|on) (?:each|every|any)\\b.{0,30}\\bdelay|\\bfor late (?:delivery|completion|performance)\\b",
           "\\b(?:pay|pays|paid|payable|liable|forfeit\\w*|deduct\\w*)\\b"
         ],
         "none_of": [
-          "\\bpenal interest|\\bpre-?pay|\\bsalary\\b|\\bleave\\b"
+          "\\bpenal interest|\\bpre-?pay|\\bsalary\\b|\\bleave\\b",
+          "\\bforce majeure|\\bact of god|\\brepresent\\w* and warrant|\\brepresents\\b|\\bwarrants\\b|\\bmeans\\b|\\b(?:no|without(?: any)?|not (?:be )?(?:liable|levied|subject)\\b.{0,30}) (?:penalty|liquidated damages|forfeiture)",
+          "\\badjusting\\b|\\bless any\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full.",
         "reason": "The injured party gets reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
@@ -608,12 +642,12 @@
     "citation": "In re Interplay, SC 2023, seven judges",
     "sources": [
       {
-        "name": "In re Interplay, SC 2023, seven judges",
-        "url": "https://www.scobserver.in/?p=11898"
+        "name": "In re Interplay, 2023 INSC 1066",
+        "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Unstamped contract with an arbitration clause",
@@ -803,12 +837,12 @@
     "citation": "Companies Act s.21",
     "sources": [
       {
-        "name": "Companies Act s.21",
-        "url": "https://ca2013.com/authentication-of-documents-proceedings-and-contracts/"
+        "name": "Companies Act, 2013 (NCLAT copy)",
+        "url": "https://nclat.nic.in/sites/default/files/2022-04/the-companies-act-2013.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "A party is an Indian company",
@@ -932,7 +966,8 @@
         "type": "clause",
         "verdict": "no_issue_found",
         "all_of": [
-          "\\bforce majeure\\b|\\bacts? of god\\b"
+          "\\bforce majeure\\b|\\bacts? of god\\b",
+          "\\b(?:excus\\w*|not (?:be )?(?:liable|responsible|deemed|considered|a breach|in breach|at fault)|no (?:party|side|one)|neither|nor|suspend\\w*|extend\\w*|means?|includ\\w*|reliev\\w*|releas\\w*|prevent\\w*|delay\\w*|terminat\\w*|unable)\\b"
         ],
         "finding": "This is a force majeure clause, which the law allows."
       }
@@ -946,16 +981,16 @@
     "citation": "Indian Contract Act, 1872, section 62",
     "sources": [
       {
-        "name": "Indian Contract Act, 1872",
-        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+        "name": "PSA Sical Terminals v. V.O. Chidambranar Port Trust, Supreme Court, 28 July 2021",
+        "url": "https://api.sci.gov.in/supremecourt/2017/38654/38654_2017_32_1501_28824_Judgement_28-Jul-2021.pdf"
       },
       {
-        "name": "Ssangyong v. NHAI, Supreme Court, 2019 (news report)",
-        "url": "https://indialegallive.com/constitutional-law-news/supreme-court-news/a-unilateral-alteration-to-contract-cannot-be-enforced-sc/"
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (case)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "All agreements",
@@ -977,7 +1012,8 @@
         ],
         "none_of": [
           "\\b(?:mutual|both (?:the )?(?:parties|sides)|each party|written (?:consent|agreement)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval))\\b",
-          "\\binterest\\b|\\bemi\\b|\\brent\\b"
+          "\\binterest\\b|\\bemi\\b|\\brent\\b",
+          "\\bas (?:may be |is )?(?:\\w+ )?(?:amended|modified|revised)|\\bany (?:law|statute|act)\\b|\\bagreement, deed\\b|\\bsupplemented\\b"
         ],
         "finding": "One party can change the terms alone.",
         "reason": "A contract is altered when the parties agree to alter it (section 62). The Supreme Court has said that a change made by one side cannot be imposed on an unwilling party. Ask for a right to agree to, or refuse, each change."
@@ -988,10 +1024,12 @@
         "all_of": [
           "\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|rewrit|redefin|replac|reduc|withdraw)\\w*",
           "\\b(?:writing|written|sign\\w*|agree\\w*)\\b",
-          "\\b(?:both|each|all|mutual\\w*|the) (?:of )?(?:the )?(?:parties|sides|you|party)\\b|\\bmutual|\\bby (?:or on behalf of )?both\\b|\\bboth\\b"
+          "\\b(?:both|each|all|mutual\\w*|the) (?:of )?(?:the )?(?:parties|sides|you|party)\\b|\\bmutual|\\bby (?:or on behalf of )?both\\b|\\bboth\\b",
+          "\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|replac)\\w*\\b.{0,140}\\b(?:writing|written|sign\\w*|agree(?:d|s|ment of)?|both|mutual\\w*|consent)\\b|\\b(?:both|mutual\\w*|agree\\w*|written|writing)\\b.{0,100}\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|replac)\\w*"
         ],
         "none_of": [
-          "\\bdiscretion\\b|\\bunilateral|\\bwithout\\b.{0,40}\\b(?:consent|notice|agreement)|\\bneed not\\b"
+          "\\bdiscretion\\b|\\bunilateral|\\bwithout\\b.{0,40}\\b(?:consent|notice|agreement)|\\bneed not\\b",
+          "\\bchange of scope\\b|\\bmeans\\b|\\bwords and expressions\\b|\\barbitrat|\\bdispute"
         ],
         "finding": "Changes need the agreement of both sides.",
         "reason": "Section 62 works by agreement between the parties, and this clause asks for it."
@@ -1006,16 +1044,16 @@
     "citation": "Indian Contract Act, 1872, section 28",
     "sources": [
       {
-        "name": "Indian Contract Act, 1872",
-        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+        "name": "Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473",
+        "url": "https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf"
       },
       {
-        "name": "Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report)",
-        "url": "https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852"
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (case)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Low",
     "applies": "All agreements",
@@ -1050,7 +1088,8 @@
         ],
         "none_of": [
           "\\b(?:singapore|england|english|london|united kingdom|u\\.?k\\.?|new york|delaware|california|u\\.?s\\.?a|united states|dubai|difc|hong kong|germany|german|france|french|switzerland|swiss|netherlands|dutch|ireland|irish|australia\\w*|canad\\w*|japan\\w*|china|chinese|mauritius|luxembourg)\\b",
-          "\\barbitrat|\\bno court|\\bwaive|\\b(?:shall|will|may|must|can)(?: \\w+)? not\\b.{0,60}\\bcourt|\\bfinal\\b.{0,40}\\bnot be (?:questioned|challenged)|\\bhigh court\\b.{0,60}\\bappoint|\\binterim\\b|\\bbefore any court\\b|\\bany court\\b"
+          "\\barbitrat|\\bno court|\\bwaive|\\b(?:shall|will|may|must|can)(?: \\w+)? not\\b.{0,60}\\bcourt|\\bfinal\\b.{0,40}\\bnot be (?:questioned|challenged)|\\bhigh court\\b.{0,60}\\bappoint|\\binterim\\b|\\bbefore any court\\b|\\bany court\\b",
+          "\\bwinding[- ]up\\b|\\bliquidator\\b|\\breceiver\\b|\\binsolven"
         ],
         "finding": "Choosing courts for disputes is allowed.",
         "reason": "Section 28 does not bar a clause that sends disputes to particular courts, if those courts are already competent to hear them. Whether the named court is competent was not tested."
@@ -1159,8 +1198,9 @@
         ],
         "none_of": [
           "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b",
-          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*",
-          "\\b(?:indirect|consequential|special|incidental|punitive|loss of profits?)\\b|\\bin respect of\\b|\\bif\\b|\\bstamp|\\btax|\\bforce majeure|\\bbeyond\\b.{0,20}\\bcontrol"
+          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|(?<!not )limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*",
+          "\\b(?:indirect|consequential|special|incidental|punitive|loss of profits?)\\b|\\bin respect of\\b|\\bif\\b|\\bstamp|\\btax|\\bforce majeure|\\bbeyond\\b.{0,20}\\bcontrol",
+          "\\brelieve|\\bwithout affecting\\b|\\bincrease (?:the )?liabilit|\\breleased from (?:its|his|their) liab|\\bguarantee\\b"
         ],
         "unless_clause": [
           "\\bforce majeure\\b|\\bact of god\\b"
@@ -1172,10 +1212,11 @@
         "type": "clause",
         "verdict": "no_issue_found",
         "all_of": [
-          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*"
+          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|(?<!not )limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*"
         ],
         "none_of": [
-          "\\bunlimited\\b|\\bwithout (?:any )?limit"
+          "\\bunlimited\\b|\\bwithout (?:any )?limit",
+          "\\bforce majeure|\\bact of god"
         ],
         "finding": "A cap on liability is generally allowed.",
         "reason": "Courts generally uphold a cap, because the parties may limit the damages that section 73 would give. Check that fraud and deliberate wrong are carved out. That was not tested."
@@ -1227,7 +1268,21 @@
         "type": "clause",
         "verdict": "needs_review",
         "all_of": [
-          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,120}\\b(?:report\\w*|complain\\w*|inform|tell|approach|disclos\\w*|reveal\\w*|cooperat\\w*|speak)\\b.{0,160}\\b(?:police|regulators?|authorit(?:y|ies)|government|law enforcement|sebi|rbi|tax department|labour (?:office|department|inspector)|courts?|tribunals?)\\b"
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,80}\\b(?:report\\w*|complain\\w*|inform|tell|approach|cooperat\\w*|speak|blow the whistle)\\b.{0,60}\\b(?:police|regulators?|(?:public|government|statutory|tax|labour|regulatory) (?:authorit(?:y|ies)|office|department|inspector)|authorities|law enforcement|sebi|rbi)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|required by|other than|without (?:prior )?(?:written )?notice)\\b",
+          "\\b(?:suit|claim|dispute)s?\\b|\\blender\\b|\\bborrower\\b"
+        ],
+        "finding": "The clause stops a person from reporting to the authorities.",
+        "reason": "An agreement that hides an offence or defeats a law is against public policy and void (section 23). Allow disclosure that a law or authority requires.",
+        "section": "23"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,80}\\b(?:disclos\\w*|reveal\\w*)\\b.{0,60}\\b(?:violation|offence|illegal\\w*|wrongdoing|fraud|crime|breach of law|unlawful\\w*|safety)\\b.{0,80}\\b(?:police|regulators?|(?:public|government|statutory|tax|labour|regulatory) (?:authorit(?:y|ies)|office|department|inspector)|authorities|law enforcement|sebi|rbi)\\b"
         ],
         "none_of": [
           "\\b(?:unless|except|save|required by|other than|without (?:prior )?(?:written )?notice)\\b",
@@ -1245,8 +1300,8 @@
           "\\b(?:keep|keeps|kept|protect\\w*|maintain\\w*|hold|held|safeguard\\w*|preserv\\w*|treat\\w*)\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,80}\\b(?:disclos\\w*|divulg\\w*|reveal\\w*|share|pass on|publish|leak)\\b|\\bno\\b.{0,60}\\b(?:disclos\\w*|divulg\\w*|reveal\\w*|share|pass on|publish|leak)\\b"
         ],
         "none_of": [
-          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,200}\\b(?:police|regulators?|authorit(?:y|ies)|government|law enforcement|sebi|rbi|tax department|labour (?:office|department|inspector)|courts?|tribunals?)\\b(?!.{0,80}\\b(?:requir|order|direct))(?<!court)",
-          "\\bcompet(?:e|ing|itor)"
+          "\\bcompet(?:e|ing|itor)",
+          "\\bindemnif"
         ],
         "finding": "A duty to keep information confidential is allowed.",
         "reason": "A duty of confidence does not stop a person from working or trading, so section 27 does not make it void, even after the contract ends.",
@@ -1262,16 +1317,20 @@
     "citation": "Indian Contract Act, 1872, section 27",
     "sources": [
       {
-        "name": "Indian Contract Act, 1872",
-        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+        "name": "Neosky India v. Nagendran Kandasamy, Delhi High Court, 11 August 2025",
+        "url": "https://delhihighcourt.nic.in/app/showFileJudgment/JSM11082025AA18602024_171643.pdf"
       },
       {
-        "name": "Non-solicitation in employment agreements (commentary)",
-        "url": "https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls"
+        "name": "Vijaya Bank v. Prashant Narnaware, 2025 INSC 691",
+        "url": "https://api.sci.gov.in/supremecourt/2014/40179/40179_2014_9_1503_61700_Judgement_14-May-2025.pdf"
+      },
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
       }
     ],
-    "source_check": "Official (Act); secondary (cases)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "All agreements",
@@ -1306,6 +1365,113 @@
         ],
         "finding": "The ban on approaching clients or staff applies only while the contract runs.",
         "reason": "A restriction that operates during the contract is generally not a restraint of trade under section 27."
+      }
+    ]
+  },
+  {
+    "id": "VAL-18",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "55, 73, 23",
+    "citation": "Indian Contract Act, 1872, section 55, 73, 23",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "When a breach has no remedy: no-claim, no-damage clauses (commentary)",
+        "url": "https://www.barandbench.com/law-firms/view-point/when-a-breach-has-no-remedy-no-claim-no-damage-clauses"
+      }
+    ],
+    "source_check": "Official (Act); secondary (cases)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All agreements",
+    "looks_for": "No claim for loss caused by the other side's delay",
+    "law": "A party may claim compensation for loss caused by a breach. Courts differ on clauses that take this away.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bdelay\\w*|\\bhindrance\\b|\\bextension of time\\b|\\bsuspension of (?:the )?work",
+          "\\b(?:no|not|nor|never|without)\\b.{0,50}\\b(?:claim\\w*|compensat\\w*|damages|entitled|liab\\w*)\\b|\\bwaives?\\b.{0,40}\\b(?:claim|compensation|damages)",
+          "\\b(?:compensat\\w*|damages|costs?|loss\\w*|claims?)\\b"
+        ],
+        "none_of": [
+          "\\bforce majeure|\\bact of god|\\bbeyond\\b.{0,30}\\bcontrol",
+          "\\binterest\\b|\\bexcept\\b|\\bunless\\b|\\bsave\\b",
+          "\\bliquidated",
+          "\\bindemnif|\\bsettle\\b|\\bwithheld\\b|\\boffsetting\\b|\\bthird part"
+        ],
+        "unless_clause": [
+          "\\bforce majeure\\b|\\bact of god\\b|\\bbeyond\\b.{0,30}\\bcontrol\\b"
+        ],
+        "finding": "No compensation is payable for delay caused by the other side.",
+        "reason": "Courts differ on these clauses. The Supreme Court has enforced some, with exceptions, as in C&C Constructions (2025) and Sarvesh Chopra (2002). The Delhi High Court has held them void because they remove the right to damages under sections 55 and 73. Keep the right to claim if the other side causes the delay."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bdelay\\w*",
+          "\\b(?:entitled|compensat\\w*|reimburs\\w*|extension of time)\\b",
+          "\\b(?:costs?|compensat\\w*|damages|loss\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|never|without)\\b.{0,50}\\b(?:claim\\w*|compensat\\w*|damages|entitled|liab\\w*)\\b|\\bwaives?\\b.{0,40}\\b(?:claim|compensation|damages)|\\bliquidated\\b"
+        ],
+        "finding": "The party that suffers from a delay can claim its costs.",
+        "reason": "Sections 55 and 73 give compensation for loss caused by the other side's delay."
+      }
+    ]
+  },
+  {
+    "id": "VAL-19",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "73, 23",
+    "citation": "Indian Contract Act, 1872, section 73, 23",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Limits on liability in Indian contracts (commentary)",
+        "url": "https://cms.law/en/int/expert-guides/limitations-and-exclusions-of-liability-in-b2b-contracts/india"
+      }
+    ],
+    "source_check": "Official (Act); secondary (limits)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All agreements",
+    "looks_for": "Unlimited liability for one side and a cap for the other",
+    "law": "The Act lets parties limit damages. Very one-sided terms can be refused.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: that a court would treat such a term as too one-sided. It depends on bargaining power."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bliab\\w*|\\bindemnif\\w*",
+          "\\b(?:without (?:any )?(?:limit|cap)|unlimited|uncapped|in full)\\b",
+          "\\b(?:(?<!not )limited to|not exceed|capped at|restricted to|maximum|not (?:be )?liable|no liability)\\b"
+        ],
+        "none_of": [
+          "\\b(?:fraud|gross negligence|wilful|death|injur\\w*)\\b"
+        ],
+        "finding": "One side's liability is unlimited while the other's is capped.",
+        "reason": "Parties may agree on different limits, so this is a fairness point and not a breach of the Act. A court may refuse to enforce a very one-sided term in a standard form contract. Ask for the same cap on both sides."
       }
     ]
   }

@@ -2,7 +2,7 @@
 
 File: sample\_loan\_agreement.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 180. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -51,7 +51,7 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Loan from an RBI-regulated lender |
 | **Where** | Clause 3.3. Default Interest |
 | **Wording** | Default Interest An overdue amount carries further interest at 2% per annum from the due date until it is paid. |
-| **Notes** | For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have their own Directions, which were not read. |
+| **Notes** | For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan. |
 | **Rule** | LOA-01. Not yet reviewed. Source checked: Official |
 | **Source** | RBI circular on penal charges, 18 August 2023: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&amp;Mode=0 |
 
@@ -81,7 +81,7 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Loan from an RBI-regulated lender |
 | **Where** | Clause 4.2 |
 | **Wording** | On an Event of Default, the Lender may by notice demand the whole Loan at once. |
-| **Notes** | This rule was added after the 129-rule list.<br>The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read. |
+| **Notes** | This rule was added after the 129-rule list.<br>The paragraphs cited are in the Directions for NBFCs, in force from 28 November 2025. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan. |
 | **Rule** | LOA-17. Not yet reviewed. Source checked: Official |
 | **Source** | RBI (NBFC - Responsible Business Conduct) Directions, 2025: https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1 |
 
@@ -97,9 +97,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | All agreements |
 | **Where** | Clause 5.2. Governing law |
 | **Wording** | Governing law This Agreement is governed by the laws of India, and the courts at Mumbai have jurisdiction. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
-| **Rule** | VAL-13. Not yet reviewed. Source checked: Official (Act); secondary (case) |
-| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report): https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852 |
+| **Notes** | This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
+| **Rule** | VAL-13. Not yet reviewed. Source checked: Official |
+| **Source** | Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473: https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
 
 ## 4. Terms that may be missing
 
@@ -125,9 +125,9 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Reason** | Mediation before suit is mandatory unless urgent interim relief is sought. A suit filed without it is rejected. |
 | **Applies to** | Commercial dispute of ₹3 lakh or more going to court |
 | **Words that led here** | courts at Mumbai have jurisdiction |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>Applies to commercial disputes of Rs 3 lakh or more. |
-| **Rule** | CCA-01. Not yet reviewed. Source checked: Copy (Act); official (case) |
-| **Source** | Commercial Courts Act s.12A: https://www.casemine.com/act/in/5a979da34a93263ca60b71a5<br>Patil Automation, applied by Delhi HC: https://delhihighcourt.nic.in/app/showFileJudgment/59604082025SC3992025_104127.pdf |
+| **Notes** | Applies to commercial disputes of Rs 3 lakh or more. |
+| **Rule** | CCA-01. Not yet reviewed. Source checked: Official |
+| **Source** | Commercial Courts Act, as amended to 3 May 2018: https://cdnbbsr.s3waas.gov.in/s32e45f93088c7db59767efef516b306aa/uploads/2025/04/202504091204980039.pdf |
 
 ### Money is advanced with no guarantee or security.
 
@@ -166,7 +166,7 @@ These rules apply, but the wording alone cannot settle them. They were not teste
 | **Problem to look for** | The amount is lower than the table gives |
 | **Why it matters** | The agreement may be under-stamped. Confirm the rate on the State portal |
 | **Applies to** | The duty paid is stated or visible |
-| **State rate** | Maharashtra, for a first check only.<br>Loan without security: 0.1% up to Rs 10 lakh, 0.2% above (2019-20 table)<br>Loan secured by title deeds: Mortgage without possession: 0.1% or 0.3%, up to Rs 20 lakh (Art. 40(b)). The current Art. 6 rate is not confirmed<br>How checked: Fixed duty Official; lease and mortgage Copy; unsecured loan Secondary |
+| **State rate** | Maharashtra, for a first check only.<br>Loan without security: 0.1% up to Rs 10 lakh, 0.2% above (Art. 5(h)(A)(iv))<br>Loan secured by title deeds: 0.1% up to Rs 5 lakh, 0.3% above, up to Rs 20 lakh (Art. 6)<br>How checked: Fixed duty and loans Official, text of 1 June 2022; lease Copy |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
 | **Rule** | STD-02. Not yet reviewed. Source checked: Copy |
 | **Source** | State stamp schedules, as in the table above |

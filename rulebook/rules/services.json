@@ -7,12 +7,16 @@
     "citation": "Safety and Working Conditions Code s.57",
     "sources": [
       {
-        "name": "Safety and Working Conditions Code s.57",
-        "url": "https://employmentlaw.lkslaw.com/contract-labour"
+        "name": "Labour Ministry additional FAQs, December 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf"
+      },
+      {
+        "name": "Labour Ministry FAQs on the Labour Codes, October 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "The provider supplies workers to the client",
@@ -42,12 +46,16 @@
     "citation": "Safety and Working Conditions Code, government summary",
     "sources": [
       {
-        "name": "Safety and Working Conditions Code, government summary",
-        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702801.pdf"
+        "name": "Labour Ministry Compliance Handbook, 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf"
+      },
+      {
+        "name": "Labour Ministry additional FAQs, December 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "The provider supplies workers to the client",
@@ -79,12 +87,16 @@
     "citation": "Safety and Working Conditions Code, government summary",
     "sources": [
       {
-        "name": "Safety and Working Conditions Code, government summary",
-        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702801.pdf"
+        "name": "Labour Ministry Compliance Handbook, 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf"
+      },
+      {
+        "name": "Labour Ministry additional FAQs, December 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "The contractor has 50 or more contract workers",
@@ -151,7 +163,8 @@
           "\\b(?:work|deliver\\w*|services?|goods|milestones?|output)\\b"
         ],
         "none_of": [
-          "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b"
+          "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b",
+          "\\bhereby accepts?\\b|\\baccepts? the (?:\\w+ )?(?:right|licen[cs]e|appointment|engagement)"
         ],
         "duration": {
           "before": "\\b(?:has|have|gets?|within|in|after|up to|period of)(?: a)?(?: period of)?(?: up to)?",
