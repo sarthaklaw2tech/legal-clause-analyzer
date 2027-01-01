@@ -131,6 +131,7 @@ async function submit(event) {
   showError("");
   $("go").disabled = true;
   $("go").textContent = "Checking the clauses…";
+  $("wait").textContent = "A short contract takes a few seconds. A long one can take a minute. Keep this page open.";
   try {
     showResult(await post("check", file, { "X-File-Name": encodeURIComponent(file.name) }));
   } catch (error) {
@@ -138,6 +139,7 @@ async function submit(event) {
   } finally {
     $("go").disabled = false;
     $("go").textContent = "Check this contract";
+    $("wait").textContent = "";
   }
 }
 

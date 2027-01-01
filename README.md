@@ -80,7 +80,7 @@ python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease
 5. Points that a person must check by hand
 
 "Not checked" means that no rule looked at the clause. It is not a pass. In
-the four sample reports, 7 of the 27 numbered clauses are "Not checked". Some
+the four sample reports, 8 of the 27 numbered clauses are "Not checked". Some
 are real terms, such as probation, hours of work and leave, so read those
 yourself.
 
