@@ -11,3 +11,5 @@ __pycache__/
 # Made by the browser check
 /node_modules/
 /tests/browser/screenshots/
+.DS_Store
+.ipynb_checkpoints/
