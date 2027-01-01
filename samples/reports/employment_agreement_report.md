@@ -2,7 +2,7 @@
 
 File: sample\_employment\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 165 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -10,8 +10,8 @@ File: sample\_employment\_agreement.docx. Law tested as on 1 January 2027.
 | --- | --- | --- | --- |
 | Non-compliant | 1 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 4 | 3 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 4 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 3 | 3 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 2. Other parts are the opening, recitals, schedules and signatures.
 
@@ -38,7 +38,7 @@ These were given by the person who ran the report. They were not checked against
 | Clause 4. Leave | Not checked | - |
 | Clause 5. Confidentiality and Inventions | No issue found | Work made in the job belongs to the employer. (Copyright Act, 1957, section 17(c))<br>A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
 | Clause 6. Restrictive Covenants | Non-compliant | The restriction on competing after the contract ends is void. (Indian Contract Act, 1872, section 27)<br>A ban on approaching clients or staff continues after the contract ends. (Indian Contract Act, 1872, section 27) |
-| Clause 7. Termination | Not checked | - |
+| Clause 7. Termination | No issue found | The employee can leave by giving notice. (Indian Contract Act, 1872, sections 27, 23)<br>Ending the job during probation for unsuitability is allowed. (Dr. G. Srinivasan v. Union of India, Supreme Court, 2026) |
 | Clause 8. Governing Law | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | ANNEXURE 1 – SALARY | Not checked | - |
 | Signatures | Not checked | - |
@@ -82,9 +82,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Employer covered by the provident fund |
 | **Where** | Clause 3.1 |
 | **Wording** | The Company shall pay the gross salary set out in Annexure 1, after deducting:<br>income-tax at source;<br>the Employee’s provident fund contribution; and<br>professional tax. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
-| **Rule** | EMP-18. Not yet reviewed. Source checked: Copy |
-| **Source** | Employees' Provident Funds Scheme, 2026 (copy): https://www.taxguru.in/corporate-law/employees-provident-funds-scheme-2026.html |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | EMP-18. Not yet reviewed. Source checked: Official |
+| **Source** | Employees' Provident Fund Scheme, 2026 (Gazette, Hindi part): https://egazette.gov.in/WriteReadData/2026/273957.pdf |
 
 ### Clause 5. Confidentiality and Inventions: No issue found
 
@@ -141,9 +141,39 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | All agreements |
 | **Where** | Clause 6. Restrictive Covenants |
 | **Wording** | Restrictive Covenants For 12 months after leaving, the Employee shall not:<br>a) work for a competitor of the Company in India;<br>b) solicit the Company’s clients; or<br>c) solicit the Company’s employees. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
-| **Rule** | VAL-17. Not yet reviewed. Source checked: Official (Act); secondary (cases) |
-| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Non-solicitation in employment agreements (commentary): https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | VAL-17. Not yet reviewed. Source checked: Official |
+| **Source** | Neosky India v. Nagendran Kandasamy, Delhi High Court, 11 August 2025: https://delhihighcourt.nic.in/app/showFileJudgment/JSM11082025AA18602024_171643.pdf<br>Vijaya Bank v. Prashant Narnaware, 2025 INSC 691: https://api.sci.gov.in/supremecourt/2014/40179/40179_2014_9_1503_61700_Judgement_14-May-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+### Clause 7. Termination: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, sections 27, 23 |
+| **Finding** | The employee can leave by giving notice. |
+| **Tested for** | The employer can refuse a resignation |
+| **Why it matters** | A notice period, or pay in place of notice, is a usual term and does not restrain the employee after the job ends. State shops and establishments law may set a minimum, which was not tested. |
+| **Applies to** | All employees |
+| **Where** | Clause 7.1 |
+| **Wording** | After probation, either party may end this Agreement by giving 60 days’ written notice or salary in lieu of notice. |
+| **Notes** | This rule was added after the 129-rule list.<br>GUESS: that sections 23 and 27 apply to a refusal of resignation. No judgment was read on this. |
+| **Rule** | EMP-23. Not yet reviewed. Source checked: Official |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Dr. G. Srinivasan v. Union of India, Supreme Court, 2026 |
+| **Finding** | Ending the job during probation for unsuitability is allowed. |
+| **Tested for** | How a job can end during probation |
+| **Why it matters** | The Supreme Court upheld the discharge of a probationer found unsuitable, where it was not a punishment for misconduct. |
+| **Applies to** | All employees |
+| **Where** | Clause 7.1 |
+| **Wording** | After probation, either party may end this Agreement by giving 60 days’ written notice or salary in lieu of notice. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>The case was about a public institution. GUESS: a private employer is treated the same way for a clear contract term. |
+| **Rule** | EMP-24. Not yet reviewed. Source checked: Judgment (news site copy) |
+| **Source** | Dr. G. Srinivasan v. Union of India, Supreme Court, 2026 INSC 1218: https://www.livelaw.in/pdf_upload/2026/11/17/document-9ff4b882-6144-45d1-a391-5a5eed4003ba-711804.pdf |
 
 ### Clause 8. Governing Law: No issue found
 
@@ -157,9 +187,9 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | All agreements |
 | **Where** | Clause 8. Governing Law |
 | **Wording** | Governing Law This Agreement is governed by the laws of India, and the courts at Bengaluru have jurisdiction. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
-| **Rule** | VAL-13. Not yet reviewed. Source checked: Official (Act); secondary (case) |
-| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report): https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852 |
+| **Notes** | This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
+| **Rule** | VAL-13. Not yet reviewed. Source checked: Official |
+| **Source** | Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473: https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
 
 ## 4. Terms that may be missing
 
@@ -199,9 +229,8 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **What to change** | Mention the Board resolution or other authority that lets the person sign for the company, and attach a copy. |
 | **Applies to** | A party is an Indian company |
 | **Words that led here** | Private Limited |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | COM-01. Not yet reviewed. Source checked: Copy |
-| **Source** | Companies Act s.21: https://ca2013.com/authentication-of-documents-proceedings-and-contracts/ |
+| **Rule** | COM-01. Not yet reviewed. Source checked: Official |
+| **Source** | Companies Act, 2013 (NCLAT copy): https://nclat.nic.in/sites/default/files/2022-04/the-companies-act-2013.pdf |
 
 ## 5. Points to check by hand
 

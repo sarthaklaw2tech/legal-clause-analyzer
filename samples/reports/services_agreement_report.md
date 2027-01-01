@@ -2,7 +2,7 @@
 
 File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 165 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -39,7 +39,7 @@ These were given by the person who ran the report. They were not checked against
 | Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 4. Confidentiality | No issue found | A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
 | Clause 5. Intellectual Property | Needs review | This assignment of rights does not say where it applies or for how long. (Copyright Act, 1957, sections 19(5), 19(6)) |
-| Clause 6. Dispute Resolution | No issue found | Disputes must go to arbitration. (Arbitration and Conciliation Act, 1996, section 7)<br>The seat of arbitration is named. (Arbitration and Conciliation Act, 1996, section 20) |
+| Clause 6. Dispute Resolution | No issue found | Disputes must go to arbitration. (Arbitration and Conciliation Act, 1996, section 7)<br>The seat of arbitration is named. (Arbitration and Conciliation Act, 1996, section 20)<br>The number of arbitrators is odd. (Arbitration and Conciliation Act, 1996, section 10) |
 | ANNEXURE A (3 parts) | Not checked | - |
 | Signatures | Not checked | - |
 
@@ -129,9 +129,8 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Arbitration clause |
 | **Where** | Clause 6.1 |
 | **Wording** | Disputes shall be referred to a sole arbitrator under the Arbitration and Conciliation Act, 1996. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | ARB-01. Not yet reviewed. Source checked: Official (Act); secondary (case) |
-| **Source** | Arbitration Act s.7: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf<br>Nagreeka v. Cargocare, SC: https://www.scobserver.in/journal/sco-review-2026-arbitration/ |
+| **Rule** | ARB-01. Not yet reviewed. Source checked: Official |
+| **Source** | Nagreeka Indcon v. Cargocare, 2026 INSC 384: https://api.sci.gov.in/supremecourt/2023/23511/23511_2023_11_1501_70192_Judgement_17-Apr-2026.pdf<br>Arbitration Act s.7: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf |
 
 | | |
 |---|---|
@@ -143,9 +142,22 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Arbitration clause |
 | **Where** | Clause 6.2 |
 | **Wording** | The seat of arbitration is Bengaluru. |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | ARB-05. Not yet reviewed. Source checked: Official (Act); secondary (cases) |
-| **Source** | Arbitration Act s.20: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf<br>2026 seat cases: https://www.scobserver.in/journal/sco-review-2026-arbitration/ |
+| **Rule** | ARB-05. Not yet reviewed. Source checked: Official |
+| **Source** | J&amp;K Economic Reconstruction Agency v. Rash Builders, 2026 INSC 368: https://api.sci.gov.in/supremecourt/2025/44792/44792_2025_6_1501_70119_Judgement_15-Apr-2026.pdf<br>Arcis Clean Energy v. Parshva Innovation, 2026 INSC 1109: https://api.sci.gov.in/supremecourt/2025/70711/70711_2025_9_1501_75207_Judgement_12-Oct-2026.pdf<br>Arbitration Act s.20: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Arbitration and Conciliation Act, 1996, section 10 |
+| **Finding** | The number of arbitrators is odd. |
+| **Tested for** | A ban on challenging the award, and basic terms of the arbitration |
+| **Why it matters** | The parties may choose any number that is not even (section 10). |
+| **Applies to** | Agreements with an arbitration clause |
+| **Where** | Clause 6.1 |
+| **Wording** | Disputes shall be referred to a sole arbitrator under the Arbitration and Conciliation Act, 1996. |
+| **Notes** | This rule was added after the 129-rule list.<br>GUESS: that the right under section 34 cannot be given up in advance. The Act does not say so in those words. |
+| **Rule** | ARB-13. Not yet reviewed. Source checked: Official |
+| **Source** | Arbitration and Conciliation Act, 1996: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf |
 
 ## 4. Terms that may be missing
 
@@ -199,9 +211,8 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **What to change** | Mention the Board resolution or other authority that lets the person sign for the company, and attach a copy. |
 | **Applies to** | A party is an Indian company |
 | **Words that led here** | Private Limited |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
-| **Rule** | COM-01. Not yet reviewed. Source checked: Copy |
-| **Source** | Companies Act s.21: https://ca2013.com/authentication-of-documents-proceedings-and-contracts/ |
+| **Rule** | COM-01. Not yet reviewed. Source checked: Official |
+| **Source** | Companies Act, 2013 (NCLAT copy): https://nclat.nic.in/sites/default/files/2022-04/the-companies-act-2013.pdf |
 
 ### Copyright is assigned and the one-year lapse is not excluded.
 
@@ -239,9 +250,9 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **What to change** | Stamp the contract before or at signing, so that the arbitration clause can be used without delay. |
 | **Applies to** | Unstamped contract with an arbitration clause |
 | **Words that led here** | arbitrator |
-| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead. |
-| **Rule** | STA-03. Not yet reviewed. Source checked: Secondary |
-| **Source** | In re Interplay, SC 2023, seven judges: https://www.scobserver.in/?p=11898 |
+| **Notes** | The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead. |
+| **Rule** | STA-03. Not yet reviewed. Source checked: Official |
+| **Source** | In re Interplay, 2023 INSC 1066: https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf |
 
 ## 5. Points to check by hand
 

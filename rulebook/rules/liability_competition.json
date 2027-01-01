@@ -610,5 +610,120 @@
         "finding": "Security is claimed from law alone."
       }
     ]
+  },
+  {
+    "id": "CON-08",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46), 2(11)",
+    "citation": "Consumer Protection Act, 2019, section 2(46), 2(11)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act, 2019",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The buyer is a consumer",
+    "looks_for": "The business is not liable for its own negligence or defects",
+    "law": "A contract term that puts the consumer at a disadvantage can be declared unfair.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:hospital|company|seller|service provider|provider|dealer|builder|developer|operator|school|bank|insurer|platform|clinic|shop|trader|manufacturer|we)\\b",
+          "\\b(?:not|no|never|nor)\\b.{0,40}\\b(?:liab\\w*|responsib\\w*|answerable)\\b",
+          "\\b(?:negligen\\w*|defect\\w*|deficien\\w*|injur\\w*|death|faulty|carelessness|loss)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save)\\b|\\b(?:caused|due to)\\b.{0,20}\\b(?:the )?(?:customer|patient|buyer|user)(?:'s)?\\b"
+        ],
+        "finding": "The business excludes liability for its own negligence, defects or injury.",
+        "reason": "Negligence that causes loss or injury to a consumer is a \"deficiency\" (section 2(11)). A term that changes the consumer's rights to their disadvantage can be declared an unfair contract (section 2(46))."
+      }
+    ]
+  },
+  {
+    "id": "CON-09",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "34, 100",
+    "citation": "Consumer Protection Act, 2019, section 34, 100",
+    "sources": [
+      {
+        "name": "Consumer Protection Act, 2019",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      },
+      {
+        "name": "Citicorp Finance v. Snehasis Nanda, Supreme Court, 2025 (law firm note)",
+        "url": "https://www.jsalaw.com/wp-content/uploads/2025/04/JSA-Prism-Consumer-Protection_April-2025-Citicorp.Final_.pdf"
+      }
+    ],
+    "source_check": "Official (section 34); secondary (judgment). Section 100 was not read",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The buyer is a consumer",
+    "looks_for": "The consumer cannot go to a Consumer Commission, or only in one city",
+    "law": "The consumer may choose the Consumer Commission, where they live or work.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bconsumer (?:forum|fora|court|commission|protection|dispute|complaint)\\w*|\\b(?:district|state|national) commission\\b",
+          "\\b(?:no|not|waives?|gives? up|never|shall not|excluded)\\b",
+          "\\b(?:complaint|approach|file\\w*|right|jurisdiction|apply|recourse|proceedings|waives?)\\b"
+        ],
+        "none_of": [
+          "\\bnothing (?:in|contained|here)\\b|\\bnot (?:affect|limit|take away|exclude|prevent|restrict)|\\bwithout prejudice"
+        ],
+        "finding": "The consumer gives up the right to go to a Consumer Commission.",
+        "reason": "The Supreme Court has held that an arbitration clause does not take away the Consumer Commission's power, and that the choice belongs to the consumer (Citicorp Finance v. Snehasis Nanda, 2025)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:complaints?|disputes?|claims?|suits?|proceedings?)\\b.{0,80}\\bonly\\b.{0,30}\\b(?:in|at|before|by)\\b|\\b(?:exclusive jurisdiction|courts? (?:at|in|of) \\w+ (?:alone|only)|only the courts)\\b",
+          "\\bcourts?\\b|\\bcommission\\b|\\bforum\\b"
+        ],
+        "none_of": [
+          "\\barbitrat|\\bnothing in\\b"
+        ],
+        "finding": "The consumer must bring a case only in one place.",
+        "reason": "A consumer may file a complaint where they live or work, or where the cause of action arose, whatever the contract says (section 34(2)).",
+        "section": "34(2)"
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bconsumer (?:forum|fora|court|commission|protection|dispute|complaint)\\w*|\\b(?:district|state|national) commission\\b",
+          "\\bnothing (?:in|contained|here)\\b|\\b(?:not|without)\\b.{0,30}\\b(?:affect|limit|take away|exclud\\w*|prevent|restrict|prejudice)|\\bmay (?:approach|file|complain|go to)"
+        ],
+        "finding": "The consumer can still go to a Consumer Commission."
+      }
+    ]
   }
 ]

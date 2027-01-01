@@ -40,16 +40,20 @@
     "citation": "DPDP Act s.8(5), Rule 6",
     "sources": [
       {
-        "name": "DPDP Act s.8(5)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+        "name": "DPDP Act, 2023 (MeitY)",
+        "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
       },
       {
-        "name": "Rule 6",
-        "url": "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+        "name": "DPDP Rules, 2025 (MeitY gazette copy)",
+        "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+      },
+      {
+        "name": "DPDP Act s.8(5)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
       }
     ],
-    "source_check": "Official (Act); copy (Rules)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High, from 13 May 2027",
     "applies": "One party processes personal data for the other",
@@ -92,16 +96,20 @@
     "citation": "DPDP Act s.8(6), Rule 7",
     "sources": [
       {
-        "name": "DPDP Act s.8(6)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+        "name": "DPDP Act, 2023 (MeitY)",
+        "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
       },
       {
-        "name": "Rule 7",
-        "url": "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+        "name": "DPDP Rules, 2025 (MeitY gazette copy)",
+        "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+      },
+      {
+        "name": "DPDP Act s.8(6)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
       }
     ],
-    "source_check": "Official (Act); copy (Rules)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High, from 13 May 2027",
     "applies": "One party processes personal data for the other",
@@ -141,16 +149,20 @@
     "citation": "DPDP Act s.8(7), Rule 8",
     "sources": [
       {
-        "name": "DPDP Act s.8(7)",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+        "name": "DPDP Act, 2023 (MeitY)",
+        "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
       },
       {
-        "name": "Rule 8",
-        "url": "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+        "name": "DPDP Rules, 2025 (MeitY gazette copy)",
+        "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+      },
+      {
+        "name": "DPDP Act s.8(7)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
       }
     ],
-    "source_check": "Official (Act); copy (Rules)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High, from 13 May 2027",
     "applies": "One party processes personal data for the other",
@@ -203,9 +215,6 @@
     "looks_for": "Consent bundled into general terms, or wider than the purpose",
     "law": "Consent must be free, specific, informed and limited to what is needed, with a notice. Any excess is invalid.",
     "in_force_from": "2027-05-13",
-    "assumptions": [
-      "GUESS: the withdrawal check is not in the rule list, and its source was not read."
-    ],
     "checks": [
       {
         "type": "clause",
@@ -268,16 +277,20 @@
     "citation": "DPDP Act s.16, Rule 15",
     "sources": [
       {
-        "name": "DPDP Act s.16",
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
+        "name": "DPDP Act, 2023 (MeitY)",
+        "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
       },
       {
-        "name": "Rule 15",
-        "url": "https://dpdpa.com/DPDP_Rules_2025_English_only.pdf"
+        "name": "DPDP Rules, 2025 (MeitY gazette copy)",
+        "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+      },
+      {
+        "name": "DPDP Act s.16",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"
       }
     ],
-    "source_check": "Official (Act); copy (Rules)",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium, from 13 May 2027",
     "applies": "Data leaves India",
@@ -609,7 +622,8 @@
           "\\b(?:software|deliverables|works?|designs?|reports?|copyrights?|intellectual property|materials?)\\b"
         ],
         "none_of": [
-          "\\bnot\\b.{0,10}\\b(?:assign|transfer)|\\blicen[cs]e[sd]? to\\b|\\b(?:this|the) (?:agreement|lease) (?:shall|may|will|cannot)|\\bshares?\\b"
+          "\\bnot\\b.{0,10}\\b(?:assign|transfer)|\\blicen[cs]e[sd]? to\\b|\\b(?:this|the) (?:agreement|lease) (?:shall|may|will|cannot)|\\bshares?\\b",
+          "\\bno right to (?:assign|transfer)|\\bwithout\\b.{0,40}\\b(?:consent|approval|permission)\\b"
         ],
         "unless_clause": [
           "\\bworld-?wide\\b|\\bthroughout the world\\b|\\bperpetu|\\b(?:term|period|duration) of (?:the )?(?:copyright|assignment|protection)|\\bin the course of\\b.{0,20}\\bemployment|\\bcourse of\\b.{0,20}\\b(?:employment|service)|\\bwithin india\\b"

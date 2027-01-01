@@ -66,7 +66,7 @@
       }
     ],
     "assumptions": [
-      "For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have their own Directions, which were not read."
+      "For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan."
     ]
   },
   {
@@ -327,12 +327,12 @@
     "citation": "Maharashtra Money-Lending Act 2014 s.13",
     "sources": [
       {
-        "name": "Maharashtra Money-Lending Act 2014 s.13",
-        "url": "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2014/2014MH8.pdf"
+        "name": "Maharashtra Money-Lending (Regulation) Act, 2014 (State government copy, to 12 May 2015)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502102036218162.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Critical",
     "applies": "Private lender in the business of lending, Maharashtra",
@@ -368,17 +368,17 @@
     "citation": "Maharashtra Money-Lending Act 2014 s.31",
     "sources": [
       {
-        "name": "Maharashtra Money-Lending Act 2014 s.31",
-        "url": "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2014/2014MH8.pdf"
+        "name": "Maharashtra Money-Lending (Regulation) Act, 2014 (State government copy, to 12 May 2015)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502102036218162.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Critical",
     "applies": "Loan covered by that Act",
     "looks_for": "Compound interest, interest above the State limit, or total interest above the principal",
-    "law": "Interest beyond these limits is void",
+    "law": "A money-lender may not charge compound interest, interest above the State limit, or total interest above the principal. An agreement to do so is not valid.",
     "applies_when": {
       "agreement_type": [
         "loan"
@@ -403,7 +403,8 @@
         "none_of": [
           "\\bnot\\b|\\bno\\b"
         ],
-        "finding": "The loan carries compound interest."
+        "finding": "The loan carries compound interest.",
+        "reason": "The Maharashtra money-lending law does not allow compound interest, and an agreement to charge it is not valid (section 31). A lawyer should decide how far the loan itself is affected."
       }
     ]
   },
@@ -415,12 +416,12 @@
     "citation": "State of Haryana v. Navir Singh (2013)",
     "sources": [
       {
-        "name": "State of Haryana v. Navir Singh (2013)",
-        "url": "https://indiankanoon.org/doc/40314983/"
+        "name": "State of Haryana v. Navir Singh, Supreme Court, 7 October 2013",
+        "url": "https://api.sci.gov.in/jonew/judis/40878.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Loan secured by depositing title deeds",
@@ -631,6 +632,10 @@
       {
         "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
         "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      },
+      {
+        "name": "All India Radio report on the RBI circular of 13 September 2023, for all lenders",
+        "url": "https://newsonair.gov.in/rbi-asks-financial-institutions-to-release-all-movable-immovable-property-documents-within-30-days-of-full-repayment-of-loan"
       }
     ],
     "source_check": "Official",
@@ -650,7 +655,7 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+      "The paragraphs cited are in the Directions for NBFCs, in force from 28 November 2025. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan."
     ],
     "checks": [
       {
@@ -688,22 +693,30 @@
   {
     "id": "LOA-12",
     "area": "loan",
-    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
-    "section": "para 26",
-    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 26",
+    "act": "RBI recovery Directions, 6 August 2026",
+    "section": "",
+    "citation": "RBI recovery Directions, 6 August 2026",
     "sources": [
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (summary)",
+        "url": "https://www.corplawupdates.in/updates/rbi-amendment-directions-recovery-agents-loan-dues-2026"
+      },
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (second summary)",
+        "url": "https://taxupdate.in/finance/843/rbi-loan-recovery-rules-2027-responsible-business-conduct-amendment-directions-6-august-2026-recovery-agents/"
+      },
       {
         "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
         "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
       }
     ],
-    "source_check": "Official",
-    "confirmed": true,
+    "source_check": "Secondary (the 2026 change); official (the earlier NBFC text)",
+    "confirmed": false,
     "review": "not yet reviewed",
     "severity": "High",
-    "applies": "Vehicle and asset loans from an RBI-regulated lender",
+    "applies": "Loans from RBI-regulated lenders",
     "looks_for": "Repossession without notice",
-    "law": "The agreement must cover notice, waiver of notice, and a last chance to repay.",
+    "law": "The loan agreement must cover the notice period, when notice may be waived, the possession steps, a last chance to repay, and the sale steps.",
     "applies_when": {
       "agreement_type": [
         "loan"
@@ -714,8 +727,7 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read.",
-      "The paragraph is about vehicles. GUESS: the same is expected for other financed assets."
+      "Since 1 January 2027, the recovery Directions of 6 August 2026 apply to all kinds of RBI-regulated lenders. They replaced paragraphs 26, 27 and 89 to 100 of the NBFC Directions. Only summaries of them could be read."
     ],
     "checks": [
       {
@@ -912,6 +924,19 @@
         ],
         "finding": "The interest rate is stated.",
         "reason": "A stated rate is certain, as section 29 requires. State limits on interest were not tested here."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\binterest\\b",
+          "\\brates?\\b.{0,80}\\b(?:fixed|decided|determined|notified|prescribed|revised|changed|varied|stipulated|specified|set|charged)\\b.{0,50}\\bfrom time to time\\b|\\bfrom time to time\\b.{0,50}\\b(?:fix|decide|determine|notify|prescribe|revise|change|vary)\\w*\\b.{0,40}\\brates?\\b|\\b(?:revise|change|vary|increase|alter)\\b.{0,40}\\brates? of interest\\b"
+        ],
+        "none_of": [
+          "\\b(?:benchmark|repo|mclr|eblr|external|spread)\\b|\\b(?:reserve bank|rbi|government)\\b"
+        ],
+        "finding": "The lender can set or change the interest rate from time to time.",
+        "reason": "A term whose meaning cannot be made certain is void (section 29). Tie changes to a public benchmark and a margin, with notice to the borrower."
       }
     ]
   },
@@ -944,7 +969,7 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+      "The paragraphs cited are in the Directions for NBFCs, in force from 28 November 2025. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan."
     ],
     "checks": [
       {
@@ -1003,7 +1028,7 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+      "The paragraphs cited are in the Directions for NBFCs, in force from 28 November 2025. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan."
     ],
     "checks": [
       {
@@ -1067,13 +1092,145 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+      "The paragraphs cited are in the Directions for NBFCs, in force from 28 November 2025. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan."
     ],
     "checks": [
       {
         "type": "missing",
         "absent": "\\bkey facts?\\b|\\bkfs\\b",
         "finding": "The agreement does not mention a Key Facts Statement."
+      }
+    ]
+  },
+  {
+    "id": "LOA-19",
+    "area": "loan",
+    "act": "RBI recovery Directions, 6 August 2026",
+    "section": "",
+    "citation": "RBI recovery Directions, 6 August 2026",
+    "sources": [
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (summary)",
+        "url": "https://www.corplawupdates.in/updates/rbi-amendment-directions-recovery-agents-loan-dues-2026"
+      },
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (second summary)",
+        "url": "https://taxupdate.in/finance/843/rbi-loan-recovery-rules-2027-responsible-business-conduct-amendment-directions-6-august-2026-recovery-agents/"
+      }
+    ],
+    "source_check": "Secondary (two summaries)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loans from RBI-regulated lenders",
+    "looks_for": "Recovery calls at any hour, or telling others about the debt",
+    "law": "Contact is allowed from 8 am to 7 pm. Harsh methods are banned.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Since 1 January 2027, the recovery Directions of 6 August 2026 apply to all kinds of RBI-regulated lenders. They replaced paragraphs 26, 27 and 89 to 100 of the NBFC Directions. Only summaries of them could be read."
+    ],
+    "in_force_from": "2027-01-01",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lender|bank|company|agents?|agency|financier|nbfc|representatives?|collector\\w*)\\b",
+          "\\b(?:call\\w*|visit\\w*|contact\\w*|approach\\w*|telephone)\\b",
+          "\\b(?:at any (?:time|hour)|any hour|day (?:or|and) night|round the clock|24 hours|all hours|odd hours|as often as|whenever)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b.{0,40}\\b(?:call|visit|contact)|\\binspect|\\bbooks?\\b|\\brecords\\b|\\bhelpline\\b"
+        ],
+        "finding": "The lender may contact the borrower at any hour.",
+        "reason": "Recovery calls and visits are allowed only between 8 am and 7 pm, unless the borrower asks for another time."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lender|bank|company|agents?|agency|financier|nbfc|representatives?|collector\\w*)\\b",
+          "\\b(?:inform\\w*|contact\\w*|tell\\w*|disclos\\w*|call\\w*|notify|publish\\w*|display\\w*|approach\\w*|visit\\w*|recover\\w*)\\b",
+          "\\b(?:relatives?|family|friends?|neighbou?rs?|colleagues?|co-? ?workers?|references?|referees?|newspapers?|social media|photograph\\w*)\\b",
+          "\\b(?:default\\w*|dues|overdue|unpaid|recover\\w*|payment|outstanding|miss\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b.{0,40}\\b(?:inform|contact|tell|disclos|call|publish|approach|visit|harass)"
+        ],
+        "finding": "The lender may involve the borrower's family, friends or employer in recovery.",
+        "reason": "Harassing or shaming a borrower, or intruding on the privacy of family, friends or co-workers, is banned as a harsh practice."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:lender|bank|company|agents?|agency|financier|nbfc|representatives?|collector\\w*)\\b",
+          "\\b(?:call\\w*|visit\\w*|contact\\w*|recover\\w*)\\b",
+          "\\b(?:8|08|eight)(?:[:.]00)? ?(?:am|hours)?\\b.{0,20}\\b(?:7|19|seven)(?:[:.]00)? ?(?:pm|hours)?\\b"
+        ],
+        "finding": "Recovery contact is kept to the allowed hours.",
+        "reason": "Recovery calls and visits are allowed only between 8 am and 7 pm."
+      }
+    ]
+  },
+  {
+    "id": "LOA-20",
+    "area": "loan",
+    "act": "RBI recovery Directions, 6 August 2026",
+    "section": "",
+    "citation": "RBI recovery Directions, 6 August 2026",
+    "sources": [
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (summary)",
+        "url": "https://www.corplawupdates.in/updates/rbi-amendment-directions-recovery-agents-loan-dues-2026"
+      },
+      {
+        "name": "RBI recovery Directions of 6 August 2026 (second summary)",
+        "url": "https://taxupdate.in/finance/843/rbi-loan-recovery-rules-2027-responsible-business-conduct-amendment-directions-6-august-2026-recovery-agents/"
+      }
+    ],
+    "source_check": "Secondary (two summaries)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loans from RBI-regulated lenders",
+    "looks_for": "Locking a phone or other device on default",
+    "law": "Locking is allowed only for a device the loan paid for, in stages, after notice.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Since 1 January 2027, the recovery Directions of 6 August 2026 apply to all kinds of RBI-regulated lenders. They replaced paragraphs 26, 27 and 89 to 100 of the NBFC Directions. Only summaries of them could be read."
+    ],
+    "in_force_from": "2027-01-01",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lock\\w*|disabl\\w*|block\\w*|switch\\w* off|restrict\\w*|deactivat\\w*|brick\\w*)\\b",
+          "\\b(?:phone|mobile|handset|device|laptop|tablet)\\b",
+          "\\b(?:lender|bank|company|agents?|agency|financier|nbfc|representatives?|collector\\w*)\\b|\\bborrower\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b.{0,40}\\b(?:lock|disabl|block|restrict|deactivat)|\\bstolen\\b|\\blost\\b"
+        ],
+        "finding": "The lender may lock the borrower's phone or other device.",
+        "reason": "This is allowed only for a device bought with the loan, with a clear term in the agreement and notice. It may start only after 30 days of default, and a full lock only after 60 days. Incoming calls, SMS and emergency calls must keep working."
       }
     ]
   }

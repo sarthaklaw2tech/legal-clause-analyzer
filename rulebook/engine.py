@@ -106,12 +106,25 @@ def _normalise(text):
     text = text.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"',
                            0x2010: "-", 0x2011: "-", 0x2013: "-", 0x2014: "-"})
     text = re.sub(r"\s+", " ", text).strip().lower()
+    text = re.sub(r"\b([ap])\.? ?m\.(?=\W|$)", r"\1m", text)
     return re.sub(r"\b(rs|no|nos|mr|mrs|ms|dr|ltd|pvt|co|art|inc)\.", r"\1", text)
 
 
 def _sentences(text):
-    """Rules match within one sentence, so unrelated sentences are not read together."""
-    return re.split(r"(?<=\.)\s+", text)
+    """Rules match within one sentence, so unrelated sentences are not read together.
+
+    A list such as "The Agency promises that: (a) ...; (b) ...; (c) ..." is one long
+    sentence. Each item is read on its own, after the words that open the list.
+    """
+    out = []
+    for sentence in re.split(r"(?<=\.)\s+", text):
+        opening, colon, rest = sentence.partition(":")
+        items = re.split(r";(?! ?(?:and |or )?(?:provided|except|but|however|save|unless|otherwise)\b)", rest)
+        if len(items) < 3:
+            out.append(sentence)
+        else:
+            out += [f"{opening}{colon} {item.strip()}" for item in items if item.strip()]
+    return out
 
 
 def _check_match(match, bad):
@@ -285,19 +298,28 @@ def _finding(rule, verdict, finding, today, unknown=(), evidence=(), check=None)
     }
 
 
+# The opening names the parties and a definitions clause explains words.
+# They set no terms of their own, so they are never shown as a pass.
+_OPENING = re.compile(r"\b(?:agreement|deed|contract|lease|licen[cs]e)\b.{0,80}\b(?:made|entered|executed)\b.{0,600}\bbetween\b"
+                      r"|\bhereinafter\b.{0,40}\b(?:called|referred|known|termed)\b|^\W*(?:and )?whereas\b"
+                      r"|^[\d.\s]*definitions?\b|\bwords and expressions\b.{0,120}\bmeaning", re.S)
+
+
 def check_clause(text, facts=None, rules=None, as_of=None, reader=None):
     """Return {"status", "findings"} for one clause.
 
     as_of is the date to test the law on, as a datetime.date. The default is today.
     reader is a second way to spot problems, for wording that the rules do not know.
     reader(text) returns a list of {"rule_id", "finding", "quote"}. Each one is shown
-    as needs_review, and only if that rule applies and found nothing itself.
+    as needs_review, and only if that rule applies and found nothing itself. Such a
+    finding also has found_by "meaning", and the hit's "suggestion" if it has one.
     """
     facts = _check_facts(facts)
     today = as_of or datetime.date.today()
     rules = load_rules() if rules is None else rules
     whole = _normalise(text)
     sentences = _sentences(whole)
+    opening = _OPENING.search(whole)
     findings = []
     for rule in rules:
         applies, unknown = _applies(rule, facts, today)
@@ -308,6 +330,8 @@ def check_clause(text, facts=None, rules=None, as_of=None, reader=None):
             if check["type"] != "clause":
                 continue
             verdict = check["verdict"]
+            if opening and verdict == "no_issue_found":
+                continue
             # Too weak to raise when the rule may not even apply to this contract.
             if unknown and (verdict == "needs_review" or not rule["confirmed"] or len(unknown) > 1):
                 continue
@@ -343,6 +367,9 @@ def _read_by_meaning(hits, rules, facts, today, found):
             continue
         finding = _finding(rule, "needs_review", hit["finding"], today, evidence=[hit["quote"]])
         finding["assumptions"].insert(0, BY_MEANING)
+        finding["found_by"] = "meaning"
+        if hit.get("suggestion"):
+            finding["suggestion"] = hit["suggestion"]
         findings.append(finding)
         found.add(rule["id"])
     return findings
