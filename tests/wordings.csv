@@ -982,6 +982,19 @@ problem,EMP-09,"{""agreement_type"": ""employment"", ""worker"": true}","Workers
 problem,VAL-07,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","If we do not deliver on time, you will not sue us in any court."
 problem,VAL-07,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",The Supplier shall not take the Buyer to court even if it is not paid.
 problem,ARB-12,{},"Any dispute may be taken to arbitration or to a civil court, as either party prefers."
+problem,ARB-02,{},All disputes shall go to a sole arbitrator nominated by the Chief Executive Officer of the Supplier.
+problem,ARB-02,{},The Board of Directors of the Developer shall appoint the sole arbitrator within 30 days.
+problem,ARB-02,{},"The arbitrator will be selected by the Vendor's general counsel, whose choice is binding."
+problem,ARB-02,{},"The sole arbitrator shall be Mr R. Mehta, brother of the Managing Director of the Company."
+problem,ARB-02,{},"The parties name as arbitrator the landlord's uncle, a retired engineer."
+problem,ARB-02,{},Any dispute will be decided by an arbitrator who is the wife of one of the partners.
+problem,VAL-15,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The Vendor's total liability, including liability for its own fraud, shall not exceed the fees paid in the last month."
+problem,VAL-15,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The liability of the Contractor is capped at Rs 50,000 even where the loss results from its deliberate default."
+problem,VAL-15,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The maximum liability of the Agency is one month's fee, whether the claim arises from negligence, wilful misconduct or otherwise."
+problem,LOA-15,"{""agreement_type"": ""loan""}",The Loan shall carry interest at 120% per annum on the reducing balance.
+problem,LOA-15,"{""agreement_type"": ""loan""}",The Borrower shall pay interest of 10% per month.
+problem,LOA-15,"{""agreement_type"": ""loan""}",Interest is charged at five per cent per week until the loan is repaid.
+problem,LOA-15,"{""agreement_type"": ""loan""}","The rate of interest is 84 per cent per annum, fixed for the whole term."
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}",The Employee shall devote full time and attention to the duties of the post and shall report to the Regional Manager.
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","Salary shall be credited on the last working day of each month. If that day is a holiday, it shall be paid on the previous working day."
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","The Employer shall deduct tax at source, the Employee's own provident fund share and any advance taken, within the limits of the Code on Wages."
@@ -1734,3 +1747,18 @@ lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""indivi
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may foreclose the loan at any time with zero foreclosure charges.
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may prepay at any time and the Lender shall not levy any charge.
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower can clear the loan early and will not be charged anything extra.
+lawful,,{},The sole arbitrator shall be appointed by the President of the Delhi Arbitration Centre.
+lawful,,{},The arbitrator shall not be a relative of any director of the Company.
+lawful,,{},A person who is the brother of a party may not act as arbitrator.
+lawful,,{},The sole arbitrator shall be appointed by the Managing Director of the Company and the Managing Director of the Supplier acting jointly.
+lawful,,{},The Chief Executive Officer of the Supplier shall try to settle the dispute before it is referred to an arbitrator appointed by both parties.
+lawful,,{},"The total liability of the Vendor shall not exceed the annual fees, except in case of fraud or wilful default."
+lawful,,{},"The cap on liability does not apply to loss caused by fraud, including fraud by employees."
+lawful,,{},"Each party's liability is limited to the contract value, but liability for fraud, gross negligence and personal injury is unlimited."
+lawful,,{},"The maximum liability of either party is Rs 10 lakh for any claim, whether in contract or in tort."
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The loan carries interest at 11.5% per annum on the reducing balance.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","The loan carries interest at 2% per month on the reducing balance, which is 24% a year."
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The loan amount shall not exceed 80% of the value of the house and interest is charged at 9% per annum.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The instalment of principal and interest shall not be more than 50% of the Borrower's monthly income.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","The Borrower shall use the advance within two months or within such further time as the Lender allows, failing which the Borrower shall refund the advance together with interest at the agreed rate."
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","If the house is not completed within the further period allowed, the advance becomes repayable with interest accrued to that date."

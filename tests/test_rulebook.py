@@ -300,3 +300,9 @@ def test_shared_word_lists_are_filled_in(tmp_path):
 def test_inr_is_read_as_rupees():
     clause = "The Vendor shall pay {} 50,000 for each day of delay."
     assert ids(clause.format("INR")) == ids(clause.format("Rs.")) != {}
+
+
+def test_initials_in_a_name_do_not_end_the_sentence():
+    clause = "The sole arbitrator shall be {}, brother of the Managing Director of the Company."
+    assert ids(clause.format("Mr R. K. Mehta")) == ids(clause.format("Mr Mehta"))
+    assert "ARB-02" in ids(clause.format("Mr R. K. Mehta"))

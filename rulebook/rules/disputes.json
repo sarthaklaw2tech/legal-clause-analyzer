@@ -205,6 +205,31 @@
           "\\b(?:not|never|neither|former)\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:nominat\\w*|appoint\\w*|select\\w*|chosen|choos\\w*|nam(?:e|ed|es)|pick\\w*|designat\\w*)\\b.{0,25}\\bby\\b.{0,15}\\b(?:(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director)(?: for the time being)? (?:of|at) (?:the )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)'s (?:\\w+ )?(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director))\\b|\\b(?:(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director)(?: for the time being)? (?:of|at) (?:the )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)'s (?:\\w+ )?(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director))\\b.{0,15}\\b(?:shall|will|may|can|must|has the right to)\\b.{0,15}\\b(?:nominat\\w*|appoint\\w*|select\\w*|chosen|choos\\w*|nam(?:e|ed|es)|pick\\w*|designat\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|joint\\w*|both|each (?:party|side)|consent of|high court|supreme court|institution\\w*|centre|council|neither|never|not|association|chamber|independent)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:brother|sister|son|daughter|father|mother|wife|husband|spouse|uncle|aunt|nephew|niece|cousin|parent|relative|kinsman|family member|(?:father|mother|brother|sister|son|daughter)-in-law)(?:-in-law)? (?:of|to) (?:the |one of the |one )?(?:\\w+ ){0,5}?(?:(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|party|parties|partners?|directors?|promoters?|mr|mrs|ms)\\b|\\b(?:(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|director|partner|promoter|proprietor|owner)'s (?:\\w+ )?(?:brother|sister|son|daughter|father|mother|wife|husband|spouse|uncle|aunt|nephew|niece|cousin|parent|relative|kinsman|family member|(?:father|mother|brother|sister|son|daughter)-in-law)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|neither|nor|disclos\\w*|disqualif\\w*|ineligib\\w*|challeng\\w*|unless|who is not)\\b"
+        ],
+        "finding": "The arbitrator is a close relative of one side.",
+        "reason": "A person with a close family tie to a party, or to someone who controls it, cannot act as arbitrator (section 12(5) and the Seventh Schedule). The parties can waive this only in writing, after the dispute has arisen."
       }
     ]
   },
