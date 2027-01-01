@@ -47,6 +47,30 @@
         ],
         "finding": "Disputes must go to arbitration.",
         "reason": "Section 7 needs a clear agreement to refer disputes to arbitration, and this wording is mandatory. How the arbitrator is appointed was not tested here."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\bif (?:they|both|the parties|both parties)\\b.{0,20}\\b(?:desire|wish|agree|choose|want|like|decide)\\b|\\b(?:may|can|could)\\b.{0,20}\\b(?:be tried|consider\\w*|try|opt|explore\\w*|be used|be considered)\\b|\\bthe parties (?:may|can|could)\\b.{0,60}\\barbitrat|\\boptional\\b|\\barbitration\\b.{0,15}\\b(?:can|may) be\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall (?:be )?(?:finally )?(?:refer\\w*|settle\\w*|resolv\\w*|submit\\w*)|either party|any party|seat|venue|held|extend\\w*|number of|appoint\\w*|language|arbitrator may)\\b"
+        ],
+        "finding": "Arbitration is optional, not binding."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:try|consider|explore|think about|look at|attempt|discuss)\\b|\\bif (?:both|they|the parties)\\b.{0,15}\\b(?:find|feel|think|agree|want|wish|like|consider|choose)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall be (?:referred|resolved|settled|decided)|seat|mediation|fails?|conciliation|number of|appoint\\w*|failing|unable)\\b"
+        ],
+        "finding": "The clause does not bind the parties to arbitrate."
       }
     ]
   },
@@ -122,6 +146,65 @@
           "\\bfail\\w*"
         ],
         "finding": "Both sides choose the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:arbitrator|arbitral tribunal|arbitration)\\b",
+          "\\b(?:nominat\\w*|designat\\w*|appoint\\w*|chosen|picked|select\\w*|named|decided)\\b.{0,15}\\bby\\b.{0,15}\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b(?:'s (?:\\w+ ){1,3})?.{0,20}\\b(?:shall|will|may|can|alone|to)\\b.{0,15}\\b(?:nominate|designate|appoint|choose|pick|select|name)\\b.{0,60}\\b(?:arbitrat\\w*|person|tribunal)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b.{0,60}\\b(?:shall|will|to) (?:act as|be|sit as) (?:the |an )?(?:sole |only )?arbitrator\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|each (?:party|side)|consent of (?:both|the other)|high court|supreme court|institution|centre|council|other party|together|court|by the parties|agreed)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:arbitration|arbitrator)\\b.{0,15}\\b(?:of|by|shall be|will be|is)\\b.{0,6}\\b(?:the )?(?:\\w+ )?(?:chairman|managing director|director|ceo|general manager|chief \\w+|secretary|president|head|officer|engineer|commissioner|legal head|manager)\\b"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|high court|supreme court|institution|centre|council|independent|together|arbitrator association)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:our|the company's|the bank's|the lender's|the client's|the employer's|the landlord's|the owner's)\\b.{0,15}\\b(?:lawyer|advocate|accountant|manager|director|solicitor|counsel|partner|nominee|officer|consultant|auditor|brother|friend)\\b.{0,15}\\b(?:will|shall|is|to|acts?)\\b.{0,15}\\barbitrat\\w*"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:client|company|employer|lender|bank|lessor|landlord|owner|buyer|seller|franchisor|principal)\\b.{0,12}\\b(?:will|shall|may|can)\\b.{0,6}\\b(?:name|pick|choose|appoint|select|nominate|send|provide)\\b",
+          "\\barbitrat\\w*"
+        ],
+        "none_of": [
+          "\\b(?:mutual\\w*|joint\\w*|both|each|high court|institution|centre|together|agree\\w*|consent|other party)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:shall|will|must|may) be (?:an? |the )?(?:\\w+ )?(?:employee|officer|director|partner|manager|adviser|consultant|lawyer|nominee|staff member|representative) of (?:the )?(?:client|company|employer|lender|bank|lessor|landlord|owner|buyer|seller|franchisor|principal|vendor|supplier)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|neither|former)\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       }
     ]
   },
@@ -164,6 +247,19 @@
           "\\bpanel\\b.{0,100}\\b(?:prepared|maintained|drawn|kept|provided|proposed|of)\\b.{0,40}\\b(?:by|the)\\b"
         ],
         "finding": "The arbitrator must come from a panel one side prepared."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:list|panel|roster|pool)\\b",
+          "\\b(?:our|maintained|prepared|drawn|provided|kept|made|given|supplied|its|by the (?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)|of the (?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us))\\b"
+        ],
+        "none_of": [
+          "\\b(?:institution|centre|council|high court|court|mutual\\w*|both)\\b"
+        ],
+        "finding": "The arbitrator must come from a panel one side prepared."
       }
     ]
   },
@@ -196,6 +292,41 @@
         ],
         "none_of": [
           "\\bthird\\b|\\bpresiding\\b|\\bumpire\\b|\\bthree\\b"
+        ],
+        "finding": "The number of arbitrators is even."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:two|four|six|2|4|6)(?: \\(\\d+\\))? arbitrators\\b"
+        ],
+        "none_of": [
+          "\\b(?:third|presiding|umpire|three|third|another|odd|so appointed|appointed arbitrators)\\b"
+        ],
+        "finding": "The number of arbitrators is even."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\beach (?:side|party) (?:picks|appoints|chooses|names|selects)\\b.{0,20}\\barbitrator\\b",
+          "\\b(?:these two|the two|both)\\b.{0,15}\\b(?:decide|hear|give|make)\\b"
+        ],
+        "none_of": [
+          "\\b(?:third|umpire|presiding)\\b"
+        ],
+        "finding": "The number of arbitrators is even."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:tribunal|panel|arbitral|arbitrat\\w*)\\b",
+          "\\b(?:two|four|six|2|4|6|even number of) (?:members?|persons?|arbitrators?|people|nominees)\\b"
+        ],
+        "none_of": [
+          "\\b(?:third|umpire|presiding|one or|three|two arbitrators (?:so )?(?:appointed|shall|will) (?:appoint|choose|select))\\b"
         ],
         "finding": "The number of arbitrators is even."
       }
@@ -322,6 +453,70 @@
           "\\b(?:own costs|(?:borne|paid) (?:solely|entirely|only|wholly)? ?by the (?!losing|unsuccessful|parties)|irrespective|regardless|whatever)\\b"
         ],
         "finding": "Arbitration costs are fixed before any dispute arises."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:costs?|expenses?|fees?|pays? for)\\b",
+          "\\b(?:borne|paid|pays?|payable|bear|meet|met)\\b",
+          "\\b(?:regardless|irrespective|in all cases|in any event|whoever|always|entirely|solely|alone|whatever the (?:outcome|result)|all of it|by the (?:(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)|borrower|tenant|lessee|employee))\\b"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|tribunal (?:shall|may|will)|as (?:the )?(?:arbitrator|tribunal)|award\\w*|determined by|unless|successful|losing)\\b"
+        ],
+        "finding": "Arbitration costs are fixed before any dispute arises."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:bears?|pays?|meets?|carr(?:y|ies)|borne by|paid by)\\b",
+          "\\b(?:whole|all|entire|full|total)\\b.{0,20}\\b(?:costs?|expenses|fees?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|half|shared?|each|both|tribunal (?:may|shall|orders|decides)|arbitrator (?:may|shall|decides)|unless|losing|loses|unsuccessful|own)\\b"
+        ],
+        "finding": "One side pays all the arbitration costs in every case."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:you|borrower|employee|customer|contractor|tenant|supplier|buyer|franchisee|vendor)\\b.{0,12}\\b(?:pay|pays|bear|bears|fund|funds)\\b.{0,15}\\b(?:the whole|all|everything|entire|full)\\b.{0,15}\\barbitrat\\w*"
+        ],
+        "none_of": [
+          "\\b(?:unless|half|shared?|lose|loses|if the tribunal)\\b"
+        ],
+        "finding": "One side pays all the arbitration costs in every case."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:arbitrator's|arbitral|arbitration|tribunal's) (?:fees?|costs?|expenses|charges)\\b",
+          "\\b(?:tenant|lessee|borrower|employee|contractor|supplier|customer|buyer|vendor|franchisee|consultant|licensee|service provider|client|company)\\b.{0,12}\\b(?:pays?|bears?|meets?)\\b",
+          "\\b(?:in full|fully|alone|entirely|wholly|whole|entire|solely)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|half|equal\\w*|shared?|loses?|losing|tribunal (?:may|directs|orders))\\b"
+        ],
+        "finding": "One side pays all the arbitration costs in every case."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:whole|all|entire|full|total)\\b.{0,20}\\b(?:costs?|expenses|fees?)\\b",
+          "\\b(?:whichever|whoever|whatever|regardless|irrespective|no matter|in every case|in all cases|even if)\\b"
+        ],
+        "none_of": [
+          "\\b(?:equal\\w*|half|shared?|each|both|loser|losing)\\b"
+        ],
+        "finding": "One side pays all the arbitration costs in every case."
       }
     ]
   },
@@ -351,6 +546,30 @@
         "all_of": [
           "\\barbitrat",
           "\\bno interest\\b|\\bnot award\\b.{0,30}\\binterest\\b"
+        ],
+        "finding": "Interest on the claim is barred."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:no|not|nor|never|without)\\b.{0,50}\\binterest\\b|\\binterest\\b.{0,40}\\b(?:not (?:be )?(?:payable|awarded|granted|allowed|claimed)|barred|waived)\\b",
+          "\\b(?:arbitra\\w*|tribunal|award\\w*|claims?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:conflict|interested|without prejudice|unless|except|penal|personal interest|financial interest|best interest)\\b|\\binterest in\\b"
+        ],
+        "finding": "Interest on the claim is barred."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:arbitrator|tribunal|award)\\b",
+          "\\b(?:cannot|not|never|no)\\b.{0,25}\\b(?:add|grant|give|award|allow|order)\\b.{0,15}\\binterest\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|conflict)\\b"
         ],
         "finding": "Interest on the claim is barred."
       }
@@ -385,6 +604,49 @@
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+          "at_most_days": 1094
+        },
+        "finding": "A claim is lost unless arbitration starts within a short time."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\b(?:lost|lose[s]?|forget|waived?|barred|forfeit\\w*|extinguish\\w*|lapse\\w*|no (?:claim|right|longer)|deemed (?:waived|accepted|abandoned)|cannot)\\b"
+        ],
+        "none_of": [
+          "\\b(?:award|appoint\\w*|tribunal shall)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|of)",
+          "at_most_days": 1094
+        },
+        "finding": "A claim is lost unless arbitration starts within a short time."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*",
+          "\\bclaims?\\b.{0,20}\\b(?:dies?|ends?|gone|lapses?|falls?|void|over)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after)",
+          "at_most_days": 1094
+        },
+        "finding": "A claim is lost unless arbitration starts within a short time."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:disputes?|differences?)\\b",
+          "\\bnot\\b.{0,15}\\b(?:referred|raised|submitted|taken to arbitration|sent)\\b",
+          "\\b(?:waived|lost|dead|gone|barred|given up|lapses?|closed|abandoned)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after)",
           "at_most_days": 1094
         },
         "finding": "A claim is lost unless arbitration starts within a short time."
@@ -515,7 +777,8 @@
           "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?|rights?|sue)\\b.{0,160}\\b(?:brought|filed|instituted|commenced|barred|extinguished|discharged|waived|lapses?|lost|forfeited)\\b|\\bmust (?:sue|file|bring)\\b"
         ],
         "none_of": [
-          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat"
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat",
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b"
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
@@ -550,6 +813,21 @@
         "verdict": "non_compliant",
         "all_of": [
           "\\b(?:sue|claims?|suit)\\b.{0,80}\\b(?:any length of time|no time limit|without (?:any )?(?:time )?limit|however (?:old|late))\\b|\\b(?:claims?|suits?|sue|legal action)\\b.{0,100}\\bat any time\\b|\\bat any time\\b.{0,80}\\b(?:sue|file (?:a )?(?:suit|claim)|bring (?:a )?(?:suit|claim|action))|\\b(?:waives?|exclude[sd]?|not apply|no)\\b.{0,60}\\b(?:law of limitation|limitation (?:act|period)|period of limitation|(?:plea|defence) of limitation)|\\b(?:law of limitation|limitation (?:act|period)|period of limitation|(?:plea|defence) of limitation)\\b.{0,60}\\b(?:waived|excluded|not apply|inapplicable)"
+        ],
+        "finding": "The limitation period is waived or ignored.",
+        "none_of": [
+          "\\bwithin\\b.{0,30}\\b(?:limitation|time allowed)\\b|\\bprescribed (?:by|under)\\b.{0,15}\\blaw\\b"
+        ]
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:sue|suit|claim|recover\\w*|legal action|proceedings)\\b",
+          "\\b(?:even (?:after|if)\\b.{0,25}\\b(?:[4-9]|[1-9]\\d|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|many)\\b.{0,5}\\byears|no matter how (?:late|long|much time|many years)|however (?:late|long|old)|without any limit of time|(?:law|act|period|bar|defence|plea) of limitation\\b.{0,30}\\b(?:not|waived?|never)|(?:waives?|not (?:raise|plead|take))\\b.{0,40}\\blimitation\\b)"
+        ],
+        "none_of": [
+          "\\b(?:confiden\\w*|liabilit\\w*|warranty)\\b"
         ],
         "finding": "The limitation period is waived or ignored."
       }
@@ -636,6 +914,18 @@
         ],
         "finding": "There is no arbitration if one side does not appoint the arbitrator.",
         "reason": "The Supreme Court held that the \"no arbitration at all\" part is void. The agreement to arbitrate survives, and a court can appoint an independent arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|fails?|refus\\w*|unable|declin\\w*|cannot)\\b.{0,30}\\b(?:nominat\\w*|appoint\\w*|name|designat\\w*|choos\\w*)\\b",
+          "\\bno arbitration\\b|\\bnot (?:be |go )?(?:\\w+ )?(?:refer\\w* )?to arbitration\\b|\\bno reference to arbitration\\b|\\barbitration (?:clause |agreement )?(?:shall|will) (?:lapse|fail|end|not|cease|be void)"
+        ],
+        "none_of": [
+          "\\b(?:court|institution)\\b"
+        ],
+        "finding": "There is no arbitration if one side does not appoint the arbitrator."
       }
     ]
   },
@@ -679,6 +969,20 @@
         ],
         "finding": "One side's own officer decides disputes, and the decision is final.",
         "reason": "This is not an arbitration agreement. The Supreme Court said that a clause like this names no arbitration, gives no fair hearing and lacks a neutral decision-maker (South Delhi Municipal Corporation v. SMS Limited, 2025, paragraphs 38 to 51). Use a proper arbitration clause, or leave the courts open."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:disputes?|differences?|complaints?|questions?|disagreements?|grievances?|issues?)\\b",
+          "\\b(?:decid\\w*|settl\\w*|determin\\w*|resolv\\w*|refer\\w*|adjudicat\\w*)\\b",
+          "\\b(?:engineer|manager|director|officer|head|chairman|ceo|secretary|superintend\\w*|management|president|commissioner|principal|administrator)\\b",
+          "\\b(?:final|bind\\w*|conclusive|nobody can|no appeal|not be (?:questioned|challenged)|cannot be (?:questioned|challenged))\\b"
+        ],
+        "none_of": [
+          "\\b(?:arbitra\\w*|courts?|both|mutual\\w*|independent|mediat\\w*|unless|subject to|without prejudice)\\b"
+        ],
+        "finding": "One side's own officer decides disputes, and the decision is final."
       }
     ]
   },
@@ -721,6 +1025,18 @@
         ],
         "finding": "The same disputes can go to arbitration or to a court.",
         "reason": "A clause that offers both can be read as no binding agreement to arbitrate (Wellington Associates v. Kirit Mehta, 2000). Choose one. If it is arbitration, leave the courts only interim relief and supervision."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat\\w*\\b.{0,40}\\bor\\b.{0,50}\\b(?:courts?|litigation|suits?|civil (?:action|proceedings)|sue)\\b|\\b(?:courts?|litigation|suits?|civil (?:action|proceedings)|sue)\\b.{0,40}\\bor\\b.{0,40}\\barbitrat\\w*",
+          "\\b(?:disputes?|differences?|claims?|matters?|either|option)\\b"
+        ],
+        "none_of": [
+          "\\b(?:award|interim|appoint\\w*|pending|proceedings (?:or|against)|no (?:suit|arbitration|litigation)|insolven\\w*|threatened|order of|costs?|tribunal or court|in aid|litigation or arbitration|neither|not|notice)\\b"
+        ],
+        "finding": "The same disputes can go to arbitration or to a court."
       }
     ]
   },
@@ -803,6 +1119,43 @@
         "finding": "The number of arbitrators is odd.",
         "reason": "The parties may choose any number that is not even (section 10).",
         "section": "10"
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\baward\\b|\\barbitrator'?s? (?:decides?|decision|says?)\\b",
+          "\\b(?:no|not|never|nobody|cannot|waives?|gives? up|relinquish\\w*|nor)\\b.{0,60}\\b(?:challeng\\w*|set\\w* aside|go(?:es)? to court|question\\w*|contest\\w*|object\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:subject to|except|unless|section 34|save|other than|within|does not|interest|extent)\\b"
+        ],
+        "finding": "The award cannot be challenged in court at all."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:award|arbitrat\\w*)\\b",
+          "\\b(?:no|neither|not|never|cannot|nobody)\\b.{0,30}\\b(?:apply|ask|move|seek|file|petition|approach)\\b.{0,25}\\b(?:set(?:ting)? aside|cancel\\w*|overturn\\w*|appeal|challeng\\w*|against)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|section 34|beyond)\\b"
+        ],
+        "finding": "The parties give up the right to challenge the award."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\baward\\b",
+          "\\b(?:gives? up|waives?|surrenders?|relinquish\\w*|forgoes?|foregoes?|abandons?|renounces?)\\b",
+          "\\b(?:every|all|any|each)\\b.{0,12}\\b(?:remed\\w*|rights?|challenge|objections?|recourse|appeal)\\b"
+        ],
+        "none_of": [
+          "\\b(?:subject to|except|unless|interest|does not)\\b"
+        ],
+        "finding": "The award cannot be challenged in court at all."
       }
     ]
   }

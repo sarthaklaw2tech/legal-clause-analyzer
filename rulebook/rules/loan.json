@@ -63,6 +63,57 @@
           "\\bpenal interest|\\badded to\\b|\\bcapitali|\\bcompound"
         ],
         "finding": "Default leads to a separate penal charge, not added interest."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<breach>>|\\bdefault interest\\b",
+          "\\b(?:interest)\\b",
+          "\\b(?:enhanc\\w*|increas\\w*|goes up|go up|rises?|additional|higher|extra|over and above|further|in addition|plus|default interest|overdue interest|penal (?:rate of )?interest|stepped[- ]up)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|without|never|means?|mean|defined)\\b|\\bpenal charges?\\b.{0,80}\\bseparate|\\bbenchmark\\b|\\brepo\\b"
+        ],
+        "finding": "A default raises the interest rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<breach>>",
+          "\\b\\d+(?:\\.\\d+)? ?(?:%|per ?cent) (?:interest|per annum|a year|p\\.?a)\\b.{0,40}\\b(?:in place of|instead of|rather than|as against)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never)\\b"
+        ],
+        "finding": "A default raises the interest rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<breach>>",
+          "\\binterest\\b.{0,10}\\b(?:at|of) \\d+(?:\\.\\d+)? ?(?:%|per ?cent)",
+          "\\b(?:in place of|instead of|rather than|over and above|as against|in addition to)\\b.{0,25}\\b(?:rate|interest|\\d+ ?%)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|msmed|supplier|invoice)\\b"
+        ],
+        "finding": "A default raises the interest rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<breach>>",
+          "\\b(?:rate|interest)\\b.{0,15}\\b(?:becomes?|rises?|goes up|jumps?|climbs?|moves? up|steps? up|turns?)\\b",
+          "\\b\\d+(?:\\.\\d+)? ?(?:%|per ?cent)"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|remains?|stays?|repo)\\b"
+        ],
+        "finding": "A default raises the interest rate."
       }
     ],
     "assumptions": [
@@ -130,6 +181,30 @@
           "\\b(?:no (?:further )?interest|not (?:be )?(?:capitali[sz]ed|compounded|added)|without interest)\\b"
         ],
         "finding": "No interest runs on penal charges."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:penal\\w*|late (?:fees?|charges?)|charges for (?:default|delay|late)|default charges?|overdue charges?|fines?)\\b",
+          "\\b(?:capitali[sz]\\w*|compound\\w*|(?:added|add|join|form part|become part|merged?)\\b.{0,30}\\b(?:principal|loan|outstanding|debt)|(?:bear|carry|attract|earn)\\w* interest|interest (?:is |shall be |will be )?(?:counted|charged|payable|levied|calculated|accrue\\w*)\\b.{0,15}\\bon)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|without|never)\\b"
+        ],
+        "finding": "Penal charges are added to the loan and earn interest."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:penalties|penal charges?|penalty|late fees?)\\b",
+          "\\badded to\\b.{0,25}\\b(?:loan|balance|principal|debt|outstanding)\\b|\\bcarry interest\\b"
+        ],
+        "none_of": [
+          "\\b(?:never|shall not|not (?:be )?(?:added|capitali\\w*)|no interest|will not|are not)\\b"
+        ],
+        "finding": "Penal charges are added to the loan and earn interest."
       }
     ]
   },
@@ -168,7 +243,22 @@
           "\\bpenal charges?\\b"
         ],
         "none_of": [
-          "\\d|\\bper ?cent|\\bschedule\\b|\\bno penal"
+          "\\d|\\bper ?cent|\\bschedule\\b|\\bno penal",
+          "\\b(?:no|not|nor|never) (?:\\w+ ){0,3}(?:interest|penal|charged|levied|capitali)",
+          "\\bnot (?:be )?(?:added|capitali[sz]ed)\\b"
+        ],
+        "finding": "Penal charges are mentioned without an amount."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:penal charges?|late (?:fees?|payment charges?)|default charges?|penalty)\\b",
+          "<<at_will>>|\\bas applicable\\b|\\bas per (?:the )?(?:bank|lender|policy|rules)"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|never)\\b|\\brs\\b|%|₹|\\bper ?cent|\\bschedule\\b|\\bkey facts?\\b",
+          "\\bnot (?:be )?(?:added|capitali[sz]ed)\\b"
         ],
         "finding": "Penal charges are mentioned without an amount."
       }
@@ -255,6 +345,43 @@
           "\\bnot\\b.{0,20}\\b(?:allowed|permitted|entitled)"
         ],
         "finding": "Early repayment is free."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bfloating\\b",
+          "\\b(?:pre-?pay\\w*|pre-?clos\\w*|foreclos\\w*|early (?:repay\\w*|clos\\w*|settle\\w*)|(?:pay|paid|repay|repaid|close|closed|settle|clear)\\w*\\b.{0,30}\\b(?:early|before (?:maturity|the due|time|its|the end|the term)|ahead))\\b",
+          "\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount"
+        ],
+        "finding": "A floating-rate loan carries a fee for early repayment."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:pre-?pay\\w*|pre-?clos\\w*|foreclos\\w*|early (?:repay\\w*|clos\\w*|settle\\w*)|(?:pay|paid|repay|repaid|close|closed|settle|clear)\\w*\\b.{0,30}\\b(?:early|before (?:maturity|the due|time|its|the end|the term)|ahead))\\b",
+          "\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfloating\\b|\\bfixed[- ]rate\\b"
+        ],
+        "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:clos(?:e|es|ing)|repay\\w*|paying off|clearing)\\b.{0,25}\\b(?:before|early|within|ahead)\\b",
+          "\\bcosts?\\b|\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfixed[- ]rate\\b|\\b(?:return|document|deed)\\w*\\b"
+        ],
+        "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       }
     ]
   },
@@ -405,6 +532,18 @@
         ],
         "finding": "The loan carries compound interest.",
         "reason": "The Maharashtra money-lending law does not allow compound interest, and an agreement to charge it is not valid (section 31). A lawyer should decide how far the loan itself is affected."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\binterest\\b",
+          "\\binterest (?:is |shall be |will be )?(?:\\w+ )?(?:on|upon) (?:the |unpaid )?interest\\b|\\bcompound\\w*|\\binterest\\b.{0,40}\\b(?:added to|merged with|form part of|capitali[sz]ed)\\b|\\bcapitali[sz]\\w*"
+        ],
+        "none_of": [
+          "\\b(?:no|not|nor|never|without)\\b|\\bsimple\\b"
+        ],
+        "finding": "The loan carries compound interest."
       }
     ]
   },
@@ -538,6 +677,58 @@
         ],
         "finding": "The loan is paid through a bank.",
         "reason": "A loan of Rs 20,000 or more may be taken only by account payee cheque or draft, or by electronic transfer (section 185)."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:hand\\w*|gave|gives?|given|giving|receiv\\w*|receipt|advanc\\w*|paid|disburs\\w*|lent|lends?|provid\\w*|tak\\w*)\\b",
+          "\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|nor|other than|cash flow\\w*|cash credit|cashless)\\b|\\b(?:repay\\w*|repaid|return\\w*|pay back|paid back)\\b"
+        ],
+        "finding": "The loan is given in cash."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:hand\\w*|gave|gives?|given|giving|receiv\\w*|receipt|advanc\\w*|paid|disburs\\w*|lent|lends?|provid\\w*|tak\\w*)\\b",
+          "\\b(?:loan|lender|borrower|amount|sum|money)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|nor|other than|cash flow\\w*|cash credit|cashless)\\b|\\b(?:repay\\w*|repaid|return\\w*|pay back|paid back)\\b|\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "finding": "The loan is given in cash, and the amount is not clear from this clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:took|takes|borrow\\w*|got|collected|accept\\w*|withdrew)\\b",
+          "\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|repa\\w*)\\b"
+        ],
+        "finding": "The loan is given in cash."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:hands? over|gives?|gave|pays?|paid|lends?|lent|advance[sd]?)\\b.{0,50}\\bborrower\\b|\\bborrower\\b.{0,30}\\b(?:gets|got|received|took|collects)\\b",
+          "\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|repay\\w*|borrower (?:shall|will|may) (?:pay|repay))\\b"
+        ],
+        "finding": "The loan is given in cash."
       }
     ]
   },
@@ -619,6 +810,32 @@
         ],
         "finding": "The loan is repaid through a bank.",
         "reason": "A loan of Rs 20,000 or more may be repaid only by account payee cheque or draft, or by electronic transfer (section 188)."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:repay\\w*|repaid|return\\w*|pay back|paid back|refund\\w*|discharg\\w*|clear)\\b",
+          "\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|nor|other than|cash flow\\w*|cash credit|cashless)\\b"
+        ],
+        "finding": "The loan is repaid in cash."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<cash>>",
+          "\\b(?:repay\\w*|repaid|return\\w*|pay back|paid back|refund\\w*|discharg\\w*|clear)\\b",
+          "\\b(?:loan|lender|borrower|amount|sum|money)\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|not|never|nor|other than|cash flow\\w*|cash credit|cashless)\\b|\\b(?:lakhs?|crores?)\\b|(?:\\brs|₹|\\brupees) ?(?:[2-9]\\d,?\\d{3}|\\d{1,2},?\\d{2},?\\d{3}|\\d{1,3}(?:,\\d{2,3}){2,})\\b|\\b(?:[2-9]\\d,\\d{3}|\\d{1,2},\\d{2},\\d{3}) ?(?:/-|rupees)?"
+        ],
+        "finding": "The loan is repaid in cash, and the amount is not clear from this clause."
       }
     ]
   },
@@ -687,6 +904,40 @@
         },
         "finding": "Property documents are returned within 30 days of repayment.",
         "reason": "The lender must release original property documents within 30 days of full repayment."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:title|deeds?|originals?|documents?|papers)\\b",
+          "\\b(?:return\\w*|releas\\w*|give back|given back|hand(?:ed)? (?:back|over)|deliver\\w*)\\b",
+          "\\b(?:repay\\w*|repaid|closure|closing|clos\\w*|last (?:payment|instal\\w*|emi)|satisf\\w*|full payment|discharge\\w*|settle\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:compensat\\w*|sanction\\w*|disburse\\w*|penalty)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:return\\w*|releas\\w*|back|over|deliver\\w*|within|documents?|papers|deeds?)\\b(?:.{0,40}?\\b(?:within|in|after|of))?",
+          "more_than_days": 30
+        },
+        "finding": "Property documents are returned later than 30 days after repayment."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:deeds?|title|papers|documents?)\\b",
+          "\\b(?:come back|comes? back|sent back|returned?|given back|released?)\\b",
+          "\\b(?:loan|repaid|cleared|closed|paid)\\b"
+        ],
+        "none_of": [
+          "\\b(?:sanction\\w*|disburse\\w*|compensat\\w*)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after)",
+          "more_than_days": 30
+        },
+        "finding": "Property documents are returned later than 30 days after repayment."
       }
     ]
   },
@@ -752,6 +1003,32 @@
         ],
         "finding": "The lender gives notice before taking the asset.",
         "reason": "The loan agreement must set a notice period before possession. The other required terms were not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:vehicles?|cars?|trucks?|tractors?|assets?|hypothecat\\w*|equipment|machine\\w*|goods|property)\\b",
+          "\\b(?:seiz\\w*|repossess\\w*|pick up|tow\\w*|tak\\w*\\b.{0,15}\\b(?:custody|possession|away|back|over|the))\\b",
+          "<<no_notice>>"
+        ],
+        "none_of": [
+          "\\b(?:only after|after (?:giving|serving|\\w+ days)|not (?:be )?(?:seiz\\w*|take|repossess\\w*)|insur\\w*|borrower shall (?:immediately|forthwith)|notify the lender)\\b"
+        ],
+        "finding": "The lender may take the asset without notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:take|takes|seize|pick up|tow|repossess|collect|remove|grab)\\b.{0,15}\\b(?:bike|car|vehicle|truck|tractor|scooter|auto|machine|asset|equipment)\\b",
+          "\\b(?:the (?:day|moment|minute|hour)|same day|as soon as|straight away|at once|immediately|without (?:warning|notice|telling))\\b",
+          "\\b(?:miss\\w*|default\\w*|late|unpaid|not pa(?:y|id)|bounces?|instal\\w*|emi)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b.{0,10}\\b(?:take|seize|repossess)|\\bnotice of\\b"
+        ],
+        "finding": "The lender may take the asset without notice."
       }
     ]
   },
@@ -807,6 +1084,19 @@
         ],
         "finding": "The borrower gets notice before pledged goods are sold.",
         "reason": "Section 176 requires reasonable notice of the sale. Whether the period is reasonable was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pledg\\w*|pawn\\w*|gold|ornaments?|jewel\\w*|shares)\\b",
+          "\\b(?:sell|sells|sold|sale|dispos\\w*|auction\\w*)\\b",
+          "<<no_notice>>"
+        ],
+        "none_of": [
+          "\\b(?:only after|after (?:giving|serving|reasonable|\\w+ days)|shall not|not (?:be )?(?:sell|sold)|reasonable notice)\\b"
+        ],
+        "finding": "Pledged goods may be sold without notice."
       }
     ]
   },
@@ -867,6 +1157,31 @@
         ],
         "finding": "The property is released when the loan is repaid.",
         "reason": "Section 60 gives the borrower this right once the mortgage money is paid."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:mortgag\\w*|house|land|flat|property|plot|building|title|ownership)\\b",
+          "(?:\\b(?:vest\\w*|becomes?|belongs?|pass\\w*|transfer\\w*|convey\\w*)\\b.{0,50}\\b(?:lender|mortgagee|bank|creditor|financier|owner|property of)\\b|\\b(?:lender|mortgagee|bank|creditor)\\b.{0,40}\\b(?:becomes?|shall be|be deemed|treated as) (?:the )?(?:absolute |full |sole )?owner\\b|\\b(?:loses?|lost|no|not|waives?|extinguish\\w*|forfeit\\w*|foregoes)\\b.{0,40}\\bredeem\\w*|\\bredemption\\b.{0,40}\\b(?:lost|extinguish\\w*|waived|cease\\w*|barred|forfeit\\w*))",
+          "\\b(?:default\\w*|not (?:be )?(?:paid|repaid|discharged|cleared)|fail\\w*|unpaid|does not (?:re)?pay|by the due date)\\b"
+        ],
+        "none_of": [
+          "\\b(?:decree|court|order|reconvey\\w*|re-?transfer\\w*|on repayment|document\\w*|assign its rights|notice to (?:the )?mortgagor of transfer)\\b"
+        ],
+        "finding": "The lender becomes owner of the mortgaged property on default."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not (?:re)?pay\\w*|default\\w*|fails?|miss\\w*|unpaid|not repaid)\\b",
+          "\\b(?:land|house|flat|plot|property|shop|farm|home|building|gold)\\b.{0,20}\\b(?:becomes?|will be|shall be|is) (?:ours|mine|the lender's|the bank's|his|property of)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not become|never)\\b"
+        ],
+        "finding": "On default the lender becomes the owner of the property."
       }
     ]
   },
@@ -906,7 +1221,8 @@
           "\\b(?:whatever|any) rate\\b|\\brate\\b.{0,60}\\b(?:chooses?|decides?|fix(?:es)?|likes?|thinks?|deems?|discretion|from month to month|prevailing)\\b|\\b(?:sole|absolute|own) discretion\\b.{0,60}\\binterest\\b"
         ],
         "none_of": [
-          "\\b(?:benchmark|repo|mclr|eblr|spread|plus|%|per ?cent)\\b"
+          "\\b(?:benchmark|repo|mclr|eblr|spread|plus|%|per ?cent)\\b",
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
         ],
         "finding": "The interest rate is left to the lender.",
         "reason": "A term whose meaning cannot be made certain is void (section 29). State the rate, or a public benchmark and a margin."
@@ -933,10 +1249,51 @@
           "\\brates?\\b.{0,80}\\b(?:fixed|decided|determined|notified|prescribed|revised|changed|varied|stipulated|specified|set|charged)\\b.{0,50}\\bfrom time to time\\b|\\bfrom time to time\\b.{0,50}\\b(?:fix|decide|determine|notify|prescribe|revise|change|vary)\\w*\\b.{0,40}\\brates?\\b|\\b(?:revise|change|vary|increase|alter)\\b.{0,40}\\brates? of interest\\b"
         ],
         "none_of": [
-          "\\b(?:benchmark|repo|mclr|eblr|external|spread)\\b|\\b(?:reserve bank|rbi|government)\\b"
+          "\\b(?:benchmark|repo|mclr|eblr|external|spread)\\b|\\b(?:reserve bank|rbi|government)\\b",
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
         ],
         "finding": "The lender can set or change the interest rate from time to time.",
         "reason": "A term whose meaning cannot be made certain is void (section 29). Tie changes to a public benchmark and a margin, with notice to the borrower."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\binterest\\b",
+          "\\b(?:lender|bank|financier|company|nbfc)\\b.{0,40}\\b(?:decid\\w*|determin\\w*|fix\\w*|sets?|tell|tells|notif\\w*|choos\\w*|thinks?|pleases?|prescrib\\w*|inform\\w*|discretion)\\b|\\b(?:decided|determined|fixed|set|notified|prescribed|told|communicated)\\b.{0,15}\\bby the (?:lender|bank|financier|company)\\b|\\blender's (?:own |sole )?(?:discretion|choice)\\b|\\bprevailing\\b",
+          "\\brates?\\b"
+        ],
+        "none_of": [
+          "\\b(?:benchmark|repo|mclr|eblr|external|spread|margin|reserve bank|rbi|linked|notice|per ?cent|date|instal\\w*|emi|default\\w*|calculat\\w*)\\b|%",
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
+        ],
+        "finding": "The interest rate is left to the lender.",
+        "reason": "A term whose meaning cannot be made certain is void (section 29). State the rate, or tie it to a public benchmark and a margin."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lender|bank|financier|nbfc|company)\\b",
+          "\\b(?:increas\\w*|rais\\w*|chang\\w*|revis\\w*|vary|alter|set|fix|reset|decide)\\b.{0,20}\\b(?:interest|rate)\\b",
+          "<<at_will>>"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|repo|benchmark|external|mclr|notice|inform\\w*|intimat\\w*)\\b"
+        ],
+        "finding": "The lender may set the interest rate alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:we|lender|bank)\\b.{0,15}\\b(?:can|may|will|could)\\b.{0,12}\\b(?:change|raise|increase|set|reset|revise|alter|vary)\\b.{0,15}\\b(?:interest|rate)\\b",
+          "<<at_will>>|\\bwithout\\b"
+        ],
+        "none_of": [
+          "\\b(?:repo|benchmark|notice|inform you|tell you)\\b"
+        ],
+        "finding": "The lender may set the interest rate alone."
       }
     ]
   },
@@ -996,6 +1353,51 @@
           "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b|\\bnot\\b|\\bborrower (?:shall|will|must) (?:notify|inform|intimate)"
         ],
         "finding": "The borrower is told about changes in the rate, EMI or tenure."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:rate|emi|instal\\w*|tenure|tenor|repayment schedule)\\b",
+          "\\b(?:chang\\w*|revis\\w*|increas\\w*|bigger|reset|alter\\w*|modif\\w*|raise|extend\\w*|var(?:y|ied))\\b",
+          "<<no_notice>>|\\bautomatic\\w*\\b.{0,20}\\bbind\\w*"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|default\\w*|only after|prior notice (?:of|to)|pre-?pay\\w*)\\b(?!.{0,10}inform)"
+        ],
+        "finding": "The lender may change the rate, EMI or tenure without telling the borrower."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:rate|emi|instal\\w*|tenure)\\b",
+          "\\b(?:go up|goes up|rise|rises|change|changes)\\b",
+          "<<no_notice>>"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|cannot|default\\w*)\\b"
+        ],
+        "finding": "The lender may change the rate, EMI or tenure without telling the borrower."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:bank|lender|financier|company|nbfc)\\b.{0,15}\\b(?:can|may|will|could)\\b.{0,10}\\b(?:lengthen|extend|increase|raise|change|stretch|shorten|revise|alter)\\b",
+          "\\b(?:loan period|term|tenure|emi|instal\\w*|rate|repayment period)\\b",
+          "\\bwithout\\b.{0,15}\\b(?:telling|informing|asking|warning|notif\\w*|letting)\\b|<<no_notice>>"
+        ],
+        "finding": "The lender may change the rate, EMI or tenure without telling the borrower."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:chang\\w*|increase|revis\\w*|reset|alter\\w*)\\b.{0,20}\\b(?:emi|rate|interest|tenure|instal\\w*|term)\\b",
+          "\\b(?:need not|not (?:required|bound|obliged|necessary)|no need|without)\\b.{0,25}\\b(?:communicat\\w*|inform\\w*|tell|told|intimat\\w*|notif\\w*|convey\\w*|notice)\\b"
+        ],
+        "finding": "The lender may change the rate, EMI or tenure without telling the borrower."
       }
     ]
   },
@@ -1057,6 +1459,43 @@
         ],
         "finding": "The loan can be recalled on default, after notice.",
         "reason": "Recalling a loan must follow the loan agreement, and this clause sets the event and the notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:loan|lender|bank|facility|outstanding|dues|money|balance)\\b",
+          "\\b(?:recall\\w*|call(?:ed)? back|(?:re)?payable on demand|(?:demand|ask for|call for|require|seek)\\b.{0,40}\\b(?:repayment|payment|money|entire|whole|full|all|outstanding|loan|back))\\b",
+          "<<at_will>>|\\bno default\\b|\\bno reason\\b|\\bwithout\\b.{0,20}\\b(?:default|notice)\\b"
+        ],
+        "none_of": [
+          "\\b(?:event of default|on default|upon default|shall not|may not|cannot|only|borrower may|information|documents?|inspect\\w*|insurance|statement|within \\w+ days)\\b"
+        ],
+        "finding": "The lender may recall the loan without a default or notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:call back|recall|call in|take back)\\b.{0,15}\\b(?:loan|money|amount|facility)\\b",
+          "<<at_will>>|\\bany day\\b"
+        ],
+        "none_of": [
+          "\\b(?:after notice|event of default|shall not|may not)\\b"
+        ],
+        "finding": "The lender may recall the loan without a default or notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:repayable|payable|recalled?|due) (?:forthwith )?on demand\\b",
+          "\\b(?:loan|facility|lender|bank|principal|outstanding|advance)\\b"
+        ],
+        "none_of": [
+          "\\b(?:promissory|event of default|overdraft|cash credit)\\b"
+        ],
+        "finding": "The lender may recall the loan without a default or notice."
       }
     ]
   },
@@ -1178,6 +1617,69 @@
         ],
         "finding": "Recovery contact is kept to the allowed hours.",
         "reason": "Recovery calls and visits are allowed only between 8 am and 7 pm."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:borrower\\w*|recovery|agents?|you|lender|collection)\\b",
+          "\\b(?:calls?|visits?|contact\\w*|come to|phone|messag\\w*)\\b",
+          "\\b(?:at any (?:time|hour)|(?:at )?all (?:hours|times)|day (?:or|and) night|any time|round the clock|24x7|24 hours|odd hours|late at night)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|borrower may|helpline|customer care|support|you may|you can)\\b"
+        ],
+        "finding": "The lender may contact the borrower at any hour."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:famil\\w*|relatives?|friends?|neighbou?rs?|colleagues?|co-? ?workers?|employer|office|workplace|references?|parents|spouse|contacts)\\b",
+          "\\b(?:talk|inform\\w*|contact\\w*|tell|call|speak|notify|visit\\w*|disclose|approach\\w*|write|pursue|message)\\b",
+          "<<breach>>|\\brecover\\w*|\\bdues\\b|\\bdefault\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|borrower shall (?:inform|notify)|change of|registered office|head office|branch office|consent of|guarantor'?s? office|notice)\\b"
+        ],
+        "finding": "The lender may involve the borrower's family, friends or employer in recovery."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:famil\\w*|relatives?|friends?|neighbou?rs?|colleagues?|employer|spouse|parents)\\b",
+          "\\b(?:speak|talk|call|contact|tell|inform|visit|phone|approach)\\b",
+          "<<breach>>|\\bdues are not paid\\b|\\bnot paid\\b"
+        ],
+        "none_of": [
+          "\\b(?:not (?:speak|talk|call|contact|tell|inform|visit|phone|approach)|never|borrower shall)\\b"
+        ],
+        "finding": "The lender may involve the borrower's family, friends or employer in recovery."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:agents?|lender|bank|team|collectors?|staff|officers?)\\b.{0,15}\\b(?:may|can|will|shall)\\b.{0,10}\\b(?:visit|call|tell|inform|go to|contact|approach|speak)\\b",
+          "\\b(?:borrower's (?:office|workplace|employer|boss|work)|co-?workers?|workmates|neighbou?rs?|boss|family|relatives)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no)\\b"
+        ],
+        "finding": "The lender may involve the borrower's family, friends or employer in recovery."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lender|bank|agents?|team|app|company|we)\\b.{0,15}\\b(?:may|can|will|shall)\\b.{0,10}\\b(?:call|contact|message|phone|reach|approach|inform|text|write to)\\b",
+          "\\b(?:contact list|contacts|phone ?book|references?|persons? known|people known|acquaintances)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|emergency)\\b"
+        ],
+        "finding": "The lender may involve the borrower's family, friends or employer in recovery."
       }
     ]
   },
@@ -1231,6 +1733,19 @@
         ],
         "finding": "The lender may lock the borrower's phone or other device.",
         "reason": "This is allowed only for a device bought with the loan, with a clear term in the agreement and notice. It may start only after 30 days of default, and a full lock only after 60 days. Incoming calls, SMS and emergency calls must keep working."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:phone|handset|mobile|device|laptop|tablet|gadget)\\b",
+          "\\b(?:lock\\w*|disabl\\w*|block\\w*|stop\\w* working|switch\\w* off|restrict\\w*|deactivat\\w*|shut\\w* down|control\\w*)\\b",
+          "<<breach>>|\\bremote\\w*|\\buntil you pay\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|lost|stolen)\\b"
+        ],
+        "finding": "The lender may lock the borrower's phone or other device."
       }
     ]
   }

@@ -164,6 +164,8 @@ CASES = [
     ("MSM-01", BAD, SMALL, "The Buyer shall settle all bills within 75 days."),
     ("MSM-01", FINE, SMALL, "The Buyer shall settle all bills within 30 days."),
     ("MSM-01", None, SMALL, "The Buyer shall pay a fixed fee for 24 months."),
+    ("SVC-02", CHECK, SMALL_SERVICES, "The Client shall not be responsible for wages of guards supplied by the Agency."),
+    ("SVC-02", None, SMALL_SERVICES, "The Agency shall pay its guards on time and show proof to the Client each month."),
     ("SVC-04", CHECK, SMALL_SERVICES, "The Client has 30 days to accept or reject the work."),
     ("SVC-04", FINE, SMALL_SERVICES, "The Client has 10 days to accept or reject the work."),
     ("ARB-01", FINE, None, "Disputes shall be referred to arbitration."),

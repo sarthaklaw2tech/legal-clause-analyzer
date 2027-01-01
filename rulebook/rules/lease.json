@@ -50,6 +50,18 @@
         "type": "missing",
         "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
         "finding": "The agreement has no registration clause."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:licen[cs]e|lease|agreement|document|deed)\\b",
+          "\\bunregistered\\b|\\b(?:not|no|never|without|avoid\\w*|skip)\\b.{0,40}\\b(?:regist\\w+)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|until|if|without delay|not later|registered (?:office|post|under)|trade ?marks?|no later|shall not (?:be )?(?:valid|effective|hand)|gst|stop\\w*|prevent\\w*|delay|not been registered|registered owner)\\b"
+        ],
+        "finding": "The agreement is not to be registered."
       }
     ]
   },
@@ -126,6 +138,81 @@
         },
         "finding": "Ending the lease needs written notice of 15 days or more.",
         "reason": "The notice must be in writing. Fifteen days is the period for a monthly lease if the contract is silent (section 106)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:tenan\\w*|lease|lessee|licen[cs]ee|premises|flat|shop|house|vacat\\w*)\\b",
+          "\\b(?:vacat\\w*|determin\\w*|terminat\\w*|leave|go|end|cancel|move out)\\b",
+          "\\b(?:oral\\w*|verbal\\w*|by (?:just )?(?:telling|asking|phone|word)|on demand|when (?:asked|told)|word of mouth|phone call|as soon as (?:asked|told)|immediately (?:when|on))\\b"
+        ],
+        "none_of": [
+          "\\b(?:in writing|written)\\b|\\bexpiry\\b|\\b(?:no|not) (?:oral|verbal)"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant)\\b",
+          "\\b(?:move out|vacate|leave|go|quit|hand over)\\b",
+          "\\b(?:as soon as|when(?:ever)?|once|the moment)\\b.{0,25}\\b(?:asks?|asked|tells?|told|says?|wants?|calls?|demands?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:in writing|written)\\b|\\bnotice\\b"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:take|takes|get|gets|want|wants)\\b.{0,20}\\b(?:flat|house|shop|premises|room|property|unit|office)\\b.{0,8}\\bback\\b|\\btake back\\b.{0,20}\\b(?:flat|house|shop|premises|room|property|unit|office)\\b",
+          "\\bwithout\\b.{0,15}\\b(?:telling|informing|asking|warning|notif\\w*|letting)\\b|<<no_notice>>|\\bany time\\b"
+        ],
+        "none_of": [
+          "\\b(?:in writing|written)\\b"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lessor|landlord|licensor|owner)\\b.{0,15}\\b(?:may|can|shall be entitled to|reserves|is entitled to|has the right to|at liberty to)\\b.{0,20}\\b(?:terminat\\w*|determin\\w*|end|cancel|revoke)\\b",
+          "<<no_notice>>"
+        ],
+        "none_of": [
+          "\\b(?:written notice|notice in writing|\\d+ days|(?:fifteen|thirty|sixty|ninety) days|renew\\w*|month'?s'? notice|court)\\b"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:leave|vacate|go|move out|hand (?:over|back))\\b",
+          "\\b(?:flat|house|room|premises|shop|property|unit|possession|you|tenant|lessee)\\b",
+          "\\b(?:same day|same hour|within (?:\\d+|\\w+) hours|at once|immediately|right away|the (?:day|moment))\\b.{0,25}\\b(?:tell|told|say|ask\\w*|want|demand\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:written|in writing|repair\\w*|emergency|fire)\\b"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:lessor|landlord|licensor|owner|we)\\b.{0,12}\\b(?:may|can|will)\\b.{0,10}\\b(?:cancel|end|terminate|close|stop|revoke|determine)\\b.{0,15}\\b(?:lease|licen[cs]e|tenancy|agreement|stay)\\b",
+          "\\b(?:overnight|any ?time|any day|at will|whenever|at (?:its|his|her|their|our) (?:wish|pleasure|option|will))\\b"
+        ],
+        "none_of": [
+          "\\b(?:in writing|written)\\b|\\bnotice\\b"
+        ],
+        "finding": "The tenant can be told to leave without written notice."
       }
     ]
   },
@@ -214,6 +301,21 @@
           "\\bre-?ent|\\bterminat|\\bforfeit|\\b(?:end|cancel|determine) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b",
           "\\b(?:breach\\w*|default|violat\\w*|fail\\w*)\\b",
           "\\bat once\\b|\\bimmediately\\b|\\bforthwith\\b|\\bwithout\\b.{0,30}\\b(?:notice|chance|time|opportunity)\\b|\\bwith immediate effect\\b"
+        ],
+        "none_of": [
+          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b"
+        ],
+        "finding": "The lease can end for a breach with no time to put it right.",
+        "reason": "For a breach other than unpaid rent or subletting, the landlord must give written notice and a reasonable time to fix it, if it can be fixed (section 114A).",
+        "section": "111(g), 114A"
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:breach\\w*|violat\\w*|contraven\\w*|breaks?|default|fails?|failure)\\b",
+          "\\b(?:cancel\\w*|terminat\\w*|determin\\w*|forfeit\\w*|ends?|over|re-?enter|come to an end)\\b.{0,40}\\b(?:lease|tenancy|licen[cs]e|agreement|deed)\\b|\\b(?:lease|tenancy|licen[cs]e|agreement|deed)\\b.{0,40}\\b(?:cancel\\w*|terminat\\w*|determin\\w*|forfeit\\w*|ends?|over|come to an end)\\b",
+          "\\b(?:instant\\w*|(?:same|that) (?:same )?day|at once|forthwith|immediate(?:ly)?|automatic\\w*|ipso facto|there and then|without\\b.{0,30}\\b(?:notice|chance|time|opportunity))\\b"
         ],
         "none_of": [
           "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b"
@@ -399,6 +501,85 @@
         ],
         "finding": "A lock-in period is allowed.",
         "reason": "The parties may agree not to end the lease early. If one of them does, the other gets reasonable compensation, not automatically all the rent that is left (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:deposit|advance)\\b",
+          "\\b(?:forfeit\\w*|keeps?|retains?|non-? ?refundable|lost|loses?|not (?:be )?(?:refund\\w*|return\\w*|given back|paid back)|no refund)\\b"
+        ],
+        "none_of": [
+          "\\b(?:after|less|actual|adjust\\w*|deduct\\w*|only (?:to|such|so)|extent|repairs?|proportion\\w*|interest|receipt|safe|in (?:a|the) bank)\\b"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:unexpired|remaining|balance|rest|remainder|left)\\b",
+          "\\b(?:lock-? ?in|term|period|months|lease|licen[cs]e)\\b",
+          "\\b(?:rent|licen[cs]e fees?|compensation|fees?)\\b",
+          "\\b(?:liable|pays?|payable|paid|recover\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:refund\\w*|renew\\w*|balance amount|adjust\\w*|deduct\\w*|proportionate\\w*|actual)\\b"
+        ],
+        "finding": "The tenant must pay all the rent left in the lock-in period."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:takes?|taken|keeps?|gets?|goes to)\\b",
+          "\\b(?:full|whole|entire|all(?: of)?)\\b.{0,12}\\b(?:deposit|advance)\\b|\\b(?:deposit|advance)\\b.{0,20}\\b(?:in full|fully|goes to)\\b"
+        ],
+        "none_of": [
+          "\\b(?:refund\\w*|return\\w*|receipt|tenant gets|lessee gets|paid to the lessor)\\b"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\brent\\b",
+          "\\b(?:months? left|months? remaining|rest of the (?:term|lease|lock-? ?in|period)|whole lock-? ?in|entire lock-? ?in|full term)\\b",
+          "\\b(?:due|pays?|payable|liable|owes?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:refund\\w*|monthly)\\b"
+        ],
+        "finding": "The tenant must pay all the rent left in the lock-in period."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:los(?:e|es|ing)|forfeit\\w*|give up|gives up|no refund of|goes?)\\b.{0,15}\\b(?:deposit|advance)\\b",
+          "\\b(?:leav\\w*|early|before|breach|break\\w*|default|late|vacat\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|actual (?:loss|damage)|reasonable)\\b"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:landlord|lessor|licensor|owner)\\b",
+          "\\b(?:adjust\\w*|appropriat\\w*|keep\\w*|retain\\w*|forfeit\\w*|tak\\w*|pocket\\w*)\\b.{0,15}\\b(?:entire|whole|full|all(?: of)?|complete)\\b.{0,12}\\b(?:deposit|advance)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|actual (?:loss|damage)|refund\\w*|return\\w*)\\b"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
       }
     ]
   },
@@ -457,6 +638,31 @@
         ],
         "finding": "The rent increase is a fixed rate.",
         "reason": "A fixed rate is certain, as section 29 requires. State limits on rent increases were not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:rent|licen[cs]e fees?)\\b",
+          "\\b(?:rais\\w*|enhanc\\w*|increas\\w*|revis\\w*|hik\\w*|put up|upward)\\b",
+          "<<at_will>>|\\bmarket\\b"
+        ],
+        "none_of": [
+          "\\b(?:per ?cent|mutual\\w*|both|agreed|agreement of|not|no)\\b|%"
+        ],
+        "finding": "The landlord may raise the rent by an amount that is not fixed."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:fixes|sets|decides|may (?:fix|set|decide)|can (?:fix|set|decide))\\b.{0,20}\\b(?:rent|licen[cs]e fee)\\b",
+          "<<at_will>>|\\bevery year\\b|\\bnew rent\\b"
+        ],
+        "none_of": [
+          "%|\\bper ?cent|\\bmutual|\\bagree"
+        ],
+        "finding": "The landlord may raise the rent by an amount that is not fixed."
       }
     ]
   },
@@ -556,6 +762,33 @@
         ],
         "finding": "The landlord enters only at reasonable times or on notice.",
         "reason": "Section 108(m) requires the tenant to allow inspection at all reasonable times."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<landlord>>",
+          "\\b(?:enter\\w*|access|inspect\\w*|come in|visit\\w*|walk in|use (?:a|the|his|her) (?:spare )?key)\\b(?! into (?:this|an?|the) (?:agreement|lease|deed))",
+          "\\b(?:at any (?:time|hour)|(?:at )?all (?:hours|times)|unrestricted|unfettered|free access|as and when|when(?:ever)?\\b.{0,20}\\b(?:needed|likes?|wants?|wish\\w*|necessary|required)|day or night|without\\b.{0,40}\\b(?:notice|intimation|calling|telling|asking|informing|permission|consent|knocking))\\b"
+        ],
+        "none_of": [
+          "\\bemergenc|\\bre-?ent|\\breasonable\\b|\\bafter\\b.{0,20}\\bnotice|\\bcommon area|\\blessee shall have\\b|\\btenant shall have\\b"
+        ],
+        "finding": "The landlord may enter at any time or without notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:enter|come in|walk in|visit|come into|go into|inspect)\\b",
+          "\\b(?:room|flat|house|premises|shop|property|unit|apartment)\\b",
+          "\\b(?:we|landlord|lessor|owner|licensor)\\b",
+          "\\bwithout\\b.{0,15}\\b(?:telling|asking|informing|notice|permission|calling|warning|knocking)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|emergency|fire)\\b"
+        ],
+        "finding": "The landlord can enter without notice."
       }
     ]
   },
@@ -650,7 +883,9 @@
           "\\b(?:tenant|lessee|licensee|occupant|owner|landlord|lessor|licensor|premises)\\b"
         ],
         "none_of": [
-          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b"
+          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
         ],
         "finding": "The landlord may remove the tenant without going to court.",
         "reason": "A person put out of immovable property without consent, except in due course of law, can sue to get it back (section 6). The Supreme Court has held that an owner must use the legal process even against a person who has no right to stay."
@@ -663,10 +898,94 @@
           "\\b(?:landlords?|lessors?|licensors?|owners?)\\b"
         ],
         "none_of": [
-          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b"
+          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
+          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b"
         ],
         "finding": "The landlord may cut off water, power or other essential supply.",
         "reason": "Courts have called electricity and water basic needs that cannot be cut to force a tenant out. Several States, including Tamil Nadu and Maharashtra, ban it by law."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<landlord>>",
+          "(?:\\b(?:chang\\w*|break\\w*|replac\\w*|put)\\b.{0,15}\\b(?:locks?|padlock)\\b|\\block\\w*\\b.{0,20}\\b(?:out|premises|the (?:flat|shop|house|door|room))\\b|\\b(?:remov\\w*|throw\\w*|put|dispose\\w*|clear\\w*|sell)\\b.{0,30}\\b(?:belongings|goods|things|articles|furniture|possessions|luggage)\\b|\\b(?:evict\\w*|dispossess\\w*|expel\\w*|throw\\w* out|remov\\w* the (?:tenant|lessee|licensee|occupant))\\b.{0,60}\\b(?:own|force|forc\\w*|without|himself|themselves|police|immediately|at once|straight)\\b|\\b(?:tak\\w*|recover\\w*|resum\\w*|re-?enter\\w*)\\b.{0,30}\\b(?:possession|premises)\\b.{0,60}\\b(?:force|forcibl\\w*|own (?:means|hands?)|without\\b.{0,40}\\b(?:court|process|suit|proceedings|notice))\\b)"
+        ],
+        "none_of": [
+          "\\b(?:due process|through (?:the )?courts?|by order|decree|order of|lawful|not (?:be )?(?:evict\\w*|remov\\w*|throw|change|lock|dispossess\\w*)|shall not|(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)|its (?:furniture|own)|repair\\w*)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:disconnect\\w*|cut off|cut|stop\\w*|suspend\\w*|withhold\\w*|switch off|discontinu\\w*)\\b",
+          "\\b(?:electricity|water|power|gas|lifts?|amenit\\w*|essential (?:supply|supplies|services))\\b",
+          "<<breach>>|<<at_will>>"
+        ],
+        "none_of": [
+          "\\b(?:shall not|not (?:be )?(?:cut|disconnect\\w*|stop\\w*|suspend\\w*)|repairs?|maintenance|supplier|insolven\\w*|no right)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
+          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b"
+        ],
+        "finding": "The landlord may cut off water, power or other essential supply."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant)\\b",
+          "\\b(?:thrown out|turned out|put out|kicked out|locked out|evicted at once|locks? (?:will be |shall be |be )?changed)\\b"
+        ],
+        "none_of": [
+          "\\b(?:court|not|no|never)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:lessor|landlord|licensor|owner)\\b",
+          "\\b(?:re-? ?enter\\w*|tak\\w* (?:back )?possession|resum\\w* possession|evict\\w*|eject\\w*|repossess\\w*|remov\\w*)\\b",
+          "\\bwithout\\b.{0,35}\\b(?:recourse|court|law|legal|judicial|suit|process|order|decree)\\b|\\b(?:with|by) (?:force|its own)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|not (?:re-?enter|evict|eject|remove|take))\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "<<landlord>>|\\bhe\\b",
+          "\\b(?:seiz\\w*|confiscat\\w*|impound\\w*|attach|auction\\w*|sell off|hold back)\\b.{0,25}\\b(?:furniture|goods|belongings|things|articles|stock|property|possessions|vehicle|luggage)\\b|\\b(?:tenant|lessee|licen[cs]ee|occupant)\\b.{0,15}\\bremoved\\b.{0,20}\\b(?:own men|guards?|force|bouncers|police|himself|security)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall not|may not|not (?:be )?(?:seiz\\w*|remov\\w*)|court|insur\\w*|government|authority)\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:we|landlord|lessor|owner|licensor)\\b.{0,12}\\b(?:will|may|can|shall)?\\b.{0,5}\\b(?:lock|padlock|seal|bolt)\\b.{0,15}\\b(?:room|flat|house|shop|door|premises|gate|unit)\\b",
+          "\\b(?:rent|pay|late|default\\w*|dues|breach|tenant|lessee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never)\\b.{0,8}\\b(?:lock|seal)\\b|\\bcourt\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court."
       }
     ]
   },
@@ -720,6 +1039,43 @@
           "\\b(?:tenant|lessee|licensee|either party)\\b.{0,60}\\b(?:may|can|shall be entitled to|has the right to)\\b.{0,40}\\b(?:end|terminat\\w*|vacate|avoid)|\\brent\\b.{0,40}\\b(?:abate\\w*|suspend\\w*|reduced|cease\\w*)"
         ],
         "finding": "The tenant may leave, or rent stops, if the premises are destroyed."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:rent|licen[cs]e fee|paying|pays?)\\b",
+          "\\b(?:damag\\w*|destroy\\w*|destruction|fire|floods?|uninhabitable|unfit|unusable|roof|collaps\\w*|earthquake|burns?)\\b",
+          "\\b(?:continu\\w*|full rent|in full|no (?:abatement|reduction|rebate|suspension|waiver)|keeps? (?:on )?paying|not (?:be )?(?:reduc\\w*|abate\\w*|suspend\\w*|stop\\w*|cease\\w*|entitled)|still|without (?:any )?(?:abatement|reduction|deduction))\\b"
+        ],
+        "none_of": [
+          "\\brent (?:shall|will) (?:abate|cease|stop|be (?:reduced|suspended))|\\bcaused by the (?:tenant|lessee)|\\bmake good\\b|\\brepair\\b.{0,20}\\bby the (?:tenant|lessee)|\\bterminate\\b"
+        ],
+        "finding": "Rent continues even if the premises are destroyed or unfit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\brent\\b",
+          "\\b(?:even (?:when|if|though)|whether or not|although)\\b.{0,50}\\b(?:cannot be used|not usable|unusable|damaged|destroyed|burnt?|flood\\w*|unfit|closed)\\b"
+        ],
+        "none_of": [
+          "\\b(?:stops?|abate\\w*|not (?:be )?(?:due|payable))\\b"
+        ],
+        "finding": "Rent continues even if the premises are destroyed or unfit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\brent\\b",
+          "\\beven (?:if|when|though)\\b.{0,30}\\b(?:burns?|falls?|collapses?|floods?|leaks?|unusable|unsafe|destroyed|damaged|demolished|sealed)\\b"
+        ],
+        "none_of": [
+          "\\b(?:stops?|no rent)\\b"
+        ],
+        "finding": "Rent continues even if the premises are destroyed or unfit."
       }
     ]
   },
@@ -764,6 +1120,18 @@
         ],
         "finding": "The tenant gives up the protection of rent law.",
         "reason": "The Supreme Court has held that a tenant cannot waive protection that a rent control law gives in the public interest. Such a term is void under section 23."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:rent (?:control|restriction|protection|laws?|acts?|legislation)|tenancy (?:laws?|act|protection)|(?:protected|statutory) tenan\\w*)\\b",
+          "\\b(?:not|never|no|waives?|gives? up|relinquish\\w*|forgo\\w*|surrender\\w*|cannot|contract\\w* out|outside)\\b.{0,60}\\b(?:claim\\w*|use|invoke|seek|rely|plead|apply|benefit|protection|rights?|take|raise|law|act|legislation)\\b"
+        ],
+        "none_of": [
+          "\\b(?:nothing|not (?:affect|limit|take away|prevent)|subject to|unless|except|shall not claim.{0,20}deduct|shall not exceed)\\b"
+        ],
+        "finding": "The tenant gives up the protection of rent law."
       }
     ]
   },

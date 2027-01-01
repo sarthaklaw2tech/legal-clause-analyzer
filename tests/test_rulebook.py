@@ -1,5 +1,8 @@
 import copy
+import csv
 import datetime
+import json
+from pathlib import Path
 
 import pytest
 
@@ -239,8 +242,8 @@ def test_patterns_are_compiled_once():
 
 
 def test_second_reader_only_adds_reviews():
-    clause = "She cannot open a bakery in the town for a year once she is gone."
-    hit = {"rule_id": "VAL-03", "finding": "A ban on competing after leaving.", "quote": "cannot open a bakery"}
+    clause = "Her oven must stay cold all over town until two summers have passed."
+    hit = {"rule_id": "VAL-03", "finding": "A ban on competing after leaving.", "quote": "oven must stay cold"}
     result = check_clause(clause, reader=lambda text: [hit, hit, {**hit, "rule_id": "NO-SUCH"}])
     assert result["status"] == "needs_review" and len(result["findings"]) == 1
     assert result["findings"][0]["assumptions"][0] == engine.BY_MEANING
@@ -271,3 +274,29 @@ def test_each_item_of_a_list_is_read_alone():
     clause = ("The Manager shall not, after leaving service: (a) keep any papers; (b) use the Company's name; "
               "(c) work for a rival.")
     assert "VAL-03" in {f["rule_id"] for f in check_clause(clause)["findings"]}
+
+
+def test_wordings():
+    """Made-up clauses that say the same thing in many ways, and lawful ones that look alike."""
+    rules, wrong = load_rules(), []
+    with open(Path(__file__).with_name("wordings.csv"), encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            found = check_clause(row["clause_text"], json.loads(row["facts"]), rules,
+                                 as_of=datetime.date(2027, 6, 1))["findings"]
+            flagged = {f["rule_id"] for f in found if f["verdict"] != "no_issue_found"}
+            if (row["rule_id"] not in flagged) if row["label"] == "problem" else flagged:
+                wrong.append((row["rule_id"], sorted(flagged), row["clause_text"]))
+    assert not wrong
+
+
+def test_shared_word_lists_are_filled_in(tmp_path):
+    rules = load_rules()
+    assert "<<" not in json.dumps(rules)
+    (tmp_path / "bad.json").write_text('[{"id": "X-01", "checks": ["<<no_such_list>>"]}]', encoding="utf-8")
+    with pytest.raises(KeyError):
+        load_rules(tmp_path)
+
+
+def test_inr_is_read_as_rupees():
+    clause = "The Vendor shall pay {} 50,000 for each day of delay."
+    assert ids(clause.format("INR")) == ids(clause.format("Rs.")) != {}
