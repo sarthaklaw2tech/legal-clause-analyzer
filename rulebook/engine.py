@@ -109,6 +109,8 @@ def _normalise(text):
     text = re.sub(r"\s+", " ", text).strip().lower()
     text = re.sub(r"\b([ap])\.? ?m\.(?=\W|$)", r"\1m", text)
     text = re.sub(r"\binr\b\.?", "rs", text)
+    # "Mr R. K. Mehta" must not end a sentence at each initial.
+    text = re.sub(r"\b(?:mr|mrs|ms|dr|shri|smt)\.?(?: ?[a-z]\.)+", lambda m: m[0].replace(".", " "), text)
     return re.sub(r"\b(rs|no|nos|mr|mrs|ms|dr|ltd|pvt|co|art|inc)\.", r"\1", text)
 
 

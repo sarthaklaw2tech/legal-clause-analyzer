@@ -31,7 +31,7 @@
         "type": "clause",
         "verdict": "non_compliant",
         "all_of": [
-          "\\bpenal (?:rate of )?interest\\b|\\b(?:additional|higher|default|further|enhanced|increased) (?:rate of )?interest\\b|\\binterest\\b.{0,60}\\b(?:increas\\w*|higher rate|goes up|go up|rises?|stepped up)",
+          "\\bpenal (?:rate of )?interest\\b|\\b(?:additional|higher|default|further(?! (?:time|period|extension|instal|loan|advance|sum|amount|days?|months?|notice))|enhanced|increased) (?:rate of )?interest\\b|\\binterest\\b.{0,60}\\b(?:increas\\w*|higher rate|goes up|go up|rises?|stepped up)",
           "\\b(?:default|overdue|delay\\w*|late)\\b|\\bmiss"
         ],
         "none_of": [
@@ -70,7 +70,7 @@
         "all_of": [
           "<<breach>>|\\bdefault interest\\b",
           "\\b(?:interest)\\b",
-          "\\b(?:enhanc\\w*|increas\\w*|goes up|go up|rises?|additional|higher|extra|over and above|further|in addition|plus|default interest|overdue interest|penal (?:rate of )?interest|stepped[- ]up)\\b"
+          "\\b(?:enhanc\\w*|increas\\w*|goes up|go up|rises?|additional|higher|extra|over and above|further(?! (?:time|period|extension|instal|loan|advance|sum|amount|days?|months?|notice))|in addition|plus|default interest|overdue interest|penal (?:rate of )?interest|stepped[- ]up)\\b"
         ],
         "none_of": [
           "\\b(?:no|not|nor|without|never|means?|mean|defined)\\b|\\bpenal charges?\\b.{0,80}\\bseparate|\\bbenchmark\\b|\\brepo\\b"
@@ -1222,7 +1222,8 @@
       ]
     },
     "assumptions": [
-      "This rule was added after the 129-rule list."
+      "This rule was added after the 129-rule list.",
+      "GUESS: a rate above 36% a year is called very high. The law gives no fixed figure."
     ],
     "checks": [
       {
@@ -1311,6 +1312,32 @@
           "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The lender may set the interest rate alone."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\binterest\\b"
+        ],
+        "none_of": [
+          "\\b(?:rebate|waive\\w*|interest subsid\\w*|not exceed|maximum|share\\w*|equity|ltv|of the (?:loan|emi|income|salary|value|interest|amount|outstanding))\\b"
+        ],
+        "finding": "The interest rate is very high.",
+        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). Compare the rate with what other lenders charge.",
+        "percent": {
+          "before": "\\b(?:at|of|is|be|interest|rate|@|charges?|pays?|carries|carry|bears?)(?: the rate of| a rate of| a flat rate of| an interest rate of)?",
+          "more_than": 36
+        }
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\binterest\\b",
+          "(?:(?<![\\d.])[1-9]\\d*(?:\\.\\d+)? ?(?:%|per ?cent)|\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\\b.{0,8}\\bper ?cent) (?:per|a|each|every|for each|for every) (?:week|day)\\b|\\b(?:four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\\b.{0,8}\\bper ?cent (?:per|a|each|every) month\\b|\\b(?:forty|fifty|sixty|seventy|eighty|ninety|hundred)\\b.{0,12}\\bper ?cent (?:per annum|a year|per year|yearly)\\b"
+        ],
+        "finding": "The interest rate is very high.",
+        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). Compare the rate with what other lenders charge."
       }
     ]
   },

@@ -2014,7 +2014,8 @@
         ],
         "none_of": [
           "\\bunlimited\\b|\\bwithout (?:any )?limit",
-          "\\bforce majeure|\\bact of god"
+          "\\bforce majeure|\\bact of god",
+          "^(?!.*\\b(?:except|save|excluding|other than|unless|nothing in|shall not apply|does not apply|do not apply|not apply|but not|shall not limit|does not limit|unlimited|without limit|not be limited|not limited|no limit|cap falls away|outside)\\b).*\\b(?:including|includes|even|whether|also|extends? to|regardless|irrespective|covers?|applies to|apply to|howsoever|notwithstanding)\\b.{0,70}\\b(?:fraud\\w*|wil+ful\\w*|deliberate\\w*|intentional\\w*|gross\\w* negligen\\w*|dishonest\\w*)\\b"
         ],
         "finding": "A cap on liability is generally allowed.",
         "reason": "Courts generally uphold a cap, because the parties may limit the damages that section 73 would give. Check that fraud and deliberate wrong are carved out. That was not tested."
@@ -2097,6 +2098,19 @@
           "\\b(?:unless|except|save|not caused|third part\\w*|force majeure|act of god|misuse|beyond)\\b"
         ],
         "finding": "One side excludes all liability."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|limited to|limited|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on|limit on)\\b.{0,40}\\bliab\\w*",
+          "\\b(?:including|includes|even|whether|also|extends? to|regardless|irrespective|covers?|applies to|apply to|howsoever|notwithstanding)\\b.{0,70}\\b(?:fraud\\w*|wil+ful\\w*|deliberate\\w*|intentional\\w*|gross\\w* negligen\\w*|dishonest\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|save|excluding|other than|unless|nothing in|shall not apply|does not apply|do not apply|not apply|but not|shall not limit|does not limit|unlimited|without limit|not be limited|not limited|no limit|cap falls away|outside)\\b"
+        ],
+        "finding": "The limit on liability covers even fraud or deliberate wrong.",
+        "reason": "A limit on liability is generally allowed, but a term that protects a party from its own fraud or deliberate wrong may be refused by a court (section 23)."
       }
     ]
   },

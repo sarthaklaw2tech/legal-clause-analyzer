@@ -84,7 +84,7 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | All loans |
 | **Where** | Clause 3.1. Interest |
 | **Wording** | Interest The Loan carries interest at 12.5% per annum, calculated on the daily balance and payable on the last Business Day of each month. |
-| **Notes** | This rule was added after the 129-rule list. |
+| **Notes** | This rule was added after the 129-rule list.<br>GUESS: a rate above 36% a year is called very high. The law gives no fixed figure. |
 | **Rule** | LOA-15. Not yet reviewed. Source checked: Official |
 | **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
 
