@@ -1,5 +1,6 @@
 clause,status,area,act,section,finding
 Force majeure events shall excuse performance obligations,no_issue_found,validity,"Indian Contract Act, 1872",56,"This is a force majeure clause, which the law allows."
 The Employee shall not join any competing business for two years after termination of employment.,non_compliant,validity,"Indian Contract Act, 1872",27,The restriction on competing after the contract ends is void.
-The Buyer shall pay each invoice within 120 days of receipt.,non_compliant,money_tax,"Micro, Small and Medium Enterprises Development Act, 2006",15,The payment period is longer than the 45 days the law allows.
+The Buyer shall pay each invoice within 120 days of receipt.,non_compliant,money_tax,"MSMED Act, 2006",15,The payment period is longer than the 45 days the law allows.
+The Buyer shall pay each invoice within 120 days of receipt.,non_compliant,money_tax,"Income-tax Act, 2025",37(2)(g),Late payment may delay the buyer's tax deduction.
 The headings in this agreement are for convenience only.,not_covered,,,,

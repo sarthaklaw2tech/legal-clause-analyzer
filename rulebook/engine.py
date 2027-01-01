@@ -1,35 +1,57 @@
-"""Checks clause text against the legal rules in rules.json.
+"""Checks clause text against the legal rules in the rules folder.
 
     check_clause("Invoices shall be paid within 120 days.", {"supplier_size": "small"})
     check_contract(["clause one ...", "clause two ..."], {"consumer": True})
+    check_whole_contract(["clause one ...", ...], {"agreement_type": "lease", "state": "Delhi"})
 
-The law lives in rules.json, not here. This file only decides whether a rule
-applies to the parties, whether the clause matches, and how to word the result.
+The law lives in rules/*.json, not here. This file only decides whether a rule
+applies to the parties, whether the wording matches, and how to report it.
 It is a first screen for a lawyer to review, not legal advice.
 """
+import datetime
 import json
 import re
 from pathlib import Path
 
-RULES_PATH = Path(__file__).with_name("rules.json")
+RULES_DIR = Path(__file__).with_name("rules")
+STAMP_RATES_PATH = Path(__file__).with_name("stamp_rates.json")
 
-AREAS = {"validity", "money_tax", "data_ip", "liability_competition", "disputes"}
+AREAS = {"validity", "money_tax", "data_ip", "liability_competition", "disputes",
+         "stamp_duty", "employment", "services", "lease", "loan"}
 
 # Most serious first. "not_covered" means no rule looked at the clause. It is not a pass.
 STATUSES = ["non_compliant", "needs_review", "no_issue_found", "not_covered"]
 VERDICTS = set(STATUSES[:3])
+REVIEW_STATES = {"not yet reviewed", "approved"}
+
+STATES = ["Delhi", "Maharashtra", "Karnataka", "Tamil Nadu", "Telangana", "Haryana",
+          "Uttar Pradesh", "Gujarat", "West Bengal", "Rajasthan", "Other"]
+AGREEMENT_TYPES = ["employment", "services", "lease", "loan", "sale", "supply",
+                   "distribution", "licence", "assignment", "other"]
+YES_NO = [True, False]
 
 # What a caller may say about the contract. A missing fact is "unknown", never "no".
 FACTS = {
-    "supplier_size": {"micro", "small", "medium", "large"},
-    "consumer": {True, False},
-    "foreign_party": {True, False},
+    "agreement_type": AGREEMENT_TYPES,
+    "state": STATES,                        # where it is signed, or where the property is
+    "supplier_size": ["micro", "small", "medium", "large"],
+    "consumer": YES_NO,                     # the buyer is a consumer
+    "foreign_party": YES_NO,
+    "public_sector_buyer": YES_NO,          # a Central public sector enterprise
+    "worker": YES_NO,                       # a "worker" under the Labour Codes
+    "rbi_regulated_lender": YES_NO,
+    "individual_borrower": YES_NO,          # borrowing for non-business use
 }
 
-REQUIRED = {"id", "area", "act", "section", "source_url", "verified_on",
-            "match", "verdict", "finding", "reason"}
-OPTIONAL = {"applies_when", "assumptions"}
-MATCH_KEYS = {"all_of", "none_of", "duration"}
+REQUIRED = {"id", "area", "act", "section", "citation", "sources", "source_check", "confirmed",
+            "review", "severity", "applies", "looks_for", "law", "checks"}
+OPTIONAL = {"applies_when", "never_when", "assumptions", "in_force_from", "in_force_until"}
+MATCH_KEYS = {"all_of", "none_of", "duration", "percent"}
+CHECK_KEYS = {
+    "clause": MATCH_KEYS | {"type", "verdict", "finding", "reason", "section"},
+    "missing": {"type", "when", "absent", "finding"},
+    "manual": {"type", "when"},
+}
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
          "fourteen fifteen sixteen seventeen eighteen nineteen").split()
@@ -40,9 +62,12 @@ _NUMBER_WORD = "(?:" + "|".join([*_WORD_VALUE, "hundred"]) + ")"
 _NUMBER = (r"(?:(?P<digits>\d+)(?:st|nd|rd|th)?(?:\s*\([a-z\s-]+\))?|(?P<words>" + _NUMBER_WORD +
            r"(?:[\s-]+(?:and\s+)?" + _NUMBER_WORD + r")*)(?:\s*\(\s*\d+\s*\))?)")
 # Months are counted as 30 days and years as 365.
-_UNIT_DAYS = {"day": 1, "week": 7, "fortnight": 14, "month": 30, "year": 365}
+_UNIT_DAYS = {"hour": 1 / 24, "day": 1, "week": 7, "fortnight": 14, "month": 30, "year": 365}
 _DURATION = _NUMBER + (r"\s*\)?[\s-]*(?:(?:calendar|working|business|clear|consecutive)\s+)?"
-                       r"(?P<unit>day|week|fortnight|month|year)s?\b")
+                       r"(?P<unit>hour|day|week|fortnight|month|year)s?\b")
+
+
+_PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|per ?cent\b|percent\b)(.{0,20})")
 
 
 def _words_to_int(words):
@@ -62,10 +87,47 @@ def _durations(text, before):
         yield number * _UNIT_DAYS[m["unit"]], m.group(0)
 
 
+def _percentages(text, before):
+    """Yearly rate for every percentage in text that directly follows `before`."""
+    for m in re.finditer("(?:" + before + ")", text):
+        p = _PERCENT.match(text[m.end():].lstrip())
+        if p:
+            monthly = re.match(r"\s*(?:per|a|each|every|/)\s*month", p[2])
+            yield float(p[1]) * (12 if monthly else 1), m.group(0) + " " + p[0].strip()
+
+
 def _normalise(text):
     text = text.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"',
                            0x2010: "-", 0x2011: "-", 0x2013: "-", 0x2014: "-"})
-    return re.sub(r"\s+", " ", text).strip().lower()
+    text = re.sub(r"\s+", " ", text).strip().lower()
+    return re.sub(r"\b(rs|no|nos|mr|mrs|ms|dr|ltd|pvt|co|art|inc)\.", r"\1", text)
+
+
+def _sentences(text):
+    """Rules match within one sentence, so unrelated sentences are not read together."""
+    return re.split(r"(?<=\.)\s+", text)
+
+
+def _check_match(match, bad):
+    if not match.keys() & {"all_of", "duration", "percent"}:
+        bad("a match needs all_of, duration or percent")
+    patterns = match.get("all_of", []) + match.get("none_of", [])
+    for key, limits in (("duration", {"more_than_days", "at_most_days"}),
+                        ("percent", {"more_than", "less_than"})):
+        if key in match:
+            if match[key].keys() - limits - {"before"} or "before" not in match[key] \
+                    or len(match[key].keys() & limits) != 1:
+                bad(f"{key} needs before and one of {sorted(limits)}")
+            patterns.append(match[key]["before"])
+    _check_patterns(patterns, bad)
+
+
+def _check_patterns(patterns, bad):
+    for pattern in patterns:
+        try:
+            re.compile(pattern)
+        except re.error as error:
+            bad(f"bad pattern {pattern!r}: {error}")
 
 
 def validate_rules(rules):
@@ -86,33 +148,49 @@ def validate_rules(rules):
         seen.add(name)
         if rule["area"] not in AREAS:
             bad(f"unknown area {rule['area']!r}")
-        if rule["verdict"] not in VERDICTS:
-            bad(f"unknown verdict {rule['verdict']!r}")
-        for fact, allowed in rule.get("applies_when", {}).items():
-            if fact not in FACTS or not allowed or not set(allowed) <= FACTS[fact]:
-                bad(f"bad applies_when {fact!r}")
-        match = rule["match"]
-        if match.keys() - MATCH_KEYS or not (match.get("all_of") or match.get("duration")):
-            bad("match needs all_of or duration, and may also have none_of")
-        patterns = match.get("all_of", []) + match.get("none_of", [])
-        if "duration" in match:
-            duration = match["duration"]
-            if duration.keys() - {"before", "more_than_days", "at_most_days"} or \
-                    len(duration.keys() & {"more_than_days", "at_most_days"}) != 1 or \
-                    "before" not in duration:
-                bad("duration needs before and one of more_than_days, at_most_days")
-            patterns.append(duration["before"])
-        for pattern in patterns:
-            try:
-                re.compile(pattern)
-            except re.error as error:
-                bad(f"bad pattern {pattern!r}: {error}")
+        if rule["review"] not in REVIEW_STATES:
+            bad(f"unknown review state {rule['review']!r}")
+        for key in ("in_force_from", "in_force_until"):
+            if key in rule:
+                datetime.date.fromisoformat(rule[key])
+        for key in ("applies_when", "never_when"):
+            for fact, values in rule.get(key, {}).items():
+                if fact not in FACTS or not values or not set(values) <= set(FACTS[fact]):
+                    bad(f"bad {key} {fact!r}")
+        if not rule["checks"]:
+            bad("needs at least one check")
+        for check in rule["checks"]:
+            if check.get("type") not in CHECK_KEYS:
+                bad(f"unknown check type {check.get('type')!r}")
+            if check.keys() - CHECK_KEYS[check["type"]]:
+                bad(f"unknown check keys {sorted(check.keys() - CHECK_KEYS[check['type']])}")
+            if check["type"] == "clause":
+                if check.get("verdict") not in VERDICTS:
+                    bad(f"unknown verdict {check.get('verdict')!r}")
+                _check_match(check, bad)
+            elif "when" in check:
+                _check_match(check["when"], bad)
+            if check["type"] == "missing":
+                if not check.get("absent"):
+                    bad("a missing check needs absent")
+                _check_patterns([check["absent"]], bad)
     return rules
 
 
-def load_rules(path=RULES_PATH):
-    with open(path, encoding="utf-8") as f:
-        return validate_rules(json.load(f))
+def load_rules(path=RULES_DIR):
+    rules = []
+    for file in sorted(Path(path).glob("*.json")):
+        rules += json.loads(file.read_text(encoding="utf-8"))
+    if not rules:
+        raise ValueError(f"No rules found in {path}")
+    return validate_rules(rules)
+
+
+def _limit_hits(found, limit, above, within):
+    """Values past a limit, or all values if every one of them is within it."""
+    if above in limit:
+        return [words for value, words in found if value > limit[above]]
+    return [words for _, words in found] if all(v <= limit[within] for v, _ in found) else []
 
 
 def _matched_text(match, text):
@@ -122,19 +200,27 @@ def _matched_text(match, text):
     hits = [re.search(p, text) for p in match.get("all_of", [])]
     if not all(hits):
         return None
-    evidence = [h.group(0) for h in hits]
+    evidence = [h.group(0).strip() for h in hits]
     if "duration" in match:
-        rule = match["duration"]
-        found = list(_durations(text, rule["before"]))
-        if "more_than_days" in rule:
-            over = [words for days, words in found if days > rule["more_than_days"]]
-        else:  # every period in the clause must be within the limit
-            within = all(days <= rule["at_most_days"] for days, _ in found)
-            over = [words for _, words in found] if within else []
-        if not over:
-            return None
-        evidence = over
-    return evidence
+        limit = match["duration"]
+        evidence = _limit_hits(list(_durations(text, limit["before"])), limit,
+                               "more_than_days", "at_most_days")
+    if "percent" in match:
+        limit = match["percent"]
+        found = list(_percentages(text, limit["before"]))
+        if "less_than" in limit:
+            evidence = [words for value, words in found if value < limit["less_than"]]
+        else:
+            evidence = [words for value, words in found if value > limit["more_than"]]
+    return evidence or None
+
+
+def _first_match(match, sentences):
+    for sentence in sentences:
+        evidence = _matched_text(match, sentence)
+        if evidence:
+            return evidence
+    return None
 
 
 def _check_facts(facts):
@@ -143,46 +229,139 @@ def _check_facts(facts):
         if fact not in FACTS:
             raise ValueError(f"Unknown fact {fact!r}. Use one of {sorted(FACTS)}")
         if value not in FACTS[fact]:
-            raise ValueError(f"{fact} must be one of {sorted(FACTS[fact], key=str)}, not {value!r}")
+            raise ValueError(f"{fact} must be one of {FACTS[fact]}, not {value!r}")
     return facts
 
 
-def check_clause(text, facts=None, rules=None):
-    """Return {"status", "findings"} for one clause."""
+def _applies(rule, facts, today):
+    """Return (applies, facts still unknown)."""
+    needed = rule.get("applies_when", {})
+    if any(f in facts and facts[f] not in allowed for f, allowed in needed.items()):
+        return False, []
+    if any(facts.get(f) in values for f, values in rule.get("never_when", {}).items()):
+        return False, []
+    if rule.get("in_force_until", "9999-12-31") <= today.isoformat():
+        return False, []
+    return True, [f for f in needed if f not in facts]
+
+
+def _finding(rule, verdict, finding, today, unknown=(), evidence=(), check=None):
+    check = check or {}
+    notes = list(rule.get("assumptions", []))
+    starts = rule.get("in_force_from", "")
+    if starts > today.isoformat():
+        notes.insert(0, f"This duty starts on {starts}.")
+    if not rule["confirmed"]:
+        notes.insert(0, "UNCONFIRMED: the source was a copy or a commentary, in whole or in part.")
+    return {
+        "rule_id": rule["id"],
+        "area": rule["area"],
+        "act": rule["act"],
+        "section": check.get("section", rule["section"]),
+        "citation": rule["citation"],
+        "verdict": verdict,
+        "severity": rule["severity"],
+        "finding": finding,
+        "reason": check.get("reason", rule["law"]),
+        "depends_on": {f: rule["applies_when"][f] for f in unknown},
+        "evidence": list(evidence),
+        "assumptions": notes,
+        "review": rule["review"],
+        "confirmed": rule["confirmed"],
+        "source_check": rule["source_check"],
+        "sources": rule["sources"],
+    }
+
+
+def check_clause(text, facts=None, rules=None, as_of=None):
+    """Return {"status", "findings"} for one clause.
+
+    as_of is the date to test the law on, as a datetime.date. The default is today.
+    """
     facts = _check_facts(facts)
-    clause = _normalise(text)
+    today = as_of or datetime.date.today()
+    sentences = _sentences(_normalise(text))
     findings = []
     for rule in load_rules() if rules is None else rules:
-        needed = rule.get("applies_when", {})
-        if any(f in facts and facts[f] not in allowed for f, allowed in needed.items()):
+        applies, unknown = _applies(rule, facts, today)
+        if not applies:
             continue
-        evidence = _matched_text(rule["match"], clause)
-        if evidence is None:
-            continue
-        unknown = [f for f in needed if f not in facts]
-        verdict = rule["verdict"]
-        if unknown and verdict == "non_compliant":
-            verdict = "needs_review"
-        findings.append({
-            "rule_id": rule["id"],
-            "area": rule["area"],
-            "act": rule["act"],
-            "section": rule["section"],
-            "verdict": verdict,
-            "finding": rule["finding"],
-            "reason": rule["reason"],
-            "depends_on": {f: needed[f] for f in unknown},
-            "evidence": evidence,
-            "assumptions": rule.get("assumptions", []),
-            "source_url": rule["source_url"],
-        })
+        matched = []
+        for check in rule["checks"]:
+            if check["type"] != "clause":
+                continue
+            verdict = check["verdict"]
+            # Too weak to raise when the rule may not even apply to this contract.
+            if unknown and (verdict == "needs_review" or not rule["confirmed"] or len(unknown) > 1):
+                continue
+            evidence = _first_match(check, sentences)
+            if evidence is None:
+                continue
+            not_settled = (unknown or not rule["confirmed"]
+                           or rule.get("in_force_from", "") > today.isoformat())
+            if verdict == "non_compliant" and not_settled:
+                verdict = "needs_review"
+            matched.append(_finding(rule, verdict, check.get("finding", rule["looks_for"]),
+                                    today, unknown, evidence, check))
+        if matched:  # one finding for each rule, the most serious
+            findings.append(min(matched, key=lambda f: STATUSES.index(f["verdict"])))
     findings.sort(key=lambda f: STATUSES.index(f["verdict"]))
     return {"status": findings[0]["verdict"] if findings else "not_covered", "findings": findings}
 
 
-def check_contract(clauses, facts=None):
+def check_contract(clauses, facts=None, as_of=None):
     """Check a plain list of clause texts. Returns one result per clause, in order."""
+    _check_list(clauses)
+    rules = load_rules()
+    return [{"clause": c, **check_clause(c, facts, rules, as_of)} for c in clauses]
+
+
+def check_whole_contract(clauses, facts=None, as_of=None):
+    """Look for what the contract leaves out, which no single clause can show.
+
+    Returns {"missing", "manual", "facts_needed"}:
+    missing: findings for terms that no clause contains. All are needs_review.
+    manual: rules that apply but that a person must check, because the text cannot show the answer.
+    facts_needed: facts that would let more rules run, with the rules waiting for each.
+    """
+    _check_list(clauses)
+    facts = _check_facts(facts)
+    today = as_of or datetime.date.today()
+    texts = [_normalise(c) for c in clauses]
+    sentences = [s for t in texts for s in _sentences(t)]
+    missing, manual, facts_needed = [], [], {}
+    for rule in load_rules():
+        applies, unknown = _applies(rule, facts, today)
+        if not applies:
+            continue
+        for fact in unknown:
+            facts_needed.setdefault(fact, []).append(rule["id"])
+        if unknown:
+            continue
+        for check in rule["checks"]:
+            if check["type"] == "clause":
+                continue
+            evidence = _first_match(check["when"], sentences) if "when" in check else []
+            if evidence is None:
+                continue
+            finding = _finding(rule, "needs_review", check.get("finding", rule["looks_for"]),
+                               today, evidence=evidence)
+            if check["type"] == "manual":
+                if rule["id"] == "STD-02":
+                    finding["rates"] = _stamp_rates(facts)
+                finding["finding"] = "Not tested. Check for this: " + finding["finding"]
+                manual.append(finding)
+            elif not any(re.search(check["absent"], t) for t in texts):
+                missing.append(finding)
+                break
+    return {"missing": missing, "manual": manual, "facts_needed": facts_needed}
+
+
+def _check_list(clauses):
     if isinstance(clauses, str):
         raise TypeError("Pass a list of clause texts. For one clause use check_clause.")
-    rules = load_rules()
-    return [{"clause": c, **check_clause(c, facts, rules)} for c in clauses]
+
+
+def _stamp_rates(facts):
+    rates = json.loads(STAMP_RATES_PATH.read_text(encoding="utf-8"))
+    return rates.get(facts["state"])

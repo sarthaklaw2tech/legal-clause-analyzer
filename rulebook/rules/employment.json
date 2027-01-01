@@ -1,0 +1,577 @@
+[
+  {
+    "id": "EMP-01",
+    "area": "employment",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "6(1)(f)",
+    "citation": "Safety and Working Conditions Code s.6(1)(f)",
+    "sources": [
+      {
+        "name": "Safety and Working Conditions Code s.6(1)(f)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Every appointment in a covered establishment",
+    "looks_for": "No appointment letter is given or promised",
+    "law": "The employer must give every employee an appointment letter",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\bappointment letter|\\bletter of appointment|\\boffer letter",
+        "finding": "No appointment letter is given or promised."
+      }
+    ]
+  },
+  {
+    "id": "EMP-02",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "2(y)",
+    "citation": "Code on Wages s.2(y)",
+    "sources": [
+      {
+        "name": "Code on Wages s.2(y)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Pay is split into basic pay and allowances",
+    "looks_for": "Listed exclusions are more than half of total pay",
+    "law": "The excess counts as wages, which can raise dues based on wages",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\ballowances?\\b|\\bbasic (?:pay|salary|wage)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "EMP-03",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "17(1)",
+    "citation": "Code on Wages s.17(1)",
+    "sources": [
+      {
+        "name": "Code on Wages s.17(1)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Monthly pay",
+    "looks_for": "Salary is paid on or after the 7th of the next month",
+    "law": "Payment is later than the law allows",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:salary|wages?|remuneration|pay)\\b.{0,120}\\b(?:on|by|before|than|until)(?: or before)?(?: the)? (?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?(?: day)?\\b.{0,30}\\b(?:next|following|succeeding|subsequent|each|every)\\b"
+        ],
+        "finding": "Salary is paid after the 7th of the next month."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:salary|wages?|remuneration|pay)\\b.{0,120}\\b(?:on|by|before|than)(?: or before)?(?: the)? [1-6](?:st|nd|rd|th)?(?: day)?\\b.{0,30}\\b(?:next|following|succeeding|subsequent|each|every)\\b"
+        ],
+        "finding": "Salary is paid before the 7th of the next month."
+      }
+    ]
+  },
+  {
+    "id": "EMP-04",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "17(2)",
+    "citation": "Code on Wages s.17(2)",
+    "sources": [
+      {
+        "name": "Code on Wages s.17(2)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Resignation, dismissal or retrenchment",
+    "looks_for": "Final wages are paid after 30, 45 or 60 days, or after clearance",
+    "law": "Final wages are due within two working days",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:full and final|final (?:settlement|dues|wages|salary|payment)|dues|settlement)\\b"
+        ],
+        "none_of": [
+          "\\bin lieu\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:full and final|final|dues|settlement|wages|salary|paid|pay)\\b(?:(?!notice).){0,140}?\\b(?:within|after|in|made|paid|done|settled)(?: a period of)?",
+          "more_than_days": 2.99
+        },
+        "finding": "Final wages are paid later than two working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:full and final|final (?:settlement|dues|wages|salary|payment))\\b.{0,120}\\b(?:clearance|no-? ?dues)|\\b(?:clearance|no-? ?dues)\\b.{0,120}\\b(?:final settlement|final dues|full and final)"
+        ],
+        "finding": "Final wages wait for clearance."
+      }
+    ]
+  },
+  {
+    "id": "EMP-05",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "18",
+    "citation": "Code on Wages s.18",
+    "sources": [
+      {
+        "name": "Code on Wages s.18",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Employer may deduct from pay",
+    "looks_for": "Deductions are open-ended, outside the legal list, or above half of wages",
+    "law": "The deduction is not allowed",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bdeduct|\\bcut\\b|\\brecover\\b|\\badjust",
+          "\\b(?:salary|wages?|remuneration|pay)\\b",
+          "\\b(?:amount|sum)s? it (?:considers|deems|thinks|decides)|\\bany (?:amount|sum|loss|other reason)\\b|\\bdiscretion\\b|\\bas it (?:deems|thinks) fit\\b|\\bwithout (?:any )?(?:limit|notice|consent)"
+        ],
+        "none_of": [
+          "\\brequired by law\\b|\\bpermitted by law\\b|\\bstatutory\\b"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:salary|wages?|remuneration|pay)\\b"
+        ],
+        "percent": {
+          "before": "\\bdeduct\\w*\\b.{0,80}?\\b(?:to|of|exceeding)",
+          "more_than": 50
+        },
+        "finding": "Deductions can go above half of wages."
+      }
+    ]
+  },
+  {
+    "id": "EMP-06",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "14",
+    "citation": "Code on Wages s.14; Safety Code s.27",
+    "sources": [
+      {
+        "name": "Code on Wages s.14",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      },
+      {
+        "name": "Safety Code s.27",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The employee is covered by the overtime rules",
+    "looks_for": "Overtime is unpaid, “included in salary”, or below double rate",
+    "law": "Overtime must be paid at twice the wage rate",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bovertime\\b|\\bextra hours\\b|\\badditional hours\\b",
+          "\\bno overtime\\b|\\bno (?:extra |additional |overtime |further )*(?:pay|payment|compensation|wages|remuneration)|\\bnot (?:be )?(?:paid|entitled|payable|eligible)|\\bwithout\\b.{0,30}\\b(?:pay|compensation)|\\bincluded in\\b|\\binclusive of\\b"
+        ],
+        "finding": "Overtime is unpaid or treated as included in salary."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bovertime\\b|\\bextra hours\\b|\\badditional hours\\b",
+          "\\btwice\\b|\\bdouble\\b|\\btwo times\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b"
+        ],
+        "finding": "Overtime is paid at double rate."
+      }
+    ]
+  },
+  {
+    "id": "EMP-07",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "60",
+    "citation": "Code on Wages s.60",
+    "sources": [
+      {
+        "name": "Code on Wages s.60",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Any waiver or release by the employee",
+    "looks_for": "The employee gives up wages or bonus due under the Code",
+    "law": "That waiver is void",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "The bar covers amounts due under the Code. Extra contractual bonuses may fall outside it."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:waives?|gives? up|releases?|forfeits?|relinquish(?:es)?|forgo(?:es)?)\\b.{0,100}\\b(?:wages?|salary|bonus)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b"
+        ],
+        "finding": "The employee gives up wages or bonus."
+      }
+    ]
+  },
+  {
+    "id": "EMP-08",
+    "area": "employment",
+    "act": "Industrial Relations Code, 2020",
+    "section": "2(o)",
+    "citation": "Industrial Relations Code s.2(o); Social Security Code s.53",
+    "sources": [
+      {
+        "name": "Industrial Relations Code s.2(o)",
+        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+      },
+      {
+        "name": "Social Security Code s.53",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702601.pdf"
+      }
+    ],
+    "source_check": "Copy; gratuity from a government summary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Fixed-term employment",
+    "looks_for": "Lower benefits than permanent staff, or no gratuity before five years",
+    "law": "Benefits must match permanent staff doing similar work, and gratuity is due after one year",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bfixed[- ]term\\b",
+          "\\bnot (?:be )?(?:entitled|eligible|receive)|\\bno\\b",
+          "\\b(?:gratuity|benefits?|bonus|leave|provident)\\b"
+        ],
+        "finding": "Fixed-term staff get fewer benefits."
+      }
+    ]
+  },
+  {
+    "id": "EMP-09",
+    "area": "employment",
+    "act": "Industrial Relations Code, 2020",
+    "section": "70",
+    "citation": "Industrial Relations Code s.70",
+    "sources": [
+      {
+        "name": "Industrial Relations Code s.70",
+        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Retrenchment of a worker with one year of service",
+    "looks_for": "Less than one month of written notice or pay, or no compensation",
+    "law": "Notice with reasons and 15 days of average pay for each year are required",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bretrench|\\bredundan"
+        ],
+        "duration": {
+          "before": "\\b(?:with|giving|on|upon|by|of|within)(?: a)?(?: prior)?(?: written)?(?: notice of)?",
+          "at_most_days": 29
+        },
+        "finding": "Retrenchment notice is shorter than one month."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bretrench|\\bredundan",
+          "\\bwithout\\b.{0,40}\\b(?:notice|compensation)|\\bno (?:notice|compensation)"
+        ],
+        "finding": "Retrenchment is allowed without notice or compensation."
+      }
+    ]
+  },
+  {
+    "id": "EMP-10",
+    "area": "employment",
+    "act": "Industrial Relations Code, 2020",
+    "section": "40",
+    "citation": "Industrial Relations Code s.40",
+    "sources": [
+      {
+        "name": "Industrial Relations Code s.40",
+        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Employer may change a worker’s listed service conditions",
+    "looks_for": "Changes take effect at once or without notice",
+    "law": "21 days of notice is needed, with some exceptions",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:change|alter|modify|vary|revise)\\b.{0,100}\\b(?:shifts?|hours|duties|wages|salary|allowances?|conditions|leave|benefits)\\b",
+          "\\bwithout (?:any )?(?:prior )?notice\\b|\\bimmediate|\\bat any time\\b|\\bdiscretion\\b"
+        ],
+        "finding": "Service conditions can change without notice."
+      }
+    ]
+  },
+  {
+    "id": "EMP-11",
+    "area": "employment",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "32",
+    "citation": "Safety and Working Conditions Code s.32",
+    "sources": [
+      {
+        "name": "Safety and Working Conditions Code s.32",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Worker with 180 days of work in the year",
+    "looks_for": "Less than one leave day for every 20 worked, or leave is lost on exit",
+    "law": "Leave is below the minimum, or must be paid out on exit",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bleave\\b",
+          "\\blapse|\\bforfeit|\\bnot (?:be )?(?:encash|paid|carried)|\\bno encash",
+          "\\b(?:terminat|resign|exit|leaving|cessation|separation|end of employment)"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b"
+        ],
+        "finding": "Unused leave is lost on exit."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:earned|annual|privilege) leave\\b",
+          "\\blapse|\\bforfeit"
+        ],
+        "finding": "Unused leave lapses."
+      }
+    ]
+  },
+  {
+    "id": "EMP-12",
+    "area": "employment",
+    "act": "Code on Social Security, 2020",
+    "section": "53 and later sections",
+    "citation": "Social Security Code s.53 and later sections",
+    "sources": [
+      {
+        "name": "Social Security Code s.53 and later sections",
+        "url": "https://www.taxmann.com/post/blog/analysis-gratuity-under-code-on-social-security/"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The employee qualifies for gratuity",
+    "looks_for": "Gratuity is excluded, optional, or paid after 30 days",
+    "law": "Gratuity is a legal right and is payable within 30 days",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bgratuity\\b",
+          "\\bnot (?:be )?(?:applicable|apply|payable|entitled|eligible|paid|receive)|\\bno gratuity\\b|\\bdiscretion|\\bexcluded\\b|\\bwaives?\\b"
+        ],
+        "finding": "Gratuity is excluded or optional."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "duration": {
+          "before": "\\bgratuity\\b.{0,100}?\\b(?:within|after)",
+          "more_than_days": 30
+        },
+        "finding": "Gratuity is paid after 30 days."
+      }
+    ]
+  },
+  {
+    "id": "EMP-13",
+    "area": "employment",
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "citation": "Vijaya Bank v. Prashant Narnaware, 2025 INSC 691",
+    "sources": [
+      {
+        "name": "Vijaya Bank v. Prashant Narnaware, 2025 INSC 691",
+        "url": "https://www.livelaw.in/supreme-court/2025-livelaw-sc-565-vijaya-bank-anr-vs-prashant-b-narnaware-292284"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Service bond with a payment for leaving early",
+    "looks_for": "The amount has no link to a cost or loss, or there is no time limit",
+    "law": "A bond can be valid: the Court upheld Rs 2 lakh. Check that the amount is reasonable",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:bond|minimum (?:period of )?service|serve (?:the \\w+ )?for (?:a )?(?:minimum|at least)|before (?:completing|completion of)|leaves? (?:before|within))\\b",
+          "\\b(?:pay|repay|reimburse|liable|forfeit)\\b"
+        ],
+        "finding": "A service bond requires payment for leaving early."
+      }
+    ]
+  }
+]

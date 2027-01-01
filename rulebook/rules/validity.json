@@ -1,0 +1,847 @@
+[
+  {
+    "id": "VAL-01",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "10, 11",
+    "citation": "Contract Act s.10, s.11",
+    "sources": [
+      {
+        "name": "Contract Act s.10, s.11",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Every contract",
+    "looks_for": "A party is a minor, is not identified, or its legal status is missing",
+    "law": "Competence to contract is not shown. A contract needs competent parties and free consent.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\ba minor\\b(?! (?:breach|default|repair|change|error|variation|defect|deviation))|\\baged (?:about )?(?:[1-9]|1[0-7]) years?\\b"
+        ],
+        "finding": "A party may be a minor."
+      },
+      {
+        "type": "missing",
+        "absent": "\\bincorporated\\b|\\b(?:son|daughter|wife) of\\b|\\b[sdw]/o\\b|\\baged\\b|\\bresid(?:ing|ent)\\b|\\bregistered office\\b|\\bpartnership\\b|\\bproprietor|\\bllp\\b|\\blimited\\b",
+        "finding": "The contract does not say who the parties are in law, such as a company, a partnership or an adult individual."
+      }
+    ]
+  },
+  {
+    "id": "VAL-02",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "23",
+    "citation": "Contract Act s.23",
+    "sources": [
+      {
+        "name": "Contract Act s.23",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Every contract",
+    "looks_for": "Purpose or payment that is forbidden by law, fraudulent, or against public policy",
+    "law": "Agreement with an unlawful object or consideration is void.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:bribes?|kickbacks?|illegal gratification|black money|hawala|unaccounted (?:cash|money))\\b|\\b(?:pay|give|offer|transfer)\\b.{0,100}\\b(?:official|officer|public servant|minister|judge)\\b.{0,80}\\b(?:so that|in order to|to (?:secure|obtain|ensure|influence|get))\\b|\\b(?:evade|evading|avoid (?:paying )?)\\s?(?:tax|gst|stamp duty|customs)|\\b(?:under-?stat|under-?report|under-?invoic)\\w*|\\b(?:share|part|percentage|commission|reward|gift)\\b.{0,80}\\b(?:official|officer|public servant|minister)\\b.{0,60}\\b(?:award|reward|favou?r)|\\b(?:value|price|amount|income)\\b.{0,60}\\b(?:shown?|declared|recorded|stated)\\b.{0,30}\\b(?:lower|less|below)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|has|have|agrees?|does|do)(?: \\w+)? not\\b|\\bno (?:party|bribe|person)\\b|\\bprohibit|\\banti-|\\bcompl(?:y|iance)\\b|\\brefrain\\b|\\bneither\\b|\\bagainst\\b"
+        ],
+        "finding": "The purpose or a payment looks unlawful."
+      }
+    ]
+  },
+  {
+    "id": "VAL-03",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "citation": "Contract Act s.27; Neosky v. Kandasamy, Delhi HC 2025",
+    "sources": [
+      {
+        "name": "Contract Act s.27",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Neosky v. Kandasamy, Delhi HC 2025",
+        "url": "https://www.livelaw.in/amp/high-court/delhi-high-court/post-termination-restrictive-covenants-in-employment-contracts-are-void-us-27-of-contract-act-delhi-high-court-300970"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Employment contracts",
+    "looks_for": "Employee may not join a competitor or carry on business after leaving, for any period or area",
+    "law": "Post-employment non-compete is void. A short period or small area does not save it.",
+    "assumptions": [
+      "Only the restriction is void. The rest of the contract can stand.",
+      "The rule list names employment contracts. This check also covers other contracts, because section 27 says \"every agreement\"."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b).){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+          "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b"
+        ],
+        "none_of": [
+          "\\bgood-? ?will\\b",
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void.",
+        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b).){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)"
+        ],
+        "none_of": [
+          "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service)|\\bwhile (?:employed|in (?:the )?(?:employment|service))",
+          "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
+          "\\bgood-? ?will\\b",
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "This restriction on competing does not say when it applies.",
+        "reason": "If it continues after the contract ends, section 27 makes it void to that extent. State that it applies only during the contract."
+      }
+    ]
+  },
+  {
+    "id": "VAL-04",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27, 74",
+    "citation": "Contract Act s.27, s.74; Vijaya Bank v. Narnaware, SC 2025",
+    "sources": [
+      {
+        "name": "Contract Act s.27, s.74",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Vijaya Bank v. Narnaware, SC 2025",
+        "url": "https://www.livelaw.in/amp/supreme-court/employment-bond-valid-doesnt-violate-s27-contract-act-supreme-court-upholds-rs-2-lakh-penalty-premature-resignation-292226"
+      },
+      {
+        "name": "2025 INSC 691, Supreme Court copy",
+        "url": "https://api.sci.gov.in/supremecourt/2014/40179/40179_2014_9_1503_61700_Judgement_14-May-2025.pdf"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Employment contracts",
+    "looks_for": "Exclusivity during service, minimum service period, or a bond amount for early exit",
+    "law": "Generally allowed during the job. Check that the bond amount is a reasonable estimate of loss.",
+    "assumptions": [
+      "The Court leaves room to strike down a restriction that is unconscionable, excessively harsh or one-sided. That is not assessed here.",
+      "GUESS: the same view is taken of contracts other than employment, such as distribution."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b).){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+          "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service)|\\bwhile (?:employed|in (?:the )?(?:employment|service))"
+        ],
+        "none_of": [
+          "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
+          "\\bgood-? ?will\\b",
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "The restriction on competing applies only while the contract runs.",
+        "reason": "The Supreme Court treats a restriction that operates during employment as generally not a restraint of trade under section 27 (Vijaya Bank v. Prashant B. Narnaware, 2025 INSC 691, paragraphs 13 to 15)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:shall|will|must|agrees to)\\b.{0,120}\\b(?:exclusively|only for|whole-? ?time|not (?:\\w+ )?(?:take up|undertake|engage in|accept) any other (?:job|employment|business|work|occupation))",
+          "\\bduring (?:the |his |her |their |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service)|\\bwhile (?:employed|in (?:the )?(?:employment|service))"
+        ],
+        "none_of": [
+          "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "Exclusive service applies only during the job.",
+        "reason": "A restriction that operates during employment is generally not a restraint of trade under section 27 (2025 INSC 691, paragraphs 13 to 15)."
+      }
+    ]
+  },
+  {
+    "id": "VAL-05",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27, exception",
+    "citation": "Contract Act s.27, exception",
+    "sources": [
+      {
+        "name": "Contract Act s.27, exception",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Sale of a business with goodwill",
+    "looks_for": "Seller’s non-compete with no local limits, or limits wider than the business sold",
+    "law": "Allowed only within reasonable local limits, while the buyer carries on a like business.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "non-?\\s?compete\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b)(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b).){0,200}?(?:\\bcompet(?:e|es|ing|itor|itors|itive)\\b|\\brival\\b|\\b(?:similar|same) (?:business|trade|profession)\\b)",
+          "\\bgood-? ?will\\b"
+        ],
+        "none_of": [
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "This non-compete may be saved by the goodwill exception.",
+        "reason": "The seller of goodwill may agree not to carry on a similar business within specified local limits that a court finds reasonable, while the buyer carries on a like business there. Check that goodwill is really being sold and that local limits are stated."
+      }
+    ]
+  },
+  {
+    "id": "VAL-06",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "28",
+    "citation": "Contract Act s.28",
+    "sources": [
+      {
+        "name": "Contract Act s.28",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Every contract",
+    "looks_for": "Claims must be brought within a period shorter than the law allows, or rights end if no claim is made by then",
+    "law": "Void to that extent. Exceptions cover arbitration, and certain bank guarantees with a claim period of at least one year.",
+    "assumptions": [
+      "Bank and financial institution guarantees are left out, because Exception 3 allows a period of one year or more."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?|rights?|sue)\\b.{0,160}\\b(?:brought|filed|instituted|commenced|barred|extinguished|discharged|waived|lapses?|lost|forfeited)\\b|\\bmust (?:sue|file|bring)\\b"
+        ],
+        "none_of": [
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat"
+        ],
+        "duration": {
+          "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+          "at_most_days": 1094
+        },
+        "finding": "The clause cuts short the time to enforce rights under the contract."
+      }
+    ]
+  },
+  {
+    "id": "VAL-07",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "28",
+    "citation": "Contract Act s.28",
+    "sources": [
+      {
+        "name": "Contract Act s.28",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Every contract",
+    "looks_for": "A party gives up all right to go to court, with no arbitration clause in its place",
+    "law": "Absolute bar on legal proceedings is void.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:waives?|gives? up|surrenders?|relinquish(?:es)?|shall have no right|shall not (?:have (?:the|any) right|be entitled)|(?:shall|will|may) not (?:approach|move|go to|file|institute|bring|initiate|commence))\\b.{0,100}\\b(?:courts?|legal proceedings?|suits?|legal action|litigation)\\b|\\bfinal\\b.{0,80}\\bnot be (?:questioned|challenged|called in question|disputed)\\b.{0,40}\\b(?:court|authority|forum)"
+        ],
+        "none_of": [
+          "\\barbitrat",
+          "\\b(?:unless|until|before|without|mediat\\w*|within|later than|after|jury|class action|other court|any court other)\\b"
+        ],
+        "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
+      }
+    ]
+  },
+  {
+    "id": "VAL-08",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "29",
+    "citation": "Contract Act s.29",
+    "sources": [
+      {
+        "name": "Contract Act s.29",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Every contract",
+    "looks_for": "Price, scope or term “to be agreed” with no method for fixing it",
+    "law": "Agreement is void if its meaning cannot be made certain.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:price|fees?|charges|rent|scope|consideration|term|quantity|rate)\\b.{0,100}\\b(?:to be|as may be|shall be|will be) (?:mutually )?(?:agreed|decided|discussed|finali[sz]ed|determined)\\b(?! by (?:the )?(?:arbitrator|expert|valuer))"
+        ],
+        "none_of": [
+          "\\bfail|\\bcannot agree|\\bdo not agree|\\barbitrat|\\bmarket (?:rate|price)|\\bformula|\\bindex"
+        ],
+        "finding": "A key term is left to be agreed later, with no method for fixing it."
+      }
+    ]
+  },
+  {
+    "id": "VAL-09",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "74, 73",
+    "citation": "Contract Act s.73, s.74",
+    "sources": [
+      {
+        "name": "Contract Act s.73, s.74",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Liquidated damages or penalty clause",
+    "looks_for": "Fixed sum far above likely loss, or the same sum for small and serious breaches",
+    "law": "Recovery is limited to reasonable compensation, up to the sum named.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bpenalt(?:y|ies)\\b|\\bliquidated damages\\b|\\bforfeit|\\b(?:for|on) (?:each|every|any)\\b.{0,30}\\bdelay|\\bfor late (?:delivery|completion|performance)",
+          "\\b(?:pay|pays|paid|payable|liable|forfeit\\w*|deduct\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bpenal interest|\\bpre-?pay|\\bsalary\\b|\\bleave\\b"
+        ],
+        "finding": "The fixed sum for breach may not be recoverable in full.",
+        "reason": "The injured party gets reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
+      }
+    ]
+  },
+  {
+    "id": "VAL-10",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "25",
+    "citation": "Contract Act s.25",
+    "sources": [
+      {
+        "name": "Contract Act s.25",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "One-sided promise or waiver",
+    "looks_for": "No consideration stated or given",
+    "law": "Void unless a section 25 exception fits.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bwithout (?:any )?consideration\\b|\\bfor no consideration\\b|\\bgratuitous"
+        ],
+        "finding": "A promise is made without consideration."
+      }
+    ]
+  },
+  {
+    "id": "VAL-11",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "128, 133",
+    "citation": "Contract Act s.128, s.133",
+    "sources": [
+      {
+        "name": "Contract Act s.128, s.133",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High (for the creditor)",
+    "applies": "Guarantee",
+    "looks_for": "No advance consent by the guarantor to changes in the main contract",
+    "law": "A change made without the guarantor’s consent discharges the guarantor for later transactions.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bguarantors?\\b|\\bsurety\\b"
+          ]
+        },
+        "absent": "\\b(?:without|notwithstanding|despite|irrespective of|regardless of)\\b.{0,100}\\b(?:variation|amend\\w*|change|alter\\w*|modif\\w*|consent|reference to the guarantor)|\\b(?:variation|amendment|change|alteration|modification)\\b.{0,120}\\bshall not (?:discharge|release|affect)|\\bconsents?\\b.{0,80}\\b(?:variation|amendment|change)",
+        "finding": "The guarantor does not agree in advance to changes in the main contract."
+      }
+    ]
+  },
+  {
+    "id": "STA-01",
+    "area": "validity",
+    "act": "Indian Stamp Act, 1899",
+    "section": "17, 33, 35",
+    "citation": "Stamp Act s.17, s.33, s.35",
+    "sources": [
+      {
+        "name": "Stamp Act s.17, s.33, s.35",
+        "url": "https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Any document chargeable with duty",
+    "looks_for": "No stamp duty reference, no e-stamp certificate, or stamping planned after signing",
+    "law": "Must be stamped before or at signing. Until duty and penalty are paid, it cannot be used in evidence. Penalty can be ten times the shortfall under the central Act.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bstamp\\w*.{0,80}\\b(?:after|later|subsequent to|following)\\b.{0,40}\\b(?:sign|execut)|\\b(?:shall|will|need) not be stamped\\b|\\bunstamped\\b|\\bnot (?:to )?(?:pay|be liable for|require|attract)\\b.{0,20}\\bstamp dut|\\bno stamp (?:duty|paper)\\b|\\bstamp dut\\w*.{0,60}\\bonly (?:if|when)\\b"
+        ],
+        "none_of": [
+          "\\b(?:on or before|prior to|on or before|arbitrat\\w*)\\b"
+        ],
+        "finding": "The document is to be stamped after signing, or not at all."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bstamp\\w*.{0,100}\\b(?:before|on or before|prior to|at the time of|at or before)\\b.{0,30}\\b(?:sign|execut)"
+        ],
+        "finding": "The document is to be stamped before or at signing."
+      },
+      {
+        "type": "missing",
+        "absent": "\\bstamp",
+        "finding": "The contract says nothing about stamp duty, and shows no e-stamp certificate."
+      }
+    ]
+  },
+  {
+    "id": "STA-02",
+    "area": "validity",
+    "act": "Indian Stamp Act, 1899",
+    "section": "29",
+    "citation": "Stamp Act s.29",
+    "sources": [
+      {
+        "name": "Stamp Act s.29",
+        "url": "https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Any document chargeable with duty",
+    "looks_for": "Clause does not say who pays stamp duty",
+    "law": "The Act’s default applies, which for a conveyance is the buyer.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bstamp dut"
+          ]
+        },
+        "absent": "stamp dut.{0,160}\\b(?:borne|paid|payable|shared|met)\\b.{0,20}\\bby\\b|\\b(?:shall|will|must) (?:pay|bear|share)\\b.{0,120}\\bstamp",
+        "finding": "The contract mentions stamp duty but not who pays it."
+      }
+    ]
+  },
+  {
+    "id": "STA-03",
+    "area": "validity",
+    "act": "Indian Stamp Act, 1899",
+    "section": "35",
+    "citation": "In re Interplay, SC 2023, seven judges",
+    "sources": [
+      {
+        "name": "In re Interplay, SC 2023, seven judges",
+        "url": "https://www.scobserver.in/?p=11898"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Unstamped contract with an arbitration clause",
+    "looks_for": "Arbitration clause sits in a document with no stamp",
+    "law": "The arbitration agreement is not void. The defect is curable by paying duty and penalty.",
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\barbitrat"
+          ]
+        },
+        "absent": "\\bstamp",
+        "finding": "There is an arbitration clause, and nothing shows that the contract is stamped."
+      }
+    ]
+  },
+  {
+    "id": "REG-01",
+    "area": "validity",
+    "act": "Registration Act, 1908",
+    "section": "17(1)(d), 49",
+    "citation": "Registration Act s.17(1)(d), s.49",
+    "sources": [
+      {
+        "name": "Registration Act s.17(1)(d), s.49",
+        "url": "https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Lease of immovable property",
+    "looks_for": "Term over one year, year-to-year term, or yearly rent, with no registration clause",
+    "law": "Registration is compulsory. An unregistered lease cannot affect the property or prove the lease.",
+    "assumptions": [
+      "Lease length is read from the wording. Yearly rent and year-to-year terms are not detected."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:leases?|leased|demised?|lessee|lessor|tenan(?:t|cy)|landlord|leave and licen[cs]e)\\b|\\b(?:premises|flat|house|shop|office|land)\\b.{0,40}\\b(?:let|rented)\\b",
+          "\\b(?:not|without|no|need not)\\b.{0,40}\\bregist|\\bunregistered\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:period|term|duration|tenure|lease|licen[cs]e|tenancy|let|rented)\\b.{0,40}?\\b(?:of|for|is|be)(?: a)?(?: (?:period|term) of)?",
+          "more_than_days": 365
+        },
+        "finding": "A lease of more than one year is not to be registered."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:leases?|leased|demised?|lessee|lessor|tenan(?:t|cy)|landlord|leave and licen[cs]e)\\b|\\b(?:premises|flat|house|shop|office|land)\\b.{0,40}\\b(?:let|rented)\\b",
+          "\\b(?:shall|will|must) be (?:duly )?(?:stamped and )?registered\\b|\\b(?:shall|will|must) (?:\\w+ )?(?:register|get .{0,40}registered)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|without|no|need not)\\b.{0,40}\\bregist|\\bunregistered\\b"
+        ],
+        "finding": "The lease is to be registered."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:leases?|leased|demised?|lessee|lessor|tenan(?:t|cy)|landlord|leave and licen[cs]e)\\b|\\b(?:premises|flat|house|shop|office|land)\\b.{0,40}\\b(?:let|rented)\\b"
+          ],
+          "duration": {
+            "before": "\\b(?:period|term|duration|tenure|lease|licen[cs]e|tenancy|let|rented)\\b.{0,40}?\\b(?:of|for|is|be)(?: a)?(?: (?:period|term) of)?",
+            "more_than_days": 365
+          }
+        },
+        "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
+        "finding": "The lease runs for more than one year and has no registration clause."
+      }
+    ]
+  },
+  {
+    "id": "REG-02",
+    "area": "validity",
+    "act": "Registration Act, 1908",
+    "section": "17(1)(b), 17(1A), 49",
+    "citation": "Registration Act s.17(1)(b), s.17(1A), s.49",
+    "sources": [
+      {
+        "name": "Registration Act s.17(1)(b), s.17(1A), s.49",
+        "url": "https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Document that transfers or limits rights in immovable property worth ₹100 or more",
+    "looks_for": "No registration clause, or possession given under an unregistered sale agreement",
+    "law": "Registration is compulsory. Without it, the document does not pass the right, and part-performance protection is lost.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:sale|sells?|sold|transfers?|conveys?|conveyance|gift|mortgages?)\\b",
+          "\\b(?:land|flat|plot|house|immovable|apartment|building)\\b",
+          "\\b(?:not|without|no|need not)\\b.{0,40}\\bregist|\\bunregistered\\b"
+        ],
+        "none_of": [
+          "\\b(?:leases?|leased|demised?|lessee|lessor|tenan(?:t|cy)|landlord|leave and licen[cs]e)\\b|\\b(?:premises|flat|house|shop|office|land)\\b.{0,40}\\b(?:let|rented)\\b"
+        ],
+        "finding": "A transfer of immovable property is not to be registered."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:sale|sells?|sold|transfers?|conveys?|conveyance|gift|mortgages?)\\b",
+          "\\b(?:land|flat|plot|house|immovable|apartment|building)\\b",
+          "\\b(?:shall|will|must) be (?:duly )?(?:stamped and )?registered\\b|\\b(?:shall|will|must) (?:\\w+ )?register\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|without|no|need not)\\b.{0,40}\\bregist|\\bunregistered\\b"
+        ],
+        "finding": "The transfer of immovable property is to be registered."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:sale|sells?|sold|transfers?|conveys?|conveyance|gift|mortgages?)\\b",
+            "\\b(?:land|flat|plot|house|immovable|apartment|building)\\b"
+          ],
+          "none_of": [
+            "\\b(?:leases?|leased|demised?|lessee|lessor|tenan(?:t|cy)|landlord|leave and licen[cs]e)\\b|\\b(?:premises|flat|house|shop|office|land)\\b.{0,40}\\b(?:let|rented)\\b"
+          ]
+        },
+        "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
+        "finding": "The contract deals with immovable property and has no registration clause."
+      }
+    ]
+  },
+  {
+    "id": "REG-03",
+    "area": "validity",
+    "act": "Registration Act, 1908",
+    "section": "23, 25",
+    "citation": "Registration Act s.23, s.25",
+    "sources": [
+      {
+        "name": "Registration Act s.23, s.25",
+        "url": "https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Document that must be registered",
+    "looks_for": "Registration date more than four months after signing",
+    "law": "Too late. A further four months is possible only for urgent necessity or accident, with a fine.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:document|deed|agreement|lease|instrument)\\b"
+        ],
+        "duration": {
+          "before": "\\bregist(?:er|ered|ration)\\b.{0,100}?\\b(?:within|after)(?: a period of)?",
+          "more_than_days": 124
+        },
+        "finding": "Registration is set for more than four months after signing."
+      }
+    ]
+  },
+  {
+    "id": "COM-01",
+    "area": "validity",
+    "act": "Companies Act, 2013",
+    "section": "21",
+    "citation": "Companies Act s.21",
+    "sources": [
+      {
+        "name": "Companies Act s.21",
+        "url": "https://ca2013.com/authentication-of-documents-proceedings-and-contracts/"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "A party is an Indian company",
+    "looks_for": "Signatory is not key managerial personnel and no Board authority is mentioned",
+    "law": "Authority to sign is not shown. Ask for the Board authorisation.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:private|pvt|public)? ?(?:limited|ltd)\\b|\\bcompanies act\\b"
+          ],
+          "none_of": [
+            "\\blimited liability partnership|\\blimited (?:to|by)\\b"
+          ]
+        },
+        "absent": "\\bboard(?: of directors)?(?:'s)? (?:resolution|authori|approv)|\\b(?:resolution|authori[sz]\\w*)\\b.{0,80}\\bboard\\b|\\bmanaging director\\b|\\bwhole-? ?time director\\b|\\bcompany secretary\\b|\\bkey managerial\\b",
+        "finding": "A company is a party, and nothing shows the signatory's authority."
+      }
+    ]
+  },
+  {
+    "id": "COM-02",
+    "area": "validity",
+    "act": "Companies Act, 2013",
+    "section": "180",
+    "citation": "Companies Act s.180",
+    "sources": [
+      {
+        "name": "Companies Act s.180",
+        "url": "https://www.incometaxindia.gov.in/w/section-180-73"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Company sells its undertaking, or borrows above capital, free reserves and securities premium",
+    "looks_for": "No special resolution listed as a condition",
+    "law": "Special resolution needed. Debt above the limit is unenforceable unless the lender acted in good faith without notice. Check if a private company exemption applies.",
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\b(?:sale|sells?|transfer|dispos\\w+)\\b.{0,80}\\bundertaking\\b|\\bborrow(?:s|er|ing|ings)?\\b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "COM-03",
+    "area": "validity",
+    "act": "Companies Act, 2013",
+    "section": "188",
+    "citation": "Companies Act s.188",
+    "sources": [
+      {
+        "name": "Companies Act s.188",
+        "url": "https://ca2013.com/188-related-party-transactions/"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Contract with a related party",
+    "looks_for": "No Board or shareholder approval, and no statement that the deal is ordinary course and at arm’s length",
+    "law": "Voidable if not ratified within three months.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bordinary course\\b|\\bboard\\b.{0,80}\\bapprov|\\bapprov\\w*.{0,60}\\bboard\\b|\\bboard resolution",
+          "\\barm'?s[- ]length\\b|\\brelated part|\\bdirector\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bwithout\\b|\\bno\\b"
+        ],
+        "finding": "The clause says the deal is in the ordinary course and at arm's length, or is approved by the Board."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\brelated part(?:y|ies)\\b|\\bholding company\\b|\\bsubsidiary\\b|\\bassociate company\\b|\\brelative of\\b"
+          ]
+        },
+        "absent": "\\b(?:board|shareholders?|members)\\b.{0,60}\\b(?:approv|resol)|\\barm'?s[- ]length\\b",
+        "finding": "The contract looks like a related party deal, with no approval or arm's length statement."
+      }
+    ]
+  },
+  {
+    "id": "VAL-X1",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "56",
+    "citation": "Contract Act s.56, s.32",
+    "sources": [
+      {
+        "name": "Contract Act",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Every contract",
+    "looks_for": "A force majeure clause",
+    "law": "Parties may agree what happens if an uncertain future event occurs (section 32). If performance becomes impossible through an event outside the clause, section 56 makes the contract void from that point.",
+    "assumptions": [
+      "This rule is not in the 129-rule list. It is kept from the first version.",
+      "GUESS: the list of events and the notice terms are not assessed."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bforce majeure\\b|\\bacts? of god\\b"
+        ],
+        "finding": "This is a force majeure clause, which the law allows."
+      }
+    ]
+  }
+]

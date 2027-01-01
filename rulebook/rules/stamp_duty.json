@@ -1,0 +1,311 @@
+[
+  {
+    "id": "STD-01",
+    "area": "stamp_duty",
+    "act": "State stamp schedules",
+    "section": "",
+    "citation": "State stamp schedules, as in the table above",
+    "sources": [],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All four agreement types",
+    "looks_for": "No place of signing, or no State where the property is",
+    "law": "The correct State rate cannot be chosen",
+    "applies_when": {
+      "agreement_type": [
+        "employment",
+        "services",
+        "lease",
+        "loan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\b(?:executed|signed|made|entered into)\\b.{0,80}\\bat\\b(?! the (?:time|date|end))|\\bstate of\\b|\\bsituated?\\b|\\blocated\\b",
+        "finding": "No place of signing or location of the property is given."
+      }
+    ]
+  },
+  {
+    "id": "STD-02",
+    "area": "stamp_duty",
+    "act": "State stamp schedules",
+    "section": "",
+    "citation": "State stamp schedules, as in the table above",
+    "sources": [],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The duty paid is stated or visible",
+    "looks_for": "The amount is lower than the table gives",
+    "law": "The agreement may be under-stamped. Confirm the rate on the State portal",
+    "applies_when": {
+      "agreement_type": [
+        "employment",
+        "services",
+        "lease",
+        "loan"
+      ],
+      "state": [
+        "Delhi",
+        "Maharashtra",
+        "Karnataka",
+        "Tamil Nadu",
+        "Telangana",
+        "Haryana",
+        "Uttar Pradesh",
+        "Gujarat",
+        "West Bengal",
+        "Rajasthan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual"
+      }
+    ]
+  },
+  {
+    "id": "STD-03",
+    "area": "stamp_duty",
+    "act": "Maharashtra Stamp Act, 1958",
+    "section": "Art. 5(h)(A)",
+    "citation": "Maharashtra Stamp Act, Art. 5(h)(A)",
+    "sources": [
+      {
+        "name": "Maharashtra Stamp Act, Art. 5(h)(A)",
+        "url": "https://referencer.bcasonline.org/2019-20/index.php?cat_ID=5&article_id=68"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Services or loan agreement with a money value, Maharashtra",
+    "looks_for": "Only the fixed Rs 500 duty is paid",
+    "law": "Duty on the value, 0.1% or 0.2%, may apply instead of the fixed duty",
+    "applies_when": {
+      "state": [
+        "Maharashtra"
+      ],
+      "agreement_type": [
+        "services",
+        "loan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual"
+      }
+    ]
+  },
+  {
+    "id": "STD-04",
+    "area": "stamp_duty",
+    "act": "State stamp schedules",
+    "section": "Maharashtra Art. 36A; Karnataka Art. 30; Tamil Nadu Art. 35",
+    "citation": "Maharashtra Art. 36A; Karnataka Art. 30; Tamil Nadu Art. 35",
+    "sources": [
+      {
+        "name": "Maharashtra Art. 36A",
+        "url": "https://itatonline.org/digest/wp-content/uploads/2025/02/The_Maharashtra_stamp_Act.pdf"
+      },
+      {
+        "name": "Karnataka Art. 30",
+        "url": "https://calcguru.in/rent-agreement-stamp-duty-karnataka/"
+      },
+      {
+        "name": "Tamil Nadu Art. 35",
+        "url": "https://prsindia.org/files/bills_acts/bills_states/tamil-nadu/2023/Bill10of2023TamilNadu.pdf"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Lease or licence with a deposit in these States",
+    "looks_for": "Duty is worked out on rent alone",
+    "law": "The deposit must be counted, so the duty may be short",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ],
+      "state": [
+        "Maharashtra",
+        "Karnataka",
+        "Tamil Nadu"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\bdeposit\\b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "STD-05",
+    "area": "stamp_duty",
+    "act": "Karnataka Stamp Act, 1957",
+    "section": "30",
+    "citation": "Karnataka Stamp Act s.30; Delhi Revenue FAQ",
+    "sources": [
+      {
+        "name": "Karnataka Stamp Act s.30",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/7744/1/34_of_1957%28e%29.pdf"
+      },
+      {
+        "name": "Delhi Revenue FAQ",
+        "url": "https://revenue.delhi.gov.in/sites/default/files/revenue/cscds/faq_delhi.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Lease in Karnataka or Delhi",
+    "looks_for": "Nothing says who pays stamp duty",
+    "law": "The tenant pays by default",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ],
+      "state": [
+        "Karnataka",
+        "Delhi"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "stamp dut.{0,160}\\b(?:borne|paid|payable|shared|met)\\b.{0,20}\\bby\\b|\\b(?:shall|will|must) (?:pay|bear|share)\\b.{0,120}\\bstamp",
+        "finding": "The lease does not say who pays stamp duty."
+      }
+    ]
+  },
+  {
+    "id": "STD-06",
+    "area": "stamp_duty",
+    "act": "Maharashtra Stamp Act, 1958",
+    "section": "Art. 34A",
+    "citation": "Maharashtra Art. 34A, in force 22 July 2026",
+    "sources": [
+      {
+        "name": "Maharashtra Art. 34A",
+        "url": "https://vinodkothari.com/2026/08/maharashtra-notifies-separate-stamp-duty-regime-for-financial-and-bank-guarantees/"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loan agreement that contains a guarantee, Maharashtra",
+    "looks_for": "Duty covers the loan only",
+    "law": "The guarantee may need its own duty: 0.1% up to Rs 5 lakh, or 0.3% up to Rs 20 lakh",
+    "applies_when": {
+      "state": [
+        "Maharashtra"
+      ],
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "in_force_from": "2026-07-22",
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\bguarant"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "STD-07",
+    "area": "stamp_duty",
+    "act": "Maharashtra Stamp Act, 1958",
+    "section": "34",
+    "citation": "Maharashtra Stamp Act s.34; Gujarat Bill 10 of 2025",
+    "sources": [
+      {
+        "name": "Maharashtra Stamp Act s.34",
+        "url": "https://igrmaharashtra.gov.in/SB_PUBLICATION/DATA/Schedule/_STAMP_ACT%20amended%2003.6.2022.pdf"
+      },
+      {
+        "name": "Gujarat Bill 10 of 2025",
+        "url": "https://prsindia.org/files/bills_acts/bills_states/gujarat/2025/Bill10of2025GJ.pdf"
+      }
+    ],
+    "source_check": "Official for Maharashtra; Bill text for Gujarat",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Under-stamped agreement in these States",
+    "looks_for": "Duty is short or unpaid",
+    "law": "Maharashtra charges 2% a month on the shortfall, up to 4 times. Gujarat charges 2% a month if disclosed, or 3% up to 6 times if found",
+    "applies_when": {
+      "state": [
+        "Maharashtra",
+        "Gujarat"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\bstamp"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "STD-08",
+    "area": "stamp_duty",
+    "act": "Maharashtra Stamp Act, 1958",
+    "section": "30A",
+    "citation": "Maharashtra Stamp Act s.30A",
+    "sources": [
+      {
+        "name": "Maharashtra Stamp Act s.30A",
+        "url": "https://igrmaharashtra.gov.in/SB_PUBLICATION/DATA/Schedule/_STAMP_ACT%20amended%2003.6.2022.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Loan from a bank or financial institution, Maharashtra",
+    "looks_for": "Nothing says who checks and pays the duty",
+    "law": "The lender can be held liable for proper duty",
+    "applies_when": {
+      "state": [
+        "Maharashtra"
+      ],
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\bstamp",
+        "finding": "The loan agreement does not say who checks and pays the stamp duty."
+      }
+    ]
+  }
+]

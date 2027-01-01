@@ -1,0 +1,114 @@
+[
+  {
+    "id": "SVC-01",
+    "area": "services",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "57",
+    "citation": "Safety and Working Conditions Code s.57",
+    "sources": [
+      {
+        "name": "Safety and Working Conditions Code s.57",
+        "url": "https://employmentlaw.lkslaw.com/contract-labour"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "The provider supplies workers to the client",
+    "looks_for": "The work is the client’s core activity and no exception is recorded",
+    "law": "Contract labour in core work is barred unless an exception applies",
+    "applies_when": {
+      "agreement_type": [
+        "services"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\b(?:manpower|deploy(?:ed|ment)? .{0,30}(?:personnel|workers|staff)|contract labour|workmen|security guards|housekeeping)\\b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "SVC-02",
+    "area": "services",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "",
+    "citation": "Safety and Working Conditions Code, government summary",
+    "sources": [
+      {
+        "name": "Safety and Working Conditions Code, government summary",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702801.pdf"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "The provider supplies workers to the client",
+    "looks_for": "No proof of wage payment, and no right to recover wages the client pays",
+    "law": "The client must pay if the contractor does not, so it needs these protections",
+    "applies_when": {
+      "agreement_type": [
+        "services"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:manpower|deploy(?:ed|ment)? .{0,30}(?:personnel|workers|staff)|contract labour|workmen|security guards|housekeeping)\\b"
+          ]
+        },
+        "absent": "\\bproof of\\b.{0,40}\\b(?:wage|payment)|\\bwage (?:register|record|slip)|\\brecover\\b.{0,80}\\bwages",
+        "finding": "Workers are supplied, and the client has no proof of wages or right to recover them."
+      }
+    ]
+  },
+  {
+    "id": "SVC-03",
+    "area": "services",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "",
+    "citation": "Safety and Working Conditions Code, government summary",
+    "sources": [
+      {
+        "name": "Safety and Working Conditions Code, government summary",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702801.pdf"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "The contractor has 50 or more contract workers",
+    "looks_for": "No promise to hold a contractor licence",
+    "law": "The contractor needs a licence at this size",
+    "applies_when": {
+      "agreement_type": [
+        "services"
+      ]
+    },
+    "assumptions": [
+      "Applies to a contractor with 50 or more contract workers."
+    ],
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:manpower|deploy(?:ed|ment)? .{0,30}(?:personnel|workers|staff)|contract labour|workmen|security guards|housekeeping)\\b"
+          ]
+        },
+        "absent": "\\blicen[cs]e",
+        "finding": "Workers are supplied and no contractor licence is mentioned."
+      }
+    ]
+  }
+]

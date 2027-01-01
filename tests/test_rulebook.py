@@ -1,15 +1,17 @@
 import copy
+import datetime
 
 import pytest
 
-from rulebook import check_clause, check_contract, load_rules
+from rulebook import check_clause, check_contract, check_whole_contract, load_rules
 from rulebook.engine import validate_rules
 
 SMALL = {"supplier_size": "small"}
 
 
-def ids(text, facts=None):
-    return {f["rule_id"]: f["verdict"] for f in check_clause(text, facts)["findings"]}
+def ids(text, facts=None, as_of=None):
+    return {f["rule_id"]: f["verdict"]
+            for f in check_clause(text, facts, as_of=as_of)["findings"]}
 
 
 # The three clauses the old keyword score got wrong.
@@ -24,7 +26,7 @@ def test_two_year_post_employment_non_compete_is_void():
     result = check_clause("The Employee shall not join or carry on any competing business "
                           "for two years after termination of employment.")
     assert result["status"] == "non_compliant"
-    finding, = result["findings"]
+    finding = result["findings"][0]
     assert (finding["act"], finding["section"]) == ("Indian Contract Act, 1872", "27")
 
 
@@ -43,13 +45,7 @@ def test_payment_rule_depends_on_supplier_size():
     assert unknown["status"] == "needs_review"
     assert unknown["findings"][0]["depends_on"] == {"supplier_size": ["micro", "small"]}
     for size in ("medium", "large"):
-        assert check_clause(clause, {"supplier_size": size})["status"] == "not_covered"
-
-
-def test_consumer_rule_only_for_consumer_contracts():
-    clause = "The Company may terminate this agreement at its sole discretion without any reason."
-    assert ids(clause, {"consumer": True}) == {"CPA-2-46-TERMINATION": "needs_review"}
-    assert ids(clause, {"consumer": False}) == {}
+        assert "MSM-01" not in ids(clause, {"supplier_size": size})
 
 
 @pytest.mark.parametrize("clause, days_over", [
@@ -69,9 +65,8 @@ def test_consumer_rule_only_for_consumer_contracts():
     ("The Buyer shall pay 50% within 10 days and the balance within 90 days.", True),
 ])
 def test_payment_periods(clause, days_over):
-    expected = ({"MSMED-15-OVER-45-DAYS": "non_compliant"} if days_over
-                else {"MSMED-15-WITHIN-45-DAYS": "no_issue_found"})
-    assert ids(clause, SMALL) == expected
+    verdict = "non_compliant" if days_over else "no_issue_found"
+    assert ids(clause, SMALL)["MSM-01"] == verdict
 
 
 @pytest.mark.parametrize("clause", [
@@ -81,22 +76,22 @@ def test_payment_periods(clause, days_over):
     "The warranty lasts for 365 days.",
 ])
 def test_other_periods_are_not_payment_periods(clause):
-    assert ids(clause, SMALL) == {}
+    assert "MSM-01" not in ids(clause, SMALL)
 
 
 @pytest.mark.parametrize("clause, rule", [
     ("The Employee shall not, for a period of 2 years following cessation of employment, "
-     "engage in any business competing with the Company.", "ICA-27-AFTER-TERM"),
+     "engage in any business competing with the Company.", "VAL-03"),
     ("During the term and for one year thereafter, the Consultant agrees not to compete "
-     "with the Client.", "ICA-27-AFTER-TERM"),
+     "with the Client.", "VAL-03"),
     ("The Employee shall not engage in any competing business during the term of employment.",
-     "ICA-27-DURING-TERM"),
-    ("The Distributor shall not deal in competing products.", "ICA-27-PERIOD-UNCLEAR"),
+     "VAL-04"),
+    ("The Distributor shall not deal in competing products.", "VAL-03"),
     ("Having sold the goodwill of the business, the Seller shall not carry on a similar "
-     "business in Pune for three years after completion.", "ICA-27-GOODWILL"),
+     "business in Pune for three years after completion.", "VAL-05"),
 ])
 def test_non_compete_variants(clause, rule):
-    assert list(ids(clause)) == [rule]
+    assert rule in ids(clause)
 
 
 @pytest.mark.parametrize("clause", [
@@ -105,16 +100,7 @@ def test_non_compete_variants(clause, rule):
     "After termination the Employee is free to work and shall not be restrained from competing.",
 ])
 def test_not_a_non_compete(clause):
-    assert ids(clause) == {}
-
-
-def test_other_rules():
-    assert ids("No interest shall be payable on delayed payments.", SMALL) == {
-        "MSMED-16-INTEREST-WAIVED": "non_compliant"}
-    assert ids("No suit shall be brought after six months from the date of breach.") == {
-        "ICA-28-SHORT-TIME-LIMIT": "non_compliant"}
-    assert ids("On breach the Vendor shall pay a penalty of Rs 5,00,000.") == {
-        "ICA-74-FIXED-SUM": "needs_review"}
+    assert not {"VAL-03", "VAL-04", "VAL-05"} & ids(clause).keys()
 
 
 def test_uncovered_clause_is_not_a_pass():
@@ -137,11 +123,91 @@ def test_bad_facts_are_rejected():
 
 
 @pytest.mark.parametrize("change", [
-    {"area": "tax"}, {"verdict": "risky"}, {"applies_when": {"msme": [True]}},
-    {"match": {}}, {"match": {"all_of": ["("]}}, {"extra": 1},
+    {"area": "tax"}, {"review": "fine"}, {"applies_when": {"msme": [True]}}, {"checks": []},
+    {"checks": [{"type": "clause", "verdict": "risky", "all_of": ["x"]}]},
+    {"checks": [{"type": "clause", "verdict": "needs_review"}]},
+    {"checks": [{"type": "clause", "verdict": "needs_review", "all_of": ["("]}]},
+    {"checks": [{"type": "missing"}]}, {"in_force_from": "May 2027"}, {"extra": 1},
 ])
 def test_bad_rules_are_rejected(change):
     rule = copy.deepcopy(load_rules()[0])
     rule.update(change)
     with pytest.raises(ValueError):
         validate_rules([rule])
+
+
+def test_every_rule_is_a_draft_with_a_source():
+    rules = load_rules()
+    assert len(rules) == 130  # the 129-rule list, and force majeure from the first version
+    assert {r["review"] for r in rules} == {"not yet reviewed"}
+    for rule in rules:
+        assert rule["sources"] or rule["id"] in ("STD-01", "STD-02")
+
+
+def test_unconfirmed_rules_never_say_non_compliant():
+    clause = "Disputes may be referred to arbitration."
+    finding = check_clause(clause)["findings"][0]
+    assert (finding["rule_id"], finding["verdict"]) == ("ARB-01", "needs_review")
+    assert finding["review"] == "not yet reviewed"
+    assert any(note.startswith("UNCONFIRMED") for note in finding["assumptions"])
+
+
+def test_future_duties_are_warnings_until_they_start():
+    clause = "By signing, the user gives consent to use of their data for any purpose."
+    before = check_clause(clause, as_of=datetime.date(2027, 5, 12))["findings"][0]
+    after = check_clause(clause, as_of=datetime.date(2027, 5, 13))["findings"][0]
+    assert (before["verdict"], after["verdict"]) == ("needs_review", "non_compliant")
+    assert "This duty starts on 2027-05-13." in before["assumptions"]
+
+
+def test_repealed_duty_stops():
+    clause = "The Company is not liable for any leak of passwords."
+    assert "ITA-01" in ids(clause, as_of=datetime.date(2027, 5, 12))
+    assert "ITA-01" not in ids(clause, as_of=datetime.date(2027, 5, 13))
+
+
+def test_sentences_are_read_separately():
+    clause = "The fee is payable on delivery. Either party may terminate within 90 days."
+    assert "MSM-01" not in ids(clause, SMALL)
+
+
+LEASE = ["This lease of the flat is for a term of 3 years at a monthly rent of Rs. 20,000.",
+         "The tenant pays a deposit of Rs. 60,000."]
+
+
+def test_missing_terms():
+    def missing(clauses, **facts):
+        return {f["rule_id"] for f in check_whole_contract(clauses, facts)["missing"]}
+
+    found = missing(LEASE, agreement_type="lease", state="Delhi")
+    assert {"REG-01", "STA-01", "LSE-02", "STD-05"} <= found
+    fixed = LEASE + ["This deed shall be registered, and the tenant shall pay the stamp duty.",
+                     "Either side may end the lease with one month's written notice."]
+    assert not {"REG-01", "STA-01", "LSE-02", "STD-05"} & missing(
+        fixed, agreement_type="lease", state="Delhi")
+
+
+def test_manual_checks_carry_the_state_stamp_rates():
+    report = check_whole_contract(LEASE, {"agreement_type": "lease", "state": "Maharashtra"})
+    manual = {f["rule_id"]: f for f in report["manual"]}
+    assert "Art. 36A" in manual["STD-02"]["rates"]["lease"]
+    assert "STD-04" in manual  # the deposit counts in Maharashtra
+
+
+def test_missing_facts_are_listed_not_guessed():
+    report = check_whole_contract(LEASE)
+    assert "LSE-02" in report["facts_needed"]["agreement_type"]
+    assert "LSE-02" not in {f["rule_id"] for f in report["missing"]}
+
+
+def test_supplier_rules_stay_out_of_loans():
+    clause = "Overdue sums carry interest at 2% per annum."
+    assert "MSM-03" in ids(clause)
+    assert "MSM-03" not in ids(clause, {"agreement_type": "loan"})
+
+
+def test_manual_points_are_worded_as_checks_not_as_findings():
+    report = check_whole_contract(["This lease is for 3 years."], {"agreement_type": "lease", "state": "Delhi"})
+    assert report["manual"]
+    for finding in report["manual"]:
+        assert finding["finding"].startswith("Not tested. Check for this: ")

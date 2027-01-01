@@ -9,38 +9,61 @@ It is a first screen for a lawyer to review, not legal advice.
 Sarthak Sharma | Lawyer → Data Science & AI
 
 ## What This Does
-- Takes a plain list of clause texts and facts about the parties
-  (supplier size, consumer contract, foreign party)
-- Checks each clause against the rules in `rulebook/rules.json`
+- Takes a plain list of clause texts and facts about the contract, such as
+  the agreement type, the State, the supplier's size or whether the buyer is
+  a consumer
+- Checks each clause against the rules in `rulebook/rules/`
 - Reports one of four results for each clause:
   - `non_compliant`: a rule says the clause breaks the law
-  - `needs_review`: the answer depends on a missing fact or on judgement
+  - `needs_review`: the answer depends on a missing fact, an unconfirmed
+    source, a duty that has not started, or judgement
   - `no_issue_found`: a rule looked at the clause and found no problem
   - `not_covered`: no rule looked at the clause, which is not a pass
+- Looks at the whole contract for terms that are missing, such as
+  registration or stamp duty
 
 ```python
-from rulebook import check_contract
+from rulebook import check_contract, check_whole_contract
 
-check_contract(
-    ["The Buyer shall pay each invoice within 120 days of receipt."],
-    {"supplier_size": "small"},
-)
-# non_compliant: MSMED Act, 2006, section 15
+clauses = ["The Buyer shall pay each invoice within 120 days of receipt."]
+facts = {"agreement_type": "supply", "supplier_size": "small"}
+
+check_contract(clauses, facts)        # non_compliant: MSMED Act, 2006, section 15
+check_whole_contract(clauses, facts)  # missing terms, and points for a person to check
 ```
 
-## Rules So Far
-| Act | Section | What it checks |
-|---|---|---|
-| Indian Contract Act, 1872 | 27 | Non-compete clauses, including the goodwill exception |
-| Indian Contract Act, 1872 | 28 | Short time limits for bringing a claim |
-| Indian Contract Act, 1872 | 56 | Force majeure |
-| Indian Contract Act, 1872 | 74 | Penalties and liquidated damages |
-| MSMED Act, 2006 | 15, 16 | 45-day payment limit and interest on late payment |
-| Consumer Protection Act, 2019 | 2(46) | One-sided termination in consumer contracts |
+Include the parties and signature parts of the contract in the list. Some
+rules look for details that only appear there.
 
-Each rule links to its source and gives the date it was checked. Notes that
-start with "GUESS" have not been confirmed. There is no foreign-party rule yet.
-Accuracy has not been measured.
+## The Rules
+There are 130 rules. **All of them are drafts, and a lawyer has not reviewed
+them yet.** Every finding says "not yet reviewed".
+
+| Area | Laws |
+|---|---|
+| Validity | Contract, Stamp, Registration and Companies Acts |
+| Money and tax | MSMED, Income-tax and CGST Acts, FEMA |
+| Data and IP | DPDP, IT, Copyright, Patents and Trade Marks Acts |
+| Liability and competition | Competition and Consumer Protection Acts, Insolvency Code |
+| Disputes | Arbitration, Commercial Courts and Limitation Acts |
+| State stamp duty | Ten States |
+| Agreement types | Employment, services, lease and loan |
+
+- Each rule gives its Act and section, its sources and how they were checked.
+- 37 rules rest on a copy or a commentary, at least in part. These are marked
+  "UNCONFIRMED" and never say more than `needs_review`.
+- Notes that start with "GUESS" are assumptions to confirm.
+- Ten rules cannot be tested from the wording alone, such as whether enough
+  stamp duty was paid. They are listed for a person to check.
+
+## Accuracy
+On 54 invented test clauses, the rulebook gives the right answer for 24 (44%).
+It catches 11 of the 30 problem clauses, each with the right Act and section,
+and raises no false alarms on the 24 acceptable ones. It gave no answer on 26.
+The first run, before the wording patterns were widened, scored 21.
+
+The test labels have not had legal review either. The rules look for set
+wording, so a problem written in an unusual way can be missed.
 
 ## Why I Built This
 As a law graduate transitioning into Data Science and AI, 
@@ -73,7 +96,7 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 - pytest for the tests
 
 ## Project Structure
-- rulebook/: the rules (`rules.json`) and the code that applies them
+- rulebook/: the rules (`rules/`), State stamp rates and the code that applies them
 - tests/: tests for the rulebook
 - notebooks/: Jupyter notebook with worked examples
 - data/: source PDF and outputs
