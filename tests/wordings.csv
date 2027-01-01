@@ -995,6 +995,11 @@ problem,LOA-15,"{""agreement_type"": ""loan""}",The Loan shall carry interest at
 problem,LOA-15,"{""agreement_type"": ""loan""}",The Borrower shall pay interest of 10% per month.
 problem,LOA-15,"{""agreement_type"": ""loan""}",Interest is charged at five per cent per week until the loan is repaid.
 problem,LOA-15,"{""agreement_type"": ""loan""}","The rate of interest is 84 per cent per annum, fixed for the whole term."
+problem,VAL-13,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The Parties submit all claims to the exclusive jurisdiction of the courts of Haifa, Israel."
+problem,VAL-13,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",Exclusive jurisdiction shall be the Federal Courts of Texas.
+problem,VAL-13,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",The Ontario courts alone shall hear any claim under this Agreement.
+problem,VAL-13,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","Any suit must be filed in the courts located in Santa Clara County, California."
+problem,VAL-13,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",The competent court in Stockholm shall decide all disputes.
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}",The Employee shall devote full time and attention to the duties of the post and shall report to the Regional Manager.
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","Salary shall be credited on the last working day of each month. If that day is a holiday, it shall be paid on the previous working day."
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","The Employer shall deduct tax at source, the Employee's own provident fund share and any advance taken, within the limits of the Code on Wages."
@@ -1762,3 +1767,6 @@ lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""indivi
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The instalment of principal and interest shall not be more than 50% of the Borrower's monthly income.
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","The Borrower shall use the advance within two months or within such further time as the Lender allows, failing which the Borrower shall refund the advance together with interest at the agreed rate."
 lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","If the house is not completed within the further period allowed, the advance becomes repayable with interest accrued to that date."
+lawful,,{},"The Licensor is a company registered in Israel, and the courts at Pune shall have exclusive jurisdiction."
+lawful,,{},"The courts at Coimbatore, Tamil Nadu shall have exclusive jurisdiction over all disputes."
+lawful,,{},The goods shall be shipped from Texas and the Buyer shall decide on the port of delivery.
