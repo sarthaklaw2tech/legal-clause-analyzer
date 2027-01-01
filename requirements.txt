@@ -1,1 +1,2 @@
 -r contract_reader/requirements.txt
+-r meaning_reader/requirements.txt

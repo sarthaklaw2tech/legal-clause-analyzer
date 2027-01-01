@@ -2,7 +2,9 @@
 
 File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. It can miss problems, above all those written in an unusual way.**
+
+The everyday-wording reader is on. It runs on this computer. What it finds may be wrong, and it can miss problems, so read those clauses yourself.
 
 ## 1. Summary
 

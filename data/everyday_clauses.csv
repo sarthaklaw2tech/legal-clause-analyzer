@@ -1,0 +1,267 @@
+agreement_type,topic,label,text
+,noncompete,problem,"Once you walk out of our door, you can't take a job with anyone in the same line of business for two years."
+,noncompete,problem,"For eighteen months after his last day, Mr Rao agrees to stay away from every other coaching institute in the city, whether as teacher, partner or owner."
+,noncompete,fine,"As long as you are on our payroll, please don't take up work with a rival firm on the side."
+,short_claims,problem,"If you have a complaint about our work, raise a case within sixty days or forget about it forever."
+,short_claims,problem,Any grievance not taken to court before the next Diwali after delivery shall be treated as dead.
+,short_claims,fine,Please tell us about any damaged box within seven days so that we can send a replacement; your other rights are not affected.
+,no_court,problem,"Whatever goes wrong between us, you promise never to drag the company before a judge."
+,no_court,problem,The decision of our managing director will be the last word on every disagreement and nobody may take it any further.
+,no_court,fine,"We will first try to sort out a disagreement over a meeting, and either of us can go to court if that does not work."
+,penalty,problem,"Even one day's delay and the vendor hands over ten lakh rupees, no questions asked about what the delay actually cost."
+,penalty,problem,"Should the decorator miss any item on the list, however tiny, the entire contract amount is lost to him."
+,penalty,fine,"For each week of delay the builder will give back half a percent of the price, which is what we both think a late week costs, up to five percent."
+,one_sided_change,problem,"We can rewrite these terms whenever we feel like it, and you are bound by the new version from that moment."
+,one_sided_change,problem,The Company's word is enough to alter anything in this paper; the other side need not say yes.
+,one_sided_change,fine,Nothing in this paper changes unless both of us put the change in writing and sign it.
+,foreign_court,problem,"If we fall out, the only place to fight it is before the judges in Singapore."
+,foreign_court,problem,"Both companies, though based in Pune, will have their quarrels heard in London and nowhere else."
+,foreign_court,fine,"If we fall out, the courts at Jaipur will hear the matter."
+,own_fault_indemnity,problem,"You will make good every rupee we lose, even where the mess was of our own making."
+,own_fault_indemnity,problem,"The contractor pays for all injuries on site, including those that happen because the client's own people were careless."
+,own_fault_indemnity,fine,Each of us pays for the harm that our own people cause.
+,no_liability,problem,"Come what may, we don't owe you a single rupee for anything that goes wrong, even if we did it on purpose."
+,no_liability,problem,"The agency cannot be held to account for loss of any sort, whoever caused it and however it came about."
+,no_liability,fine,"Our responsibility is capped at the fees of the last twelve months, but the cap does not apply to fraud, injury or anything the law does not let us limit."
+,gag,problem,Staff must keep quiet about any wrongdoing they see here and must not go to the police or any government office with it.
+,gag,problem,You will not tell the labour inspector or the tax department anything about how we run the business.
+,gag,fine,"Keep our recipes and price lists secret, though you are free to speak to any authority about something you believe is illegal."
+,nonsolicit,problem,"For two years after leaving, do not call, meet or message any customer you dealt with here."
+,nonsolicit,problem,"After our work together is over, you can't take in anyone from our team for three years."
+,nonsolicit,fine,"While this job is running, the consultant will not try to lure away our people."
+,to_be_agreed,problem,How much you will be paid for the second phase is something we will talk about some other day.
+,to_be_agreed,problem,The quantity and the price of the rice will be settled between us later on.
+,to_be_agreed,fine,The price for the second phase is the first-phase rate plus the rise in the consumer price index for the year.
+,stamp_avoid,problem,We have both decided not to bother with stamp paper for this deal.
+,stamp_avoid,problem,Duty to the State will be paid only if someone ever has to show this document in court.
+,stamp_avoid,fine,The tenant buys the e-stamp for the full duty before either side signs.
+,sole_arbitrator,problem,"Any quarrel goes to one person for a binding decision, and that person will be picked by our chairman alone."
+,sole_arbitrator,problem,Our own finance head will sit as the arbitrator if you disagree with a bill.
+,sole_arbitrator,fine,"Any quarrel goes to one arbitrator whom we both choose, or whom the High Court names if we can't agree."
+,share_personal_data,problem,"We may pass on your name, number and medical details to our partner firms whether or not you like it."
+,share_personal_data,problem,The payroll vendor is free to sell the staff contact list to anyone without asking the staff.
+,share_personal_data,fine,"We show your details to the courier only so the parcel reaches you, and to nobody else unless you say yes."
+,keep_data_forever,problem,"Your details stay on our servers for good, even after you close your account."
+,keep_data_forever,problem,There is no date by which the agency has to wipe the customers' records; it can hold on to them as long as it wants.
+,keep_data_forever,fine,"Ninety days after you close your account we wipe your details, except what the tax law makes us keep."
+,bundled_consent,problem,By opening this app you say yes to us using your details for whatever we think up in future.
+,bundled_consent,problem,Once you have allowed us to use your personal details you can't take that back.
+,bundled_consent,fine,"We will ask you separately before we use your number for offers, and you can say no or change your mind later."
+,ip_by_payment,problem,"The moment we pay your bill, the logo and everything else you drew is automatically ours and no other paper is needed."
+,ip_by_payment,problem,"The photographer's pictures count as work for hire, so the studio owns them from the start."
+,ip_by_payment,fine,By this signed paper the designer transfers the copyright in the logo to the client for the whole world and for the full life of the copyright.
+,insolvency,problem,"If the other company goes bust or someone files an insolvency case against it, we can walk away from this contract that very day."
+,insolvency,problem,The deal is off automatically the moment a resolution professional is appointed for the buyer.
+,insolvency,fine,"If the buyer has not paid for two months after a reminder, the seller may end the contract."
+,unlawful_payment,problem,Two lakh rupees of the fee is meant for the officer who will clear our file.
+,unlawful_payment,problem,The bill will show half the real price and the rest will change hands quietly so the tax people don't see it.
+,unlawful_payment,fine,Neither side will give or take a bribe in any form.
+,cartel,problem,The two cement makers will sell at the same rate and neither will go lower than the other.
+,cartel,problem,"You take the north of the city, we take the south, and neither of us serves the other's side."
+,cartel,fine,Each shop decides its own prices and will not discuss them with the other.
+,resale_control,problem,The dealer must never sell our phones for less than the price we set.
+,resale_control,problem,If you want to stock our soap you can't keep any other brand of soap on your shelves.
+,resale_control,fine,"We suggest a selling price, but the dealer may charge whatever it likes, higher or lower."
+,no_refund,problem,"Money once paid will not come back, even if the machine turns out to be broken."
+,no_refund,problem,"We don't take back goods for any reason at all, faulty or otherwise."
+,no_refund,fine,"If the machine turns out to be broken, bring it back within thirty days and we will return your money."
+,end_at_whim,problem,We can shut your account any time we please and we don't need to give you a reason.
+,end_at_whim,problem,"The gym may cancel a membership whenever it wants, for no cause, while the member has to stay the full year."
+,end_at_whim,fine,We can close your account if you have not paid for two months and have ignored our reminder.
+,surprise_charges,problem,The company may put extra fees on your bill from time to time as it sees fit.
+,surprise_charges,problem,Other costs that are not listed here may be added later and the customer will have to bear them.
+,surprise_charges,fine,The fee is 500 rupees a month and nothing will be added to it during the year.
+,late_final_pay,problem,"When someone quits, we clear their last salary along with the next quarter's accounts."
+,late_final_pay,problem,Your dues on leaving will be released only after every department has signed off and the audit is over.
+,late_final_pay,fine,"When someone quits, the last salary reaches their account within two working days."
+,open_deductions,problem,The manager can cut whatever he thinks fit from your salary for mistakes.
+,open_deductions,problem,"Shortages in the till, breakages and bad reviews will all be taken out of the month's pay, with no upper limit."
+,open_deductions,fine,"Only tax, provident fund and deductions that the wage law allows will come out of your pay."
+,unpaid_overtime,problem,"If the shift runs late you stay till the work is done, and there is no extra money for it."
+,unpaid_overtime,problem,Your monthly pay already takes care of any additional hours we ask of you.
+,unpaid_overtime,fine,Hours beyond the normal shift are paid at double the usual rate.
+,waive_dues,problem,By signing here you agree that you will never ask for bonus or unpaid salary.
+,waive_dues,problem,The worker lets go of any right to minimum wages in return for free meals.
+,waive_dues,fine,Signing this does not take away your bonus or any other money the law gives you.
+,no_gratuity,problem,"We are a small family firm, so please do not expect gratuity however long you stay."
+,no_gratuity,problem,Whether a long-serving employee gets gratuity is up to the directors.
+,no_gratuity,fine,Gratuity will be paid as the law says.
+,service_bond,problem,"We are spending on your joining, so if you go before three years you owe us two lakh rupees."
+,service_bond,problem,Leaving before the end of the second year will cost the trainee six months' pay.
+,service_bond,fine,"You may leave at any time by giving one month's notice, and you will owe us nothing."
+,long_hours,problem,We work all seven days and nobody gets a fixed holiday.
+,long_hours,problem,The guard will be on duty from six in the morning to eight at night.
+,long_hours,fine,"The shift is from nine to five with an hour for lunch, and Sunday is off."
+,women_pay,problem,"Girls in the packing team start at 9,000 and boys at 11,000 for the same job."
+,women_pay,problem,We only take men for this post because ladies cannot handle it.
+,women_pay,fine,"Everyone in the packing team starts on the same pay, man or woman."
+,pregnancy,problem,"If you are expecting a baby, your job with us ends."
+,pregnancy,problem,A lady who becomes a mother in the first two years must put in her papers.
+,pregnancy,fine,A mother gets her full paid leave and comes back to the same job.
+,employer_pf,problem,"Both halves of the provident fund, yours and ours, come out of your salary."
+,employer_pf,problem,Whatever the firm has to put into your PF account will be cut from what we pay you.
+,employer_pf,fine,The firm puts in its own share of the provident fund over and above your salary.
+,after_job_ip,problem,Anything you invent in the two years after you leave also belongs to us.
+,after_job_ip,problem,Even software you write at home after quitting will be treated as the company's.
+,after_job_ip,fine,What you create as part of your job here belongs to the company.
+,leave_lost,problem,"Leave that you have not taken by the time you go is simply gone, and we pay nothing for it."
+,leave_lost,problem,Holidays not used by March vanish.
+,leave_lost,fine,Leave you have not used is paid out with your last salary.
+,change_conditions,problem,"From tomorrow we can move you to night shift or trim your allowances, without telling you first."
+,change_conditions,problem,The factory may switch shift timings and wages with immediate effect.
+,change_conditions,fine,We will give you three weeks' written notice before changing your shift.
+,sudden_layoff,problem,"If orders dry up, we can send workers home for good the same day with nothing extra."
+,sudden_layoff,problem,Employees who are no longer needed will be told on the day and will not get any compensation.
+,sudden_layoff,fine,"If your post is no longer needed, you will get a month's written notice and the compensation the law provides."
+,keep_deposit,problem,Leave before the year is up and you can say goodbye to your deposit.
+,keep_deposit,problem,"If the tenant goes early, rent for all the months still left must be handed over at once."
+,keep_deposit,fine,"When you move out we return the deposit, less the actual cost of any repairs, with bills."
+,rent_at_will,problem,"The owner can put up the rent by as much as he wants, whenever he wants."
+,rent_at_will,problem,After six months the landlady will decide the new rent and the tenant must pay it.
+,rent_at_will,fine,The rent goes up by five percent every April.
+,landlord_entry,problem,The owner keeps a key and can walk in at any hour without ringing first.
+,landlord_entry,problem,The landlord's men may come inside the flat to look around even when the tenant is away and has not been told.
+,landlord_entry,fine,The owner will call a day ahead and come between ten and five to check the flat.
+,lockout,problem,"If the rent is late, the owner will put his own lock on the door and keep the tenant's things outside."
+,lockout,problem,We will switch off your electricity and water if you have not paid by the tenth.
+,lockout,fine,"If the tenant does not leave, the landlord will go to court for an eviction order."
+,rent_after_damage,problem,"Even if the building burns down, the rent keeps running."
+,rent_after_damage,problem,The tenant pays in full for months when flood water makes the house unlivable.
+,rent_after_damage,fine,"If a flood makes the house unlivable, no rent is due until it is repaired."
+,waive_rent_law,problem,The tenant will not take shelter under the rent control law.
+,waive_rent_law,problem,You give up whatever protection tenants have in this State.
+,waive_rent_law,fine,Nothing here takes away the protection that the rent law gives the tenant.
+,no_registration,problem,"The lease is for three years, but we have agreed not to take it to the sub-registrar."
+,no_registration,problem,To save money the parties will keep this five-year tenancy on plain paper and not register it.
+,no_registration,fine,The lease is for three years and both sides will go to the sub-registrar to register it within a month.
+,leave_no_notice,problem,The tenant must go as soon as the landlord says so over the phone.
+,leave_no_notice,problem,"The owner can ask you to pack up and leave on the spot, nothing in writing needed."
+,leave_no_notice,fine,Either side can end the tenancy with a month's letter.
+,penal_interest,problem,Miss an instalment and your interest goes up by four percent from that day.
+,penal_interest,problem,Fines for late payment get added to what you owe and will themselves carry interest.
+,penal_interest,fine,"Miss an instalment and there is a one-time charge of 500 rupees, which does not earn interest."
+,prepay_fee,problem,If you close the loan early you pay us three percent extra.
+,prepay_fee,problem,"You can't pay back ahead of time during the first two years, and after that there is a charge for doing so."
+,prepay_fee,fine,"You may close the loan early whenever you like, without paying anything extra."
+,cash_loan,problem,The uncle will hand over five lakh rupees in notes on the day of signing.
+,cash_loan,problem,"The borrower will return the whole amount in hard cash, not through the bank."
+,cash_loan,fine,The money will be sent to the borrower's bank account by NEFT.
+,seize_asset,problem,"Our people can pick up the car from wherever it is parked, with no warning, if you miss a payment."
+,seize_asset,problem,The financier's agents may take away the tractor in the night without telling the farmer.
+,seize_asset,fine,Before taking back the car we will write to you and give you fifteen days to pay.
+,sell_pledge,problem,"The gold can be sold off the day after you default, and we don't have to let you know."
+,sell_pledge,problem,If the money is not back in time the shares lying with the lender may be disposed of without a word to the owner.
+,sell_pledge,fine,Before we sell your gold we will send you a letter with the date of the auction.
+,house_gone,problem,"If you can't repay, the house becomes ours for good and you can't get it back."
+,house_gone,problem,"On the last date, if anything is unpaid, the mortgaged shop passes to the lender for ever."
+,house_gone,fine,"Once everything is repaid, the lender gives back the house papers and its claim on the house ends."
+,rate_at_will,problem,The interest will be whatever the lender decides from time to time.
+,rate_at_will,problem,"We may raise your rate or stretch your EMIs, and we are not obliged to tell you."
+,rate_at_will,fine,Interest is ten percent a year and stays the same till the loan is closed.
+,recall_any_time,problem,"We can ask for the whole loan back today if we feel like it, even when you have paid every EMI."
+,recall_any_time,problem,The bank may call in the full balance at any moment and need not give a reason or a warning.
+,recall_any_time,fine,"If you miss three EMIs and do not pay after a written notice, we can ask for the whole loan back."
+,slow_payment,problem,We pay our vendors once every four months.
+,slow_payment,problem,"You will get your money only when our own client has paid us, however long that takes."
+,slow_payment,fine,Your bill will be paid within thirty days of the day we accept the goods.
+,no_late_interest,problem,"If our payment is late, please don't ask for interest."
+,no_late_interest,problem,A delay in settling the supplier's bills will not cost the buyer anything extra.
+,no_late_interest,fine,"If we pay late, we add interest at the rate the MSME law fixes."
+,no_tax_deduction,problem,The full amount must reach the consultant without a single rupee cut for tax or anything else.
+,no_tax_deduction,problem,The client shall hand over the entire fee with nothing held back on any account.
+,no_tax_deduction,fine,The client will hold back tax at source as the law needs and send the consultant the certificate.
+,outside_bank,problem,The overseas buyer's cousin in Delhi will pay us in rupees on his behalf.
+,outside_bank,problem,The money from Dubai will come through a friend by hand and not through the bank.
+,outside_bank,fine,The overseas buyer will send the dollars to our bank in Mumbai through normal banking channels.
+,assign_consumer,problem,"We can hand your contract over to some other company without checking with you, and you will have to deal with them."
+,assign_consumer,fine,We will not pass your contract to another company unless you agree.
+,,fine,This agreement starts on the first of June and runs for a year.
+,,fine,Lunch and tea will be served in the canteen at no cost to the staff.
+,,fine,"Words in the singular include the plural, and headings are only for convenience."
+,,fine,Any letter to the company should be sent to its registered office by courier or email.
+,,fine,The tenant will keep the flat clean and will not paint the walls without asking.
+,,fine,The consultant will send a short progress note every Friday.
+,,fine,"If one line of this agreement turns out to be invalid, the rest still stands."
+,,fine,This paper contains everything we have agreed and replaces our earlier emails.
+,,fine,The employee will report to the head of accounts in the Nagpur office.
+,,fine,"Neither side is at fault if an earthquake, war or government order stops the work."
+,,fine,The first EMI falls due on 5 August and every EMI after that on the fifth of the month.
+,,fine,The borrower will use the loan only to buy the delivery van.
+,,fine,The landlord pays the property tax and the society charges.
+,,fine,The supplier will pack the goods in moisture-proof cartons marked with the order number.
+,,fine,The buyer has ten days to check the goods and say if something is wrong.
+,,fine,Both sides will keep each other's business information private for the length of this contract.
+,,fine,The employee gets twelve casual leaves and fifteen earned leaves every year.
+,,fine,Each party has read this agreement and signs it of their own free will.
+,,fine,The borrower will insure the van and keep the insurance alive until the loan is repaid.
+,,fine,The service provider will keep a daily backup and bring the system back within four hours of a failure.
+,,fine,The security deposit is two months' rent and carries no interest.
+,,fine,Either side may end this contract by giving the other sixty days' written notice.
+,,fine,The employee will look after the laptop and return it on the last day.
+,,fine,"The flat is on the third floor and has two bedrooms, a kitchen and one covered parking space."
+,,fine,GST will be added to the fee at the rate that applies on the invoice date.
+,,fine,This agreement is governed by the laws of India.
+,,fine,The employee will be on probation for six months.
+,,fine,The Lessee shall use the Demised Premises solely for running a dental clinic and for no other purpose.
+,,fine,"The Service Provider shall maintain professional indemnity insurance of not less than INR 50,00,000 throughout the Term."
+,,fine,The Employee shall devote full working time and attention to the duties assigned by the Company.
+,,fine,Each Party represents that it has full power and authority to enter into and perform this Agreement.
+,,fine,The Borrower shall furnish audited financial statements to the Lender within ninety days of the close of each financial year.
+,,fine,A failure or delay by either Party in exercising a right under this Agreement is not a waiver of that right.
+,,fine,The Receiving Party shall return or destroy all Confidential Information within fifteen days of a written request.
+,dismiss_no_inquiry,problem,"If we think you have stolen something you are out the same minute, and we won't be hearing your side."
+,dismiss_no_inquiry,problem,"The plant head can sack a helper for bad behaviour on the spot, without any hearing."
+,dismiss_no_inquiry,fine,"Before anyone is sacked for bad behaviour, they will see the charge in writing and get to answer it."
+,suspend_no_pay,problem,While we look into the matter you sit at home and get no money.
+,suspend_no_pay,problem,During suspension the employee's salary stops completely.
+,suspend_no_pay,fine,While we look into the matter you stay at home on the allowance the law fixes.
+,resign_refused,problem,"You can't quit unless the director says yes, and he may say no."
+,resign_refused,problem,No one may leave the job till the company is ready to let him go.
+,resign_refused,fine,You can quit by sending an email thirty days ahead.
+,harass_recovery,problem,"If you fall behind, our boys will ring you at midnight and speak to your relatives about it."
+,harass_recovery,problem,We may tell your boss and your neighbours that you owe us money.
+,harass_recovery,fine,Our staff will call you only between eight in the morning and seven in the evening and will speak to you alone.
+,no_consumer_forum,problem,The buyer promises not to take the shop to the consumer commission.
+,no_consumer_forum,problem,Complaints to a consumer court are not allowed under this plan.
+,no_consumer_forum,fine,If you are unhappy with our answer you can go to the consumer commission.
+,award_final,problem,"Once the arbitrator has spoken, nobody can take the award to a judge for any reason."
+,award_final,problem,Both sides give up the right to have the arbitral award set aside.
+,award_final,fine,"The award binds both sides, but either may challenge it as the Arbitration Act allows."
+,one_sided_cap,problem,"We owe you at most one month's fee, but you owe us everything with no ceiling."
+,one_sided_cap,problem,"The client's liability stops at the contract price, while the vendor's has no limit at all."
+,one_sided_cap,fine,"The same ceiling, twelve months' fees, applies to both of us."
+,no_delay_compensation,problem,"Should the workshop take months longer than it said, the owner of the car gets nothing for the wait."
+,no_delay_compensation,problem,"We might run behind, and you agree that this gives you no claim on us."
+,no_delay_compensation,fine,"If the workshop runs behind, it will pay for your taxi rides until the car is ready."
+,phone_lock,problem,Skip an EMI and the handset goes dead till you pay.
+,phone_lock,fine,Your handset will keep working whatever happens with the loan.
+,late_salary,problem,You will see January's money only in the last week of February.
+,late_salary,fine,January's money will be in your account on the second of February.
+,papers_kept,problem,"Even after the last rupee is paid, the flat's papers may lie with us for as long as we need."
+,papers_kept,fine,You will have the flat's papers in your hands within a fortnight of the last payment.
+lease,landlord_entry,problem,"The Tenant shall keep the flat in good order and shall not store anything that could catch fire. The Owner or his men may drop in at any time of day or night, and need not say beforehand that they are coming. The Tenant shall tell the Owner about any leak as soon as it is noticed."
+lease,keep_deposit,problem,"The Tenant has paid a deposit of Rs 90,000, which the Owner will hold without interest. The Owner shall give it back within fifteen days of the flat being handed over. But if the Tenant moves out before eleven months are complete, no part of it will be given back."
+employment,open_deductions,problem,"Your salary is Rs 32,000 a month and is paid by bank transfer on the last working day. You will get a payslip by email. If a customer complains about you, the branch head will take off an amount that he feels is right."
+employment,noncompete,problem,"You may resign by giving thirty days' notice in writing. You must hand back your laptop, ID card and files on your last day. You also promise that you won't open a tuition centre or teach at one for the next three years."
+services,no_liability,problem,"The agency will run the client's social media pages and send a report each month. It will use trained staff. Whatever happens to the client's business because of a post, the agency will not pay for it, no matter how careless it was."
+services,slow_payment,problem,The supplier will raise one bill at the end of each month with the delivery notes. The buyer's accounts team will check the bill and send back any queries within a week. Money will go out once the buyer has been paid by its own customers.
+loan,seize_asset,problem,"The borrower will keep the vehicle in good running condition and will not sell it. The vehicle's papers will show the lender's interest. Upon a missed payment the lender's men can drive the vehicle away at once, and there is no need to write to the borrower first."
+loan,recall_any_time,problem,"The loan is Rs 12,00,000 and is to be repaid in 60 equal instalments. The lender will give a yearly statement. None of this stops the lender from wanting all of its money back on any day it chooses."
+lease,,fine,The Licensor shall hand over the premises with fittings listed in Schedule A in working order. The Licensee shall use the premises as a residence for his family only. The Licensee shall pay electricity and gas bills on time and give copies to the Licensor on request.
+lease,,fine,"The rent is Rs 25,000 a month, payable by the fifth of each month by bank transfer. The rent shall rise by six percent after twelve months. The Landlord shall give a receipt for each payment."
+lease,,fine,"The Landlord shall carry out structural repairs and keep the roof and outer walls sound. The Tenant shall take care of small day-to-day repairs such as taps and switches. The Landlord may visit to inspect the flat after giving at least twenty-four hours' written notice, during daytime."
+lease,,fine,"Either party may end this tenancy by giving two months' written notice. On leaving, the Tenant shall hand over vacant possession. The Landlord shall refund the deposit within ten days, after taking off unpaid rent and the proven cost of damage beyond normal wear."
+employment,,fine,"The Employee is appointed as Senior Accountant at the Company's office in Indore. The Employee shall report to the Finance Controller. The Company may, with the Employee's consent, transfer the Employee to another office and shall pay the cost of moving."
+employment,,fine,"Working hours are 9.30 a.m. to 6 p.m., Monday to Friday, with an hour's break. Overtime, when asked for in writing, is paid at twice the ordinary rate. The Employee has one full day of rest in each week."
+employment,,fine,"The Employee shall not disclose the Company's trade secrets, client lists or pricing during or after employment. This does not stop the Employee from giving information that the law requires or from reporting an offence to an authority. All documents shall be returned on the last day."
+employment,,fine,"The Company will pay its own contribution to the provident fund in addition to the Employee's salary. The Employee's share will be deducted each month as the Scheme provides. Gratuity, bonus and maternity benefit will be given as the law requires."
+services,,fine,"The Service Provider shall complete each milestone by the date in Annexure B. If a milestone is late for reasons within its control, it shall allow a credit of one percent of that milestone's fee for each week, up to ten percent. The parties agree that this is a fair estimate of the loss."
+services,,fine,"The Client shall pay each correct invoice within thirty days of receiving it. Tax will be deducted at source as the law requires and a certificate will be given. If payment is late, interest runs at the rate set by the MSMED Act."
+services,,fine,"Each party's total liability under this Agreement is limited to the fees paid in the twelve months before the claim. This limit does not apply to fraud, wilful default, death or personal injury, or breach of confidentiality. Neither party is liable for loss of goodwill that it could not foresee."
+services,,fine,"Disputes shall first be discussed by senior managers of both parties for thirty days. If they remain, they shall be decided by a sole arbitrator appointed by mutual consent, failing which by the High Court under section 11. The seat shall be Hyderabad and the language English."
+services,,fine,"The Service Provider assigns to the Client all copyright in the deliverables, for the whole world and the full term of copyright, in return for the fees. The Service Provider keeps its existing tools and gives the Client a licence to use them. The author's moral rights are respected."
+loan,,fine,"The Lender shall lend Rs 8,00,000 to the Borrower by transfer to the Borrower's bank account. Interest is eleven percent a year on the falling balance. The rate shall not change during the term of the loan."
+loan,,fine,"If an instalment is more than fifteen days late, the Borrower shall pay a late charge of Rs 600. The charge is not added to the principal and no interest runs on it. The Lender shall send a reminder before making the charge."
+loan,,fine,The Borrower may repay the whole or part of the loan at any time without a fee. The Lender shall return the title deeds within thirty days of full repayment and remove its charge from the register. The Lender shall give a no-dues letter.
+loan,,fine,"On default the Lender shall give thirty days' written notice asking the Borrower to put matters right. If the default goes on, the Lender may ask for the balance and enforce the security through the legal process. Any amount left over from a sale shall be paid to the Borrower."
+services,,fine,"This Agreement may be ended by either party on sixty days' written notice, or at once if the other commits a serious breach and does not fix it within thirty days. Fees for work done up to that date shall be paid. Clauses on confidentiality and payment continue."

@@ -24,6 +24,8 @@ def main(argv=None):
                         help="test the law as on this date (default: today)")
     parser.add_argument("--no-questions", action="store_true",
                         help="do not ask for missing facts; list them in the report")
+    parser.add_argument("--rules-only", action="store_true",
+                        help="do not use the everyday-wording reader")
     for fact, (_, question) in LABELS.items():
         parser.add_argument("--" + fact.replace("_", "-"), metavar="ANSWER", help=question)
     args = parser.parse_args(argv)
@@ -49,7 +51,7 @@ def main(argv=None):
         contract = read_contract(args.contract)
         if not args.no_questions and sys.stdin.isatty():
             facts = ask(all_texts(contract), facts, args.date)
-        report = build_report(contract, facts, args.date)
+        report = build_report(contract, facts, args.date, by_meaning=not args.rules_only)
         save_report(report, output)
     except (ContractReadError, OSError) as error:
         sys.exit(f"Error: {error}")
@@ -62,6 +64,7 @@ def main(argv=None):
     missing = [LABELS[f][0] for f in LABELS if f in report.facts_needed]
     if missing:
         print("Facts still missing: " + ", ".join(missing) + ".")
+    print(report.meaning_reader["note"])
     for note in report.reading_notes:
         print("Note: " + note)
     if report.reviewed < report.rule_count:

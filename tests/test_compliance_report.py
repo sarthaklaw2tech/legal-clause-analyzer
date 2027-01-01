@@ -56,7 +56,8 @@ def found(report):
                ("Clause 6", "LSE-02", OK), ("Clause 6", "LSE-04", OK), ("Clause 7", "STA-02", OK),
                ("Clause 8", "VAL-13", OK)},
      {"LSE-03", "TDS-03", "GST-03"}),
-    ("loan", {("Clause 3.1", "LOA-15", OK), ("Clause 3.3", "LOA-01", "non_compliant"), ("Clause 4.2", "LOA-17", OK),
+    ("loan", {("Clause 1.1", "LOA-01", "needs_review"), ("Clause 4.1(f)", "IBC-01", "needs_review"),  # found by meaning
+                  ("Clause 3.1", "LOA-15", OK), ("Clause 3.3", "LOA-01", "non_compliant"), ("Clause 4.2", "LOA-17", OK),
               ("Clause 5.2", "VAL-13", OK)},
      {"LOA-05", "CCA-01", "IBC-04", "STA-02"}),
 ])

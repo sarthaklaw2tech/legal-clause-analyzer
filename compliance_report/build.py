@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from contract_reader import Contract, ContractReadError, read_contract
 from contract_reader.model import MAIN
+from meaning_reader import load_reader
 from rulebook import check_clause, check_whole_contract, load_rules, load_suggestions
 
 DEFINITIONS = re.compile(r"\bdefinitions?\b|\binterpretation\b", re.I)
@@ -38,6 +39,7 @@ class Report:
     reading_notes: list[str]
     reviewed: int               # rules that a lawyer has approved
     rule_count: int
+    meaning_reader: dict        # {"state": "on" or "off", "note": what to tell the user}
 
     @property
     def clauses(self):
@@ -50,29 +52,36 @@ def all_texts(contract: Contract) -> list[str]:
     return [part.text for part, _ in _parts(contract)]
 
 
-def build_report(source, facts=None, as_of=None) -> Report:
-    """source is a path, or a Contract that read_contract returned."""
+def build_report(source, facts=None, as_of=None, by_meaning=True) -> Report:
+    """source is a path, or a Contract that read_contract returned.
+
+    by_meaning also looks for problems in everyday wording, if that reader can run here.
+    """
     contract = source if isinstance(source, Contract) else read_contract(source)
     facts = {k: v for k, v in (facts or {}).items() if v is not None}
     as_of = as_of or datetime.date.today()
     rules = load_rules()
     by_id = {r["id"]: r for r in rules}
     suggestions = load_suggestions()
+    reader, reader_note = load_reader() if by_meaning else (None, "The everyday-wording reader was turned off for this report.")
 
     pairs = _parts(contract)
     if not contract.clauses:
         raise ContractReadError(f"No clauses were found in {contract.source}, so there is nothing to check.")
     for part, clause in pairs:
-        result = check_clause(part.text, facts, rules, as_of)
+        result = check_clause(part.text, facts, rules, as_of, reader)
         if clause and DEFINITIONS.search(clause.heading):
-            result = _each_definition_alone(result, part.text, facts, rules, as_of)
+            result = _each_definition_alone(result, part.text, facts, rules, as_of, reader)
+        if reader:
+            result = _result(reader.tidy(result["findings"]))
         part.status = result["status"]
         for finding in result["findings"]:
             rule = by_id[finding["rule_id"]]
-            finding["where"], finding["quote"] = _locate(contract, part, clause, finding, rule, facts, as_of)
+            finding["where"], finding["quote"] = _locate(
+                contract, part, clause, finding, rule, facts, as_of, reader if finding.get("found_by") == "meaning" else None)
             finding["passage"] = _passage(finding["quote"], finding["evidence"])
             finding["applies"], finding["looks_for"] = rule["applies"], rule["looks_for"]
-            finding["suggestion"] = suggestions.get(finding["rule_id"], "")
+            finding["suggestion"] = finding.get("suggestion") or suggestions.get(finding["rule_id"], "")
             part.findings.append(finding)
 
     whole = check_whole_contract([part.text for part, _ in pairs], facts, as_of)
@@ -85,7 +94,8 @@ def build_report(source, facts=None, as_of=None) -> Report:
     notes += [f"{_name(c)}: {g}" for c in contract.clauses for g in c.guesses]
     return Report(contract.source, contract.title or contract.source, as_of, facts, _join_unchecked([p for p, _ in pairs]),
                   sorted(whole["missing"], key=severity_rank), sorted(whole["manual"], key=severity_rank),
-                  whole["facts_needed"], notes, sum(r["review"] == "approved" for r in rules), len(rules))
+                  whole["facts_needed"], notes, sum(r["review"] == "approved" for r in rules), len(rules),
+                  {"state": "on" if reader else "off", "note": reader_note})
 
 
 def severity_rank(finding):
@@ -109,12 +119,15 @@ def _parts(contract):
     return pairs
 
 
-def _each_definition_alone(result, text, facts, rules, as_of):
+def _result(findings):
+    return {"status": findings[0]["verdict"] if findings else "not_covered", "findings": findings}
+
+
+def _each_definition_alone(result, text, facts, rules, as_of, reader):
     """Definitions stand side by side without full stops, so words from two of them can look
     like one term. Keep a finding only if one line gives it by itself."""
-    alone = {f["rule_id"] for line in text.split("\n") for f in check_clause(line, facts, rules, as_of)["findings"]}
-    kept = [f for f in result["findings"] if f["rule_id"] in alone]
-    return {"status": kept[0]["verdict"] if kept else "not_covered", "findings": kept}
+    alone = {f["rule_id"] for line in text.split("\n") for f in check_clause(line, facts, rules, as_of, reader)["findings"]}
+    return _result([f for f in result["findings"] if f["rule_id"] in alone])
 
 
 def _join_unchecked(parts):
@@ -138,7 +151,7 @@ def _passage(quote, evidence):
         return ""
     plain = text.lower().translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"', 0x2013: "-", 0x2014: "-"})
     spans = []
-    for at, words in sorted((plain.find(e), e) for e in evidence):
+    for at, words in sorted((plain.find(e.lower()), e) for e in evidence):
         if at < 0:
             continue
         start, end = max(at - 200, 0), min(at + len(words) + 200, len(text))
@@ -183,10 +196,10 @@ def _whole_words(words, pairs):
     return words
 
 
-def _locate(contract, part, clause, finding, rule, facts, as_of):
+def _locate(contract, part, clause, finding, rule, facts, as_of, reader=None):
     """Name and quote the smallest sub-clauses that give the same finding by themselves."""
     def same(c):
-        found = check_clause(contract.full_text(c), facts, [rule], as_of)["findings"]
+        found = check_clause(contract.full_text(c), facts, [rule], as_of, reader)["findings"]
         return bool(found) and found[0]["finding"] == finding["finding"]
 
     def narrow(c):

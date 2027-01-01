@@ -2,16 +2,18 @@
 
 File: sample\_loan\_agreement.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. It can miss problems, above all those written in an unusual way.**
+
+The everyday-wording reader is on. It runs on this computer. What it finds may be wrong, and it can miss problems, so read those clauses yourself.
 
 ## 1. Summary
 
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
 | Non-compliant | 1 | 0 | A rule says that the wording breaks the law. |
-| Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 2 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 2 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
+| Needs review | 2 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
+| No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 1 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 4. Points to check by hand: 4. Other parts are the opening, recitals, schedules and signatures.
 
@@ -33,12 +35,28 @@ These were given by the person who ran the report. They were not checked against
 | Part of the contract | Result | Finding |
 | --- | --- | --- |
 | Title and opening | Not checked | - |
-| ARTICLE 1. DEFINITIONS AND INTERPRETATION | Not checked | - |
+| ARTICLE 1. DEFINITIONS AND INTERPRETATION | Needs review | A missed payment raises the interest rate, or late charges themselves earn interest. (RBI circular on penal charges, 2023) |
 | ARTICLE 2. THE LOAN | Not checked | - |
 | ARTICLE 3. INTEREST AND REPAYMENT | Non-compliant | A default raises the interest rate. (RBI circular on penal charges, 2023)<br>The interest rate is stated. (Indian Contract Act, 1872, section 29) |
-| ARTICLE 4. EVENTS OF DEFAULT | No issue found | The loan can be recalled on default, after notice. (RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16) |
+| ARTICLE 4. EVENTS OF DEFAULT | Needs review | The contract can be ended because the other side becomes insolvent. (Insolvency and Bankruptcy Code, 2016, section 14)<br>The loan can be recalled on default, after notice. (RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16) |
 | ARTICLE 5. MISCELLANEOUS | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | Signatures | Not checked | - |
+
+### ARTICLE 1. DEFINITIONS AND INTERPRETATION: Needs review
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: Critical |
+| **Law** | RBI circular on penal charges, 2023 |
+| **Finding** | A missed payment raises the interest rate, or late charges themselves earn interest. |
+| **Reason** | A default penalty must be a separate charge, not added interest |
+| **What to change** | Use a fixed, reasonable penal charge that is not added to the loan. |
+| **Applies to** | Loan from an RBI-regulated lender |
+| **Where** | Clause 1.1. Definitions |
+| **Wording** | Definitions In this Agreement: “Business Day” means a day on which banks are open in Mumbai. “Default Interest” means the rate in Section 3.3. “Loan” means the sum of Rs. 50,00,000 lent under Section 2.1. |
+| **Notes** | Spotted from the meaning of the words, not from a set pattern, so it is less certain.<br>For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have matching Directions of the same date (RBI/DOR/2025-26/170, updated to 1 October 2026). Their chapter on lending could not be opened, so check the paragraph number for a bank loan. |
+| **Rule** | LOA-01. Not yet reviewed. Source checked: Official |
+| **Source** | RBI circular on penal charges, 18 August 2023: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&amp;Mode=0 |
 
 ### ARTICLE 3. INTEREST AND REPAYMENT: Non-compliant
 
@@ -70,7 +88,21 @@ These were given by the person who ran the report. They were not checked against
 | **Rule** | LOA-15. Not yet reviewed. Source checked: Official |
 | **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
 
-### ARTICLE 4. EVENTS OF DEFAULT: No issue found
+### ARTICLE 4. EVENTS OF DEFAULT: Needs review
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | Insolvency and Bankruptcy Code, 2016, section 14 |
+| **Finding** | The contract can be ended because the other side becomes insolvent. |
+| **Reason** | The tribunal can stop it where the contract is central and ending it would cause the company’s corporate death. General validity was left open. |
+| **What to change** | Link the right to end the contract to a real default, such as non-payment. |
+| **Applies to** | A company is a party |
+| **Where** | Clause 4.1(f) |
+| **Wording** | an application against the Borrower is admitted under the Insolvency and Bankruptcy Code, 2016; |
+| **Notes** | Spotted from the meaning of the words, not from a set pattern, so it is less certain.<br>The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead. |
+| **Rule** | IBC-01. Not yet reviewed. Source checked: Official |
+| **Source** | Gujarat Urja v. Amit Gupta, SC 2021 (IBBI note): https://www.ibbi.gov.in/uploads/legalframwork/6a638b7d5cb6127680a4e0aeb470a3c5.pdf |
 
 | | |
 |---|---|
