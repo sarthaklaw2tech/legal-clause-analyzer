@@ -71,10 +71,14 @@ async function post(path, body, more) {
 let latest = 0;
 async function loadQuestions() {
   const turn = ++latest;
+  $("questions").setAttribute("aria-busy", "true");
   const found = await post("questions");
   if (turn !== latest) return;
+  $("questions").setAttribute("aria-busy", "false");
+  const before = asked.map((q) => q.fact).join();
   // The other questions depend on the kind of agreement, so wait for it.
   asked = found.filter((q) => answers.agreement_type !== undefined || ["agreement_type", "state"].includes(q.fact));
+  if (asked.map((q) => q.fact).join() === before) return;
   const focused = document.activeElement && document.activeElement.id;
   $("questions").replaceChildren(...asked.map(question));
   if (focused && $(focused)) $(focused).focus();

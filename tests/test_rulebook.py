@@ -3,6 +3,7 @@ import datetime
 
 import pytest
 
+from rulebook import engine
 from rulebook import check_clause, check_contract, check_whole_contract, load_rules
 from rulebook.engine import validate_rules
 
@@ -227,6 +228,29 @@ def test_unless_clause_reads_the_whole_clause():
     assign = "The Designer assigns all copyright in the designs to the Client."
     assert "CPY-02" in ids(assign)
     assert "CPY-02" not in ids(assign + " This applies throughout the world.")
+
+
+def test_patterns_are_compiled_once():
+    # With more than 512 patterns, Python's own store overflows and the upload page becomes slow.
+    check_clause("Salary is paid monthly.")
+    before = engine._compiled.cache_info().misses
+    check_clause("Salary is paid monthly.")
+    assert engine._compiled.cache_info().misses == before
+
+
+def test_second_reader_only_adds_reviews():
+    clause = "She cannot open a bakery in the town for a year once she is gone."
+    hit = {"rule_id": "VAL-03", "finding": "A ban on competing after leaving.", "quote": "cannot open a bakery"}
+    result = check_clause(clause, reader=lambda text: [hit, hit, {**hit, "rule_id": "NO-SUCH"}])
+    assert result["status"] == "needs_review" and len(result["findings"]) == 1
+    assert result["findings"][0]["assumptions"][0] == engine.BY_MEANING
+    assert result["findings"][0]["section"] == "27"
+    # The rule's own answer wins, and a rule that does not apply stays silent.
+    plain = "After leaving service the Manager shall not work for a rival."
+    assert check_clause(plain, reader=lambda text: [hit]) == check_clause(plain)
+    lease = {**hit, "rule_id": "LSE-12"}
+    assert not check_clause(clause, {"agreement_type": "loan"}, reader=lambda text: [lease])["findings"]
+    assert not check_clause(clause, reader=lambda text: [lease])["findings"]
 
 
 def test_every_rule_that_can_flag_has_a_suggestion():

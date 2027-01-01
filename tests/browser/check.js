@@ -41,10 +41,9 @@ async function answer(page, answers) {
     const question = page.locator(`#questions [data-fact=${fact}]`);
     await question.waitFor();
     const list = question.locator("select");
-    const settled = page.waitForResponse("**/questions");
     if (await list.count()) await list.selectOption({ label });
     else await question.getByLabel(label, { exact: true }).check();
-    await settled;
+    await page.waitForSelector("#questions[aria-busy=false]");
   }
 }
 
