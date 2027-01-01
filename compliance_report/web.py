@@ -69,6 +69,7 @@ def check(data, name, facts):
         "as_of": f"{report.as_of.day} {report.as_of:%B %Y}",
         "reviewed": report.reviewed,
         "rule_count": report.rule_count,
+        "violations_confirmed": report.violations_confirmed,
         "meaning_reader": report.meaning_reader,
         "facts": [{"label": LABELS[f][0], "answer": _option(report.facts[f])} for f in LABELS if f in report.facts],
         "facts_missing": [{"label": LABELS[f][0], "rules": len(report.facts_needed[f])}

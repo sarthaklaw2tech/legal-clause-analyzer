@@ -9,8 +9,9 @@ from rulebook.engine import FACTS
 
 from .facts import LABELS, show
 
+LIKELY = "Likely violation, check with a lawyer"  # until a lawyer has approved the rule
 STATUS = {
-    "non_compliant": "Non-compliant",
+    "non_compliant": "Violates the law",
     "needs_review": "Needs review",
     "no_issue_found": "No issue found",
     "not_covered": "Not checked",
@@ -21,6 +22,15 @@ MEANING = {
     "no_issue_found": "A rule looked at one point in it and found no problem. Other points were not tested.",
     "not_covered": "No rule looked at it. This is not a pass. Read it yourself.",
 }
+
+
+def words(report):
+    """What to call each status in this report, and what it means."""
+    if report.violations_confirmed:
+        return STATUS, MEANING
+    return ({**STATUS, "non_compliant": LIKELY},
+            {**MEANING, "non_compliant": "A draft rule says that the wording breaks the law. No lawyer has approved that "
+                                         "rule yet, and it can be wrong."})
 
 
 def law(finding):
@@ -53,9 +63,10 @@ def layout(report):
 
 
 def _summary(report):
+    status, meaning = words(report)
     others = [p for p in report.parts if not p.is_clause]
-    rows = [(label, str(sum(p.status == s for p in report.clauses)), str(sum(p.status == s for p in others)), MEANING[s])
-            for s, label in STATUS.items()]
+    rows = [(label, str(sum(p.status == s for p in report.clauses)), str(sum(p.status == s for p in others)), meaning[s])
+            for s, label in status.items()]
     return [("heading", "1. Summary"),
             ("table", ("Result", "Clauses", "Other parts", "What it means"), rows),
             ("para", f"Terms that may be missing: {len(report.missing)}. Points to check by hand: {len(report.manual)}. "
@@ -80,18 +91,19 @@ def _facts(report):
 
 
 def _clauses(report):
+    status, _ = words(report)
     blocks = [("heading", "3. Clause by clause"),
               ("table", ("Part of the contract", "Result", "Finding"),
-               [(p.name, STATUS[p.status], "\n".join(f"{f['finding']} ({law(f)})" for f in p.findings) or "-")
+               [(p.name, status[p.status], "\n".join(f"{f['finding']} ({law(f)})" for f in p.findings) or "-")
                 for p in report.parts])]
     for part in report.parts:
         if not part.findings:
             continue
-        blocks.append(("subheading", f"{part.name}: {STATUS[part.status]}"))
+        blocks.append(("subheading", f"{part.name}: {status[part.status]}"))
         for f in part.findings:
             settled = f["verdict"] == "no_issue_found"
             blocks.append(("fields", [
-                ("Result", STATUS[f["verdict"]] + ("" if settled else f". Severity: {f['severity']}")),
+                ("Result", status[f["verdict"]] + ("" if settled else f". Severity: {f['severity']}")),
                 ("Law", law(f)),
                 ("Finding", f["finding"]),
                 *([("Tested for", f["looks_for"]), ("Why it matters", f["reason"])] if settled

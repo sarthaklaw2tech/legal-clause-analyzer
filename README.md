@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml)
 
-Upload a contract and see which clauses violate Indian law, which are risky and
+Upload a contract and see which clauses likely violate Indian law, which are risky and
 which terms may be missing. Each finding shows the clause, the Act and section,
 the reason and a suggestion of what to change.
 
@@ -36,8 +36,8 @@ use the page, and close it to stop.
 
 To try it, use one of the made-up contracts in the `samples` folder.
 
-The page shows the problems first: clauses that violate the law, risky clauses
-and terms that may be missing. Each has the Act, the section and the reason.
+The page shows the problems first: likely violations to check with a lawyer,
+risky clauses and terms that may be missing. Each has the Act, the section and the reason.
 Clauses that no rule looked at are marked "Not checked". You can download the
 result as a Word report.
 
@@ -97,7 +97,9 @@ read yet. See [contract_reader/README.md](contract_reader/README.md).
 - Checks each clause against the rules in `rulebook/rules/`, and takes the
   suggestion from `rulebook/suggestions.json`
 - Reports one of four results for each clause:
-  - `non_compliant`: a rule says the clause breaks the law
+  - `non_compliant`: a rule says the clause breaks the law. The page and the
+    report call this "Likely violation, check with a lawyer" until a lawyer
+    approves the rule
   - `needs_review`: the answer depends on a missing fact, an unconfirmed
     source, a duty that has not started, or judgement
   - `no_issue_found`: a rule looked at the clause and found no problem

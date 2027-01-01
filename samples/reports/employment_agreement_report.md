@@ -10,7 +10,7 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
-| Non-compliant | 1 | 0 | A rule says that the wording breaks the law. |
+| Likely violation, check with a lawyer | 1 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 4 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
 | Not checked | 3 | 3 | No rule looked at it. This is not a pass. Read it yourself. |
@@ -39,7 +39,7 @@ These were given by the person who ran the report. They were not checked against
 | Clause 3. Remuneration | No issue found | Salary is paid by the 7th of the next month. (Code on Wages, 2019, section 17(1))<br>The deductions named are ones the Code allows. (Code on Wages, 2019, section 18)<br>Only the employee's own provident fund share is deducted, or the employer also contributes. (Employees' Provident Funds Scheme, 2026, para 21) |
 | Clause 4. Leave | Not checked | - |
 | Clause 5. Confidentiality and Inventions | No issue found | Work made in the job belongs to the employer. (Copyright Act, 1957, section 17(c))<br>A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
-| Clause 6. Restrictive Covenants | Non-compliant | The restriction on competing after the contract ends is void. (Indian Contract Act, 1872, section 27)<br>A ban on approaching clients or staff continues after the contract ends. (Indian Contract Act, 1872, section 27) |
+| Clause 6. Restrictive Covenants | Likely violation, check with a lawyer | The restriction on competing after the contract ends is void. (Indian Contract Act, 1872, section 27)<br>A ban on approaching clients or staff continues after the contract ends. (Indian Contract Act, 1872, section 27) |
 | Clause 7. Termination | No issue found | The employee can leave by giving notice. (Indian Contract Act, 1872, sections 27, 23)<br>Ending the job during probation for unsuitability is allowed. (Dr. G. Srinivasan v. Union of India, Supreme Court, 2026) |
 | Clause 8. Governing Law | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | ANNEXURE 1 – SALARY | Not checked | - |
@@ -117,11 +117,11 @@ These were given by the person who ran the report. They were not checked against
 | **Rule** | VAL-16. Not yet reviewed. Source checked: Official (Act); secondary (confidentiality) |
 | **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Non-solicitation in employment agreements (commentary): https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls |
 
-### Clause 6. Restrictive Covenants: Non-compliant
+### Clause 6. Restrictive Covenants: Likely violation, check with a lawyer
 
 | | |
 |---|---|
-| **Result** | Non-compliant. Severity: Critical |
+| **Result** | Likely violation, check with a lawyer. Severity: Critical |
 | **Law** | Indian Contract Act, 1872, section 27 |
 | **Finding** | The restriction on competing after the contract ends is void. |
 | **Reason** | Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill. |

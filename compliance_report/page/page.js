@@ -1,18 +1,24 @@
 "use strict";
 
 const LABEL = {
-  non_compliant: "Violates the law",
+  non_compliant: "Likely violation, check with a lawyer", // see nameViolations
   needs_review: "Risky",
   no_issue_found: "No issue found",
   not_covered: "Not checked",
 };
 const ABOUT = {
-  non_compliant: "A rule says that the wording breaks the law. The Word report calls these Non-compliant.",
+  non_compliant: "",
   needs_review: "There may be a problem, but it depends on a missing fact, an unconfirmed source, " +
     "a law not yet in force, or judgement. The Word report calls these Needs review.",
   no_issue_found: "The points that the rules test are fine. Other points were not tested.",
   not_covered: "No rule looked at these. This is not a pass. Read them yourself.",
 };
+/* A rule can be wrong, so its result is stated as settled only after a lawyer approved it. */
+function nameViolations(confirmed) {
+  LABEL.non_compliant = confirmed ? "Violates the law" : "Likely violation, check with a lawyer";
+  ABOUT.non_compliant = confirmed ? "A rule says that the wording breaks the law."
+    : "A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong.";
+}
 const UNKNOWN = "unknown";
 const MAX_MB = 30;
 
@@ -150,7 +156,9 @@ const mark = (status) => el("span", { class: "mark " + status, "aria-hidden": "t
 function headline(r, count) {
   const bits = [];
   const word = r.parts.every((p) => p.is_clause || !["non_compliant", "needs_review"].includes(p.status)) ? "clause" : "part";
-  if (count.non_compliant) bits.push(plural(count.non_compliant, word + " violates", word + "s violate") + " the law");
+  if (count.non_compliant) bits.push(r.violations_confirmed
+    ? plural(count.non_compliant, word + " violates", word + "s violate") + " the law"
+    : plural(count.non_compliant, word + " is a likely violation", word + "s are likely violations"));
   if (count.needs_review) bits.push(plural(count.needs_review, word + " is risky", word + "s are risky"));
   if (r.missing.length) bits.push(plural(r.missing.length, "term") + " may be missing");
   if (!bits.length) return "No problem was flagged, but this is not a pass";
@@ -216,6 +224,7 @@ function opening(part) {
 }
 
 function showResult(r) {
+  nameViolations(r.violations_confirmed);
   const count = Object.fromEntries(Object.keys(LABEL).map((s) => [s, r.parts.filter((p) => p.status === s).length]));
 
   const download = el("button", { type: "button", class: "main" }, "Download the Word report");
@@ -271,7 +280,7 @@ function showResult(r) {
 /* How many parts got each result, and what to fix first. */
 function summary(r, count) {
   const short = {
-    non_compliant: "A rule says the wording breaks the law.",
+    non_compliant: r.violations_confirmed ? "A rule says the wording breaks the law." : "A draft rule says the wording breaks the law.",
     needs_review: "There may be a problem. Check it.",
     no_issue_found: "Only some points were tested, so a problem can remain.",
     not_covered: "No rule looked at it. This is not a pass, so read it yourself.",
@@ -285,7 +294,7 @@ function summary(r, count) {
   return el("section", { class: "summary", "aria-label": "Summary" },
     el("div", {}, el("h2", {}, `The ${r.parts.length} parts of this contract`),
       el("dl", {}, Object.keys(LABEL).map((s) => el("div", {}, mark(s), el("dt", {}, `${LABEL[s]}: ${count[s]}`), el("dd", {}, short[s]))))),
-    first.length ? el("div", {}, el("h2", {}, "Fix these first"), el("ol", {}, first.map(({ f, name, link }) =>
+    first.length ? el("div", {}, el("h2", {}, "Look at these first"), el("ol", {}, first.map(({ f, name, link }) =>
       el("li", {}, el("a", { href: link }, name), ": " + (f.suggestion || f.finding))))) : null);
 }
 

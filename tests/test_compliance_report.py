@@ -128,8 +128,18 @@ def test_word_report_has_the_same_findings(tmp_path):
     d = docx.Document(save_report(sample("employment"), tmp_path / "sub" / "r.docx"))
     cells = [c.text for t in d.tables for row in t.rows for c in row.cells]
     assert "Indian Contract Act, 1872, section 27" in cells
-    assert "Non-compliant. Severity: Critical" in cells
+    assert "Likely violation, check with a lawyer. Severity: Critical" in cells
     assert any("NOT YET REVIEWED" in p.text for p in d.paragraphs)
+
+
+def test_a_violation_is_stated_as_settled_only_after_a_lawyer_approved_its_rule(tmp_path):
+    report = sample("employment")
+    assert "Violates the law" not in markdown(report, tmp_path)
+    report.reviewed = 1
+    for f in (f for p in report.parts for f in p.findings if f["verdict"] == "non_compliant"):
+        f["review"] = "approved"
+    text = markdown(report, tmp_path)
+    assert "Violates the law. Severity: Critical" in text and "Likely violation" not in text
 
 
 def test_every_fact_has_a_question():

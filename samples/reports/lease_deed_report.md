@@ -10,7 +10,7 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
-| Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
+| Likely violation, check with a lawyer | 0 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 7 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
 | Not checked | 1 | 4 | No rule looked at it. This is not a pass. Read it yourself. |

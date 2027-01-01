@@ -10,7 +10,7 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
-| Non-compliant | 1 | 0 | A rule says that the wording breaks the law. |
+| Likely violation, check with a lawyer | 1 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
 | Not checked | 2 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
@@ -37,16 +37,16 @@ These were given by the person who ran the report. They were not checked against
 | Title and opening | Not checked | - |
 | ARTICLE 1. DEFINITIONS AND INTERPRETATION | Not checked | - |
 | ARTICLE 2. THE LOAN | Not checked | - |
-| ARTICLE 3. INTEREST AND REPAYMENT | Non-compliant | A default raises the interest rate. (RBI circular on penal charges, 2023)<br>The interest rate is stated. (Indian Contract Act, 1872, section 29) |
+| ARTICLE 3. INTEREST AND REPAYMENT | Likely violation, check with a lawyer | A default raises the interest rate. (RBI circular on penal charges, 2023)<br>The interest rate is stated. (Indian Contract Act, 1872, section 29) |
 | ARTICLE 4. EVENTS OF DEFAULT | Needs review | The contract can be ended because the other side becomes insolvent. (Insolvency and Bankruptcy Code, 2016, section 14)<br>The loan can be recalled on default, after notice. (RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16) |
 | ARTICLE 5. MISCELLANEOUS | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | Signatures | Not checked | - |
 
-### ARTICLE 3. INTEREST AND REPAYMENT: Non-compliant
+### ARTICLE 3. INTEREST AND REPAYMENT: Likely violation, check with a lawyer
 
 | | |
 |---|---|
-| **Result** | Non-compliant. Severity: Critical |
+| **Result** | Likely violation, check with a lawyer. Severity: Critical |
 | **Law** | RBI circular on penal charges, 2023 |
 | **Finding** | A default raises the interest rate. |
 | **Reason** | A default penalty must be a separate charge, not added interest |

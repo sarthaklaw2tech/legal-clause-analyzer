@@ -10,9 +10,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from .layout import STATUS, layout
+from .layout import LIKELY, STATUS, layout
 
-SHADES = {STATUS["non_compliant"]: "F8D7DA", STATUS["needs_review"]: "FFF3CD",
+SHADES = {STATUS["non_compliant"]: "F8D7DA", LIKELY: "F8D7DA", STATUS["needs_review"]: "FFF3CD",
           STATUS["no_issue_found"]: "DDF0E0", STATUS["not_covered"]: "E7E9EC", "MISSING": "FFF3CD"}
 
 
