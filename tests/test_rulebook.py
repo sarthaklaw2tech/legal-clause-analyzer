@@ -3,6 +3,7 @@ import datetime
 
 import pytest
 
+from rulebook import engine
 from rulebook import check_clause, check_contract, check_whole_contract, load_rules
 from rulebook.engine import validate_rules
 
@@ -227,3 +228,11 @@ def test_unless_clause_reads_the_whole_clause():
     assign = "The Designer assigns all copyright in the designs to the Client."
     assert "CPY-02" in ids(assign)
     assert "CPY-02" not in ids(assign + " This applies throughout the world.")
+
+
+def test_patterns_are_compiled_once():
+    # With more than 512 patterns, Python's own store overflows and the upload page becomes slow.
+    check_clause("Salary is paid monthly.")
+    before = engine._compiled.cache_info().misses
+    check_clause("Salary is paid monthly.")
+    assert engine._compiled.cache_info().misses == before
