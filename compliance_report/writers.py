@@ -1,5 +1,6 @@
 """Write the blocks from layout.py as a Word or Markdown file."""
 import html
+import io
 import re
 from pathlib import Path
 
@@ -24,6 +25,13 @@ def save_report(report, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     writer(layout(report), path)
     return path
+
+
+def report_bytes(report):
+    """The Word report in memory, for a caller that must not save it to disk."""
+    file = io.BytesIO()
+    _save_docx(layout(report), file)
+    return file.getvalue()
 
 
 # Markdown
@@ -104,7 +112,8 @@ def _table(d, rows, widths, header):
     d.add_paragraph().paragraph_format.space_after = Pt(4)
 
 
-def _save_docx(blocks, path):
+def _save_docx(blocks, file):
+    """file is a path, or an open binary file."""
     d = docx.Document()
     section = d.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
@@ -131,4 +140,4 @@ def _save_docx(blocks, path):
             _table(d, data[0], [3.2, 13.8], header=False)
     d.core_properties.author = ""
     d.core_properties.title = _clean(blocks[0][1])
-    d.save(str(path))
+    d.save(file if hasattr(file, "write") else str(file))

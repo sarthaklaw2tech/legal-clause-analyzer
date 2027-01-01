@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 from .docx_lines import docx_lines
@@ -20,23 +21,27 @@ def read_contract(path) -> Contract:
     path = Path(path)
     if not path.is_file():
         raise ContractReadError(f"File not found: {path}")
-    with open(path, "rb") as f:
-        start = f.read(1024)
+    return read_contract_bytes(path.read_bytes(), path.name)
+
+
+def read_contract_bytes(data: bytes, name: str) -> Contract:
+    """The same for a file that is already in memory. Nothing is saved to disk."""
+    start = data[:1024]
 
     # Go by the content, because files are often saved with the wrong extension.
     if b"%PDF-" in start:
-        lines, warnings, removed = pdf_lines(path)
+        lines, warnings, removed = pdf_lines(io.BytesIO(data), name)
     elif start.startswith(b"PK"):
-        lines, warnings, removed = docx_lines(path)
+        lines, warnings, removed = docx_lines(io.BytesIO(data), name)
     elif start.startswith(OLE_MAGIC):
         raise ContractReadError(
-            f"{path.name} is either an old Word 97-2003 file (.doc) or is protected "
+            f"{name} is either an old Word 97-2003 file (.doc) or is protected "
             "with a password. Open it in Word, remove any password, and save it as .docx.")
     else:
-        raise ContractReadError(f"{path.name} is not a PDF or a Word (.docx) file.")
+        raise ContractReadError(f"{name} is not a PDF or a Word (.docx) file.")
 
     contract = split_lines(lines)
-    contract.source = path.name
+    contract.source = name
     contract.warnings = warnings + contract.warnings
     contract.removed = removed + contract.removed
     return contract

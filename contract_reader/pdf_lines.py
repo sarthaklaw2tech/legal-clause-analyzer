@@ -19,15 +19,16 @@ EDGE_LINES = 2  # how many lines at the top and bottom can be header or footer
 PAGE_NUMBER = re.compile(r"^(?:page\s*)?[-–—\[(]*\s*(\d{1,4})\s*[-–—\])]*(?:\s*(?:of|/|\|)\s*\d{1,4})?$", re.I)
 
 
-def pdf_lines(path):
+def pdf_lines(file, name):
+    """file is an open binary file. name is used in messages."""
     try:
-        pdf = pdfplumber.open(path)
+        pdf = pdfplumber.open(file)
     except Exception as e:
         cause = e.args[0] if e.args else None
         if isinstance(e, PDFPasswordIncorrect) or isinstance(cause, PDFPasswordIncorrect):
             raise ContractReadError(
-                f"{path.name} is protected with a password. Save a copy without it and try again.") from e
-        raise ContractReadError(f"{path.name} is damaged or is not a valid PDF.") from e
+                f"{name} is protected with a password. Save a copy without it and try again.") from e
+        raise ContractReadError(f"{name} is damaged or is not a valid PDF.") from e
 
     with pdf:
         pages, scans, picture_with_text, empty = [], [], [], []
@@ -47,15 +48,15 @@ def pdf_lines(path):
                 pages.append(lines)
                 page.close()
         except Exception as e:
-            raise ContractReadError(f"{path.name} is damaged: page {len(pages) + 1} can't be read.") from e
+            raise ContractReadError(f"{name} is damaged: page {len(pages) + 1} can't be read.") from e
 
     if len(scans) + len(empty) == len(pages):
         if scans:
             raise ScannedPdfError(
-                f"{path.name} is a scan: its pages are pictures with no text to read. "
+                f"{name} is a scan: its pages are pictures with no text to read. "
                 "Run it through OCR (text recognition) first, or use the original Word file.")
         raise ScannedPdfError(
-            f"{path.name} has no text to read. It may be a scan or a drawing of the pages. "
+            f"{name} has no text to read. It may be a scan or a drawing of the pages. "
             "Run it through OCR (text recognition) first, or use the original Word file.")
 
     _mark_paragraphs(pages, all_gaps)

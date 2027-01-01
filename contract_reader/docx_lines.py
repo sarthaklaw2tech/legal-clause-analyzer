@@ -20,11 +20,12 @@ from .numbers import to_letters, to_roman
 ONLY_LABEL = re.compile(r"^\(?[0-9A-Za-z]{1,4}(?:\.[0-9]+)*[.)]?$")
 
 
-def docx_lines(path):
+def docx_lines(file, name):
+    """file is an open binary file. name is used in messages."""
     try:
-        document = docx.Document(str(path))
+        document = docx.Document(file)
     except Exception as e:
-        raise ContractReadError(f"{path.name} is damaged or is not a Word (.docx) file.") from e
+        raise ContractReadError(f"{name} is damaged or is not a Word (.docx) file.") from e
 
     body = document.element.body
     numbering = _Numbering(document)
@@ -50,7 +51,7 @@ def docx_lines(path):
     if not lines:
         pictures = any(True for _ in body.iter(qn("w:drawing"), qn("w:pict")))
         raise ContractReadError(
-            f"{path.name} has no text to read."
+            f"{name} has no text to read."
             + (" It holds only pictures, probably scanned pages. Run them through OCR first." if pictures else ""))
     return lines, warnings, removed
 

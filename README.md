@@ -9,24 +9,46 @@ It is a first screen for a lawyer to review, not legal advice.
 ## Built By
 Sarthak Sharma | Lawyer → Data Science & AI
 
-## Get a Report in Four Steps
+![The result page for a made-up employment agreement](docs/result.png)
+
+## Check a Contract
 1. Install [Python](https://www.python.org/downloads/) 3.9 or later. On
    Windows, tick "Add Python to PATH" while installing.
 2. Download this project: **Code > Download ZIP** on GitHub, then unzip it.
-3. Open a terminal in the unzipped folder and install what it needs:
-   ```
-   python -m pip install -r requirements.txt
-   ```
-4. Run it on a contract. This one is a made-up sample:
-   ```
-   python -m compliance_report samples/sample_employment_agreement.docx
-   ```
+3. Open the unzipped folder and start the checker:
+   - **Windows:** double-click `start-windows.bat`. If Windows shows a warning,
+     choose More info, then Run anyway.
+   - **Mac:** double-click `start-mac.command`. If the Mac blocks it, open
+     System Settings > Privacy & Security and choose Open Anyway.
+   - **Linux, or if that does not work:** open a terminal in the folder and type
+     `python3 start.py` (on Windows, `python start.py`).
+4. The page opens in your browser. Choose a PDF or Word contract, answer the
+   questions, and select **Check this contract**.
 
-It asks a few questions, such as the State and the kind of agreement. Press
-Enter if you do not know an answer, and the report will list it as missing.
-The report is saved as a Word file in the `reports` folder.
+The first start installs what it needs, so it needs the internet and can take a
+few minutes. After that it works offline. Keep the small window open while you
+use the page, and close it to stop.
 
-On a Mac, type `python3` instead of `python`.
+To try it, use one of the made-up contracts in the `samples` folder.
+
+The page shows the problems first: clauses that violate the law, risky clauses
+and terms that may be missing. Each has the Act, the section and the reason.
+Clauses that no rule looked at are marked "Not checked". You can download the
+result as a Word report.
+
+**Privacy:** the page runs on your own computer and other computers cannot open
+it. The contract is kept in memory only while it is checked. It is not saved,
+logged or sent anywhere. The result goes when you close the page, unless you
+download the report.
+
+## Use It From the Command Line
+```
+python -m pip install -r requirements.txt
+python -m compliance_report samples/sample_employment_agreement.docx
+```
+It asks the same questions. Press Enter if you do not know an answer, and the
+report will list it as missing. The report is saved as a Word file in the
+`reports` folder. On a Mac, type `python3` instead of `python`.
 
 **See sample reports:**
 [employment](samples/reports/employment_agreement_report.md)
@@ -57,7 +79,8 @@ read yet. See [contract_reader/README.md](contract_reader/README.md).
 ## How It Works
 - `contract_reader/` splits the contract into clauses
 - `rulebook/` checks them, using the facts about the contract
-- `compliance_report/` asks for the facts and writes the report
+- `compliance_report/` asks for the facts and writes the report. Its `web.py`
+  and `page/` are the upload page
 - Checks each clause against the rules in `rulebook/rules/`
 - Reports one of four results for each clause:
   - `non_compliant`: a rule says the clause breaks the law
@@ -149,7 +172,8 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 - pytest for the tests
 
 ## Project Structure
-- compliance_report/: the command that writes the report
+- start.py, start-windows.bat, start-mac.command: open the upload page
+- compliance_report/: the upload page, and the command that writes the report
 - contract_reader/: reads PDF and Word contracts
 - samples/: made-up contracts, and their reports in `samples/reports/`
 - rulebook/: the rules (`rules/`), State stamp rates and the code that applies them

@@ -38,6 +38,12 @@ def parse(fact, text):
     raise ValueError("choose one of: " + ", ".join(allowed))
 
 
+def needed(facts, as_of=None):
+    """The facts that matter for this contract, in order, whether or not they are answered yet."""
+    return [fact for fact in LABELS
+            if fact in check_whole_contract([], {k: v for k, v in facts.items() if k != fact}, as_of)["facts_needed"]]
+
+
 def ask(texts, facts, as_of=None, read=input, write=print):
     """Ask only for the facts that would let more rules run on this contract."""
     facts = dict(facts)

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract checker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top">
+  <strong>Contract checker</strong>
+  <span>Runs on this computer. Your contract is not sent anywhere, and nothing is kept.</span>
+</header>
+
+<main id="ask" class="ask">
+  <h1>Check a contract against Indian law</h1>
+  <p class="lead">Add a contract and answer a few questions. You will see which clauses violate the law,
+    which are risky, and which were not checked, with the Act and the reason.</p>
+
+  <form id="form" novalidate>
+    <div id="drop" class="sheet drop">
+      <input type="file" id="file" accept=".pdf,.docx" aria-describedby="file-help">
+      <label for="file" id="file-label"><b>Choose a contract</b> or drop it here</label>
+      <p id="file-help">PDF or Word (.docx), up to 30 MB. Scanned pages cannot be read.</p>
+    </div>
+    <div id="questions"></div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <button type="submit" id="go" class="main">Check this contract</button>
+  </form>
+  <p class="small">This is a first screen for a lawyer to check. It is not legal advice.</p>
+</main>
+
+<main id="result" class="result" hidden></main>
+
+<noscript><p class="error">This page needs JavaScript. Turn it on in the browser and reload.</p></noscript>
+<script src="page.js"></script>
+</body>
+</html>
