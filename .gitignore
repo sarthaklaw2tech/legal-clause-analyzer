@@ -4,3 +4,6 @@ __pycache__/
 # This repository is public. Keep real contracts and their reports out of it.
 /contracts/
 /reports/
+
+# Made by start.py
+/.venv/
