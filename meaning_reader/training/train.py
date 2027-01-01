@@ -1,9 +1,11 @@
 """Train the everyday-wording model again. Only needed after changing the examples.
 
     python -m pip install torch transformers numpy
-    python meaning_reader/training/train.py <folder with BAAI/bge-small-en-v1.5>
+    python meaning_reader/training/train.py <folder with BAAI/bge-small-en-v1.5> <CUADv1.json>
 
-The folder needs config.json, model.safetensors and vocab.txt. It takes about 15 minutes
+The folder needs config.json, model.safetensors and vocab.txt. CUADv1.json is in data.zip at
+https://github.com/TheAtticusProject/cuad (licence CC BY 4.0). Ordinary sentences from those
+published contracts teach the model what formal drafting looks like. It takes about 15 minutes
 on a laptop, and the result differs slightly between computers. Then run scripts/measure_meaning_reader.py and the tests.
 """
 import csv
@@ -22,7 +24,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from meaning_reader.contracts import contracts  # noqa: E402
 from meaning_reader.network import Network  # noqa: E402
+from meaning_reader.reader import sentences  # noqa: E402
 
 OUT = HERE.parent / "model"
 EPOCHS, BATCH, RATE, SMOOTH, SEED = 8, 16, 1e-4, 0.05, 5
@@ -41,7 +45,23 @@ GROUP = {word: group for group in SAME for word in group}
 WORDS = re.compile(r"\b(" + "|".join(sorted(GROUP, key=len, reverse=True)) + r")\b", re.I)
 
 
-def examples():
+# A published contract can hold real problems. Sentences with these words are left out, so that
+# a problem is not learned as acceptable.
+MAY_BE_PROBLEM = re.compile(
+    r"liab|indemn|court|jurisdiction|governed|arbitrat|bankrupt|insolv|sole|discretion|waive|releas|terminat|compet|"
+    r"solicit|hire|territor|resell|resale|refund|penalt|interest|works? made|assign|withh|deduct|\bany time|"
+    r"without notice|days|months|retain|harmless|final|unilateral|reserves|\.{4}|\*{2}|_{3}", re.I)
+
+
+def ordinary_sentences(path, count=800):
+    rng, found = random.Random(SEED), []
+    for text in contracts(path)[:200]:
+        fit = [s for s in sentences(text) if 6 <= len(s.split()) <= 60 and not MAY_BE_PROBLEM.search(s)]
+        found += rng.sample(fit, min(8, len(fit)))
+    return rng.sample(sorted(set(found)), count)
+
+
+def examples(path):
     """(text, label) pairs. A label is a topic, or "ok:" and a topic for a clause that looks like it but is fine."""
     topics = json.loads((HERE.parent / "topics.json").read_text(encoding="utf-8"))
     topic_of = {rule: name for name, topic in topics.items() for rule in topic["rules"]}
@@ -53,6 +73,8 @@ def examples():
     for row in _rows(ROOT / "tests" / "wordings.csv"):
         label = topic_of.get(row["rule_id"], "ok:other") if row["label"] == "problem" else ANY_FINE
         found.setdefault(" ".join(row["clause_text"].split()), label)
+    for text in ordinary_sentences(path):
+        found.setdefault(text, ANY_FINE)
     return list(found.items())
 
 
@@ -163,10 +185,10 @@ def save(model, labels, folder):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
     folder = Path(sys.argv[1])
-    pairs = examples()
+    pairs = examples(sys.argv[2])
     labels = sorted({label for _, label in pairs} - {ANY_FINE})
     cutter = Network.__new__(Network)  # only its word cutter is needed before there are weights
     cutter.pieces = {p: i for i, p in enumerate((folder / "vocab.txt").read_text(encoding="utf-8").splitlines())}

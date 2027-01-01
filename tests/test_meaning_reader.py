@@ -103,6 +103,16 @@ def test_pay_day_before_the_seventh_is_not_flagged():
     assert fake("late_salary")("Pay reaches you by the 20th of the next month.")
 
 
+def test_what_a_rule_passed_is_not_flagged_again():
+    delhi = "The Delhi Court will have the sole jurisdiction to decide any dispute between the parties."
+    status = lambda text: {f["rule_id"]: f["verdict"] for f in check_clause(text, {}, reader=fake("no_court"))["findings"]}  # noqa: E731
+    assert status(delhi) == {"VAL-13": "no_issue_found"}
+    other = fake("no_court")
+    hit = other("My word settles every quarrel between us.")
+    both = check_clause(delhi + " My word settles every quarrel between us.", {}, reader=lambda _: hit)["findings"]
+    assert {f["rule_id"]: f["verdict"] for f in both} == {"VAL-07": "needs_review", "VAL-13": "no_issue_found"}
+
+
 def test_one_finding_for_each_problem():
     worker = {"agreement_type": "employment", "worker": True}
     reader = fake("long_hours")

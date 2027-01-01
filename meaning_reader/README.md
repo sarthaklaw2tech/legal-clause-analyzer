@@ -35,26 +35,40 @@ The model is run with numpy alone, in `network.py`.
 
 ## How Well It Works
 `python scripts/measure_meaning_reader.py` scores it on `data/everyday_clauses.csv`. Those 266
-made-up clauses were kept apart. They were not used for training or for choosing the model, and
-were first scored after the final training.
+made-up clauses were kept apart. They were never used for training. The first version of the model
+was scored on them once. Later versions were scored on them too, to see that nothing was lost.
 
 | | Problems flagged | Acceptable clauses wrongly flagged |
 |---|---|---|
 | Rules alone | 50 of 144 (35%) | 2 of 122 |
-| This reader alone | 128 of 144 (89%) | 1 of 122 |
-| Both together | 132 of 144 (92%) | 3 of 122 |
+| This reader alone | 127 of 144 (88%) | 2 of 122 |
+| Both together | 131 of 144 (91%) | 4 of 122 |
 
 **Expect less on a real contract.** The same author wrote these clauses, the training examples
-and the topics. In a harder practice test, on clauses chosen to sit close to the line, it found
+and the topics. In a harder practice test of an earlier version, on clauses chosen to sit close to the line, it found
 69% of the problems and wrongly flagged about 5% of the acceptable clauses.
 
 On the 28 clauses in unusual wording in `data/agreement_clauses.csv`, which were also not used for
-training, the checker with this reader flags 18 of 21 problems. The rules alone flag 4. Neither
-wrongly flags any of the 7 acceptable ones (`python scripts/measure_agreement_types.py`).
+training, the checker with this reader flags 18 of 21 problems. The rules alone flag 4. It
+wrongly flags 1 of the 7 acceptable ones (`python scripts/measure_agreement_types.py`).
 
-It was also run on five contract forms that government bodies publish online, about 1,000
-sentences. It added 8 flags. Some look fair, such as unused leave being lost. Others are needless,
-such as a lawful choice of the Delhi courts.
+### On Real Drafting
+The first version flagged too much in formal contracts. An independent reading of five contract
+forms that government bodies publish online found 7 of its 9 findings there wrong. It was then
+trained again with more formal clauses, lawful and unlawful.
+
+| Real contracts | First version | Now |
+|---|---|---|
+| 60 published contracts, 2,708 sentences, read only after the last training | 62 flags | 26 flags |
+| The five government forms, about 1,000 sentences | 8 to 9 flags | none |
+
+On a first reading, about half of the 26 flags are needless, such as a choice of foreign law that
+names no foreign court. The forms were used to find the faults, so they are no longer a fair test.
+The reader also lost its two fair findings there. **On formal drafting, rely on the rules first. This
+reader helps most with everyday words.** To repeat the count, see
+`scripts/count_flags_on_contracts.py`.
+
+A sentence is also left alone if a rule under the same section has already passed it.
 
 Its usual mistakes are:
 - taking a term for its opposite, when only a small word differs
@@ -81,7 +95,9 @@ The methods were tried on growing sets of examples, so small differences mean li
 ## The Model and Its Licence
 It starts from [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), which is
 under the MIT licence (`model/LICENSE.txt`). It was then trained on `training/examples.csv` and
-`tests/wordings.csv`. All of those clauses are made up.
+`tests/wordings.csv`, where all clauses are made up, and on 800 ordinary sentences from published
+contracts in the [CUAD collection](https://github.com/TheAtticusProject/cuad) by The Atticus
+Project (licence CC BY 4.0). Those sentences are not in this repository.
 
 To add a problem, add it to `topics.json`, add at least 15 problem clauses and 15 acceptable
 look-alikes to `training/examples.csv`, and run `training/train.py`. The steps are at the top of

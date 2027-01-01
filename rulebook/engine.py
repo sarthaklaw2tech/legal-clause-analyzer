@@ -359,14 +359,20 @@ def check_clause(text, facts=None, rules=None, as_of=None, reader=None):
         if matched:  # one finding for each rule, the most serious
             findings.append(min(matched, key=lambda f: STATUSES.index(f["verdict"])))
     if reader:
-        findings += _read_by_meaning(reader(text), rules, facts, today, {f["rule_id"] for f in findings})
+        findings += _read_by_meaning(reader(text), rules, facts, today, findings)
     findings.sort(key=lambda f: STATUSES.index(f["verdict"]))
     return {"status": findings[0]["verdict"] if findings else "not_covered", "findings": findings}
 
 
-def _read_by_meaning(hits, rules, facts, today, found):
-    """Turn what the second reader spotted into findings, with the law taken from the rule."""
+def _read_by_meaning(hits, rules, facts, today, by_rules):
+    """Turn what the second reader spotted into findings, with the law taken from the rule.
+
+    by_rules is what the rules found. A hit is left out if its rule is among them, or if a
+    rule under the same section passed the same sentence."""
     by_id = {r["id"]: r for r in rules}
+    found = {f["rule_id"] for f in by_rules}
+    passed = [(f["act"], f["section"], f["evidence"]) for f in by_rules
+              if f["verdict"] == "no_issue_found" and f["evidence"]]
     findings = []
     for hit in hits:
         rule = by_id.get(hit["rule_id"])
@@ -374,6 +380,10 @@ def _read_by_meaning(hits, rules, facts, today, found):
             continue
         applies, unknown = _applies(rule, facts, today)
         if not applies or unknown:
+            continue
+        sentence = _normalise(hit["quote"])
+        if any((act, section) == (rule["act"], rule["section"]) and all(w in sentence for w in words)
+               for act, section, words in passed):
             continue
         finding = _finding(rule, "needs_review", hit["finding"], today, evidence=[hit["quote"]])
         finding["assumptions"].insert(0, BY_MEANING)

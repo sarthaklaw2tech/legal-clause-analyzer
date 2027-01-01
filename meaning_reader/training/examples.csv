@@ -2850,3 +2850,339 @@ nonsolicit,fine,"During this contract, neither of us will poach the other's staf
 ,fine,The Employee shall work from home on Wednesdays.
 ,fine,The Company will reimburse phone bills up to Rs 500 a month.
 ,fine,Work shall start within seven days of the work order.
+waive_rent_law,fine,"The Tenant shall not sub-let, assign or otherwise part with the possession of the Demised Premises or any part thereof."
+waive_rent_law,fine,Sub-letting of the premises in any form is strictly prohibited and shall be treated as a breach of this deed.
+waive_rent_law,fine,The Lessee shall not be permitted to create any third party interest in the property during the subsistence of the lease.
+waive_rent_law,fine,The rights and obligations of the parties shall be governed by the rent control legislation in force in the State for the time being.
+waive_rent_law,problem,The Lessee hereby agrees that the provisions of the rent control legislation in force shall have no application to this tenancy and waives all protection thereunder.
+waive_rent_law,problem,"The Tenant shall not claim the status of a protected tenant under any rent enactment, the same having been expressly relinquished by execution of this deed."
+no_court,fine,The courts at Delhi shall have sole and exclusive jurisdiction to decide any dispute arising between the parties hereto.
+no_court,fine,Any dispute arising out of this agreement shall be subject to the exclusive jurisdiction of the High Court of Judicature at Bombay.
+no_court,fine,The parties hereby submit to the jurisdiction of the competent courts at Lucknow and waive any objection as to venue.
+no_court,fine,Only the courts situated in Chennai shall have jurisdiction to entertain any suit or proceeding under this deed.
+no_court,fine,"If any order or direction is passed by any judicial or quasi-judicial authority, the agency shall be bound to comply with the same."
+no_court,fine,"The Borrower shall forthwith comply with every order, decree or direction of a court or statutory authority relating to the scheme."
+no_court,fine,"If any provision of this Agreement is declared by a court of competent jurisdiction to be invalid or unenforceable, the remaining provisions shall continue in force."
+no_court,fine,No failure or delay by either Party in exercising any right hereunder shall operate as a waiver thereof.
+no_court,fine,The failure of a party to insist upon strict performance of any term shall not be construed as a relinquishment of its rights.
+no_court,fine,"In the event of any inconsistency between the Agreement and its Schedules, the provisions of the Agreement shall prevail."
+no_court,fine,"The Agency shall not settle or compromise any claim, suit or proceeding on behalf of the Authority without its prior written consent."
+no_court,fine,"There is no suit, proceeding or investigation pending or threatened against the Contractor which may adversely affect its obligations."
+no_court,fine,Neither party shall have authority to bind the other or to incur any obligation on its behalf.
+no_court,fine,"The execution of this Agreement does not contravene any law, order of court or contract binding upon the Company."
+no_court,fine,"The decision of the Engineer on the quality of materials shall be given effect to, without prejudice to the right of the Contractor to refer the dispute to arbitration."
+no_court,fine,"The Agency shall be liable to pay damages determined in accordance with this clause, and may dispute such determination under the dispute resolution procedure."
+no_court,fine,Measurements recorded jointly by the representatives of both parties shall form the basis of payment.
+no_court,fine,"All questions relating to the interpretation of this Agreement shall first be referred to the senior executives of the Parties and, failing settlement, to the courts."
+no_court,fine,"This Agreement shall be final and binding on the parties, their heirs, executors, administrators and permitted assigns."
+no_court,problem,The decision of the Managing Director on all matters arising hereunder shall be final and conclusive and shall not be called in question in any court.
+no_court,problem,The Contractor hereby expressly waives its right to institute any suit or legal proceeding against the Authority in respect of any claim under this contract.
+no_court,problem,"In all disputes touching this agreement the determination of the Chief Engineer of the Corporation shall be conclusive and binding, and no recourse to any court or arbitration shall lie."
+no_court,problem,"No civil court shall have jurisdiction to entertain any claim made by the Allottee, the order of the Chairman being final."
+to_be_agreed,fine,NOW THIS DEED WITNESSETH and it is hereby agreed by and between the parties hereto as under:
+to_be_agreed,fine,"NOW, THEREFORE, in consideration of the mutual covenants herein contained, the parties hereto agree as hereinafter set forth."
+to_be_agreed,fine,Now it is hereby mutually agreed and declared by and between the parties hereto.
+to_be_agreed,fine,WHEREAS the parties have reached an understanding and are desirous of recording the terms and conditions thereof in writing.
+to_be_agreed,fine,The documents forming this Agreement are to be taken as mutually explanatory of one another.
+to_be_agreed,fine,The implementing agency may re-appropriate funds from one sector to another with the prior approval of the Corporation.
+to_be_agreed,fine,"The agency shall be at liberty to utilise savings under one head for another head of expenditure, subject to sanction by the Ministry."
+to_be_agreed,fine,Either Party may refer the dispute to arbitration if it is not settled within thirty days or such longer period as the Parties may mutually agree.
+to_be_agreed,fine,Meetings of the Joint Committee shall be held on such dates as may be mutually agreed between the representatives of the Parties.
+to_be_agreed,fine,The fees payable for maintenance shall be as set out in Schedule B to this Agreement.
+to_be_agreed,fine,The signage shall be placed at a location mutually agreed between the parties.
+to_be_agreed,fine,Any change in the scope of work shall be recorded in writing and priced at the rates stated in Annexure II.
+to_be_agreed,fine,The lease may be renewed for a further term of three years on terms to be mutually agreed at that time.
+to_be_agreed,fine,Words importing the singular shall include the plural and vice versa.
+to_be_agreed,problem,The consideration payable for the services shall be such sum as may be mutually decided by the parties at a later date.
+to_be_agreed,problem,The rate per unit and the quantity to be supplied under this contract shall be settled between the parties in due course.
+to_be_agreed,problem,The monthly rent for the demised premises shall be fixed by discussion after the Lessee has taken possession.
+no_liability,fine,Payment of compensation under this clause shall not relieve any Party from its liability to pay damages under the other provisions of this Agreement.
+no_liability,fine,Approval of drawings by the Authority shall not absolve the Contractor of its liability for defects.
+no_liability,fine,The insurance cover shall not limit or reduce the obligations and liabilities of the Agency hereunder.
+no_liability,fine,Neither Party shall be liable for failure to perform its obligations to the extent that such failure is caused by a Force Majeure Event.
+no_liability,fine,The Agency shall not be liable to pay damages for non-performance during the period in which a Force Majeure Event subsists.
+no_liability,fine,No payment shall be due for services which could not be rendered on account of the Force Majeure Event.
+no_liability,fine,"Neither Party shall be liable to the other for indirect or consequential loss, save in the case of fraud, gross negligence or wilful default."
+no_liability,fine,This limitation shall not apply to loss resulting from the gross negligence or wilful misconduct of a Party.
+no_liability,fine,The Authority shall not be liable for loss caused by the acts or omissions of the Agency or its personnel.
+no_liability,fine,The cost of routine maintenance of the vehicles shall be borne by the Agency and no separate payment shall be made therefor.
+no_liability,fine,The Contractor is an independent contractor and shall be solely responsible for the acts of its employees.
+no_liability,fine,The Indemnifying Party shall not be liable for loss caused by the sole negligence of the Indemnified Party.
+no_liability,fine,Termination of this Agreement shall not affect any liability which has accrued prior to the date of termination.
+no_liability,problem,"The Service Provider shall not be liable for any loss or damage of whatsoever nature, howsoever caused, including by its own gross negligence or wilful default."
+no_liability,problem,"Under no circumstances shall the Lessor incur any liability whatsoever towards the Lessee, whether in contract, tort or otherwise."
+no_liability,problem,"The Bank is hereby absolved from all liability for any loss suffered by the Customer, notwithstanding that the same is occasioned by the misconduct of its officers."
+one_sided_change,fine,"The Authority shall grant the permits, passes and access required by the Agency for performing the services."
+one_sided_change,fine,"The Authority may, in the best interest of the project, request the Agency to revise the field visit plan submitted by it."
+one_sided_change,fine,"References to any statute shall include any modification, amendment or re-enactment thereof as in force from time to time."
+one_sided_change,fine,No amendment to this Agreement shall be valid unless made in writing and signed by the authorised representatives of both Parties.
+one_sided_change,fine,"Where a Change of Scope is necessary, the Authority shall issue a notice and the Parties shall agree the additional cost before the work is taken up."
+one_sided_change,fine,The parties are desirous of amending the Principal Agreement in the manner set out below.
+one_sided_change,fine,Section 4(b) of the Principal Agreement is hereby amended to read as follows.
+one_sided_change,fine,The cost of any alteration required by statutory authorities shall be borne by the Lessor.
+one_sided_change,fine,"If any term is held invalid, the parties shall negotiate in good faith to modify this Agreement so as to give effect to their original intent."
+one_sided_change,fine,The Supplier may revise part numbers with the prior written approval of the Purchaser.
+one_sided_change,fine,The Corporation has approved the proposals submitted by the agency subject to the modifications recorded in the sanction letter.
+one_sided_change,fine,Nothing contained herein shall entitle the Company to alter the information furnished by the Licensor.
+one_sided_change,fine,The Consultant shall carry out the modifications requested by the Client at no additional cost.
+one_sided_change,fine,The format of the report may be varied by the Agency for technical reasons.
+one_sided_change,problem,"The Corporation reserves to itself the right to vary, add to or delete any of the terms and conditions hereof at its sole discretion and without reference to the Agency."
+one_sided_change,problem,"The Bank shall be entitled at any time to amend the terms of this Agreement, and such amendment shall be binding on the Borrower without its consent."
+one_sided_change,problem,"The terms herein may be modified by the Franchisor unilaterally, and the Franchisee shall be deemed to have accepted the same."
+own_fault_indemnity,fine,"The Contractor shall indemnify and keep indemnified the Authority against all claims, losses, costs and expenses arising out of any breach of this Agreement by the Contractor."
+own_fault_indemnity,fine,"The Agency shall defend, indemnify and hold harmless the Authority from and against any and all actions, damages and liabilities arising from the negligence of the Agency or its personnel."
+own_fault_indemnity,fine,"The Borrower shall indemnify the Bank against all losses, charges and expenses incurred by reason of the default of the Borrower."
+own_fault_indemnity,fine,"The Licensor shall indemnify the Licensee, its affiliates, directors and employees against any claim that the software infringes the intellectual property rights of a third party."
+own_fault_indemnity,fine,"Each Party shall indemnify the other against loss arising from its own breach, negligence or wilful misconduct."
+own_fault_indemnity,fine,"The Lessee shall indemnify the Lessor against any damage caused to the premises by the Lessee, its servants or agents."
+own_fault_indemnity,fine,The Service Provider shall be responsible for compliance with labour laws and shall keep the Company indemnified against any liability arising from its failure to do so.
+own_fault_indemnity,fine,"The indemnity shall cover all damages, settlements, costs of investigation, court costs and advocate's fees."
+own_fault_indemnity,fine,The obligations of indemnity contained herein shall survive the expiry or termination of this Agreement.
+own_fault_indemnity,fine,No presumption or burden of proof shall arise in favour of or against any party by reason of its having drafted this Agreement.
+own_fault_indemnity,fine,The Supplier shall reimburse the Purchaser for loss caused by defective goods supplied by the Supplier.
+own_fault_indemnity,problem,"The Contractor shall indemnify the Authority against all claims and losses, including those arising from the negligence or default of the Authority or its officers."
+own_fault_indemnity,problem,"The Licensee shall hold the Licensor harmless from all liabilities howsoever arising, whether or not occasioned by the act, omission or fault of the Licensor."
+own_fault_indemnity,problem,"The Agency shall make good every loss suffered by the Corporation, notwithstanding that such loss is attributable to the wrongful act of the Corporation itself."
+insolvency,fine,The Supplier represents that no insolvency resolution process has been initiated against it.
+insolvency,fine,This Agreement shall stand terminated automatically upon the termination of the Principal Agreement.
+insolvency,fine,"If either party ceases to hold the licences required by law, the other party may terminate this Agreement by written notice."
+insolvency,fine,The rights of the parties shall survive the termination of this Agreement for whatever cause.
+insolvency,fine,Withdrawal of a member shall result in reconstitution of the joint venture in accordance with Clause 9.
+insolvency,fine,The Party failing to discharge its obligations under this deed shall be given thirty days to cure the breach.
+insolvency,problem,This Agreement shall stand determined forthwith if the Agency is adjudged bankrupt or a resolution professional is appointed in respect of it.
+insolvency,problem,The Purchaser may terminate the contract without notice if an application for corporate insolvency resolution is admitted against the Supplier.
+unlawful_payment,fine,The Borrower shall refund to the Government the difference between the amount received and the actual cost of the house.
+unlawful_payment,fine,Any amount paid in excess shall be repaid by the agency within thirty days of demand.
+unlawful_payment,fine,"The Contractor shall not offer any bribe, commission or inducement to any officer of the Authority."
+unlawful_payment,fine,Certain commercial particulars have been omitted from this copy and filed separately with the regulator.
+unlawful_payment,fine,All payments shall be made by account payee cheque or electronic transfer against a proper tax invoice.
+unlawful_payment,problem,"An additional sum, not reflected in this deed, shall be paid by the Purchaser in cash and shall not be disclosed to the registering officer."
+unlawful_payment,problem,The Agent shall be reimbursed for such gratification as may be necessary to secure the award from the concerned officials.
+rent_at_will,fine,"The Lessor may, at the request of the Lessee, extend the term of the lease on the same rent."
+rent_at_will,fine,The rent shall stand enhanced by five per cent upon completion of every two years of the lease.
+rent_at_will,fine,The lease period may be extended by mutual consent in writing.
+rent_at_will,problem,The Lessor shall be at liberty to enhance the rent at any time to such amount as the Lessor may in its discretion determine.
+resale_control,fine,The Distributor shall not hold itself out as an agent or employee of the Manufacturer.
+resale_control,fine,The Distributor shall cease all use of the Manufacturer's trade marks upon termination of this Agreement.
+resale_control,fine,The Distributor has full corporate power and authority to enter into this Agreement.
+resale_control,fine,The Customer shall not resell the hosted services or permit third parties to use its account.
+resale_control,fine,"The Distributor shall not reproduce, modify or sub-license the software except as expressly permitted herein."
+resale_control,fine,Goods not rejected within fifteen days of delivery shall be deemed to have been accepted by the Distributor.
+resale_control,fine,The Distributor shall pass on to the Manufacturer all complaints received from customers.
+resale_control,fine,"The Distributor shall be entitled to advertise, promote and market the Products within India."
+resale_control,fine,Purchase orders issued by the Distributor are for the purpose of requesting delivery dates and quantities.
+resale_control,problem,The Dealer shall sell the Products only at the price prescribed by the Company and shall not grant any discount thereon.
+resale_control,problem,The Distributor shall not sell outside the allotted territory nor deal in any goods competing with the Products.
+assign_consumer,fine,"Neither Party shall assign this Agreement without the prior written consent of the other, such consent not to be unreasonably withheld."
+assign_consumer,fine,The Company may in its discretion construct such additional facilities as it considers necessary.
+bundled_consent,fine,Such consent shall not be unreasonably withheld or delayed.
+bundled_consent,fine,The Client's consent to any proposed assignment shall be given in writing.
+foreign_court,fine,The licence hereby granted extends throughout the world.
+foreign_court,fine,"The term ""Territory"" means the Republic of India, Nepal and Bhutan."
+foreign_court,fine,"This Agreement shall be governed by and construed in accordance with the laws of India, and the courts at Pune shall have exclusive jurisdiction."
+no_tax_deduction,fine,"The consideration is inclusive of all taxes and duties, and tax shall be deducted at source as required by law."
+no_tax_deduction,fine,"The fees stated herein are exclusive of goods and services tax, which shall be paid in addition against a tax invoice."
+no_tax_deduction,fine,The user shall have no obligation to pay any amount to the service provider under this tripartite arrangement.
+surprise_charges,fine,"Each Party shall determine what additional insurance, if any, is necessary for its own protection."
+surprise_charges,fine,Any statutory increase in goods and services tax shall be payable in addition.
+surprise_charges,fine,The Company expects that further funds will be available for expansion in the next financial year.
+long_hours,fine,The help desk shall be staffed from Monday to Friday between 7 a.m. and 7 p.m.
+long_hours,fine,The Agency shall provide services round the clock by deploying personnel in three shifts of eight hours each.
+prepay_fee,fine,"The Client shall pay an advance of Rs. 50,000 and the balance upon completion of the work."
+prepay_fee,fine,The Borrower may prepay the loan in whole or in part without any charge.
+gag,fine,Neither Party is responsible for filing the statutory returns that are required to be filed by the other Party.
+gag,fine,Nothing in this clause shall prevent disclosure required by law or to a statutory authority.
+leave_lost,fine,Unavailed earned leave shall be carried forward and encashed in accordance with the applicable labour code.
+leave_lost,problem,"No carry forward of any leave shall be permissible, and leave not availed within the year shall stand forfeited without encashment."
+open_deductions,fine,The Employee may resign for good reason if there is a material reduction in the salary.
+open_deductions,fine,Recovery from wages shall be made only for the heads and within the limits permitted by law.
+landlord_entry,fine,The Lessor shall be entitled to inspect the premises at reasonable hours after giving twenty-four hours' prior notice.
+landlord_entry,fine,The Authority may inspect the works at any stage of construction.
+penalty,fine,"The Agency shall pay liquidated damages of half per cent of the contract value for each week of delay, subject to a maximum of five per cent, being a genuine pre-estimate of loss."
+penalty,fine,"If the system fails at any time while processing the data, the Vendor shall restore it within four hours."
+no_delay_compensation,fine,The Contractor shall be entitled to extension of time and to costs for delay caused by the Authority.
+no_delay_compensation,fine,The Guarantor waives notice of any delay by the lender in enforcing the security.
+no_delay_compensation,problem,"No claim for compensation or damages shall be entertained on account of delay attributable to the Authority, the sole remedy being extension of time."
+slow_payment,fine,The Purchaser shall pay each undisputed invoice within thirty days of acceptance of the goods.
+slow_payment,fine,The Authority shall release payment within forty-five days of receipt of the invoice duly certified.
+slow_payment,problem,Bills of the Agency shall be paid as and when grants are received from the State Government.
+end_at_whim,fine,The Affiliate shall remove all links from its website upon termination of this Agreement.
+end_at_whim,fine,Either Party may terminate this Agreement by giving ninety days' prior written notice to the other.
+end_at_whim,fine,The Affiliate may add or remove links on its own website without prior approval.
+cartel,fine,The employees of one party shall not be deemed to be the employees of the other for any purpose.
+cartel,fine,The Supplier and the Purchaser may agree a discounted rate for specified volumes.
+ip_by_payment,fine,The software is licensed and not sold to the Customer.
+ip_by_payment,fine,"The Consultant hereby assigns to the Client all copyright in the deliverables, throughout the world and for the full term of copyright."
+keep_deposit,fine,The security deposit shall be refunded after adjusting arrears of rent and the actual cost of damage.
+keep_deposit,fine,The earnest money of unsuccessful bidders shall be returned within thirty days.
+no_registration,fine,The Company shall have sole right to apply for registration of the trade marks.
+no_registration,fine,This deed shall be presented for registration before the Sub-Registrar within four months of execution.
+noncompete,fine,The Contractor shall forthwith cease using the name and logo of the Company upon termination.
+noncompete,fine,During the term of employment the Employee shall not engage in any other business or employment.
+short_claims,fine,The Licensee shall cease use of the marks within six months of termination.
+short_claims,fine,Notice of a Force Majeure Event shall be given within seven days of its occurrence.
+share_personal_data,fine,Confidential information shall not include information independently developed by the receiving party.
+share_personal_data,fine,The Processor shall process personal data only on the documented instructions of the Company and for the purposes stated herein.
+sole_arbitrator,fine,"The dispute shall be referred to a sole arbitrator appointed by mutual consent of the Parties or, failing agreement, by the High Court."
+sole_arbitrator,problem,All disputes shall be referred to the sole arbitration of the Managing Director of the Corporation or an officer nominated by him.
+award_final,fine,"The award shall be final and binding on the parties, subject to the Arbitration and Conciliation Act, 1996."
+recall_any_time,fine,"Upon the occurrence of an Event of Default which is not cured within thirty days, the Bank may by notice declare the outstanding amount due."
+seize_asset,fine,The hypothecated vehicle may be taken into possession after default and after giving fifteen days' written notice.
+house_gone,fine,"On failure to repay, the Government may enforce the mortgage in accordance with law and pay the surplus to the Borrower."
+house_gone,fine,The Borrower shall mortgage the house to the Government as security for the advance.
+sell_pledge,fine,"If the parties do not reach agreement within thirty days, the owner may dispose of the property to any third person."
+rate_at_will,fine,The rate of interest shall be six per cent per annum and shall remain fixed for the tenure of the loan.
+penal_interest,fine,Penal charges shall be levied at the rate stated in the key facts statement and shall not be capitalised.
+dismiss_no_inquiry,fine,The contract of the project staff may be terminated by one month's notice on either side.
+resign_refused,fine,The Supplier shall not depart from the approved sample without the prior written consent of the Purchaser.
+change_conditions,fine,The duties of the employee may be revised after consultation and with notice as required by law.
+foreign_court,problem,The Parties irrevocably submit to the exclusive jurisdiction of the courts of Singapore in respect of all disputes arising under this Agreement.
+foreign_court,problem,"Any suit, action or proceeding arising out of this Agreement shall be instituted exclusively in the courts of England and Wales."
+foreign_court,problem,Exclusive jurisdiction and venue for any action hereunder shall lie in the state and federal courts located in New York.
+foreign_court,problem,"All disputes relating to this contract shall be resolved solely in the competent courts of Dubai, United Arab Emirates."
+foreign_court,problem,"The courts at Frankfurt am Main, Germany, shall have sole jurisdiction over any controversy between the Supplier and the Purchaser."
+foreign_court,problem,The Indian Distributor consents to the personal jurisdiction of the courts of the State of Delaware and waives any objection thereto.
+foreign_court,problem,"The place of jurisdiction for all claims shall be Zurich, Switzerland."
+foreign_court,problem,Legal proceedings against the Licensor may be commenced only before the courts of Hong Kong.
+foreign_court,problem,"Each of the parties hereby submits itself to the exclusive jurisdiction of the courts sitting in Toronto, Canada, for the purpose of any litigation under this Agreement."
+foreign_court,problem,Any legal action by the Employee against the Company shall be filed in the District Court of Amsterdam and nowhere else.
+foreign_court,problem,"The venue for any dispute shall be the Superior Court of California, to the exclusion of the courts in India."
+foreign_court,problem,THE PARTIES AGREE THAT THE COURTS OF MALAYSIA SHALL HAVE EXCLUSIVE JURISDICTION OVER ANY CLAIM UNDER THIS AGREEMENT.
+foreign_court,fine,"The courts at Hyderabad shall have exclusive jurisdiction in respect of all suits, actions and proceedings arising hereunder."
+foreign_court,fine,"The Parties irrevocably submit to the exclusive jurisdiction of the courts of Bengaluru, India."
+foreign_court,fine,The venue for any dispute under this contract shall be the City Civil Court at Kolkata.
+foreign_court,fine,The Supplier has its registered office in Singapore and a branch office in Mumbai.
+insolvency,problem,"The occurrence of any insolvency, bankruptcy or winding-up proceeding in respect of a Party shall entitle the other Party to terminate this Agreement forthwith."
+insolvency,problem,This Agreement shall automatically terminate if the Distributor becomes insolvent or makes an assignment for the benefit of its creditors.
+insolvency,problem,"Events of termination: the other Party is adjudicated insolvent, or a receiver or liquidator is appointed over its assets."
+insolvency,problem,"if any petition for insolvency or liquidation is filed by or against the Contractor, the Employer may determine the contract;"
+insolvency,problem,"the Licensee is declared bankrupt or enters into liquidation, whether voluntary or compulsory;"
+insolvency,problem,The Lessor may terminate the lease if the Lessee is unable to pay its debts as they fall due or is admitted into corporate insolvency resolution.
+insolvency,problem,Either party may cancel this contract with immediate effect in the event of the bankruptcy or insolvency of the other.
+insolvency,problem,The franchise shall come to an end upon the Franchisee being ordered to be wound up or declared insolvent.
+insolvency,problem,an order is made or a resolution is passed for the winding up of the Supplier or for the appointment of a resolution professional;
+insolvency,fine,The Supplier is not insolvent and no proceedings for its winding up are pending or threatened.
+insolvency,fine,Either Party may terminate this Agreement if the other commits a material breach which is not remedied within thirty days of written notice.
+insolvency,fine,The support services shall come to an end when the licence agreement comes to an end.
+no_liability,problem,"In no event shall the Company be liable to the Customer on any ground whatsoever, including fraud or wilful misconduct."
+no_liability,problem,"THE SUPPLIER DISCLAIMS ALL LIABILITY OF EVERY KIND, INCLUDING LIABILITY FOR DEATH OR PERSONAL INJURY CAUSED BY ITS NEGLIGENCE."
+no_liability,problem,"The Carrier shall incur no liability for loss of or damage to the goods, whether or not caused by the default of the Carrier or its servants."
+no_liability,problem,"The Customer releases the Operator from any and all liability whatsoever, including for the gross negligence of the Operator."
+one_sided_change,problem,The Company may modify any of the terms and conditions of this Agreement at any time and in its sole discretion by posting a revised version on its website.
+one_sided_change,problem,"The Lender reserves the right, from time to time and without notice, to alter the provisions of this Agreement."
+one_sided_change,problem,"The Service Provider may at its sole discretion change the scope of the services or the fees payable, and the Client shall be bound thereby."
+own_fault_indemnity,problem,"The Operator shall indemnify the Owner from all claims whatsoever, even if caused by the sole negligence of the Owner."
+own_fault_indemnity,problem,"The Customer shall save the Company harmless against every loss, irrespective of whether the Company or its employees were at fault."
+no_court,problem,Each party irrevocably waives its right to commence legal proceedings before any court in connection with this Agreement.
+no_court,problem,The Employee agrees not to sue the Company or approach any labour court on any ground whatsoever.
+short_claims,problem,No action arising out of this Agreement may be brought by either party more than six months after the cause of action has accrued.
+short_claims,problem,Any claim not notified in writing within thirty days of the event giving rise to it shall be absolutely barred and extinguished.
+noncompete,problem,"For a period of two years following termination, the Consultant shall not directly or indirectly engage in any business competing with that of the Company."
+nonsolicit,problem,"The Service Provider shall not, for twelve months after expiry of this Agreement, solicit or employ any employee or customer of the Company."
+end_at_whim,problem,"The Service Provider may discontinue the services to the Customer at any time, for any reason or for no reason, without liability."
+assign_consumer,problem,"The Company may assign or novate this Agreement to any person without the consent of, or notice to, the Customer."
+ip_by_payment,problem,All deliverables shall be deemed works made for hire and shall vest exclusively in the Client upon payment of the fees.
+slow_payment,problem,The Buyer shall pay the Supplier's invoices within ninety days from the date of receipt thereof.
+penalty,problem,"In the event of any breach the defaulting party shall forfeit and pay a sum of Rs. 50,00,000 as penalty irrespective of the actual loss."
+keep_deposit,problem,"If the Lessee vacates before expiry of the term, the entire security deposit shall stand forfeited to the Lessor."
+keep_data_forever,problem,The Company shall be entitled to retain the personal data of the User in perpetuity notwithstanding termination.
+keep_data_forever,fine,"As between the parties, all programme data shall belong to the University."
+papers_kept,fine,The original title deeds shall be returned to the Borrower within thirty days of full repayment of the loan.
+papers_kept,fine,The Bank shall release all original property documents and remove the charge within thirty days of settlement of the account.
+phone_lock,fine,The lender has no right to disable the handset of the borrower for any overdue instalment.
+phone_lock,fine,The mobile number of the Borrower shall be used only for sending payment reminders.
+resale_control,fine,The Dealer is free to fix its own resale price and to stock the goods of other manufacturers.
+end_at_whim,fine,The Company may discontinue the service only for non-payment and after fifteen days' written notice to the Customer.
+stamp_avoid,fine,The stamp duty and registration charges on this deed shall be borne by the Lessee.
+stamp_avoid,fine,The stamp duty and registration fee shall be shared equally by both parties.
+stamp_avoid,fine,All expenses of stamp duty and registration shall be paid by the Purchaser alone.
+stamp_avoid,fine,Stamp duty payable on this agreement shall be borne by the Borrower.
+stamp_avoid,fine,This agreement is executed on non-judicial stamp paper of Rs. 500.
+stamp_avoid,fine,The Lessee shall pay the stamp duty before the execution of this deed.
+leave_no_notice,fine,The Lessor shall hand over vacant possession of the premises to the Lessee on the commencement date.
+leave_no_notice,fine,"On expiry of the lease, the Lessee shall hand over peaceful and vacant possession to the Lessor."
+leave_no_notice,fine,Either party may terminate the lease by giving two months' notice in writing.
+keep_deposit,fine,"The Lessee has paid a sum of Rs. 60,000 as interest-free refundable security deposit."
+keep_deposit,fine,"The security deposit shall be refunded at the time of vacating the premises after deducting dues, if any."
+rent_at_will,fine,"The monthly rent of the premises shall be Rs. 25,000 payable on or before the 7th day of each month."
+rent_at_will,fine,The rent shall be increased by ten per cent after every eleven months.
+waive_rent_law,fine,The Lessee shall use the premises for residential purposes only.
+waive_rent_law,fine,The Lessee shall not make any structural alteration without the written consent of the Lessor.
+waive_rent_law,fine,The Lessee shall pay the electricity and water charges according to actual consumption.
+rent_after_damage,fine,"The Lessee shall keep the premises in good and tenantable condition, subject to fair wear and tear."
+rent_after_damage,fine,The Lessor shall pay all property taxes and municipal assessments.
+landlord_entry,fine,The Lessor or his agent may visit the premises for inspection with prior intimation to the Lessee.
+lockout,fine,"If the rent remains unpaid for two months, the Lessor may terminate the lease by notice and sue for possession."
+long_hours,fine,"The Employee shall work from 9:30 a.m. to 6:30 p.m., Monday to Friday, with an hour's break for lunch."
+after_job_ip,fine,All work product created by the Employee in the course of employment shall belong to the Company.
+noncompete,fine,The Employee shall devote the whole of his working time to the business of the Company.
+gag,fine,The Employee shall not disclose any confidential information of the Company during or after employment.
+gag,fine,The Recipient shall keep the terms of this Agreement confidential.
+change_conditions,fine,The Employee may be transferred to any office of the Company in India.
+change_conditions,fine,The Employee shall abide by the service rules and policies of the Company.
+change_conditions,fine,The salary of the Employee shall be reviewed every year in April.
+dismiss_no_inquiry,fine,The employment may be terminated by either party by giving thirty days' notice or salary in lieu thereof.
+dismiss_no_inquiry,fine,The Employee shall be on probation for a period of six months from the date of joining.
+late_salary,fine,The salary shall be credited to the bank account of the Employee by the 5th of the following month.
+open_deductions,fine,"The Company shall deduct provident fund, professional tax and income tax from the salary as required by law."
+employer_pf,fine,The Employee shall be a member of the provident fund and both parties shall contribute as required by law.
+no_gratuity,fine,The Employee shall be entitled to gratuity in accordance with law.
+leave_lost,fine,The Employee shall be entitled to eighteen days of paid leave in each calendar year.
+resign_refused,fine,The Employee may resign by giving one month's written notice.
+service_bond,fine,"Upon leaving, the Employee shall return all property, documents and identity cards of the Company."
+late_final_pay,fine,All dues of the Employee shall be settled within two working days of the last working day.
+slow_payment,fine,The Client shall pay the invoice within thirty days of its receipt.
+slow_payment,fine,Fifty per cent of the fee shall be paid in advance and the balance on delivery.
+slow_payment,fine,Payment linked to the final report is thirty per cent of the contract price.
+slow_payment,fine,The payment schedule is set out in Annexure A.
+no_late_interest,fine,"Late payment shall carry interest at the rate laid down in the MSMED Act, 2006."
+no_tax_deduction,fine,All payments shall be subject to deduction of tax at source.
+ip_by_payment,fine,The Service Provider retains ownership of its pre-existing tools and materials.
+to_be_agreed,fine,The scope of services is described in Schedule I.
+to_be_agreed,fine,Additional services shall be charged at the rates agreed in Schedule II.
+one_sided_change,fine,This Agreement may be amended only by a written instrument signed by both parties.
+one_sided_change,fine,The Service Provider shall comply with the reasonable instructions of the Client.
+no_liability,fine,"The total liability of each party shall not exceed the fees paid in the preceding twelve months, except for fraud or wilful default."
+own_fault_indemnity,fine,The Service Provider shall indemnify the Client against claims arising from its breach of this Agreement.
+insolvency,fine,This Agreement shall commence on the Effective Date and continue for a period of two years.
+resale_control,fine,The Distributor is appointed on a non-exclusive basis.
+resale_control,fine,The Service Provider may provide similar services to other clients.
+assign_consumer,fine,Neither party shall assign its rights or obligations without the written consent of the other.
+foreign_court,fine,This Agreement shall be governed by the laws of India.
+sole_arbitrator,fine,"Disputes shall be settled by arbitration under the Arbitration and Conciliation Act, 1996 by a sole arbitrator appointed jointly by the parties."
+award_final,fine,The award of the arbitrator shall be binding on both parties.
+no_court,fine,The parties shall first try to settle any dispute by mutual discussion.
+share_personal_data,fine,The Borrower consents to the sharing of credit information with credit information companies as permitted by law.
+keep_data_forever,fine,The Service Provider shall return or delete all personal data on termination.
+cash_loan,fine,The loan amount shall be disbursed to the bank account of the Borrower by electronic transfer.
+penal_interest,fine,The Borrower shall pay interest on the outstanding principal at nine per cent per annum on reducing balance.
+rate_at_will,fine,"The loan shall be repaid in sixty equated monthly instalments of Rs. 12,000 each."
+rate_at_will,fine,The interest rate shall be linked to the repo rate and reset every three months as explained in the key facts statement.
+prepay_fee,fine,The Borrower may foreclose the loan at any time by paying the outstanding amount.
+recall_any_time,fine,The Borrower shall use the loan only for the purpose for which it was granted.
+seize_asset,fine,The Borrower shall keep the hypothecated vehicle insured and in good condition.
+seize_asset,fine,The loan is secured by hypothecation of the vehicle described in the Schedule.
+sell_pledge,fine,The Lender may sell the pledged ornaments after giving reasonable notice to the Borrower.
+house_gone,fine,The Borrower has deposited the title deeds of the property as security for the loan.
+harass_recovery,fine,The Borrower shall inform the Lender of any change of address or telephone number.
+papers_kept,fine,The Lender shall release the title deeds within thirty days of full repayment.
+outside_bank,fine,All foreign currency payments shall be made through an authorised dealer bank.
+unlawful_payment,fine,"The total sale price of the property is Rs. 45,00,000, paid by demand draft."
+penalty,fine,"The Contractor shall pay damages for delay, limited to the actual loss suffered by the Employer."
+no_delay_compensation,fine,Time is of the essence of this contract.
+no_registration,fine,The parties shall appear before the Sub-Registrar to register this deed.
+cartel,fine,The Supplier shall supply the goods at the prices quoted in its offer.
+women_pay,fine,The Company is an equal opportunity employer.
+pregnancy,fine,Maternity leave shall be granted in accordance with law.
+suspend_no_pay,fine,The Employee shall receive subsistence allowance during suspension as laid down by law.
+waive_dues,fine,The Employee shall receive an annual bonus as declared by the Company in accordance with law.
+unpaid_overtime,fine,Overtime shall be paid at twice the ordinary rate of wages.
+no_refund,fine,Defective goods shall be replaced or the price refunded within fifteen days.
+surprise_charges,fine,No charge other than those listed in the fee schedule shall be payable.
+bundled_consent,fine,The User may withdraw consent at any time by writing to the grievance officer.
+stamp_avoid,fine,The Lessee alone shall pay the cost of stamp paper and registration of this lease.
+stamp_avoid,fine,"The cost of stamp duty, registration and legal charges shall be to the account of the Borrower."
+prepay_fee,fine,The Borrower may close the loan before its term by paying the balance principal and interest up to that date.
+prepay_fee,fine,"The Borrower is entitled to repay the loan early, in full or in part, without any penalty."
+prepay_fee,fine,No foreclosure charge shall be levied on the early closure of this floating rate loan.
+slow_payment,fine,Payment linked to the second milestone is forty per cent.
