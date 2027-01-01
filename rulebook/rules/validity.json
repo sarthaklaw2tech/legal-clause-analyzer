@@ -504,7 +504,8 @@
           "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
@@ -523,7 +524,8 @@
           "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitral award|\\bset aside|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:within|in|after|before|inside)(?: a)?(?: period of)?",
@@ -542,7 +544,8 @@
           "\\b(?:force majeure|natural|guarantee|arbitral award|set aside|appeal|mediat\\w*|negotiat\\w*|warranty|repair\\w*|replac\\w*|deposit|limitation (?:act|law|period)|period of limitation)\\b|\\bnotice\\b|\\b(?:pending|stay|insolvency|winding)\\b|\\bagainst the (?:agency|company|party) (?:is|has)\\b|\\bdismissed\\b|\\bvacated\\b|\\bdischarged\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:have|has|within|only|after|until|for)",
@@ -561,7 +564,8 @@
           "\\b(?:force majeure|natural|guarantee|arbitral award|set aside|appeal|mediat\\w*|negotiat\\w*|warranty|repair\\w*|replac\\w*|deposit|limitation (?:act|law|period)|period of limitation)\\b|\\barbitrat|\\bleave\\b|\\bdefects?\\b|\\bpayment\\b.{0,30}\\bwithin\\b|\\bsecurity\\b|\\baccept\\w*.{0,20}\\bdeem",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:within|after|unless.{0,40}within|in)",
@@ -580,7 +584,8 @@
           "\\b(?:warranty|defect\\w*|damage in transit|visible|arbitrat\\w*|three years|insur\\w*|refund)\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:more than|later than|after|beyond|past)",
@@ -598,7 +603,8 @@
         "none_of": [
           "\\b(?:warranty|arbitrat\\w*|refund|insur\\w*|offer)\\b",
           "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
-          "\\bnot barred\\b"
+          "\\bnot barred\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "",
@@ -614,7 +620,8 @@
           "\\b(?:or|failing which|else|otherwise)\\b.{0,15}\\b(?:gives? up|lose[sd]?|forfeit\\w*|waive\\w*|forgo\\w*|barred|lapses?|dies?)\\b"
         ],
         "none_of": [
-          "\\b(?:arbitrat\\w*|warranty|insur\\w*|interest|refund|shipping|carrier)\\b"
+          "\\b(?:arbitrat\\w*|warranty|insur\\w*|interest|refund|shipping|carrier)\\b",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bput right within\\b"
         ],
         "duration": {
           "before": "\\b(?:within|in|inside|after)",
@@ -654,7 +661,8 @@
           "\\barbitrat",
           "\\b(?:unless|until|before|without|mediat\\w*|within|later than|after|jury|class action|other court|any court other)\\b",
           "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
-          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bnot hesitate\\b"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       },
@@ -694,7 +702,8 @@
         "none_of": [
           "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\barbitra\\w*|\\bmediat\\w*|\\b(?:jurisdiction|interim|third part\\w*|until|before (?:trying|attempting|the)|order|decree|pending|competent|insolven\\w*|winding|lender|limitation|aware of|threatened|outstanding|attach\\w*|stay\\w*|void|unenforceable|invalid|held|settle|compromise|indemnif\\w*|relating to)\\b|\\bwithout (?:recourse|going|approaching|intervention)|\\b(?:within|days|months|years?)\\b|\\bnothing\\b|\\bother than\\b|\\bnot (?:prevent|stop|affect|limit|restrict)",
           "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
-          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bnot hesitate\\b"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       },
@@ -734,7 +743,8 @@
         "none_of": [
           "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\barbitra\\w*|\\bmediat\\w*|\\b(?:until|before|within|days|months|years?|other than|third part\\w*|third-party|insolven\\w*|void)\\b",
           "\\b(?:evicted|removed|ejected|only (?:through|by|with|under))\\b",
-          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court"
+          "\\b(?:may|can|must|free to) (?:also )?(?:go to|approach|move|file in|apply to) (?:the )?(?:\\w+ )?court",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bnot hesitate\\b"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       },
@@ -785,7 +795,8 @@
           "\\b(?:keep away from|stay out of|stay away from|avoid|shun|never (?:use|go to))\\b.{0,10}\\bcourts?\\b"
         ],
         "none_of": [
-          "\\barbitra\\w*|\\bmediat\\w*"
+          "\\barbitra\\w*|\\bmediat\\w*",
+          "\\b(?:if|should|where|when|unless|until|after|once|that is|who|which)\\b.{0,60}\\b(?:not|never|fails?)\\b.{0,90}\\b(?:will|shall|may|can|must)\\b (?!not\\b|never\\b|no\\b|have no\\b)(?:\\w+ ){0,3}?(?:go to|take|sue|file|bring|approach|move|start|begin|seek|apply)\\b|\\bnot hesitate\\b"
         ],
         "finding": "A party gives up the right to go to court, and the clause offers no arbitration."
       }
@@ -1617,7 +1628,8 @@
         "none_of": [
           "\\b(?:mutual|both (?:the )?(?:parties|sides)|each party|written (?:consent|agreement)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval))\\b",
           "\\binterest\\b|\\bemi\\b|\\brent\\b",
-          "\\bas (?:may be |is )?(?:\\w+ )?(?:amended|modified|revised)|\\bany (?:law|statute|act)\\b|\\bagreement, deed\\b|\\bsupplemented\\b"
+          "\\bas (?:may be |is )?(?:\\w+ )?(?:amended|modified|revised)|\\bany (?:law|statute|act)\\b|\\bagreement, deed\\b|\\bsupplemented\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone.",
         "reason": "A contract is altered when the parties agree to alter it (section 62). The Supreme Court has said that a change made by one side cannot be imposed on an unwilling party. Ask for a right to agree to, or refuse, each change."
@@ -1647,7 +1659,8 @@
           "<<at_will>>|<<no_notice>>|\\bwithout\\b.{0,40}\\b(?:consent|agreement|approval|adjust\\w*|sign\\w*|compensation)\\b|\\b(?:have|has) to (?:follow|accept|obey)|\\bmust (?:follow|accept)|\\bposting\\b|\\bwebsite\\b|\\b(?:deemed|be) bound\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|both|each party|either party|written (?:consent|agreement)|only if|unless|only (?:with|by)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval)|parties may|parties (?:agree|can)|interest|emi|instal\\w*|rent|lender|borrower|law|statute|as (?:may be )?amended|shift|tenant|no party|neither|nothing)\\b|\\b(?:may|can|shall|will) not\\b|\\bcannot\\b"
+          "\\b(?:mutual\\w*|both|each party|either party|written (?:consent|agreement)|only if|unless|only (?:with|by)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval)|parties may|parties (?:agree|can)|interest|emi|instal\\w*|rent|lender|borrower|law|statute|as (?:may be )?amended|shift|tenant|no party|neither|nothing)\\b|\\b(?:may|can|shall|will) not\\b|\\bcannot\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       },
@@ -1659,7 +1672,8 @@
           "<<at_will>>|\\bfor the same (?:fee|price|pay|salary)\\b|\\bwithout (?:extra|additional|more|any extra) (?:pay|payment|fee|cost|charge)\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|both|agreed|unless|only if|consent|assign this|lender|borrower|notice|tenant|defective|court|subcontract\\w*|neither|assign its)\\b|\\b(?:may|shall|can|will) not\\b"
+          "\\b(?:mutual\\w*|both|agreed|unless|only if|consent|assign this|lender|borrower|notice|tenant|defective|court|subcontract\\w*|neither|assign its)\\b|\\b(?:may|shall|can|will) not\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       },
@@ -1671,7 +1685,8 @@
           "\\b(?:any ?time|without notice|whenever|from time to time|at will)\\b"
         ],
         "none_of": [
-          "\\b(?:both|mutual\\w*|agree\\w* in writing|written consent|only (?:by|with|if)|rent|interest)\\b"
+          "\\b(?:both|mutual\\w*|agree\\w* in writing|written consent|only (?:by|with|if)|rent|interest)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       },
@@ -1683,7 +1698,8 @@
           "\\b(?:on its own|by itself|alone|unilateral\\w*|by (?:mere |simple )?(?:notice|email|circular) (?:only|alone)|without (?:asking|consulting|the (?:consent|agreement|approval)))\\b"
         ],
         "none_of": [
-          "\\b(?:shall not|may not|cannot|interest|rent)\\b"
+          "\\b(?:shall not|may not|cannot|interest|rent)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       },
@@ -1697,7 +1713,8 @@
           "\\b(?:agency|vendor|supplier|contractor|consultant|service provider|developer|designer|freelancer|employee)\\b"
         ],
         "none_of": [
-          "\\b(?:change order|warranty|defects?|agreed in writing|correct\\w*|errors?)\\b"
+          "\\b(?:change order|warranty|defects?|agreed in writing|correct\\w*|errors?)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       },
@@ -1709,7 +1726,8 @@
           "<<at_will>>|\\bwithout (?:prior )?(?:notice|consent|asking)\\b|\\bby (?:sending )?(?:an? )?(?:email|letter|notice)\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|agree\\w*|consent of|interest|only if|may not|shall not|defect\\w*)\\b"
+          "\\b(?:mutual\\w*|agree\\w*|consent of|interest|only if|may not|shall not|defect\\w*)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|downgrade)\\b"
         ],
         "finding": "One party can change the terms alone."
       }
