@@ -1,6 +1,8 @@
 import csv
 import datetime
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -147,3 +149,12 @@ def test_report_works_without_the_reader(monkeypatch, tmp_path, broken, words):
         load_reader.cache_clear()
     assert result.meaning_reader["state"] == "off" and words in result.meaning_reader["note"]
     assert result.parts[0].status == "non_compliant"
+
+
+def test_numpy_runs_on_one_thread():
+    """With more, two contracts checked at once stall each other for minutes."""
+    code = "import os, meaning_reader.network; print(os.environ['OPENBLAS_NUM_THREADS'])"
+    env = {k: v for k, v in os.environ.items() if k != "OPENBLAS_NUM_THREADS"}
+    result = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[1],
+                            env=env, capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == "1"

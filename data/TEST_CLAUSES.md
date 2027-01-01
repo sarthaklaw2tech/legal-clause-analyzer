@@ -48,11 +48,13 @@ python scripts/measure_unseen.py --test-set data/unseen_clauses_fresh.csv     # 
 | Rules widened (41899b8) | 36 | 31 | 16 | 1 / 5 |
 | Wrong flags fixed (aed336b) | 36 | 31 | 16 | 0 / 1 |
 | With the everyday-wording reader (8316051) | 50 | 31 | 18 | 0 / 2 |
+| After the last fixes, with the reader (952e365) | 51 | 32 | 19 | 0 / 1 |
 
-| Fresh set (80 clauses), version 8316051 | 24 violations flagged | of these, called non-compliant | 8 risky flagged | Lawful clauses called non-compliant / sent for review, of 48 |
+| Fresh set (80 clauses) | 24 violations flagged | of these, called non-compliant | 8 risky flagged | Lawful clauses called non-compliant / sent for review, of 48 |
 |---|---|---|---|---|
-| Rules alone | 12 | 8 | 3 | 0 / 1 |
-| With the everyday-wording reader | 17 | 8 | 4 | 0 / 2 |
+| First score, rules alone (8316051) | 12 | 8 | 3 | 0 / 1 |
+| First score, with the everyday-wording reader (8316051) | 17 | 8 | 4 | 0 / 2 |
+| After the last fixes, with the reader (952e365) | 18 | 8 | 5 | 0 / 2 |
 
 Now that they are published, these clauses are no longer unseen. A later version
 of the rules needs new clauses for a fair score. Please do not edit the files: a
