@@ -1,26 +1,75 @@
 # Legal Clause Analyzer v3: Indian Law Rulebook
 
-A Python tool that checks contract clauses against rules of Indian law.
-Each finding names the Act and section and gives the reason.
+A Python tool that reads a PDF or Word contract, checks each clause against
+rules of Indian law, and writes a compliance report. Each finding names the
+Act and section and gives the reason.
 
 It is a first screen for a lawyer to review, not legal advice.
 
 ## Built By
 Sarthak Sharma | Lawyer → Data Science & AI
 
-## What This Does
-- Takes a plain list of clause texts and facts about the contract, such as
-  the agreement type, the State, the supplier's size or whether the buyer is
-  a consumer
+## Get a Report in Four Steps
+1. Install [Python](https://www.python.org/downloads/) 3.9 or later. On
+   Windows, tick "Add Python to PATH" while installing.
+2. Download this project: **Code > Download ZIP** on GitHub, then unzip it.
+3. Open a terminal in the unzipped folder and install what it needs:
+   ```
+   python -m pip install -r requirements.txt
+   ```
+4. Run it on a contract. This one is a made-up sample:
+   ```
+   python -m compliance_report samples/sample_employment_agreement.docx
+   ```
+
+It asks a few questions, such as the State and the kind of agreement. Press
+Enter if you do not know an answer, and the report will list it as missing.
+The report is saved as a Word file in the `reports` folder.
+
+On a Mac, type `python3` instead of `python`.
+
+**See sample reports:**
+[employment](samples/reports/employment_agreement_report.md)
+([Word version](samples/reports/employment_agreement_report.docx)),
+[services](samples/reports/services_agreement_report.md),
+[lease](samples/reports/lease_deed_report.md) and
+[loan](samples/reports/loan_agreement_report.md).
+
+To skip the questions, give the answers in the command:
+```
+python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease --state Delhi --no-questions -o reports/lease.md
+```
+`python -m compliance_report --help` lists every option.
+
+## What Is in the Report
+1. A summary, with the number of clauses for each result
+2. The facts used, and which rules were held back by a missing fact
+3. Each clause with its result, and the Act, section, finding and reason
+4. Terms that may be missing from the contract
+5. Points that a person must check by hand
+
+"Not checked" means that no rule looked at the clause. It is not a pass. In
+the sample reports most clauses are "Not checked", so read those yourself.
+
+Scanned contracts, old `.doc` files and Indian-language contracts cannot be
+read yet. See [contract_reader/README.md](contract_reader/README.md).
+
+## How It Works
+- `contract_reader/` splits the contract into clauses
+- `rulebook/` checks them, using the facts about the contract
+- `compliance_report/` asks for the facts and writes the report
 - Checks each clause against the rules in `rulebook/rules/`
 - Reports one of four results for each clause:
   - `non_compliant`: a rule says the clause breaks the law
   - `needs_review`: the answer depends on a missing fact, an unconfirmed
     source, a duty that has not started, or judgement
   - `no_issue_found`: a rule looked at the clause and found no problem
-  - `not_covered`: no rule looked at the clause, which is not a pass
+  - `not_covered`: no rule looked at the clause, which is not a pass. The
+    report calls this "Not checked"
 - Looks at the whole contract for terms that are missing, such as
   registration or stamp duty
+
+To use the rules from your own code:
 
 ```python
 from rulebook import check_contract, check_whole_contract
@@ -95,19 +144,29 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 ## Tools Used
 - Python 3.9 or later
 - The rulebook uses only the standard library
+- pdfplumber and python-docx to read contracts and write reports
 - Pandas, Matplotlib and PyPDF2 for the notebook
 - pytest for the tests
 
 ## Project Structure
+- compliance_report/: the command that writes the report
+- contract_reader/: reads PDF and Word contracts
+- samples/: made-up contracts, and their reports in `samples/reports/`
 - rulebook/: the rules (`rules/`), State stamp rates and the code that applies them
-- tests/: tests for the rulebook
+- scripts/: measures accuracy on the test clauses in `data/`
+- tests/: tests for every part
 - notebooks/: Jupyter notebook with worked examples
 - data/: source PDF and outputs
 
-## How to Run It
-1. Clone this repository
-2. Install requirements: pandas, matplotlib, PyPDF2, pytest
-3. Open notebooks/clause_analyzer.ipynb and run all cells
-4. Run the tests with `python -m pytest`
+## Tests and Notebook
+```
+python -m pip install pytest reportlab pandas matplotlib PyPDF2
+python -m pytest
+```
+- The notebook with worked examples is `notebooks/clause_analyzer.ipynb`
+- After changing a rule, run `python samples/make_reports.py` to rebuild the
+  sample reports
 
-This repository is public, so do not add real client contracts to it.
+This repository is public, so do not add real client contracts or their
+reports to it. Git ignores the `contracts` and `reports` folders, so keep them
+there.

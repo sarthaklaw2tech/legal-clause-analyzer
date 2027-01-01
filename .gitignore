@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+
+# This repository is public. Keep real contracts and their reports out of it.
+/contracts/
+/reports/
