@@ -2122,7 +2122,8 @@
           "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
         ],
         "none_of": [
-          "\\bin(?: the)? course of\\b|\\bduring\\b|\\bconfidential"
+          "\\bin(?: the)? course of\\b|\\bduring\\b|\\bconfidential",
+          "\\bcertificate\\b|\\bperiod of employment\\b|\\brecommendation\\b"
         ],
         "finding": "The employer claims work made after the job ends.",
         "reason": "Claiming what a person creates after leaving can restrain them from their profession, which section 27 makes void to that extent. Limit it to work that uses the employer's confidential information."
@@ -2137,7 +2138,8 @@
           "\\b(?:months?|years?|thereafter)\\b"
         ],
         "none_of": [
-          "\\b(?:confiden\\w*|deliverables|invoice|paid|fees?|solicit\\w*|compet\\w*)\\b"
+          "\\b(?:confiden\\w*|deliverables|invoice|paid|fees?|solicit\\w*|compet\\w*)\\b",
+          "\\bcertificate\\b|\\bperiod of employment\\b|\\brecommendation\\b"
         ],
         "finding": "The employer claims work made after the job ends."
       }

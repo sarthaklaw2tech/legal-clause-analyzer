@@ -610,7 +610,13 @@
           "\\bwithout\\b.{0,60}\\bconsent\\b"
         ],
         "none_of": [
-          "\\bmay not\\b|\\brequired by law\\b|\\bcourt order"
+          "\\bmay not\\b|\\brequired by law\\b|\\bcourt order",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       },
@@ -623,7 +629,13 @@
           "\\bwithout\\b.{0,30}\\b(?:approval|consent|asking|permission|notice|telling|informing|reference)\\b|\\bsell\\b|\\bto anyone\\b|\\bany third part\\w*\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|unless|except|required by law|with (?:the )?(?:prior )?consent|court|anonymi\\w*|aggregat\\w*|product information)\\b"
+          "\\b(?:not|never|no|unless|except|required by law|with (?:the )?(?:prior )?consent|court|anonymi\\w*|aggregat\\w*|product information)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       },
@@ -636,7 +648,13 @@
           "\\b(?:anyone|anybody|any (?:person|company|one|firm)|other companies|advertisers|marketers)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|unless|with consent|required by law)\\b"
+          "\\b(?:not|never|no|unless|with consent|required by law)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       },
@@ -649,7 +667,13 @@
           "\\b(?:any|other|outside|third|partner|sister|advertising|marketing|pharma\\w*|insurance)\\b.{0,15}\\b(?:compan\\w*|firms?|part(?:y|ies)|person|business\\w*|agenc\\w*|brands?)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|unless|consent|required by law|only)\\b(?! consent)"
+          "\\b(?:not|never|no|unless|consent|required by law|only)\\b(?! consent)",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       },
@@ -662,7 +686,13 @@
           "\\b(?:other|any|outside|third|partner|advertis\\w*|marketing)\\b.{0,15}\\b(?:business\\w*|compan\\w*|firms?|part(?:y|ies)|brands?|people|advertisers|agenc\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|only|unless|consent|court|law)\\b"
+          "\\b(?:not|never|no|only|unless|consent|court|law)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       },
@@ -674,7 +704,120 @@
           "<<power>>.{0,10}\\b(?:re-?use|use|exploit|monetis\\w*|monetiz\\w*|apply)\\b.{0,50}\\b(?:for|with|on)\\b.{0,12}\\b(?:its |their )?(?:other|own) (?:clients?|customers?|business\\w*|projects?|purposes?|campaigns?|benefit|products?)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|only|unless|consent|anonymi\\w*)\\b"
+          "\\b(?:not|never|no|only|unless|consent|anonymi\\w*)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "^(?!.*\\b(?:personal|customers?|clients?|users?|sensitive|passwords?|patients?|employees?|subscribers?|individuals?|borrowers?|tenants?|members?|guests?|biometric|health|medical|financial)\\b)",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:personal|user|customer|sensitive) (?:data|information)\\b|\\bdata (?:processor|fiduciary|principal)",
+          "\\b(?:may|can|free to|entitled to)\\b.{0,40}\\b(?:disclos\\w*|share|sell|transfer)\\b",
+          "\\bwithout\\b.{0,60}\\bconsent\\b"
+        ],
+        "none_of": [
+          "\\bmay not\\b|\\brequired by law\\b|\\bcourt order",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "<<person_data>>",
+          "<<power>>.{0,30}\\b(?:share|sell|disclose|give|pass|transfer|provide|rent)\\b",
+          "\\bwithout\\b.{0,30}\\b(?:approval|consent|asking|permission|notice|telling|informing|reference)\\b|\\bsell\\b|\\bto anyone\\b|\\bany third part\\w*\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|unless|except|required by law|with (?:the )?(?:prior )?consent|court|anonymi\\w*|aggregat\\w*|product information)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:phone numbers?|addresses|customer (?:lists?|data|details|information)|personal (?:data|details|information)|records|contact details|data)\\b",
+          "<<power>>.{0,10}\\b(?:pass|share|sell|give|disclose|hand)\\b",
+          "\\b(?:anyone|anybody|any (?:person|company|one|firm)|other companies|advertisers|marketers)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|unless|with consent|required by law)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:patients?|customers?|clients?|users?|guests?|students?|members?|subscribers?|employees?)'?s?'? (?:details|data|information|records|numbers|lists?|photos?|addresses|history)\\b",
+          "<<power>>.{0,12}\\b(?:pass|share|sell|give|disclose|hand|forward|transfer|trade)\\b",
+          "\\b(?:any|other|outside|third|partner|sister|advertising|marketing|pharma\\w*|insurance)\\b.{0,15}\\b(?:compan\\w*|firms?|part(?:y|ies)|person|business\\w*|agenc\\w*|brands?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|unless|consent|required by law|only)\\b(?! consent)",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:your|customer'?s?|client'?s?|user'?s?|patient'?s?)\\b.{0,10}\\b(?:number|details|data|information|photos?|address|email|records|name|location|contacts)\\b",
+          "\\b(?:we|company|provider|app|platform)\\b.{0,12}\\b(?:can|may|will)\\b.{0,10}\\b(?:give|sell|share|pass|send|disclose|trade)\\b",
+          "\\b(?:other|any|outside|third|partner|advertis\\w*|marketing)\\b.{0,15}\\b(?:business\\w*|compan\\w*|firms?|part(?:y|ies)|brands?|people|advertisers|agenc\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|only|unless|consent|court|law)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
+        ],
+        "finding": "The provider may disclose personal information without consent."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:customer|client|user|patient|employee|subscriber|student|guest)s?'? (?:records|data|lists?|details|information|database)\\b",
+          "<<power>>.{0,10}\\b(?:re-?use|use|exploit|monetis\\w*|monetiz\\w*|apply)\\b.{0,50}\\b(?:for|with|on)\\b.{0,12}\\b(?:its |their )?(?:other|own) (?:clients?|customers?|business\\w*|projects?|purposes?|campaigns?|benefit|products?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|no|only|unless|consent|anonymi\\w*)\\b",
+          "\\bpublic disclosure\\b|\\bneither party\\b|\\bemergency\\b|\\bsub-?paragraph\\b|\\bno party\\b",
+          "\\bmay, without such approval\\b",
+          "\\btransfer the franchised\\b",
+          "\\bbackground (?:information|patents)\\b|\\bpress release\\b|\\bdata package\\b|\\bright to (?:make|use)\\b",
+          "\\beach party will share\\b"
         ],
         "finding": "The provider may disclose personal information without consent."
       }
@@ -748,7 +891,8 @@
           "\\bpower of attorney\\b|\\btrust deed\\b|\\blast will\\b|\\btestament\\b|\\bpromissory note|\\bbill of exchange\\b|\\bnegotiable instrument"
         ],
         "none_of": [
-          "\\bnot\\b|\\bexcept\\b|\\bphysical|\\bink\\b"
+          "\\bnot\\b|\\bexcept\\b|\\bphysical|\\bink\\b",
+          "\\bthis will (?:allow|provide|enable|help|ensure)\\b"
         ],
         "finding": "An electronic signature is used for a document the Act does not cover."
       },
@@ -760,7 +904,8 @@
           "\\b(?:electronic\\w*|e-?sign\\w*|digital\\w*|aadhaar|docusign|online)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|ink|paper|by hand)\\b"
+          "\\b(?:not|never|no|ink|paper|by hand)\\b",
+          "\\bthis will (?:allow|provide|enable|help|ensure)\\b"
         ],
         "finding": "An electronic signature is used for a document the Act does not cover."
       }
@@ -795,7 +940,8 @@
           "\\boral(?:ly)?\\b|\\bverbal(?:ly)?\\b|\\bwithout (?:any )?(?:writ|sign|document)|\\bno written\\b|\\bnot (?:be )?(?:in writing|signed)"
         ],
         "none_of": [
-          "\\bnot (?:be )?(?:made )?oral"
+          "\\bnot (?:be )?(?:made )?oral",
+          "\\bwithout significantly\\b|\\bfails? within\\b"
         ],
         "finding": "The copyright assignment is not in writing and signed."
       },
@@ -880,7 +1026,9 @@
         "none_of": [
           "\\bnot\\b.{0,10}\\b(?:assign|transfer)|\\blicen[cs]e[sd]? to\\b|\\b(?:this|the) (?:agreement|lease) (?:shall|may|will|cannot)|\\bshares?\\b",
           "\\bno right to (?:assign|transfer)|\\bwithout\\b.{0,40}\\b(?:consent|approval|permission)\\b",
-          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b"
+          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "unless_clause": [
           "\\bworld-?wide\\b|\\bthroughout the world\\b|\\bperpetu|\\b(?:term|period|duration) of (?:the )?(?:copyright|assignment|protection)|\\bin the course of\\b.{0,20}\\bemployment|\\bcourse of\\b.{0,20}\\b(?:employment|service)|\\bwithin india\\b"
@@ -898,7 +1046,9 @@
         ],
         "none_of": [
           "\\bnot\\b.{0,10}\\b(?:assign|transfer)|\\bno right\\b|\\bwithout\\b.{0,40}\\b(?:consent|approval|permission)\\b|\\blicen[cs]e[sd]? to\\b|\\bsubrogat|\\binsur",
-          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b"
+          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "unless_clause": [
           "\\bworld-?wide\\b|\\bthroughout the world\\b|\\bperpetu|\\b(?:term|period|duration) of (?:the )?(?:copyright|assignment|protection)|\\bcourse of\\b.{0,20}\\b(?:employment|service)|\\bwithin india\\b"
@@ -914,7 +1064,9 @@
         ],
         "none_of": [
           "\\b(?:years?|india|world\\w*|territor\\w*|royalt\\w*|rs|not|no|never|licen[cs]e[sd]?)\\b|₹",
-          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b"
+          "\\bfor \\w+ years\\b.{0,30}\\bindia\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "finding": "This assignment of rights does not say where it applies, for how long, or for what payment."
       },
@@ -927,7 +1079,9 @@
           "\\b(?:works?|deliverables?|materials?|software|code|designs?|content|results?|creations?|copyright|intellectual property)\\b"
         ],
         "none_of": [
-          "\\b(?:years?|world-?wide|throughout|territor\\w*|perpetu\\w*|not|no|never|licen[cs]e[sd]?|term of (?:the )?copyright|goods|premises)\\b"
+          "\\b(?:years?|world-?wide|throughout|territor\\w*|perpetu\\w*|not|no|never|licen[cs]e[sd]?|term of (?:the )?copyright|goods|premises)\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "finding": "This assignment of rights does not say where it applies, for how long, or for what payment."
       },
@@ -939,7 +1093,9 @@
           "\\b(?:belongs? to|is owned by|are owned by|becomes?|is|are) (?:us|ours|the (?:company|client|employer|publisher|buyer|agency))\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|until|years?|world-?wide|perpetu\\w*|made (?:during|in the course of)|in the course of|employment|responsib\\w*|subject to|confidential|royalt\\w*)\\b"
+          "\\b(?:not|never|until|years?|world-?wide|perpetu\\w*|made (?:during|in the course of)|in the course of|employment|responsib\\w*|subject to|confidential|royalt\\w*)\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "finding": "This assignment of rights does not say where it applies, for how long, or for what payment."
       },
@@ -951,7 +1107,9 @@
           "\\b(?:client|company|buyer|publisher|agency|customer|studio)'s property\\b|\\bproperty of the (?:client|company|buyer|publisher|agency|customer|studio)\\b|\\bbelongs? to the (?:client|company|buyer|publisher|agency|customer|studio)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|until|years?|world-?wide|perpetu\\w*|employ\\w*|royalt\\w*|licen[cs]e\\w*|materials supplied|documents given)\\b"
+          "\\b(?:not|never|until|years?|world-?wide|perpetu\\w*|employ\\w*|royalt\\w*|licen[cs]e\\w*|materials supplied|documents given)\\b",
+          "\\b(?:successors?|executors?|administrators?|heirs)\\b.{0,20}\\bassigns\\b|\\bassigns of\\b|\\bright of (?:first )?refusal\\b|\\bfirst right of\\b|\\btooling\\b",
+          "\\bno title\\b|\\bnothing (?:herein|in this agreement)\\b|\\btitle and authority to grant\\b|\\bassignee fails\\b|\\bsole (?:responsibility|and exclusive owner)\\b|\\bin order to effectuate\\b"
         ],
         "finding": "This assignment of rights does not say where it applies, for how long, or for what payment."
       }
@@ -1091,7 +1249,11 @@
           "\\b(?:copyright|works?|rights?|assign\\w*)\\b",
           "\\b(?:media|medium|mode|format|technolog)\\w*\\b.{0,80}\\b(?:not (?:yet )?(?:exist|known|invented)|does not|do not|unknown)|\\b(?:all|any|every)\\b.{0,80}\\b(?:media|medium|mode|format)s?\\b.{0,80}\\b(?:future|hereafter|yet to|not yet|now known|invented)|\\b(?:future|hereafter|not yet)\\b.{0,60}\\b(?:media|medium|invented|devised|exist)"
         ],
-        "finding": "The clause claims rights in future media without naming them."
+        "finding": "The clause claims rights in future media without naming them.",
+        "none_of": [
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
+        ]
       },
       {
         "type": "clause",
@@ -1102,7 +1264,9 @@
           "\\b(?:rights?|assign\\w*|copyright|use|exploit\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:not|no|excluding)\\b"
+          "\\b(?:not|no|excluding)\\b",
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
         ],
         "finding": "The clause claims rights in future media without naming them."
       },
@@ -1115,7 +1279,9 @@
           "\\b(?:named|credit\\w*|name on|recogni[sz]ed|attribut\\w*|acknowledg\\w*|byline)\\b"
         ],
         "none_of": [
-          "\\b(?:owner|salary|tax credit|bank)\\b"
+          "\\b(?:owner|salary|tax credit|bank)\\b",
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
         ],
         "finding": "The author gives up moral rights."
       },
@@ -1127,7 +1293,9 @@
           "\\b(?:waiv\\w*|gives? up|surrender\\w*|relinquish\\w*|not (?:to )?(?:assert|claim|enforce|exercise)|no moral|releas\\w*|forgo\\w*|forego\\w*|renounc\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:does not waive|not (?:be )?waived|retains?|reserved?)\\b"
+          "\\b(?:does not waive|not (?:be )?waived|retains?|reserved?)\\b",
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
         ],
         "finding": "The author gives up moral rights."
       },
@@ -1139,7 +1307,9 @@
           "\\b(?:no|without|need not|not)\\b.{0,15}\\b(?:credit|name|byline|attribution|acknowledge?ment)\\b.{0,20}\\b(?:need|given|shown|required|mentioned|appear|used|be)\\b"
         ],
         "none_of": [
-          "\\b(?:payment|credit (?:period|card|note|limit)|without the)\\b"
+          "\\b(?:payment|credit (?:period|card|note|limit)|without the)\\b",
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
         ],
         "finding": "The author gives up moral rights."
       },
@@ -1152,7 +1322,9 @@
           "\\b(?:work|book|film|photo\\w*|song|published?|publication|design|article|script)\\b"
         ],
         "none_of": [
-          "\\b(?:shall not be (?:left|omitted|removed)|copyright notice)\\b"
+          "\\b(?:shall not be (?:left|omitted|removed)|copyright notice)\\b",
+          "\\bhereafter exist|\\bdoes not include\\b|\\bclearances\\b|\\\" shall mean\\b",
+          "\\bdoes not retain\\b|\\bcome into existence\\b|\\\" means\\b"
         ],
         "finding": "The author gives up moral rights."
       }
@@ -1191,7 +1363,8 @@
           "\\boral(?:ly)?\\b|\\bverbal|\\bside letter\\b|\\bnot (?:be )?(?:in writing|recorded|regist)|\\bwithout (?:any )?(?:writ|regist)"
         ],
         "none_of": [
-          "\\bno oral\\b|\\bnot (?:be )?(?:varied|changed) oral"
+          "\\bno oral\\b|\\bnot (?:be )?(?:varied|changed) oral",
+          "\\bwhether written or oral\\b"
         ],
         "finding": "The patent deal is not in one signed document, or is not to be registered."
       },
@@ -1239,7 +1412,14 @@
           "\\b(?:shall|must|agrees? to|required to|will)\\b.{0,60}\\b(?:buy|purchase|acquire|obtain|procure|source)\\b|\\b(?:shall|will|may|must|agrees?)(?: \\w+)? not (?:to )?(?:challenge|contest|dispute|question)|\\bexclusive(?:ly)?\\b.{0,30}\\b(?:grant|assign)[- ]?back|\\bimprovements?\\b.{0,80}\\bexclusive|\\bpackage licen"
         ],
         "none_of": [
-          "\\bfree to\\b|\\bnot (?:be )?(?:required|obliged|bound) to\\b"
+          "\\bfree to\\b|\\bnot (?:be )?(?:required|obliged|bound) to\\b",
+          "\\bmutually determine\\b|\\binfring\\w*|\\bwill sell\\b",
+          "\\bas between\\b|\\bmay obtain patent",
+          "\\bnot file for\\b|\\boption to obtain a licen[cs]e\\b",
+          "\\bentitled to obtain and hold in its own name\\b",
+          "\\bpursue maintaining\\b",
+          "\\bnot apply for\\b|\\bfirst refusal\\b",
+          "^(?!.*\\b(?:licensor|patentee|patent owner|challeng\\w*|contest\\w*|disput\\w*|question\\w*|oppos\\w*|grant[- ]?backs?|package licen\\w*|improvements?|goods|materials|parts|supplies|components|consumables|unpatented)\\b)|\\bneither party shall acquire\\b|\\bbiological material\\b"
         ],
         "finding": "The patent licence has a condition the Act makes void."
       },
@@ -1251,7 +1431,14 @@
           "\\b(?:not|never|no|cannot)\\b.{0,40}\\b(?:disput\\w*|challeng\\w*|question\\w*|contest\\w*|oppos\\w*)\\b.{0,40}\\b(?:validity|patent)\\b|\\b(?:buy|purchase|obtain|source|procure)\\w*\\b.{0,60}\\b(?:only|exclusively|solely)\\b.{0,15}\\bfrom the (?:licensor|patentee)|\\b(?:only|exclusively|solely)\\b.{0,30}\\b(?:buy|purchase|obtain|source)\\w*\\b.{0,40}\\bfrom the (?:licensor|patentee)"
         ],
         "none_of": [
-          "\\b(?:trade ?marks?|copyright|rent|premises)\\b"
+          "\\b(?:trade ?marks?|copyright|rent|premises)\\b",
+          "\\bmutually determine\\b|\\binfring\\w*|\\bwill sell\\b",
+          "\\bas between\\b|\\bmay obtain patent",
+          "\\bnot file for\\b|\\boption to obtain a licen[cs]e\\b",
+          "\\bentitled to obtain and hold in its own name\\b",
+          "\\bpursue maintaining\\b",
+          "\\bnot apply for\\b|\\bfirst refusal\\b",
+          "^(?!.*\\b(?:licensor|patentee|patent owner|challeng\\w*|contest\\w*|disput\\w*|question\\w*|oppos\\w*|grant[- ]?backs?|package licen\\w*|improvements?|goods|materials|parts|supplies|components|consumables|unpatented)\\b)|\\bneither party shall acquire\\b|\\bbiological material\\b"
         ],
         "finding": "The patent licence has a condition the Act makes void."
       }

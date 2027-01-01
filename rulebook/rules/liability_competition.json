@@ -27,7 +27,8 @@
           "\\b(?:fix|maintain|agree (?:on|upon))\\b.{0,40}\\b(?:common|uniform|same|minimum|selling|sale)\\b.{0,20}\\b(?:price|rate)s?|\\b(?:same|uniform|identical|common) (?:\\w+ )?(?:price|rate)s?\\b|\\bnot (?:sell|quote|price)\\b.{0,60}\\bbelow\\b|\\bneither\\b.{0,40}\\b(?:sell|supply)\\b.{0,40}\\bother's\\b|\\b(?:divide|allocate|share|split|carve)\\b.{0,60}\\b(?:markets?|customers?|territor\\w+|regions?)\\b|\\beach\\b.{0,60}\\bnot (?:sell|supply|solicit|approach)\\b.{0,60}\\b(?:other's|others)\\b|\\b(?:limit|restrict|reduce|cap|curtail)\\b.{0,40}\\b(?:output|production|supply)\\b|\\b(?:bid|bids|tender|tenders|quotation)s?\\b.{0,100}\\b(?:rotat\\w*|take turns|in turn|not (?:submit|bid)|higher (?:bid|price)|cover|agreed (?:price|rate)|win)\\b|\\b(?:decide|agree)\\b.{0,80}\\b(?:lowest|winning|who (?:will|shall) (?:win|bid|quote)|which of them)\\b|\\b(?:not (?:submit|bid)|rotat\\w*|take turns|higher)\\b.{0,60}\\b(?:bid|tender)s?\\b"
         ],
         "none_of": [
-          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b"
+          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b",
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
         ],
         "finding": "Competitors agree on prices, output, markets or bids."
       },
@@ -39,7 +40,8 @@
           "\\b(?:fix|maintain|agree (?:on|upon))\\b.{0,40}\\b(?:common|uniform|same|minimum|selling|sale)\\b.{0,20}\\b(?:price|rate)s?|\\b(?:same|uniform|identical|common) (?:\\w+ )?(?:price|rate)s?\\b|\\bnot (?:sell|quote|price)\\b.{0,60}\\bbelow\\b|\\bneither\\b.{0,40}\\b(?:sell|supply)\\b.{0,40}\\bother's\\b|\\b(?:divide|allocate|share|split|carve)\\b.{0,60}\\b(?:markets?|customers?|territor\\w+|regions?)\\b|\\beach\\b.{0,60}\\bnot (?:sell|supply|solicit|approach)\\b.{0,60}\\b(?:other's|others)\\b|\\b(?:limit|restrict|reduce|cap|curtail)\\b.{0,40}\\b(?:output|production|supply)\\b|\\b(?:bid|bids|tender|tenders|quotation)s?\\b.{0,100}\\b(?:rotat\\w*|take turns|in turn|not (?:submit|bid)|higher (?:bid|price)|cover|agreed (?:price|rate)|win)\\b|\\b(?:decide|agree)\\b.{0,80}\\b(?:lowest|winning|who (?:will|shall) (?:win|bid|quote)|which of them)\\b|\\b(?:not (?:submit|bid)|rotat\\w*|take turns|higher)\\b.{0,60}\\b(?:bid|tender)s?\\b"
         ],
         "none_of": [
-          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b"
+          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b",
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
         ],
         "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
       },
@@ -51,7 +53,8 @@
           "(?:\\b(?:divide|share|split|allocat\\w*|carve)\\b.{0,40}\\b(?:markets?|districts?|areas?|territor\\w*|customers?|regions?|cities|zones?)\\b|\\b(?:same|common|minimum|uniform|agreed) (?:selling |sale )?prices?\\b|\\bnot\\b.{0,30}\\b(?:quote|sell|bid|offer|charge)\\b.{0,30}\\b(?:below|less than|under|in each other)\\b|\\b(?:tenders?|bids?)\\b.{0,50}\\b(?:take turns|rotat\\w*|withdraw|higher quote|let .{0,20}win|agreed)\\b|\\b(?:limit|restrict|reduce|cut)\\b.{0,20}\\b(?:production|output|supply)\\b)"
         ],
         "none_of": [
-          "\\b(?:agreed price|contract price|shares? (?:in|of) the company|employee|licensee|resale|resell|dealer shall|distributor shall|tenant|lease|profits?|costs)\\b"
+          "\\b(?:agreed price|contract price|shares? (?:in|of) the company|employee|licensee|resale|resell|dealer shall|distributor shall|tenant|lease|profits?|costs)\\b",
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
         ],
         "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
       },
@@ -63,7 +66,8 @@
           "\\b(?:agree\\w*|shall|will|decide|fix\\w*)\\b.{0,25}\\b(?:common|same|uniform|minimum|identical|joint|agreed)\\b.{0,12}\\b(?:prices?|rates?|tariff|discounts?|quote|charges)\\b"
         ],
         "none_of": [
-          "\\b(?:minimum wages?|same price as|not|never|exchange rate|interest|mrp|uniform rate of tax|reseller|distributor|landlord)\\b"
+          "\\b(?:minimum wages?|same price as|not|never|exchange rate|interest|mrp|uniform rate of tax|reseller|distributor|landlord)\\b",
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
         ],
         "finding": "Competitors agree on prices, areas, customers or bids."
       }
@@ -99,7 +103,11 @@
         "none_of": [
           "\\b(?:its|his|their) own resale price\\b|\\bonly a suggestion\\b|\\brecommended price\\b",
           "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
-          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b",
+          "\\bnon-? ?exclusive\\b|\\bwhereas\\b|\\bwish(?:es)? to (?:appoint|be appointed)\\b|\\bsalvage\\b|\\\" means\\b|\\bincludes any other products\\b|\\bcertif",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bother(?:wise)? dispose\\b|\\btransfer any of the rights\\b|\\bshares\\b|\\bsecurities\\b|\\bexclusive territory for the\\b|\\brelative fault\\b|\\bstock rotation\\b|\\bsell, transfer, or other|\\bexclusive distribut\\w+ agreement\\b|\\bdefault of any\\b|\\bconfidential\\b",
+          "\\bfree to determine\\b|\\bdoes not grant\\b|\\buser data\\b|\\bfranchisee of a competing\\b|\\bconverts the hotel\\b"
         ]
       },
       {
@@ -112,7 +120,11 @@
         "none_of": [
           "\\b(?:free to|may also|not restrict\\w*|nothing|employee)\\b",
           "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
-          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b",
+          "\\bnon-? ?exclusive\\b|\\bwhereas\\b|\\bwish(?:es)? to (?:appoint|be appointed)\\b|\\bsalvage\\b|\\\" means\\b|\\bincludes any other products\\b|\\bcertif",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bother(?:wise)? dispose\\b|\\btransfer any of the rights\\b|\\bshares\\b|\\bsecurities\\b|\\bexclusive territory for the\\b|\\brelative fault\\b|\\bstock rotation\\b|\\bsell, transfer, or other|\\bexclusive distribut\\w+ agreement\\b|\\bdefault of any\\b|\\bconfidential\\b",
+          "\\bfree to determine\\b|\\bdoes not grant\\b|\\buser data\\b|\\bfranchisee of a competing\\b|\\bconverts the hotel\\b"
         ],
         "finding": "The clause restricts dealing, territory or resale price."
       },
@@ -127,7 +139,11 @@
         "none_of": [
           "\\b(?:recommended|suggested|maximum|not more than|own price|free to)\\b",
           "\\b(?:may|free to|can) sell (?:other|any other|competing|rival|goods of other)\\b",
-          "\\bfree to (?:determine|set|fix|decide|choose)\\b"
+          "\\bfree to (?:determine|set|fix|decide|choose)\\b",
+          "\\bnon-? ?exclusive\\b|\\bwhereas\\b|\\bwish(?:es)? to (?:appoint|be appointed)\\b|\\bsalvage\\b|\\\" means\\b|\\bincludes any other products\\b|\\bcertif",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bother(?:wise)? dispose\\b|\\btransfer any of the rights\\b|\\bshares\\b|\\bsecurities\\b|\\bexclusive territory for the\\b|\\brelative fault\\b|\\bstock rotation\\b|\\bsell, transfer, or other|\\bexclusive distribut\\w+ agreement\\b|\\bdefault of any\\b|\\bconfidential\\b",
+          "\\bfree to determine\\b|\\bdoes not grant\\b|\\buser data\\b|\\bfranchisee of a competing\\b|\\bconverts the hotel\\b"
         ],
         "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
       },
@@ -139,7 +155,11 @@
           "\\b(?:only|solely|exclusively|all (?:its|his|their))\\b.{0,35}\\b(?:from|of) (?:the )?(?:company|supplier|manufacturer|franchisor|seller|us|brand)\\b|\\b(?:no|not|never)\\b.{0,20}\\b(?:other|another|rival|competing) (?:suppliers?|brands?|makes?|manufacturer|company|source)\\b"
         ],
         "none_of": [
-          "\\b(?:may (?:buy|purchase|sell) from any|free to|invoice|payment|instructions|written consent of the company only)\\b"
+          "\\b(?:may (?:buy|purchase|sell) from any|free to|invoice|payment|instructions|written consent of the company only)\\b",
+          "\\bnon-? ?exclusive\\b|\\bwhereas\\b|\\bwish(?:es)? to (?:appoint|be appointed)\\b|\\bsalvage\\b|\\\" means\\b|\\bincludes any other products\\b|\\bcertif",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bother(?:wise)? dispose\\b|\\btransfer any of the rights\\b|\\bshares\\b|\\bsecurities\\b|\\bexclusive territory for the\\b|\\brelative fault\\b|\\bstock rotation\\b|\\bsell, transfer, or other|\\bexclusive distribut\\w+ agreement\\b|\\bdefault of any\\b|\\bconfidential\\b",
+          "\\bfree to determine\\b|\\bdoes not grant\\b|\\buser data\\b|\\bfranchisee of a competing\\b|\\bconverts the hotel\\b"
         ],
         "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
       },
@@ -150,7 +170,11 @@
           "\\b(?:take|accept|do|undertake|provide|handle)\\b.{0,6}\\bno\\b.{0,12}\\b(?:work|business|orders?|assignment|services?)\\b.{0,15}\\b(?:from|for)\\b.{0,10}\\b(?:any |an)?other\\b"
         ],
         "none_of": [
-          "\\b(?:salary|employee)\\b"
+          "\\b(?:salary|employee)\\b",
+          "\\bnon-? ?exclusive\\b|\\bwhereas\\b|\\bwish(?:es)? to (?:appoint|be appointed)\\b|\\bsalvage\\b|\\\" means\\b|\\bincludes any other products\\b|\\bcertif",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bother(?:wise)? dispose\\b|\\btransfer any of the rights\\b|\\bshares\\b|\\bsecurities\\b|\\bexclusive territory for the\\b|\\brelative fault\\b|\\bstock rotation\\b|\\bsell, transfer, or other|\\bexclusive distribut\\w+ agreement\\b|\\bdefault of any\\b|\\bconfidential\\b",
+          "\\bfree to determine\\b|\\bdoes not grant\\b|\\buser data\\b|\\bfranchisee of a competing\\b|\\bconverts the hotel\\b"
         ],
         "finding": "The clause restricts the reseller's price, suppliers, area or dealings. This is unlawful only if it harms competition."
       }
@@ -353,7 +377,9 @@
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
           "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
-          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)",
+          "\\bpast due\\b|\\bcancellations?, prepayments?\\b|\\bclassified\\b|\\bunder a receivable\\b",
+          "\\bletters? of credit\\b|\\btranche\\b|\\bnew orders\\b"
         ],
         "finding": "Early repayment is refused."
       },
@@ -369,7 +395,9 @@
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
           "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
-          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)",
+          "\\bpast due\\b|\\bcancellations?, prepayments?\\b|\\bclassified\\b|\\bunder a receivable\\b",
+          "\\bletters? of credit\\b|\\btranche\\b|\\bnew orders\\b"
         ],
         "finding": "Early repayment is refused."
       },
@@ -386,7 +414,9 @@
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
           "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
-          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)",
+          "\\bpast due\\b|\\bcancellations?, prepayments?\\b|\\bclassified\\b|\\bunder a receivable\\b",
+          "\\bletters? of credit\\b|\\btranche\\b|\\bnew orders\\b"
         ],
         "finding": "Early repayment of the loan is barred or penalised."
       }
@@ -665,7 +695,8 @@
           "\\bdefect|\\bdamaged\\b|\\bfaulty\\b|\\bany (?:reason|circumstances?)\\b|\\bwhatsoever\\b"
         ],
         "none_of": [
-          "\\bexcept\\b|\\bunless\\b|\\bother than\\b|\\bsave\\b"
+          "\\bexcept\\b|\\bunless\\b|\\bother than\\b|\\bsave\\b",
+          "\\bnot lost or damaged\\b|\\bnot withhold delivery\\b|\\bshall correct or repair\\b|\\bto replacement\\b|\\bor replace the\\b"
         ],
         "finding": "Refunds or returns are refused even for defects."
       },
@@ -675,7 +706,10 @@
         "all_of": [
           "\\b(?:sales?|purchases?) (?:is|are) final\\b|\\bnot be taken back\\b|\\bonce sold\\b.{0,40}\\bnot\\b|\\bno (?:refunds?|returns?|exchange)\\b|\\bnon-?refundable\\b|\\bnot (?:be )?(?:refund|return|replac|exchang|accept (?:any )?returns)|\\bnot (?:give|provide|allow) (?:any )?(?:refund|return)"
         ],
-        "finding": "Refunds or returns are refused. Check that defects are excepted."
+        "finding": "Refunds or returns are refused. Check that defects are excepted.",
+        "none_of": [
+          "\\bnot lost or damaged\\b|\\bnot withhold delivery\\b|\\bshall correct or repair\\b|\\bto replacement\\b|\\bor replace the\\b"
+        ]
       },
       {
         "type": "clause",
@@ -698,7 +732,8 @@
           "\\b(?:defect\\w*|faulty|fault|not work\\w*|damaged|broken|deficien\\w*|wrong (?:item|goods|product)|does not work|do not work)\\b"
         ],
         "none_of": [
-          "\\b(?:unless|except|save|other than|only if|misus\\w*|caused by the (?:customer|buyer)|delay)\\b"
+          "\\b(?:unless|except|save|other than|only if|misus\\w*|caused by the (?:customer|buyer)|delay)\\b",
+          "\\bnot lost or damaged\\b|\\bnot withhold delivery\\b|\\bshall correct or repair\\b|\\bto replacement\\b|\\bor replace the\\b"
         ],
         "finding": "Refunds or returns are refused even for defects."
       },
@@ -709,7 +744,8 @@
           "\\b(?:no|not|non|never|nor|cannot)\\b.{0,50}\\b(?:refund\\w*|money back|returned|taken back|exchang\\w*|return|replac\\w*|refundable)\\b|\\bnon-?refundable\\b"
         ],
         "none_of": [
-          "\\b(?:defect\\w*|faulty|fault|not work\\w*|damaged|broken|deficien\\w*|wrong (?:item|goods|product)|does not work|do not work)\\b|\\b(?:unless|except|save|other than|within|deposit|days)\\b"
+          "\\b(?:defect\\w*|faulty|fault|not work\\w*|damaged|broken|deficien\\w*|wrong (?:item|goods|product)|does not work|do not work)\\b|\\b(?:unless|except|save|other than|within|deposit|days)\\b",
+          "\\bnot lost or damaged\\b|\\bnot withhold delivery\\b|\\bshall correct or repair\\b|\\bto replacement\\b|\\bor replace the\\b"
         ],
         "finding": "Refunds or returns are refused. Check that defects are excepted."
       }
@@ -745,7 +781,12 @@
           "\\bterminat",
           "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
         ],
-        "finding": "The contract can be ended because the other side enters insolvency."
+        "finding": "The contract can be ended because the other side enters insolvency.",
+        "none_of": [
+          "^(?:\\W*[\\d.]+ )?termination (?:in|on|upon)\\b.{0,30}\\.?$|\\bprocessing liquidations\\b|\\bunaffected by\\b|\\d+\\.\\d+ .{0,80}\\d+\\.\\d+ |\\bor quits the service\\b|\\bsecurity deposit\\b",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bprovides for termination upon\\b|\\baggregate accreted\\b"
+        ]
       },
       {
         "type": "clause",
@@ -755,7 +796,10 @@
           "\\b(?:terminat\\w*|ends?|cancel\\w*|over|cease\\w*|come to an end)\\b"
         ],
         "none_of": [
-          "\\b(?:not|no|liquidated damages|nothing|means|definition\\w*)\\b"
+          "\\b(?:not|no|liquidated damages|nothing|means|definition\\w*)\\b",
+          "^(?:\\W*[\\d.]+ )?termination (?:in|on|upon)\\b.{0,30}\\.?$|\\bprocessing liquidations\\b|\\bunaffected by\\b|\\d+\\.\\d+ .{0,80}\\d+\\.\\d+ |\\bor quits the service\\b|\\bsecurity deposit\\b",
+          "^(?!.*\\b(?:shall|will|may|must|can|cannot|is|are|be|has|have|agrees?|undertakes?|pays?|gives?|not|no|if|ends?|enters?|keeps?|waives?|takes?|accepts?|bears?|goes|go)\\b).{0,90}$",
+          "\\bprovides for termination upon\\b|\\baggregate accreted\\b"
         ],
         "finding": "The contract can be ended because the other side enters insolvency."
       }
@@ -904,7 +948,8 @@
         ],
         "finding": "Security is claimed from law alone.",
         "none_of": [
-          "\\b(?:laid down|provided|required|permitted|prescribed) by law\\b|\\baccording to law\\b"
+          "\\b(?:laid down|provided|required|permitted|prescribed) by law\\b|\\baccording to law\\b",
+          "\\blien that attaches\\b|\\bsafety and security\\b|\\bwill be a security agreement\\b"
         ]
       }
     ]

@@ -9,6 +9,7 @@ applies to the parties, whether the wording matches, and how to report it.
 It is a first screen for a lawyer to review, not legal advice.
 """
 import datetime
+import itertools
 import json
 import re
 from functools import lru_cache
@@ -68,6 +69,9 @@ _WORD_VALUE = {**{w: n for n, w in enumerate(_ONES)}, **_TENS}
 _NUMBER_WORD = "(?:" + "|".join([*_WORD_VALUE, "hundred"]) + ")"
 _NUMBER = (r"(?:(?P<digits>\d+)(?:st|nd|rd|th)?(?:\s*\([a-z\s-]+\))?|(?P<words>" + _NUMBER_WORD +
            r"(?:[\s-]+(?:and\s+)?" + _NUMBER_WORD + r")*)(?:\s*\(\s*\d+\s*\))?)")
+# Words further apart than this, in characters, are not about the same point. A problem is
+# then not raised. Real contracts have sentences of 1,000 characters and more.
+FAR_APART = 200
 # Months are counted as 30 days and years as 365.
 _UNIT_DAYS = {"hour": 1 / 24, "day": 1, "week": 7, "fortnight": 14, "month": 30, "year": 365}
 _DURATION = _NUMBER + (r"\s*\)?[\s-]*(?:(?:calendar|working|business|clear|consecutive)\s+)?"
@@ -228,14 +232,29 @@ def _limit_hits(found, limit, above, within):
     return [words for _, words in found] if all(v <= limit[within] for v, _ in found) else []
 
 
+def _width(hits):
+    return max(h.end() for h in hits) - min(h.start() for h in hits)
+
+
+def _nearest(hits):
+    """One match for each pattern, chosen so that they stand as close together as possible."""
+    if not hits:
+        return []
+    return min(([min(h, key=lambda m: max(m.end(), a.end()) - min(m.start(), a.start())) for h in hits]
+                for a in hits[0]), key=_width)
+
+
 def _matched_text(match, text):
     """The words that triggered the rule, or None if it does not match."""
     if any(_compiled(p).search(text) for p in match.get("none_of", [])):
         return None
-    hits = [_compiled(p).search(text) for p in match.get("all_of", [])]
+    hits = [list(itertools.islice(_compiled(p).finditer(text), 30)) for p in match.get("all_of", [])]
     if not all(hits):
         return None
-    evidence = [h.group(0).strip() for h in hits]
+    nearest = _nearest(hits)
+    if match.get("verdict") != "no_issue_found" and nearest and _width(nearest) > FAR_APART:
+        return None
+    evidence = [h.group(0).strip() for h in nearest]
     if "duration" in match:
         limit = match["duration"]
         evidence = _limit_hits(list(_durations(text, limit["before"])), limit,
@@ -247,6 +266,11 @@ def _matched_text(match, text):
             evidence = [words for value, words in found if value < limit["less_than"]]
         else:
             evidence = [words for value, words in found if value > limit["more_than"]]
+    if nearest and match.get("verdict") != "no_issue_found" and match.keys() & {"duration", "percent"}:
+        start, end = min(h.start() for h in nearest), max(h.end() for h in nearest)
+        evidence = [words for words in evidence if any(
+            max(end, m.end()) - min(start, m.start()) <= FAR_APART + len(words)
+            for m in re.finditer(re.escape(words), text))]
     return evidence or None
 
 

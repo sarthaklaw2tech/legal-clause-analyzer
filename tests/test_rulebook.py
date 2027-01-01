@@ -306,3 +306,13 @@ def test_initials_in_a_name_do_not_end_the_sentence():
     clause = "The sole arbitrator shall be {}, brother of the Managing Director of the Company."
     assert ids(clause.format("Mr R. K. Mehta")) == ids(clause.format("Mr Mehta"))
     assert "ARB-02" in ids(clause.format("Mr R. K. Mehta"))
+
+
+def test_words_far_apart_in_one_sentence_are_not_joined_into_a_problem():
+    near = "The Employee shall not, after leaving the Company, join any competitor."
+    filler = "as set out in the schedule and in the notes to the schedule and " * 5
+    far = ("The Employee shall not smoke in the office, " + filler + "after leaving the Company, "
+           + filler + "may join any competitor.")
+    assert len(far) > 2 * engine.FAR_APART
+    assert "VAL-03" in ids(near)
+    assert "VAL-03" not in ids(far)

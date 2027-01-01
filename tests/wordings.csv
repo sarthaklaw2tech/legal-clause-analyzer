@@ -1143,6 +1143,7 @@ lawful,,{},The laws of India govern this Agreement.
 lawful,,{},The Company's Board passed a resolution on 1 March 2027 authorising the signatory to sign this Agreement.
 lawful,,{},The parties shall first try to settle any dispute by discussion between their senior managers within 30 days.
 lawful,,{},"The Licensor grants a licence to use the trade mark in India, subject to the quality standards in Schedule 3."
+lawful,,{},The Buyer shall pay interest at 12% a year on any amount not paid by the due date.
 lawful,,{},"The expert's decision on the quality of the goods shall be final, except for fraud or clear mistake."
 lawful,,{},The Supplier shall replace any defective part free of charge within 48 hours.
 lawful,,{},The export price shall be received in India through an authorised dealer bank within six months of shipment.
@@ -1770,3 +1771,23 @@ lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""indivi
 lawful,,{},"The Licensor is a company registered in Israel, and the courts at Pune shall have exclusive jurisdiction."
 lawful,,{},"The courts at Coimbatore, Tamil Nadu shall have exclusive jurisdiction over all disputes."
 lawful,,{},The goods shall be shipped from Texas and the Buyer shall decide on the port of delivery.
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","On the expiry of the Lease, the Lessee shall remove itself and all its belongings from the Premises and hand over possession to the Lessor."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",The Lessor has no objection to the Lessee removing the furniture that the Lessee has installed.
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","If fire makes the Premises unfit for use through no default of the Lessee, the Lessee shall have the right to terminate this Lease forthwith by notice to the Lessor."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",The Lessee shall not be liable to pay any charges for electricity used before the Lease began.
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}",This engagement shall not entitle the Employee to claim regular employment in the Institute at any time.
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}",The experience certificate shall be issued on the recommendation of the Project Manager on satisfactory completion of the work assigned.
+lawful,,{},The Agency certifies that its directors have not been convicted of any offence in any court in India.
+lawful,,{},The deposit of an unsuccessful bidder shall be returned without interest after the award of the contract.
+lawful,,{},Neither party may bring a suit in any court other than the courts at Lucknow.
+lawful,,{},"No consent of any person, court or government body is needed for the Company to sign this Agreement."
+lawful,,{},Each party shall tell the other within no more than 48 hours of any claim or suit brought by a government body.
+lawful,,{},The Agent shall not start any legal action over an infringement of the trademark without the prior written consent of the Owner.
+lawful,,{},The Vendor is not liable for any settlement made without its written consent.
+lawful,,{},The Reseller shall not incur any liability on behalf of the Company.
+lawful,,{},The third arbitrator shall be chosen by the two arbitrators appointed by the parties and shall act as chairman of the tribunal.
+lawful,,{},"If the parties do not agree on an arbitrator within thirty days, each party shall appoint one arbitrator and the two arbitrators so appointed shall appoint the third arbitrator."
+lawful,,{},Each party shall keep the records of all payments made under this Agreement for a period of six years.
+lawful,,{},On termination the Reseller shall stop using the trade marks and shall not thereafter use any name similar to them.
+lawful,,{},The Company has not paid any bribe or kickback to any official.
+lawful,,{},"This Agreement is not affected by the bankruptcy laws of any other place, and no interest in it may be assigned without consent."

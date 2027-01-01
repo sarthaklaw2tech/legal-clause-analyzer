@@ -52,7 +52,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ]
       },
       {
@@ -83,7 +91,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "duration": {
           "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
@@ -123,7 +139,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -140,7 +164,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "duration": {
           "before": "\\b(?:pay|pays|paid|payable|payments?|payment terms?|credit(?: period)?|clear(?:ed|s)?|settled?|remit\\w*|releas\\w*|terms?)\\b.{0,70}?(?:\\b(?:within|in|after|is|than|at|only|takes?|terms? of|period of)|\\byou|:|,|-)",
@@ -161,7 +193,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -177,7 +217,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -192,7 +240,15 @@
           "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -206,7 +262,15 @@
         "none_of": [
           "\\b(?:rent|interest)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -218,7 +282,15 @@
         ],
         "none_of": [
           "\\b(?:rent|deposit|retention|whether or not|refund|salary|loan|penalt\\w*|notice|overseas|foreign)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "duration": {
           "before": "",
@@ -236,7 +308,15 @@
         ],
         "none_of": [
           "\\b(?:rent|retention|interest|terminat\\w*|notice|deposit|loan|refund\\w*|warranty|overseas|foreign|export|in advance|penalt\\w*|credit card)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "duration": {
           "before": "\\b(?:end of|expiry of|after|within|completion of|lapse of)",
@@ -253,7 +333,15 @@
         ],
         "none_of": [
           "\\b(?:rent|interest|in advance|advance|retainer|bonus|insurance|licen[cs]e fee)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       },
@@ -264,7 +352,299 @@
           "\\b(?:release|make|pay|clear|settle|remit)s?\\b.{0,20}\\b(?:payment|the (?:fee|price|bill|invoice|amount))\\b.{0,6}\\b(?:two|three|four|five|six|[2-6]) months? (?:after|from|of)\\b"
         ],
         "none_of": [
-          "\\b(?:rent|deposit|loan|retention|overseas|foreign)\\b"
+          "\\b(?:rent|deposit|loan|retention|overseas|foreign)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "^(?!.*\\b(?:invoices?|invoiced|bills?|billed|goods|services?|suppl\\w+|vendors?|contractors?|deliver\\w*|works?|receipt|price|fees?|payments?|dues?|amounts?|credit|balance|buyers?|clients?|customers?)\\b)",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows.",
+        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16.",
+        "none_of": [
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed",
+          "\\bmonthly\\b.{0,20}\\bfee",
+          "\\bretention\\b|\\bretained\\b|\\bexport",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ]
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bterminat|\\binterest\\b",
+          "\\bdisputes?\\b|\\barbitrat|\\bindemnif|\\bamicabl|\\bclaims?\\b|\\bnegotiat|\\bmediat|\\bcure\\b|\\bremed",
+          "\\bmonthly\\b.{0,20}\\bfee",
+          "\\bretention\\b|\\bretained\\b|\\bexport",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "duration": {
+          "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows.",
+        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invoices?|bills?|payments?|pay|paid|fees?|consideration|price|dues|charges)\\b",
+          "\\bnet[- ]?(?:4[6-9]|[5-9]\\d|1\\d\\d)\\b"
+        ],
+        "none_of": [
+          "\\bnet (?:\\d+ )?(?:salary|profit|worth)",
+          "\\bretention\\b|\\bretained\\b|\\bexport",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invoices?|bills?|payment terms?|credit period|price|consideration|fees?|services|goods)\\b",
+          "\\b(?:pay|pays|paid|payable|payments?|clear(?:ed|s)?|settled?|remit\\w*|releas\\w*|credit)\\b"
+        ],
+        "none_of": [
+          "\\b(?:retention|retained|notice|terminat\\w*|disput\\w*|interest|reject\\w*|object\\w*|accept or|warranty|defects?|guarantee|rent|refund\\w*|deposit|records?|audit\\w*|claims?|export\\w*|valid\\w*|term of|confiden\\w*|advance|tax return|arrears|indemnif\\w*|loses?|monthly|retainer|for a period)\\b",
+          "\\bretention\\b|\\bretained\\b|\\bexport",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|payment terms?|credit(?: period)?|clear(?:ed|s)?|settled?|remit\\w*|releas\\w*|terms?)\\b.{0,70}?(?:\\b(?:within|in|after|is|than|at|only|takes?|terms? of|period of)|\\byou|:|,|-)",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invoices?|bills?|payments?|fees?|price)\\b",
+          "\\b(?:paid|payable|cleared|settled|pay|released)\\b",
+          "\\b(?:second|third|fourth|fifth|sixth|2nd|3rd|4th|5th|6th) month (?:after|from|following)\\b|\\bafter (?:two|three|four|six) months\\b|\\bend of the quarter\\b|\\bonce a (?:quarter|year)\\b|\\bevery (?:six|three) months\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|retention|interest|terminat\\w*|notice|deposit)\\b",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invoices?|bills?|payments?|supplier|vendor)\\b",
+          "\\b(?:sixtieth|seventieth|seventy-fifth|ninetieth|hundred and twentieth|60th|75th|90th|120th|50th|fiftieth) day\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|notice|terminat\\w*|retention|deposit|loan|borrower)\\b",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:vendor|supplier|invoices?|bills?|payments?)\\b.{0,20}\\b(?:paid|released|made|cleared|settled|processed)\\b.{0,12}\\b(?:every|once (?:a|in a|every)|each|per) (?:quarter|three months|six months|half[- ]year|year)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|interest|in advance|retainer|dividend|royalt\\w*|for the services of)\\b",
+          "\\b(?:servic\\w*|inspect\\w*|maintain\\w*|clean\\w*)\\b.{0,15}\\bevery\\b",
+          "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invoices?|bills?|payments?|payable|payment terms)\\b",
+          "\\bnet (?:of )?(?:60|75|90|120|sixty|seventy[- ]five|ninety|one hundred and twenty)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|interest)\\b",
+          "\\b(?:overseas|foreign) client\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:we|company|client|buyer|customer|purchaser)\\b.{0,12}\\bpays?\\b.{0,30}\\b(?:you|suppliers?|vendors?|bills?|invoices?|contractors?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|deposit|retention|whether or not|refund|salary|loan|penalt\\w*|notice|overseas|foreign)\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "duration": {
+          "before": "",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:price|fees?|invoices?|bills?|payments?|amount)\\b",
+          "\\b(?:paid|payable|cleared|settled|released|pay)\\b",
+          "\\b(?:supplier|vendor|goods|service provider|services|supplies|work|contractor|consultant|agency)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|retention|interest|terminat\\w*|notice|deposit|loan|refund\\w*|warranty|overseas|foreign|export|in advance|penalt\\w*|credit card)\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:end of|expiry of|after|within|completion of|lapse of)",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:supplier|vendor|service provider|contractor|consultant|agency|invoices?|bills?)\\b",
+          "\\b(?:paid|payable|cleared|settled|released|pay)\\b.{0,12}\\b(?:half-? ?yearly|quarterly|six-? ?monthly|annually|yearly)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|interest|in advance|advance|retainer|bonus|insurance|licen[cs]e fee)\\b",
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
+        ],
+        "finding": "The payment period is longer than the 45 days the law allows."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:release|make|pay|clear|settle|remit)s?\\b.{0,20}\\b(?:payment|the (?:fee|price|bill|invoice|amount))\\b.{0,6}\\b(?:two|three|four|five|six|[2-6]) months? (?:after|from|of)\\b"
+        ],
+        "none_of": [
+          "\\b(?:rent|deposit|loan|retention|overseas|foreign)\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bsales or dispositions\\b|\\bcredit equal to\\b|\\bterminated\\b|\\btermination\\b|\\brenew\\b|\\bfails? to (?:provide|make) payment\\b|\\bclient inventory\\b|\\beffective date\\b",
+          "\\bsupport\\b.{0,40}\\bfor a period of\\b|\\blines? of credit\\b|\\bexecution of this agreement\\b|\\bunapproved transfer\\b|\\bcompeting brand\\b",
+          "\\bunidentified payment\\b",
+          "\\bbalance sheets?\\b|\\bbonuses\\b|\\bfails? to pay\\b.{0,80}\\bdelay is within\\b|\\bcalendar year end\\b|\\bfiscal year\\b",
+          "\\bcommission\\b|\\bcalendar quarter\\b|\\bused within\\b|\\bcorrections to amounts\\b|\\brejected product\\b|\\bcalendar years\\b|\\bmeet its obligations as they become due\\b",
+          "\\bforce majeure\\b|\\bcommencement of employment\\b|\\bincrease the payment\\b"
         ],
         "finding": "The payment period is longer than the 45 days the law allows."
       }
@@ -364,7 +744,12 @@
         ],
         "finding": "The clause takes away interest the supplier is entitled to by law.",
         "none_of": [
-          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b",
+          "\\bnor any interest (?:herein|therein|in)\\b|\\bwithout limitation,? (?:any )?interest\\b|\\b(?:nor|neither|not)\\b.{0,40}\\bdefaulted\\b|\\blate fees\\b|\\battorneys?'? fees\\b|\\bassign(?:ed|ment)?\\b|\\b(?:performance|bank) (?:bank )?guarantee\\b|\\bearnest money\\b|\\bemd\\b|\\bbid security\\b",
+          "\\bprincipal or interest\\b|\\bshall pay interest\\b|\\b1[89](?:\\.\\d+)? ?(?:%|per ?cent)|\\beighteen percent\\b",
+          "\\bownership interest\\b|\\bholiday\\b|\\bin violation of any\\b|\\bhighest (?:late interest )?rate (?:allowed|permitted|established)|\\bhighest late interest\\b",
+          "\\bbackup withholding\\b|\\bfailure to report\\b",
+          "\\bsuch interest shall not accrue\\b"
         ]
       },
       {
@@ -379,7 +764,12 @@
         },
         "finding": "The late-payment interest rate is below the legal rate.",
         "none_of": [
-          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b",
+          "\\bnor any interest (?:herein|therein|in)\\b|\\bwithout limitation,? (?:any )?interest\\b|\\b(?:nor|neither|not)\\b.{0,40}\\bdefaulted\\b|\\blate fees\\b|\\battorneys?'? fees\\b|\\bassign(?:ed|ment)?\\b|\\b(?:performance|bank) (?:bank )?guarantee\\b|\\bearnest money\\b|\\bemd\\b|\\bbid security\\b",
+          "\\bprincipal or interest\\b|\\bshall pay interest\\b|\\b1[89](?:\\.\\d+)? ?(?:%|per ?cent)|\\beighteen percent\\b",
+          "\\bownership interest\\b|\\bholiday\\b|\\bin violation of any\\b|\\bhighest (?:late interest )?rate (?:allowed|permitted|established)|\\bhighest late interest\\b",
+          "\\bbackup withholding\\b|\\bfailure to report\\b",
+          "\\bsuch interest shall not accrue\\b"
         ]
       },
       {
@@ -404,7 +794,12 @@
         ],
         "none_of": [
           "\\b(?:tax|gst|loan|deposit|without prejudice|not (?:be )?(?:less|lower)|conflict)\\b",
-          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b",
+          "\\bnor any interest (?:herein|therein|in)\\b|\\bwithout limitation,? (?:any )?interest\\b|\\b(?:nor|neither|not)\\b.{0,40}\\bdefaulted\\b|\\blate fees\\b|\\battorneys?'? fees\\b|\\bassign(?:ed|ment)?\\b|\\b(?:performance|bank) (?:bank )?guarantee\\b|\\bearnest money\\b|\\bemd\\b|\\bbid security\\b",
+          "\\bprincipal or interest\\b|\\bshall pay interest\\b|\\b1[89](?:\\.\\d+)? ?(?:%|per ?cent)|\\beighteen percent\\b",
+          "\\bownership interest\\b|\\bholiday\\b|\\bin violation of any\\b|\\bhighest (?:late interest )?rate (?:allowed|permitted|established)|\\bhighest late interest\\b",
+          "\\bbackup withholding\\b|\\bfailure to report\\b",
+          "\\bsuch interest shall not accrue\\b"
         ],
         "finding": "The clause takes away interest the supplier is entitled to by law."
       },
@@ -418,7 +813,12 @@
         ],
         "none_of": [
           "\\b(?:unless|shall not waive|beneficial interest|conflict|loan|borrower|title and interest|right, title|not (?:affect|prejudice|limit))\\b",
-          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b",
+          "\\bnor any interest (?:herein|therein|in)\\b|\\bwithout limitation,? (?:any )?interest\\b|\\b(?:nor|neither|not)\\b.{0,40}\\bdefaulted\\b|\\blate fees\\b|\\battorneys?'? fees\\b|\\bassign(?:ed|ment)?\\b|\\b(?:performance|bank) (?:bank )?guarantee\\b|\\bearnest money\\b|\\bemd\\b|\\bbid security\\b",
+          "\\bprincipal or interest\\b|\\bshall pay interest\\b|\\b1[89](?:\\.\\d+)? ?(?:%|per ?cent)|\\beighteen percent\\b",
+          "\\bownership interest\\b|\\bholiday\\b|\\bin violation of any\\b|\\bhighest (?:late interest )?rate (?:allowed|permitted|established)|\\bhighest late interest\\b",
+          "\\bbackup withholding\\b|\\bfailure to report\\b",
+          "\\bsuch interest shall not accrue\\b"
         ],
         "finding": "The supplier's right to late-payment interest is waived."
       },
@@ -432,7 +832,12 @@
         ],
         "none_of": [
           "\\b(?:unless|loan|borrower|tenant|does not (?:affect|waive))\\b",
-          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b",
+          "\\bnor any interest (?:herein|therein|in)\\b|\\bwithout limitation,? (?:any )?interest\\b|\\b(?:nor|neither|not)\\b.{0,40}\\bdefaulted\\b|\\blate fees\\b|\\battorneys?'? fees\\b|\\bassign(?:ed|ment)?\\b|\\b(?:performance|bank) (?:bank )?guarantee\\b|\\bearnest money\\b|\\bemd\\b|\\bbid security\\b",
+          "\\bprincipal or interest\\b|\\bshall pay interest\\b|\\b1[89](?:\\.\\d+)? ?(?:%|per ?cent)|\\beighteen percent\\b",
+          "\\bownership interest\\b|\\bholiday\\b|\\bin violation of any\\b|\\bhighest (?:late interest )?rate (?:allowed|permitted|established)|\\bhighest late interest\\b",
+          "\\bbackup withholding\\b|\\bfailure to report\\b",
+          "\\bsuch interest shall not accrue\\b"
         ],
         "finding": "The supplier's right to late-payment interest is waived."
       }
@@ -479,7 +884,10 @@
           "\\b(?:courts?|arbitrat\\w*)\\b",
           "\\b(?:disputes?|claims?|jurisdiction)\\b"
         ],
-        "finding": "The clause sends disputes only to a named court or arbitrator."
+        "finding": "The clause sends disputes only to a named court or arbitrator.",
+        "none_of": [
+          "\\bnon-? ?exclusive\\b"
+        ]
       }
     ]
   },
@@ -578,7 +986,10 @@
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
-          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bmaterial breach\\b|\\bremaining term\\b|\\bsupport\\b.{0,40}\\bfor a period of\\b|\\bcredit shall be approved\\b|\\bunapproved transfer\\b|\\bexecution of this agreement\\b"
         ]
       },
       {
@@ -593,7 +1004,10 @@
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
-          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bmaterial breach\\b|\\bremaining term\\b|\\bsupport\\b.{0,40}\\bfor a period of\\b|\\bcredit shall be approved\\b|\\bunapproved transfer\\b|\\bexecution of this agreement\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -609,7 +1023,10 @@
           "\\b(?:not (?:be )?(?:contingent|conditional|dependent|subject)|whether or not|regardless|irrespective|(?:receipt|receiving) (?:of )?(?:the |an? |its |such )?(?:\\w+ )?(?:invoices?|bill|goods|notice)|commission|interest|loan)\\b",
           "\\b(?:overseas|foreign) client\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
-          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bmaterial breach\\b|\\bremaining term\\b|\\bsupport\\b.{0,40}\\bfor a period of\\b|\\bcredit shall be approved\\b|\\bunapproved transfer\\b|\\bexecution of this agreement\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -624,7 +1041,10 @@
           "\\b(?:whether or not|even if|regardless|irrespective|loan|interest|commission|salary|wages|deposit|until the (?:buyer|client|customer) (?:pays|has paid))\\b",
           "\\b(?:overseas|foreign) client\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
-          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bmaterial breach\\b|\\bremaining term\\b|\\bsupport\\b.{0,40}\\bfor a period of\\b|\\bcredit shall be approved\\b|\\bunapproved transfer\\b|\\bexecution of this agreement\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -638,7 +1058,10 @@
         "none_of": [
           "\\b(?:not depend|whether or not|regardless|salary|loan|interest|title|refund)\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
-          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\bretain\\b|\\brecords\\b|\\bpast due\\b|\\bpremium\\b|\\binstal+ments?\\b|\\baudit|\\bshortfall\\b|\\broyalt|\\brepair\\b|\\bbenefits\\b|\\bwithhold payment|\\bshall be final\\b|\\bindemni|\\bliability\\b|\\bpolicy\\b|\\bbonus\\b|\\bcancellation\\b|\\bnot received within\\b|\\bexpense reimbursement|\\bsecurity deposit\\b|\\bdate of the event\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bmaterial breach\\b|\\bremaining term\\b|\\bsupport\\b.{0,40}\\bfor a period of\\b|\\bcredit shall be approved\\b|\\bunapproved transfer\\b|\\bexecution of this agreement\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       }
@@ -909,7 +1332,13 @@
           "\\b(?:make|making) no deduct|\\bno deductions?\\b|\\bwithout (?:any )?(?:deduct|withh|tax deduct|tds)|\\bno (?:tax|tds)\\b.{0,40}\\b(?:deduct|withh)|\\b(?:shall|will|may|must) not (?:deduct|withhold)\\b.{0,60}\\b(?:tax|tds)"
         ],
         "none_of": [
-          "\\bexcept\\b|\\bsave\\b|\\bother than\\b|\\bunless\\b|\\bsubject to\\b|\\brequired by law\\b|\\bas required\\b"
+          "\\bexcept\\b|\\bsave\\b|\\bother than\\b|\\bunless\\b|\\bsubject to\\b|\\brequired by law\\b|\\bas required\\b",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       },
@@ -932,7 +1361,13 @@
           "\\b(?:free of|free from|without|no|not|never|cannot)\\b.{0,40}\\b(?:deduct\\w*|withhold\\w*|cut|cuts|reduc\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:tax(?:es)?|tds|law|statutory|source|salary|wages|scope|interest|deposit|gst|insurance|leave|cost|risk|services|quality|unless|except|disput\\w*|set-?off rights|prejudice)\\b(?! whatsoever)"
+          "\\b(?:tax(?:es)?|tds|law|statutory|source|salary|wages|scope|interest|deposit|gst|insurance|leave|cost|risk|services|quality|unless|except|disput\\w*|set-?off rights|prejudice)\\b(?! whatsoever)",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       },
@@ -944,7 +1379,13 @@
           "\\b(?:no|nothing|not)\\b.{0,25}\\b(?:held back|kept back|withheld|taken off|subtracted|knocked off)\\b"
         ],
         "none_of": [
-          "\\b(?:tax\\w*|tds|law|statutory|source|salary|wages|disput\\w*|unless|except|consent|deposit)\\b"
+          "\\b(?:tax\\w*|tds|law|statutory|source|salary|wages|disput\\w*|unless|except|consent|deposit)\\b",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       },
@@ -956,7 +1397,13 @@
           "\\b(?:nothing (?:taken off|deducted|held back|withheld|cut)|without (?:taking|cutting|holding) (?:anything|any)|no (?:cut|tax cut))\\b"
         ],
         "none_of": [
-          "\\b(?:except|unless|other than tax|salary|wages|rent deposit)\\b"
+          "\\b(?:except|unless|other than tax|salary|wages|rent deposit)\\b",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       },
@@ -968,7 +1415,13 @@
           "\\b(?:free and clear|free) of\\b.{0,40}\\b(?:deduct\\w*|withhold\\w*|set-? ?off)\\b|\\bwithout\\b.{0,15}\\b(?:deduction|withholding)\\b.{0,25}\\bwhatsoever\\b"
         ],
         "none_of": [
-          "\\b(?:except|unless|save|required by law|other than|gross(?:ed)? up|salary|wages)\\b"
+          "\\b(?:except|unless|save|required by law|other than|gross(?:ed)? up|salary|wages)\\b",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       },
@@ -980,7 +1433,13 @@
           "\\b(?:not|never|no|without)\\b.{0,15}\\b(?:take out|taking out|deduct\\w*|withh\\w*|cut|cutting|subtract\\w*|keep back|apply|applied)\\b"
         ],
         "none_of": [
-          "\\b(?:unless|except|if (?:the )?(?:consultant|vendor|supplier|payee|provider)|certificate|lower|failure|exempt\\w*|failed|on gst|gst component)\\b"
+          "\\b(?:unless|except|if (?:the )?(?:consultant|vendor|supplier|payee|provider)|certificate|lower|failure|exempt\\w*|failed|on gst|gst component)\\b",
+          "\\bdeduction (?:of|for) (?:exchange|collection|value added)|\\bvalue added tax\\b|\\bnet sales\\b|\\bminimum\\b|\\bcredit half\\b|\\bno liabilit|\\bif\\b.{0,80}\\brequired to withhold\\b|\\bhad not been reduced|\\bprevious deduction\\b|\\bminimum amount\\b",
+          "\\bdeduction for (?:or on account of any such netting|depreciation|the items)|\\bno reduction shall apply\\b|\\bcumulative reductions\\b|\\bcertificate\\b|\\bgross sales\\b|\\bwithholding tax action\\b|\\bother costs or expenses\\b|\\bincreased to take into account\\b|\\bset-off payments\\b",
+          "\\bunreasonably withheld\\b|\\bwithout taking any interest\\b|\\bpenalty deducted\\b|\\bin time\\b|\\bgross rooms\\b|\\bmitigate\\b|\\bbebates\\b|\\brebates\\b|\\brecoverable from\\b",
+          "\\bmakes a payment without deduction\\b|\\breduced rate\\b",
+          "\\bpermitted to deduct\\b",
+          "\\bwithhold on behalf of\\b"
         ],
         "finding": "Payment is to be made with no deduction, and tax is not excepted."
       }
@@ -1072,7 +1531,9 @@
           "\\b(?:retain|keep|preserve)\\b.{0,15}\\b(?:original )?(?:invoices?|books|records)\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
           "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
-          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bcredit shall be approved\\b|\\bunapproved transfer\\b"
         ]
       },
       {
@@ -1087,7 +1548,9 @@
           "\\b(?:retain|keep|preserve)\\b.{0,15}\\b(?:original )?(?:invoices?|books|records)\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
           "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
-          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bcredit shall be approved\\b|\\bunapproved transfer\\b"
         ],
         "duration": {
           "before": "\\b(?:for|until|after|within|a)",
@@ -1108,7 +1571,9 @@
           "\\b(?:per annum|interest|increase\\w*|a year|every|each year|deposit|salary|wages|rent|advance|records?)\\b(?! after)",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
           "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
-          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bcredit shall be approved\\b|\\bunapproved transfer\\b"
         ],
         "finding": "Payment or retention may pass 180 days from the invoice."
       },
@@ -1125,7 +1590,9 @@
           "\\b(?:deposit|rent|interest|records?)\\b",
           "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
           "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
-          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b",
+          "\\bpreceding\\b|\\baudit period\\b|\\bretained by\\b|\\bnot preclude\\b|\\bnot prevent\\b|\\bcredit equal to\\b|\\bmaintenance fees\\b|\\bafter the effective date\\b|\\bsales or dispositions\\b|\\bterminated in\\b|\\bservice agreement executed\\b",
+          "\\bcredit shall be approved\\b|\\bunapproved transfer\\b"
         ],
         "finding": "Payment or retention may pass 180 days from the invoice."
       }
@@ -1413,7 +1880,10 @@
         "none_of": [
           "\\bnot\\b|\\bno\\b",
           "\\bborrower\\b",
-          "\\b(?:leave|salary|wages|petty cash)\\b"
+          "\\b(?:leave|salary|wages|petty cash)\\b",
+          "\\bcash (?:flows?|collections?|equivalents?|transfer|proceeds|applications?|securities|compensation|payment plan|management|discount|and carry)|\\breceivables?\\b|\\ball cash\\b|\\bpaying agent\\b|\\bbonus\\b|\\bshare options?\\b|\\bcash, (?:money|securities|receivable)|\\bdividend|\\bwire transfer\\b|\\bnon-cash\\b",
+          "\\bfor cash\\b|\\bcash rights\\b|\\bcash disbursements?\\b|\\bimmediately available\\b|\\bcompensation: \\(a\\) cash|\\bcash collateral\\b|\\bmeans? the total\\b",
+          "\\bcash purchase price\\b|\\bthird person\\b|\\btoken fees?\\b|\\bequal cash payments\\b|\\bindemnity may be paid\\b|\\bpayoff\\b|\\bline of credit\\b"
         ],
         "finding": "Payment is made outside a bank."
       },
@@ -1427,7 +1897,10 @@
         "none_of": [
           "\\bnot\\b|\\bno\\b",
           "\\bborrower\\b",
-          "\\b(?:leave|salary|wages|petty cash)\\b"
+          "\\b(?:leave|salary|wages|petty cash)\\b",
+          "\\bcash (?:flows?|collections?|equivalents?|transfer|proceeds|applications?|securities|compensation|payment plan|management|discount|and carry)|\\breceivables?\\b|\\ball cash\\b|\\bpaying agent\\b|\\bbonus\\b|\\bshare options?\\b|\\bcash, (?:money|securities|receivable)|\\bdividend|\\bwire transfer\\b|\\bnon-cash\\b",
+          "\\bfor cash\\b|\\bcash rights\\b|\\bcash disbursements?\\b|\\bimmediately available\\b|\\bcompensation: \\(a\\) cash|\\bcash collateral\\b|\\bmeans? the total\\b",
+          "\\bcash purchase price\\b|\\bthird person\\b|\\btoken fees?\\b|\\bequal cash payments\\b|\\bindemnity may be paid\\b|\\bpayoff\\b|\\bline of credit\\b"
         ],
         "finding": "Payment goes to a third party for a foreign party."
       },
@@ -1441,7 +1914,10 @@
         "none_of": [
           "\\b(?:not|no|never|cash flow|cash discount)\\b",
           "\\bborrower\\b",
-          "\\b(?:leave|salary|wages|petty cash)\\b"
+          "\\b(?:leave|salary|wages|petty cash)\\b",
+          "\\bcash (?:flows?|collections?|equivalents?|transfer|proceeds|applications?|securities|compensation|payment plan|management|discount|and carry)|\\breceivables?\\b|\\ball cash\\b|\\bpaying agent\\b|\\bbonus\\b|\\bshare options?\\b|\\bcash, (?:money|securities|receivable)|\\bdividend|\\bwire transfer\\b|\\bnon-cash\\b",
+          "\\bfor cash\\b|\\bcash rights\\b|\\bcash disbursements?\\b|\\bimmediately available\\b|\\bcompensation: \\(a\\) cash|\\bcash collateral\\b|\\bmeans? the total\\b",
+          "\\bcash purchase price\\b|\\bthird person\\b|\\btoken fees?\\b|\\bequal cash payments\\b|\\bindemnity may be paid\\b|\\bpayoff\\b|\\bline of credit\\b"
         ],
         "finding": "Payment is made outside a bank."
       },
@@ -1455,7 +1931,10 @@
         "none_of": [
           "\\b(?:not|no|never|token (?:money|amount|advance))\\b",
           "\\bborrower\\b",
-          "\\b(?:leave|salary|wages|petty cash)\\b"
+          "\\b(?:leave|salary|wages|petty cash)\\b",
+          "\\bcash (?:flows?|collections?|equivalents?|transfer|proceeds|applications?|securities|compensation|payment plan|management|discount|and carry)|\\breceivables?\\b|\\ball cash\\b|\\bpaying agent\\b|\\bbonus\\b|\\bshare options?\\b|\\bcash, (?:money|securities|receivable)|\\bdividend|\\bwire transfer\\b|\\bnon-cash\\b",
+          "\\bfor cash\\b|\\bcash rights\\b|\\bcash disbursements?\\b|\\bimmediately available\\b|\\bcompensation: \\(a\\) cash|\\bcash collateral\\b|\\bmeans? the total\\b",
+          "\\bcash purchase price\\b|\\bthird person\\b|\\btoken fees?\\b|\\bequal cash payments\\b|\\bindemnity may be paid\\b|\\bpayoff\\b|\\bline of credit\\b"
         ],
         "finding": "Payment is made outside a bank."
       },
@@ -1468,7 +1947,10 @@
         ],
         "none_of": [
           "\\b(?:not|no|never)\\b",
-          "\\b(?:leave|salary|wages|petty cash)\\b"
+          "\\b(?:leave|salary|wages|petty cash)\\b",
+          "\\bcash (?:flows?|collections?|equivalents?|transfer|proceeds|applications?|securities|compensation|payment plan|management|discount|and carry)|\\breceivables?\\b|\\ball cash\\b|\\bpaying agent\\b|\\bbonus\\b|\\bshare options?\\b|\\bcash, (?:money|securities|receivable)|\\bdividend|\\bwire transfer\\b|\\bnon-cash\\b",
+          "\\bfor cash\\b|\\bcash rights\\b|\\bcash disbursements?\\b|\\bimmediately available\\b|\\bcompensation: \\(a\\) cash|\\bcash collateral\\b|\\bmeans? the total\\b",
+          "\\bcash purchase price\\b|\\bthird person\\b|\\btoken fees?\\b|\\bequal cash payments\\b|\\bindemnity may be paid\\b|\\bpayoff\\b|\\bline of credit\\b"
         ],
         "finding": "Payment is made outside a bank."
       }
