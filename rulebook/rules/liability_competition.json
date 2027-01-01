@@ -349,7 +349,9 @@
         "none_of": [
           "\\bno (?:charge|fee|penalty|pre-?payment (?:charge|fee|penalty))|\\bnot (?:be )?(?:charge|liable|levied)",
           "\\bwithout (?:any )?(?:charge|fee|penalty|cost)\\b",
-          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment is refused."
       },
@@ -361,7 +363,9 @@
         ],
         "none_of": [
           "\\b(?:charges?|fees?|penalty|cost)\\b",
-          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment is refused."
       },
@@ -374,7 +378,9 @@
         ],
         "none_of": [
           "\\bnotice\\b",
-          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b"
+          "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment of the loan is barred or penalised."
       }
@@ -879,7 +885,10 @@
         "all_of": [
           "\\bstatutory (?:charge|lien)\\b|\\b(?:lien|charge|security)\\b.{0,60}\\b(?:by|under) (?:operation of )?law\\b"
         ],
-        "finding": "Security is claimed from law alone."
+        "finding": "Security is claimed from law alone.",
+        "none_of": [
+          "\\b(?:laid down|provided|required|permitted|prescribed) by law\\b|\\baccording to law\\b"
+        ]
       }
     ]
   },
@@ -992,7 +1001,8 @@
           "\\b(?:complaint|approach|file\\w*|right|jurisdiction|apply|recourse|proceedings|waives?)\\b"
         ],
         "none_of": [
-          "\\bnothing (?:in|contained|here)\\b|\\bnot (?:affect|limit|take away|exclude|prevent|restrict)|\\bwithout prejudice"
+          "\\bnothing (?:in|contained|here)\\b|\\bnot (?:affect|limit|take away|exclude|prevent|restrict)|\\bwithout prejudice",
+          "\\b(?:may|can|in addition)\\b.{0,15}\\b(?:use|pursue|seek|file|approach)\\b"
         ],
         "finding": "The consumer gives up the right to go to a Consumer Commission.",
         "reason": "The Supreme Court has held that an arbitration clause does not take away the Consumer Commission's power, and that the choice belongs to the consumer (Citicorp Finance v. Snehasis Nanda, 2025)."
@@ -1005,7 +1015,8 @@
           "\\bcourts?\\b|\\bcommission\\b|\\bforum\\b"
         ],
         "none_of": [
-          "\\barbitrat|\\bnothing in\\b"
+          "\\barbitrat|\\bnothing in\\b",
+          "\\b(?:may|can|in addition)\\b.{0,15}\\b(?:use|pursue|seek|file|approach)\\b"
         ],
         "finding": "The consumer must bring a case only in one place.",
         "reason": "A consumer may file a complaint where they live or work, or where the cause of action arose, whatever the contract says (section 34(2)).",
@@ -1028,7 +1039,8 @@
           "\\b(?:not|never|no|cannot|waives?|gives? up|nobody|barred|refrain\\w*|forgo\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:nothing|not (?:affect|limit|take away|exclude|prevent|restrict|stop)|without prejudice|nor does)\\b"
+          "\\b(?:nothing|not (?:affect|limit|take away|exclude|prevent|restrict|stop)|without prejudice|nor does)\\b",
+          "\\b(?:may|can|in addition)\\b.{0,15}\\b(?:use|pursue|seek|file|approach)\\b"
         ],
         "finding": "The consumer gives up the right to go to a Consumer Commission."
       }
