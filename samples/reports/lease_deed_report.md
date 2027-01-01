@@ -2,7 +2,7 @@
 
 File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 130. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -10,8 +10,8 @@ File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 | --- | --- | --- | --- |
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 7 | 5 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 7 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 1 | 5 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -34,13 +34,13 @@ These were given by the person who ran the report. They were not checked against
 | Recitals. WHEREAS the Lessor is the absolute ... | Not checked | - |
 | Recitals. AND WHEREAS the Lessee has approached ... | Not checked | - |
 | Clause 1 | No issue found | The lease is to be registered. (Registration Act, 1908, sections 17(1)(d), 49) |
-| Clause 2 | Not checked | - |
+| Clause 2 | No issue found | The rent increase is a fixed rate. (Indian Contract Act, 1872, section 29)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 3 | Not checked | - |
-| Clause 4. THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS | Not checked | - |
-| Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS | Not checked | - |
-| Clause 6 | Not checked | - |
-| Clause 7 | Not checked | - |
-| Clause 8 | Not checked | - |
+| Clause 4. THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS | No issue found | A limit on subletting is allowed. (Transfer of Property Act, 1882, section 108(j))<br>Limits on how the premises are used are allowed. (Transfer of Property Act, 1882, section 108(o)) |
+| Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS | No issue found | The tenant gets undisturbed possession. (Transfer of Property Act, 1882, section 108(c)) |
+| Clause 6 | No issue found | Ending the lease needs written notice of 15 days or more. (Transfer of Property Act, 1882, section 106)<br>The landlord may end the lease for breach, after notice. (Transfer of Property Act, 1882, section 111(g)) |
+| Clause 7 | No issue found | The clause says who pays stamp duty. (Indian Stamp Act, 1899, section 29) |
+| Clause 8 | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | SCHEDULE OF PROPERTY | Not checked | - |
 | Signatures | Not checked | - |
 
@@ -59,6 +59,142 @@ These were given by the person who ran the report. They were not checked against
 | **Notes** | Lease length is read from the wording. Yearly rent and year-to-year terms are not detected. |
 | **Rule** | REG-01. Not yet reviewed. Source checked: Official |
 | **Source** | Registration Act s.17(1)(d), s.49: https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf |
+
+### Clause 2: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, section 29 |
+| **Finding** | The rent increase is a fixed rate. |
+| **Tested for** | A rent increase with no fixed rate or method |
+| **Why it matters** | A fixed rate is certain, as section 29 requires. State limits on rent increases were not tested. |
+| **Applies to** | Leases and licences |
+| **Where** | Clause 2 |
+| **Wording** | That the monthly rent is Rs. 60,000/- (Rupees Sixty Thousand only) plus GST, payable in advance on or before the 7th day of each month, and shall increase by 5% after every 12 months. |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | LSE-08. Not yet reviewed. Source checked: Official |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | CGST Act, 2017, section 15 |
+| **Finding** | The clause says whether GST is included or extra. |
+| **Tested for** | Price does not say whether GST is included or extra |
+| **Why it matters** | Stating whether the price includes GST settles who bears it. |
+| **Applies to** | Taxable supply |
+| **Where** | Clause 2 |
+| **Wording** | That the monthly rent is Rs. 60,000/- (Rupees Sixty Thousand only) plus GST, payable in advance on or before the 7th day of each month, and shall increase by 5% after every 12 months. |
+| **Rule** | GST-01. Not yet reviewed. Source checked: Official |
+| **Source** | CGST Act s.15: https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf |
+
+### Clause 4. THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Transfer of Property Act, 1882, section 108(j) |
+| **Finding** | A limit on subletting is allowed. |
+| **Tested for** | A limit on subletting |
+| **Why it matters** | A tenant may sublet unless the contract says otherwise (section 108(j)). This contract says otherwise, which the section allows. |
+| **Applies to** | Leases and licences |
+| **Where** | Clause 4(iii) |
+| **Wording** | Not to sublet the said shop or any part of it without written consent; and |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
+| **Rule** | LSE-09. Not yet reviewed. Source checked: Copy |
+| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Transfer of Property Act, 1882, section 108(o) |
+| **Finding** | Limits on how the premises are used are allowed. |
+| **Tested for** | Permitted use |
+| **Why it matters** | The tenant may not put the premises to a use other than the one they were let for (section 108(o)). The parties may state that use. |
+| **Applies to** | Leases and licences |
+| **Where** | Clause 4(iv) |
+| **Wording** | To use the said shop only for lawful trade. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
+| **Rule** | LSE-16. Not yet reviewed. Source checked: Copy |
+| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+
+### Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Transfer of Property Act, 1882, section 108(c) |
+| **Finding** | The tenant gets undisturbed possession. |
+| **Tested for** | Quiet enjoyment |
+| **Why it matters** | The landlord is taken to promise that a tenant who pays the rent may hold the premises without interruption (section 108(c)). |
+| **Applies to** | Leases and licences |
+| **Where** | Clause 5(i) |
+| **Wording** | That the Lessee shall have quiet enjoyment of the said shop; and |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list. |
+| **Rule** | LSE-11. Not yet reviewed. Source checked: Copy |
+| **Source** | Transfer of Property Act, 1882, section 108: https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php |
+
+### Clause 6: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Transfer of Property Act, 1882, section 106 |
+| **Finding** | Ending the lease needs written notice of 15 days or more. |
+| **Tested for** | No notice period, or notice need not be in writing |
+| **Why it matters** | The notice must be in writing. Fifteen days is the period for a monthly lease if the contract is silent (section 106). |
+| **Applies to** | The lease does not set a notice period |
+| **Where** | Clause 6 |
+| **Wording** | PROVIDED ALWAYS and it is agreed that if the rent is unpaid for two months, the Lessor may end this lease by a notice of 15 days under section 106 of the Transfer of Property Act, 1882, and re-enter the said shop. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | LSE-02. Not yet reviewed. Source checked: Copy |
+| **Source** | Transfer of Property Act s.106: https://future.indiankanoon.org/doc/80042 |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Transfer of Property Act, 1882, section 111(g) |
+| **Finding** | The landlord may end the lease for breach, after notice. |
+| **Tested for** | No clear right to end the lease and re-enter |
+| **Why it matters** | A lease ends by forfeiture if it gives the landlord a right to re-enter on breach and the landlord gives written notice (section 111(g)). |
+| **Applies to** | The landlord wants to end the lease for breach |
+| **Where** | Clause 6 |
+| **Wording** | PROVIDED ALWAYS and it is agreed that if the rent is unpaid for two months, the Lessor may end this lease by a notice of 15 days under section 106 of the Transfer of Property Act, 1882, and re-enter the said shop. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | LSE-04. Not yet reviewed. Source checked: Secondary |
+| **Source** | Transfer of Property Act s.111(g): https://blog.ipleaders.in/lease-under-tpa-1882/ |
+
+### Clause 7: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Stamp Act, 1899, section 29 |
+| **Finding** | The clause says who pays stamp duty. |
+| **Tested for** | Clause does not say who pays stamp duty |
+| **Why it matters** | Section 29 sets who pays if the contract is silent, so the parties may choose. |
+| **Applies to** | Any document chargeable with duty |
+| **Where** | Clause 7 |
+| **Wording** | That the stamp duty and registration charges shall be paid by the Lessee alone. |
+| **Rule** | STA-02. Not yet reviewed. Source checked: Official |
+| **Source** | Stamp Act s.29: https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf |
+
+### Clause 8: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, section 28 |
+| **Finding** | Choosing courts for disputes is allowed. |
+| **Tested for** | Which courts will hear disputes |
+| **Why it matters** | Section 28 does not bar a clause that sends disputes to particular courts, if those courts are already competent to hear them. Whether the named court is competent was not tested. |
+| **Applies to** | All agreements |
+| **Where** | Clause 8 |
+| **Wording** | That disputes shall be decided by the courts at New Delhi. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
+| **Rule** | VAL-13. Not yet reviewed. Source checked: Official (Act); secondary (case) |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report): https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852 |
 
 ## 4. Terms that may be missing
 

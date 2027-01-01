@@ -34,6 +34,18 @@
           "\\bshall be (?:finally )?(?:referred|settled|resolved|submitted)"
         ],
         "finding": "Arbitration is optional, not binding."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:shall|will|must|is to|are to)\\b.{0,60}\\b(?:settled?|referred?|resolved?|decided?|submitted?|determined)\\b.{0,60}\\barbitrat|\\b(?:shall|will|must) (?:go to|refer\\b.{0,60}\\bto) arbitrat"
+        ],
+        "none_of": [
+          "\\b(?:may|can|could)\\b.{0,40}\\barbitrat|\\bif (?:both )?(?:the )?parties (?:so )?agree|\\b(?:appoint|nominat|nam(?:e|ed)|select|chos|choos|pick)\\w*\\b"
+        ],
+        "finding": "Disputes must go to arbitration.",
+        "reason": "Section 7 needs a clear agreement to refer disputes to arbitration, and this wording is mandatory. How the arbitrator is appointed was not tested here."
       }
     ]
   },
@@ -85,6 +97,30 @@
           "\\bfail\\w*.{0,100}\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b.{0,30}\\bappoint"
         ],
         "finding": "Both sides appoint the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|vendor|agency|managing director|chairman|director|owner|first party|second party|franchisor|authority|firm|management)(?:'s)?(?: (?:managing director|chairman|director|ceo|head|board))?\\b.{0,30}\\b(?:shall|may|will|can|alone|has the right to|is entitled to)\\b.{0,40}\\b(?:name|nominate|appoint|pick|choose|select|decide)\\b"
+        ],
+        "none_of": [
+          "\\bmutual|\\bjoint|\\bboth (?:the )?parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint|\\btogether\\b"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:both|all) (?:the )?(?:parties|sides)\\b.{0,30}\\b(?:agree\\w*|choose|select|appoint)|\\b(?:agreed|chosen|selected) (?:by|between|jointly by) (?:both |all )?(?:the )?parties\\b"
+        ],
+        "none_of": [
+          "\\bfail\\w*"
+        ],
+        "finding": "Both sides choose the arbitrator."
       }
     ]
   },
@@ -189,6 +225,19 @@
         },
         "absent": "\\bseat\\b",
         "finding": "There is an arbitration clause and no seat is named."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\barbitrat|\\btribunal\\b|\\bseat\\b",
+          "\\bseat\\b(?: of (?:the )?arbitration)?.{0,25}\\b(?:is|shall be|will be|at|in)\\b.{1,40}|\\barbitrat.{0,200}\\b(?:seated|sitting) (?:in|at)\\b"
+        ],
+        "none_of": [
+          "\\bno seat|\\bseat\\b.{0,40}\\b(?:decided|agreed|chosen) later"
+        ],
+        "finding": "The seat of arbitration is named.",
+        "reason": "The seat decides which court supervises the arbitration (section 20). Whether it fits the court named elsewhere was not tested."
       }
     ]
   },

@@ -48,7 +48,7 @@ REQUIRED = {"id", "area", "act", "section", "citation", "sources", "source_check
 OPTIONAL = {"applies_when", "never_when", "assumptions", "in_force_from", "in_force_until"}
 MATCH_KEYS = {"all_of", "none_of", "duration", "percent"}
 CHECK_KEYS = {
-    "clause": MATCH_KEYS | {"type", "verdict", "finding", "reason", "section"},
+    "clause": MATCH_KEYS | {"type", "verdict", "finding", "reason", "section", "unless_clause"},
     "missing": {"type", "when", "absent", "finding"},
     "manual": {"type", "when"},
 }
@@ -168,6 +168,7 @@ def validate_rules(rules):
                 if check.get("verdict") not in VERDICTS:
                     bad(f"unknown verdict {check.get('verdict')!r}")
                 _check_match(check, bad)
+                _check_patterns(check.get("unless_clause", []), bad)
             elif "when" in check:
                 _check_match(check["when"], bad)
             if check["type"] == "missing":
@@ -280,7 +281,8 @@ def check_clause(text, facts=None, rules=None, as_of=None):
     """
     facts = _check_facts(facts)
     today = as_of or datetime.date.today()
-    sentences = _sentences(_normalise(text))
+    whole = _normalise(text)
+    sentences = _sentences(whole)
     findings = []
     for rule in load_rules() if rules is None else rules:
         applies, unknown = _applies(rule, facts, today)
@@ -293,6 +295,8 @@ def check_clause(text, facts=None, rules=None, as_of=None):
             verdict = check["verdict"]
             # Too weak to raise when the rule may not even apply to this contract.
             if unknown and (verdict == "needs_review" or not rule["confirmed"] or len(unknown) > 1):
+                continue
+            if any(re.search(p, whole) for p in check.get("unless_clause", [])):
                 continue
             evidence = _first_match(check, sentences)
             if evidence is None:

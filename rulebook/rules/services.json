@@ -110,5 +110,73 @@
         "finding": "Workers are supplied and no contractor licence is mentioned."
       }
     ]
+  },
+  {
+    "id": "SVC-04",
+    "area": "services",
+    "act": "MSMED Act, 2006",
+    "section": "2(b)",
+    "citation": "MSMED Act, 2006, section 2(b)",
+    "sources": [
+      {
+        "name": "MSMED Act, 2006",
+        "url": "https://dcmsme.gov.in/old/MSMED2006.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Services by a micro or small supplier",
+    "looks_for": "An acceptance period longer than 15 days",
+    "law": "Work counts as accepted on delivery if no written objection is made within 15 days.",
+    "applies_when": {
+      "agreement_type": [
+        "services"
+      ],
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:accept\\w*|object\\w*|reject\\w*|approv\\w*|review\\w*|inspect\\w*|sign-? ?off)\\b",
+          "\\b(?:work|deliver\\w*|services?|goods|milestones?|output)\\b"
+        ],
+        "none_of": [
+          "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:has|have|gets?|within|in|after|up to|period of)(?: a)?(?: period of)?(?: up to)?",
+          "more_than_days": 15
+        },
+        "finding": "The buyer has more than 15 days to object to the work.",
+        "reason": "If the buyer does not object in writing within 15 days of delivery, the work counts as accepted on the day of delivery. The 45-day payment limit then runs from that day, whatever a longer acceptance period says."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:accept\\w*|object\\w*|reject\\w*|approv\\w*|review\\w*|inspect\\w*|sign-? ?off)\\b",
+          "\\b(?:work|deliver\\w*|services?|goods|milestones?|output)\\b"
+        ],
+        "none_of": [
+          "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:has|have|gets?|within|in|up to|period of)(?: a)?(?: period of)?(?: up to)?",
+          "at_most_days": 15
+        },
+        "finding": "The time to object to the work is within 15 days.",
+        "reason": "The Act treats work as accepted on delivery unless the buyer objects in writing within 15 days."
+      }
+    ]
   }
 ]

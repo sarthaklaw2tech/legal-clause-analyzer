@@ -71,7 +71,9 @@ python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease
 5. Points that a person must check by hand
 
 "Not checked" means that no rule looked at the clause. It is not a pass. In
-the sample reports most clauses are "Not checked", so read those yourself.
+the four sample reports, 9 of the 27 numbered clauses are "Not checked". Some
+are real terms, such as probation or ending a job for misconduct, so read those
+yourself.
 
 Scanned contracts, old `.doc` files and Indian-language contracts cannot be
 read yet. See [contract_reader/README.md](contract_reader/README.md).
@@ -108,7 +110,7 @@ Include the parties and signature parts of the contract in the list. Some
 rules look for details that only appear there.
 
 ## The Rules
-There are 130 rules. **All of them are drafts, and a lawyer has not reviewed
+There are 165 rules. **All of them are drafts, and a lawyer has not reviewed
 them yet.** Every finding says "not yet reviewed".
 
 | Area | Laws |
@@ -122,20 +124,35 @@ them yet.** Every finding says "not yet reviewed".
 | Agreement types | Employment, services, lease and loan |
 
 - Each rule gives its Act and section, its sources and how they were checked.
-- 37 rules rest on a copy or a commentary, at least in part. These are marked
+- 54 rules rest on a copy or a commentary, at least in part. These are marked
   "UNCONFIRMED" and never say more than `needs_review`.
 - Notes that start with "GUESS" are assumptions to confirm.
 - Ten rules cannot be tested from the wording alone, such as whether enough
   stamp duty was paid. They are listed for a person to check.
 
 ## Accuracy
-On 54 invented test clauses, the rulebook gives the right answer for 24 (44%).
+On 54 invented test clauses, the rulebook gives the right answer for 26 (48%).
 It catches 11 of the 30 problem clauses, each with the right Act and section,
-and raises no false alarms on the 24 acceptable ones. It gave no answer on 26.
+and raises no false alarms on the 24 acceptable ones. It gave no answer on 24.
 
 The first run scored 21 of 54 and caught 9 of the 30. The wording patterns were
 then widened using other examples. About seven of the test clauses had been
 seen by then, so the first run is the fairer measure.
+
+For employment, services, lease and loan agreements there are 108 more invented
+clauses. Here "flagged" means `non_compliant` or `needs_review`:
+
+| Wording | Problems flagged | Acceptable clauses passed | Wrongly flagged |
+|---|---|---|---|
+| Usual wording, before the 35 newest rules | 4 of 48 | 2 of 32 | 1 |
+| Usual wording, first run with them | 47 of 48 | 29 of 32 | 2 |
+| Usual wording, now | 47 of 48 | 31 of 32 | 1 |
+| Unusual wording, now | 0 of 21 | 2 of 7 | 0 |
+
+**Do not read 47 of 48 as the accuracy on a real contract.** The same author
+wrote those clauses and the rules, and had seen the clauses first. The unusual
+clauses were written after the rules, in everyday words, as a hard test. The
+rules missed every problem in them. Real contracts fall somewhere in between.
 
 The test labels have not had legal review either. The rules look for set
 wording, so a problem written in an unusual way can be missed.
@@ -177,7 +194,7 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 - contract_reader/: reads PDF and Word contracts
 - samples/: made-up contracts, and their reports in `samples/reports/`
 - rulebook/: the rules (`rules/`), State stamp rates and the code that applies them
-- scripts/: measures accuracy on the test clauses in `data/`
+- scripts/: measure accuracy on the test clauses in `data/`
 - tests/: tests for every part
 - notebooks/: Jupyter notebook with worked examples
 - data/: source PDF and outputs

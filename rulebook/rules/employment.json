@@ -83,8 +83,8 @@
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Monthly pay",
-    "looks_for": "Salary is paid on or after the 7th of the next month",
-    "law": "Payment is later than the law allows",
+    "looks_for": "Salary is paid after the 7th of the next month",
+    "law": "Monthly wages must be paid before the expiry of the seventh day of the next month.",
     "applies_when": {
       "agreement_type": [
         "employment"
@@ -95,7 +95,7 @@
         "type": "clause",
         "verdict": "non_compliant",
         "all_of": [
-          "\\b(?:salary|wages?|remuneration|pay)\\b.{0,120}\\b(?:on|by|before|than|until)(?: or before)?(?: the)? (?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?(?: day)?\\b.{0,30}\\b(?:next|following|succeeding|subsequent|each|every)\\b"
+          "\\b(?:salary|salaries|wages?|remuneration|pay|paid|credited)\\b.{0,140}\\b(?:on|by|before|than|until|of)(?: or before)?(?: the)? (?:[89]|[12]\\d|3[01])(?:st|nd|rd|th)?(?: day)?\\b.{0,40}(?:\\b(?:next|following|succeeding|subsequent|month after)\\b|\\b(?:each|every)\\b)|\\b(?:salary|salaries|wages?|remuneration|pay|paid|credited)\\b.{0,100}\\blast (?:working )?day\\b.{0,20}\\b(?:next|following|succeeding|subsequent|month after)\\b"
         ],
         "finding": "Salary is paid after the 7th of the next month."
       },
@@ -103,10 +103,17 @@
         "type": "clause",
         "verdict": "no_issue_found",
         "all_of": [
-          "\\b(?:salary|wages?|remuneration|pay)\\b.{0,120}\\b(?:on|by|before|than)(?: or before)?(?: the)? [1-6](?:st|nd|rd|th)?(?: day)?\\b.{0,30}\\b(?:next|following|succeeding|subsequent|each|every)\\b"
+          "\\b(?:salary|salaries|wages?|remuneration|pay|paid|credited)\\b.{0,140}\\b(?:on|by|before|than)(?: or before)?(?: the)? [1-7](?:st|nd|rd|th)?(?: day)?\\b.{0,40}(?:\\b(?:next|following|succeeding|subsequent|month after)\\b|\\b(?:each|every)\\b)|\\b(?:salary|salaries|wages?|remuneration|pay|paid|credited)\\b.{0,100}\\blast (?:working )?day\\b.{0,20}\\b(?:each|every|the|that|same) (?:calendar )?month\\b(?! after)"
         ],
-        "finding": "Salary is paid before the 7th of the next month."
+        "none_of": [
+          "\\b(?:next|following|succeeding|subsequent|month after)\\b.{0,10}\\bbut one\\b"
+        ],
+        "finding": "Salary is paid by the 7th of the next month.",
+        "reason": "Monthly wages must be paid before the expiry of the seventh day of the next month."
       }
+    ],
+    "assumptions": [
+      "The rule list said the 7th itself is late. Section 17(1) says \"before the expiry of the seventh day\", so the 7th is treated as in time."
     ]
   },
   {
@@ -208,6 +215,34 @@
           "more_than": 50
         },
         "finding": "Deductions can go above half of wages."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:deduct\\w*|cut|recover\\w*|withhold\\w*|dock|adjust\\w*|set off)\\b",
+          "\\b(?:salary|salaries|wages?|remuneration|pay|paid|credited)\\b",
+          "\\bany (?:amount|sum|deduction|loss\\w*|part)\\b|\\b(?:it|management|they|company) (?:considers?|deems?|thinks?|decides?|sees?)\\b|\\bfit\\b|\\bdiscretion\\b|\\bwithout (?:any )?(?:limit|notice|consent|reason)",
+          "\\b(?:salary|salaries|wages?|remuneration|monthly pay|your pay|his pay|her pay|employee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:required|permitted|allowed|authori[sz]ed) by (?:the )?law\\b|\\bstatutory\\b|\\badvance\\b|\\bwritten (?:consent|authori)|\\bnot\\b.{0,10}\\bdeduct"
+        ],
+        "finding": "Deductions from pay are open-ended."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bdeduct\\w*",
+          "\\b(?:income-? ?tax|tax|provident|professional tax|statutory|esi|insurance)\\b",
+          "\\b(?:salary|salaries|wages?|remuneration|pay)\\b"
+        ],
+        "none_of": [
+          "\\bany (?:other )?(?:amount|sum|loss\\w*|deduction)|\\bdiscretion\\b|\\bfit\\b|\\bemployer'?s (?:share|contribution)|\\bboth\\b"
+        ],
+        "finding": "The deductions named are ones the Code allows.",
+        "reason": "Section 18 allows deductions for income tax, social security contributions and other statutory dues. Total deductions may not exceed half of wages."
       }
     ]
   },
@@ -396,6 +431,24 @@
           "\\bwithout\\b.{0,40}\\b(?:notice|compensation)|\\bno (?:notice|compensation)"
         ],
         "finding": "Retrenchment is allowed without notice or compensation."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:terminat\\w*|end|ends|leave|resign\\w*|separat\\w*|retrench\\w*|bring\\b.{0,20}\\bto an end)\\b",
+          "\\bnotice\\b",
+          "\\b(?:either|both|each|company|employer|firm|management)\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,20}\\bnotice|\\bno notice|\\bprobation\\b(?!,)"
+        ],
+        "duration": {
+          "before": "\\b(?:giving|gives?|with|by|on|of|upon|serving|least|than)(?: to)?(?: the other)?(?: a)?(?: prior)?(?: written)?(?: notice of)?(?: at least| not less than)?",
+          "more_than_days": 29
+        },
+        "finding": "The employer gives at least a month's notice.",
+        "reason": "A worker with a year of service must get one month's written notice, or pay instead, before retrenchment (section 70). Compensation is also due and was not tested."
       }
     ]
   },
@@ -487,7 +540,35 @@
           "\\blapse|\\bforfeit"
         ],
         "finding": "Unused leave lapses."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:one|1|a) (?:day'?s?|leave)\\b.{0,30}\\b(?:leave|day)?\\b.{0,20}\\b(?:for|per) (?:every |each )?(?:20|twenty|1[0-9]|ten|fifteen|eighteen)\\b",
+          "\\bleave\\b"
+        ],
+        "none_of": [
+          "\\blapse|\\bforfeit|\\bnot (?:be )?(?:encash|paid|carried)"
+        ],
+        "finding": "Leave is earned at one day for every 20 worked, or better."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:1[5-9]|[2-5]\\d|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|twenty-? ?\\w+|thirty) (?:working |calendar )?days?\\b.{0,30}\\b(?:paid |earned |annual |privilege )?leave\\b",
+          "\\b(?:year|annual\\w*|yearly|annum)\\b"
+        ],
+        "none_of": [
+          "\\blapse|\\bforfeit|\\bunpaid\\b|\\bsick\\b|\\bwithout pay|\\bnotice\\b|\\bmore than\\b"
+        ],
+        "finding": "Yearly leave is at least what a full year of work would earn.",
+        "reason": "One day for every 20 worked comes to about 15 days for 300 working days."
       }
+    ],
+    "assumptions": [
+      "GUESS: 300 working days is used as a full year, so 15 days of yearly leave is treated as enough."
     ]
   },
   {
@@ -571,6 +652,335 @@
           "\\b(?:pay|repay|reimburse|liable|forfeit)\\b"
         ],
         "finding": "A service bond requires payment for leaving early."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:quits?|leaves?|resigns?|exits?|leaving|resigning)\\b.{0,60}\\b(?:before|within|inside|in less than|prior to|earlier than)\\b",
+          "\\b(?:pay\\w*|hand over|repay\\w*|reimburse\\w*|liable|forfeit\\w*|refund\\w*|owes?)\\b",
+          "(?:\\brs\\b|₹|\\binr\\b|\\brupees\\b|\\blakhs?\\b|\\bmonths'? (?:salary|pay)|\\bcosts?\\b)"
+        ],
+        "none_of": [
+          "\\bnotice\\b"
+        ],
+        "finding": "Leaving early costs the employee a fixed sum."
+      }
+    ]
+  },
+  {
+    "id": "EMP-14",
+    "area": "employment",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "25",
+    "citation": "Occupational Safety, Health and Working Conditions Code, 2020, section 25",
+    "sources": [
+      {
+        "name": "Occupational Safety, Health and Working Conditions Code, 2020",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Employee is a \"worker\"",
+    "looks_for": "Normal hours above 8 a day or 48 a week",
+    "law": "No worker may be made to work more than eight hours a day, apart from paid overtime with consent.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: the 48-hour weekly limit. It comes from rules under the Code, which were not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:9|1\\d|2[0-4]|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen) (?:working )?hours?\\b.{0,15}\\b(?:a day|per day|each day|every day|in a day|daily|a shift|per shift)\\b|\\b(?:49|[5-9]\\d|1[0-6]\\d|fifty|fifty-? ?\\w+|sixty|sixty-? ?\\w+|seventy|seventy-? ?\\w+|eighty) (?:working )?hours?\\b.{0,15}\\b(?:a week|per week|each week|every week|in a week|weekly)\\b"
+        ],
+        "none_of": [
+          "\\bsupport\\b|\\bhelpdesk\\b|\\bspread\\b|\\bnotice\\b"
+        ],
+        "finding": "Working hours go above 8 a day or 48 a week.",
+        "reason": "A worker may not be made to work more than eight hours a day in normal time (section 25). Extra hours need the worker's consent and twice the normal wage (section 27). Check that the clause says so.",
+        "section": "25, 27"
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:[1-8]|four|five|six|seven|eight) (?:working )?hours?\\b.{0,15}\\b(?:a day|per day|each day|every day|in a day|daily)\\b|\\b(?:[1-3]\\d|4[0-8]|forty|forty-? ?(?:one|two|three|four|five|six|seven|eight)|thirty-? ?\\w*) (?:working )?hours?\\b.{0,15}\\b(?:a week|per week|each week|every week|in a week|weekly)\\b"
+        ],
+        "none_of": [
+          "\\bsupport\\b|\\bhelpdesk\\b|\\bat least\\b|\\bminimum\\b"
+        ],
+        "finding": "Working hours are within 8 a day or 48 a week.",
+        "reason": "Section 25 limits a worker to eight hours a day. The 48-hour week comes from the rules made under it."
+      }
+    ]
+  },
+  {
+    "id": "EMP-15",
+    "area": "employment",
+    "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+    "section": "26",
+    "citation": "Occupational Safety, Health and Working Conditions Code, 2020, section 26",
+    "sources": [
+      {
+        "name": "Occupational Safety, Health and Working Conditions Code, 2020",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Employee is a \"worker\"",
+    "looks_for": "Work on all seven days of the week",
+    "law": "No worker may work more than six days in a week.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:all )?(?:seven|7) days\\b.{0,20}\\b(?:a|per|of the|in a|each|every)\\b ?week|\\bno (?:weekly|rest|off)[- ]?(?:off|day|holiday)|\\bwithout (?:a |any )?(?:weekly|rest|day) ?(?:off|day|holiday)?",
+          "\\b(?:work\\w*|duty|roster\\w*|shift\\w*|attend\\w*|weekly|rest)\\b"
+        ],
+        "none_of": [
+          "\\bsupport\\b|\\bavailab|\\bservices? (?:shall|will) be\\b"
+        ],
+        "finding": "There is no weekly day off.",
+        "reason": "No worker may work more than six days in a week (section 26)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:weekly (?:off|holiday|rest)|day of rest|rest day|day off|(?:five|six|5|6)[- ]days?\\b.{0,10}\\bweek)\\b"
+        ],
+        "none_of": [
+          "\\bno\\b|\\bnot\\b|\\bwithout\\b"
+        ],
+        "finding": "There is a weekly day off.",
+        "reason": "Section 26 allows at most six working days in a week."
+      }
+    ]
+  },
+  {
+    "id": "EMP-16",
+    "area": "employment",
+    "act": "Code on Wages, 2019",
+    "section": "3",
+    "citation": "Code on Wages, 2019, section 3",
+    "sources": [
+      {
+        "name": "Code on Wages, 2019",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "All employees",
+    "looks_for": "Different pay or hiring by gender",
+    "law": "No discrimination by gender in wages or hiring for the same or similar work.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:female|women|woman|lady|ladies|gender|sex)\\b",
+          "\\b(?:pay|paid|wages?|salar\\w*|draw|earn|remuneration|increment|bonus)\\b",
+          "\\b(?:less|lower|lesser|reduced|below|fewer|smaller|not (?:be )?(?:eligible|entitled))\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|may) not (?:be )?(?:pay|paid|discriminat\\w*)|\\bno (?:employee|discriminat\\w*|woman)|\\bnot less\\b|\\bno less\\b"
+        ],
+        "finding": "Women are paid less than men.",
+        "reason": "An employer may not pay differently on the ground of gender for the same work or work of a similar nature (section 3)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:gender|sex|women|female)\\b",
+          "\\b(?:equal|same|no discriminat\\w*|not discriminat\\w*|without discriminat\\w*|regardless|irrespective)\\b",
+          "\\b(?:pay|wages?|salar\\w*|remuneration|recruit\\w*|hir\\w*|discriminat\\w*|opportunit\\w*)\\b"
+        ],
+        "finding": "Pay or hiring does not depend on gender."
+      }
+    ]
+  },
+  {
+    "id": "EMP-17",
+    "area": "employment",
+    "act": "Code on Social Security, 2020",
+    "section": "68",
+    "citation": "Code on Social Security, 2020, section 68",
+    "sources": [
+      {
+        "name": "Code on Social Security, 2020, section 68",
+        "url": "https://www.advocatekhoj.com/library/bareacts/codeonsocialsecurity/68.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Women employees",
+    "looks_for": "Dismissal or loss of benefit on pregnancy",
+    "law": "An employer may not dismiss a woman during maternity absence or take away her benefit.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pregnan\\w*|maternity|expecting a (?:child|baby)|with child|childbirth|confinement)\\b",
+          "\\b(?:terminat\\w*|dismiss\\w*|discharg\\w*|resign\\w*|comes? to an end|ends?|ended|removed|lose[s]?|let go|cease\\w*|not (?:be )?(?:entitled|eligible|paid|permitted|allowed))\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|may) not (?:be )?(?:terminat|dismiss|discharg|remov)\\w*|\\bno (?:woman|female|employee)\\b"
+        ],
+        "finding": "A woman loses her job or benefits because of pregnancy.",
+        "reason": "An employer may not dismiss a woman while she is absent for maternity, or change her terms to her disadvantage. A dismissal during pregnancy does not take away maternity benefit."
+      }
+    ]
+  },
+  {
+    "id": "EMP-18",
+    "area": "employment",
+    "act": "Employees' Provident Funds Scheme, 2026",
+    "section": "para 21",
+    "citation": "Employees' Provident Funds Scheme, 2026, para 21",
+    "sources": [
+      {
+        "name": "Employees' Provident Funds Scheme, 2026 (copy)",
+        "url": "https://www.taxguru.in/corporate-law/employees-provident-funds-scheme-2026.html"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Employer covered by the provident fund",
+    "looks_for": "The employer's share is recovered from pay",
+    "law": "The employer may not deduct its own contribution from wages.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bprovident fund\\b|\\bp\\.?f\\.?\\b|\\bepf\\b",
+          "\\b(?:both|employer'?s?|company'?s?|firm'?s?|entire|whole|ours|our|full)\\b.{0,60}\\b(?:shares?|contributions?|halves|portions?|ours)\\b|\\b(?:shares?|contributions?|halves)\\b.{0,60}\\b(?:employer|company|firm|both|ours)\\b",
+          "\\b(?:deduct\\w*|recover\\w*|taken? (?:out|from)|cut from|borne by the employee|from (?:the |your |his |her )?(?:\\w+ )?(?:pay|salary|wages))\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|may|can) not (?:be )?(?:deduct|recover)|\\bno part\\b|\\b(?:employer|company|firm)\\b.{0,40}\\b(?:shall|will) (?:also )?(?:contribute|pay|make)\\b"
+        ],
+        "finding": "The employer's provident fund share is taken from the employee's pay.",
+        "reason": "The employer may not deduct its own contribution from a member's wages."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bprovident fund\\b|\\bp\\.?f\\.?\\b|\\bepf\\b",
+          "\\bemployee'?s? (?:share|contribution|provident fund|pf)|\\byour (?:share|contribution)|\\b(?:employer|company|firm)\\b.{0,60}\\b(?:contribut\\w*|pay)\\b"
+        ],
+        "none_of": [
+          "\\b(?:both|employer'?s|company'?s|firm'?s)\\b.{0,40}\\b(?:shares?|contributions?|halves)\\b.{0,80}\\b(?:deduct|recover|from)|\\bno (?:provident|pf)|\\bnot (?:be )?(?:covered|eligible|entitled)|\\bopt\\w* out"
+        ],
+        "finding": "Only the employee's own provident fund share is deducted, or the employer also contributes.",
+        "reason": "The employee's own share may be deducted. The employer must pay its share itself."
+      }
+    ]
+  },
+  {
+    "id": "EMP-19",
+    "area": "employment",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "citation": "Indian Contract Act, 1872, section 27",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All employees",
+    "looks_for": "Inventions or work made after leaving",
+    "law": "A term that restrains a lawful profession is void to that extent.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: that section 27 applies to such a claim. No judgment was read on this."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:invent\\w*|discover\\w*|develop\\w*|create\\w*|improvements?|intellectual property|patents?|works?)\\b",
+          "\\b(?:belongs?|assign\\w*|vests?|property of|owned by)\\b",
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
+        ],
+        "none_of": [
+          "\\bin(?: the)? course of\\b|\\bduring\\b|\\bconfidential"
+        ],
+        "finding": "The employer claims work made after the job ends.",
+        "reason": "Claiming what a person creates after leaving can restrain them from their profession, which section 27 makes void to that extent. Limit it to work that uses the employer's confidential information."
       }
     ]
   }

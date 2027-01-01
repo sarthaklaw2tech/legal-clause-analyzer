@@ -16,6 +16,18 @@ use approved labels alone. `accuracy_baseline.csv` is the result for the
 original notebook analyzer, since removed, counting its HIGH RISK score as
 "non-compliant". It got 21 of 54 right and caught none of the 30 problems.
 
+## Clauses for the four agreement types
+
+`agreement_clauses.csv` holds 108 more made-up clauses for employment, services,
+lease and loan agreements. Its labels are drafts too, and may also be
+`needs_review`. 80 use usual contract wording and were written before the rules
+that they test. 28 use everyday words and were written after those rules. Do not
+change a rule just to pass one of them.
+
+```
+python scripts/measure_agreement_types.py
+```
+
 ## Review a label
 
 Set `review_status` to `approved`, or correct the row and then approve it. Use

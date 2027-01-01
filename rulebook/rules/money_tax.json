@@ -55,6 +55,38 @@
         },
         "finding": "The payment period is within the 45-day limit.",
         "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bterminat|\\binterest\\b"
+        ],
+        "duration": {
+          "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows.",
+        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bterminat|\\binterest\\b"
+        ],
+        "duration": {
+          "before": "(?:\\b(?:clear|clears|settle|settles|pay|pays|paid|cleared|settled|release\\w*|honou?r\\w*)\\b.{0,80}\\b(?:bills?|invoices?|dues|fees?|payment)\\b|\\b(?:bills?|invoices?|dues|fees?|payment)\\b.{0,80}\\b(?:clear|settle|pay|paid|cleared|settled|released|honou?red)\\b)(?:(?!notice|terminat|interest).){0,60}?\\b(?:within|in|after|inside|at|than|by|up to)(?: a)?(?: period of)?",
+          "at_most_days": 45
+        },
+        "finding": "The payment period is within the 45-day limit.",
+        "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier."
       }
     ]
   },
@@ -623,6 +655,16 @@
         },
         "absent": "\\bgst\\b|\\bgoods and services tax\\b|\\b(?:inclusive|exclusive) of\\b.{0,30}\\btax|\\btaxes\\b.{0,30}\\b(?:extra|as applicable)",
         "finding": "The price does not say whether GST is included or extra."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bgst\\b|\\bgoods and services tax\\b",
+          "\\b(?:plus|exclusive|exclude\\w*|inclusive|include\\w*|extra|additional|in addition|over and above|does not include|do not include|not include)\\b"
+        ],
+        "finding": "The clause says whether GST is included or extra.",
+        "reason": "Stating whether the price includes GST settles who bears it."
       }
     ]
   },
