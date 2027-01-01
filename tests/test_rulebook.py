@@ -211,3 +211,13 @@ def test_manual_points_are_worded_as_checks_not_as_findings():
     assert report["manual"]
     for finding in report["manual"]:
         assert finding["finding"].startswith("Not tested. Check for this: ")
+
+
+@pytest.mark.parametrize("clause, missing", [
+    ("The Owner may cancel the tenancy when rent is in arrears for sixty days.", False),
+    ("If the Lessee commits a breach, the Lessor may determine this lease.", False),
+    ("The Lessee shall repair any breach of the wall by the end of the lease.", True),
+])
+def test_landlord_right_to_end_for_breach_is_read_in_plain_words(clause, missing):
+    report = check_whole_contract([clause], {"agreement_type": "lease"})
+    assert ("LSE-04" in [f["rule_id"] for f in report["missing"]]) is missing
