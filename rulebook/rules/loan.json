@@ -1323,7 +1323,7 @@
           "\\b(?:rebate|waive\\w*|interest subsid\\w*|not exceed|maximum|share\\w*|equity|ltv|of the (?:loan|emi|income|salary|value|interest|amount|outstanding))\\b"
         ],
         "finding": "The interest rate is very high.",
-        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). Compare the rate with what other lenders charge.",
+        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). A court cannot do this for a loan from a bank (Banking Regulation Act, 1949, section 21A). Compare the rate with what other lenders charge.",
         "percent": {
           "before": "\\b(?:at|of|is|be|interest|rate|@|charges?|pays?|carries|carry|bears?)(?: the rate of| a rate of| a flat rate of| an interest rate of)?",
           "more_than": 36
@@ -1337,7 +1337,7 @@
           "(?:(?<![\\d.])[1-9]\\d*(?:\\.\\d+)? ?(?:%|per ?cent)|\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\\b.{0,8}\\bper ?cent) (?:per|a|each|every|for each|for every) (?:week|day)\\b|\\b(?:four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\\b.{0,8}\\bper ?cent (?:per|a|each|every) month\\b|\\b(?:forty|fifty|sixty|seventy|eighty|ninety|hundred)\\b.{0,12}\\bper ?cent (?:per annum|a year|per year|yearly)\\b"
         ],
         "finding": "The interest rate is very high.",
-        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). Compare the rate with what other lenders charge."
+        "reason": "The rate is clear, but a court can reopen a loan where the interest is excessive and the bargain is unfair (Usurious Loans Act, 1918, section 3, and Contract Act, section 16). A court cannot do this for a loan from a bank (Banking Regulation Act, 1949, section 21A). Compare the rate with what other lenders charge."
       }
     ]
   },
