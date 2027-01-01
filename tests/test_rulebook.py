@@ -236,3 +236,18 @@ def test_patterns_are_compiled_once():
     before = engine._compiled.cache_info().misses
     check_clause("Salary is paid monthly.")
     assert engine._compiled.cache_info().misses == before
+
+
+def test_second_reader_only_adds_reviews():
+    clause = "She cannot open a bakery in the town for a year once she is gone."
+    hit = {"rule_id": "VAL-03", "finding": "A ban on competing after leaving.", "quote": "cannot open a bakery"}
+    result = check_clause(clause, reader=lambda text: [hit, hit, {**hit, "rule_id": "NO-SUCH"}])
+    assert result["status"] == "needs_review" and len(result["findings"]) == 1
+    assert result["findings"][0]["assumptions"][0] == engine.BY_MEANING
+    assert result["findings"][0]["section"] == "27"
+    # The rule's own answer wins, and a rule that does not apply stays silent.
+    plain = "After leaving service the Manager shall not work for a rival."
+    assert check_clause(plain, reader=lambda text: [hit]) == check_clause(plain)
+    lease = {**hit, "rule_id": "LSE-12"}
+    assert not check_clause(clause, {"agreement_type": "loan"}, reader=lambda text: [lease])["findings"]
+    assert not check_clause(clause, reader=lambda text: [lease])["findings"]
