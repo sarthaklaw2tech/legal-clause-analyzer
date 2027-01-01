@@ -975,6 +975,13 @@ problem,LOA-01,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",
 problem,LOA-02,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}","All penal charges, if not paid by the next due date, shall be added to the principal outstanding and shall thereafter carry interest at the rate applicable to the loan."
 problem,LOA-12,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}","On the occurrence of any default the Lender, its agents or nominees shall be entitled to enter upon any premises and take possession of the vehicle without any prior notice to, or consent of, the Borrower."
 problem,LOA-15,"{""agreement_type"": ""loan""}","The Lender shall be entitled from time to time, in its absolute discretion, to revise the rate of interest, and the revised rate shall be binding on the Borrower from such date as the Lender may specify."
+problem,LSE-07,"{""agreement_type"": ""lease""}",The full deposit is not returned if the tenant leaves before the term ends.
+problem,LSE-07,"{""agreement_type"": ""lease""}",The Landlord shall never refund the deposit once the keys are handed over.
+problem,CON-04,"{""consumer"": true}","You may cancel with thirty days' notice, but the Company may cancel at any time without cause."
+problem,EMP-09,"{""agreement_type"": ""employment"", ""worker"": true}","Workers made redundant get three days' notice, and their wages are paid within two working days."
+problem,VAL-07,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","If we do not deliver on time, you will not sue us in any court."
+problem,VAL-07,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",The Supplier shall not take the Buyer to court even if it is not paid.
+problem,ARB-12,{},"Any dispute may be taken to arbitration or to a civil court, as either party prefers."
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}",The Employee shall devote full time and attention to the duties of the post and shall report to the Regional Manager.
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","Salary shall be credited on the last working day of each month. If that day is a holiday, it shall be paid on the previous working day."
 lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","The Employer shall deduct tax at source, the Employee's own provident fund share and any advance taken, within the limits of the Code on Wages."
@@ -1687,3 +1694,43 @@ lawful,,"{""consumer"": true}","The Developer shall hand over the flat by 31 Dec
 lawful,,{},"The person signing for each company confirms that the board has authorised that person by a resolution, a copy of which is attached, and that the company is validly incorporated under the Companies Act, 2013."
 lawful,,{},"In this Agreement words in the singular include the plural, headings are for convenience only, and a reference to a law includes that law as amended from time to time."
 lawful,,{},"The price has been agreed at Rs. 7,50,000 and may be varied only by a written amendment signed by both parties."
+lawful,,{},"If the other side breaks this contract, we will go to court to enforce our rights."
+lawful,,{},"If you do not hand over the goods, we will take you to court."
+lawful,,{},A party that is not paid will sue for the amount due.
+lawful,,{},"Should the Buyer not pay, the Seller will file a suit to recover the price."
+lawful,,{},We will not hesitate to go to court to protect our rights.
+lawful,,{},"If talks do not settle the matter, either of us may go to court."
+lawful,,{},"If the breach is not put right within 15 days, the other party will bring legal proceedings."
+lawful,,{},"Where the goods are not delivered, the Buyer shall approach the civil court for relief."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","Whether you resign, are dismissed or are retrenched, your final wages are paid within two working days."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","In case of removal, dismissal, retrenchment or resignation, the wages payable shall be paid within two working days."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","If the unit closes or you are let go, you get all your wages in two days."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","When the business closes, every worker shall receive all wages due within two working days of the closure."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","On retrenchment the Company shall pay the final dues within 2 working days, along with one month's notice pay."
+lawful,,"{""agreement_type"": ""employment"", ""worker"": true}","However the job ends, including by redundancy, we clear your dues within two working days."
+lawful,,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The arbitrator shall be a neutral person chosen jointly by the parties, or appointed by the High Court if they cannot agree."
+lawful,,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","We will together pick one neutral arbitrator. If we cannot agree in 30 days, the court will appoint one."
+lawful,,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","A sole arbitrator with no link to either party shall be appointed by both parties, failing which by the High Court under section 11."
+lawful,,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}","The parties shall jointly appoint an independent arbitrator, and the court shall do so on failure."
+lawful,,"{""consumer"": true}",You may cancel your membership at any time.
+lawful,,"{""consumer"": true}",The Customer may cancel the subscription at any time without giving a reason.
+lawful,,"{""consumer"": true}","You can change or cancel your plan whenever you want, and we refund the unused part."
+lawful,,"{""consumer"": true}",The subscriber may end this contract at any time by email.
+lawful,,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",The Client may cancel any order at any time before work begins and pay nothing.
+lawful,,"{""consumer"": true}",The Customer can stop the service at any time and will get back the balance.
+lawful,,"{""consumer"": true}",The guest may change the booking at any time without charge.
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","The full deposit is returned when the tenant leaves, less any unpaid bills."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","We give back the whole deposit within 15 days, after taking off unpaid bills."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","The Landlord shall return the entire security deposit at the end of the lease, less unpaid electricity bills."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","The entire deposit goes back to the tenant on leaving, minus unpaid rent."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","The Lessor shall repay the whole security deposit on vacating, subject only to deduction of unpaid bills."
+lawful,,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}","You get all of your deposit back when you move out, except for what you owe for bills."
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may repay the loan early at no charge.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",You can pay off the loan before time and we charge nothing for it.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",No fee applies if the Borrower prepays the loan in part or in full.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may close the loan before the due date free of charge.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",Prepayment is allowed at any time with no penalty.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}","The Borrower shall be free to prepay the loan, and no prepayment charge shall be levied."
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may foreclose the loan at any time with zero foreclosure charges.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower may prepay at any time and the Lender shall not levy any charge.
+lawful,,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",The Borrower can clear the loan early and will not be charged anything extra.

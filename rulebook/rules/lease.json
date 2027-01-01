@@ -458,7 +458,8 @@
           "\\b(?:keeps?|retains?|forfeit\\w*|not (?:be )?(?:refund\\w*|return\\w*|repaid)|non-? ?refundable|no refund)\\b"
         ],
         "none_of": [
-          "\\b(?:only|after deduct\\w*|less|damage\\w*|unpaid|arrears|to the extent|cost of|extent of)\\b"
+          "\\b(?:only|after deduct\\w*|less|damage\\w*|unpaid|arrears|to the extent|cost of|extent of)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The landlord may keep the whole deposit.",
         "reason": "Section 74 gives reasonable compensation for loss that a breach causes. Keeping the whole deposit without any loss can be struck down as a penalty."
@@ -473,7 +474,10 @@
           "\\b(?:pay\\w*|liable|due|owes?|forfeit\\w*)\\b"
         ],
         "finding": "The tenant must pay all the rent left in the lock-in period.",
-        "reason": "Courts treat this as a sum fixed for breach under section 74. The landlord gets reasonable compensation up to that sum, and must take reasonable steps to let the premises again."
+        "reason": "Courts treat this as a sum fixed for breach under section 74. The landlord gets reasonable compensation up to that sum, and must take reasonable steps to let the premises again.",
+        "none_of": [
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
+        ]
       },
       {
         "type": "clause",
@@ -510,7 +514,8 @@
           "\\b(?:forfeit\\w*|keeps?|retains?|non-? ?refundable|lost|loses?|not (?:be )?(?:refund\\w*|return\\w*|given back|paid back)|no refund)\\b"
         ],
         "none_of": [
-          "\\b(?:after|less|actual|adjust\\w*|deduct\\w*|only (?:to|such|so)|extent|repairs?|proportion\\w*|interest|receipt|safe|in (?:a|the) bank)\\b"
+          "\\b(?:after|less|actual|adjust\\w*|deduct\\w*|only (?:to|such|so)|extent|repairs?|proportion\\w*|interest|receipt|safe|in (?:a|the) bank)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The landlord may keep the whole deposit.",
         "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
@@ -525,7 +530,8 @@
           "\\b(?:liable|pays?|payable|paid|recover\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:refund\\w*|renew\\w*|balance amount|adjust\\w*|deduct\\w*|proportionate\\w*|actual)\\b"
+          "\\b(?:refund\\w*|renew\\w*|balance amount|adjust\\w*|deduct\\w*|proportionate\\w*|actual)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The tenant must pay all the rent left in the lock-in period."
       },
@@ -537,7 +543,8 @@
           "\\b(?:full|whole|entire|all(?: of)?)\\b.{0,12}\\b(?:deposit|advance)\\b|\\b(?:deposit|advance)\\b.{0,20}\\b(?:in full|fully|goes to)\\b"
         ],
         "none_of": [
-          "\\b(?:refund\\w*|return\\w*|receipt|tenant gets|lessee gets|paid to the lessor)\\b"
+          "\\b(?:refund\\w*|return\\w*|receipt|tenant gets|lessee gets|paid to the lessor)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The landlord may keep the whole deposit.",
         "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
@@ -551,7 +558,8 @@
           "\\b(?:due|pays?|payable|liable|owes?)\\b"
         ],
         "none_of": [
-          "\\b(?:refund\\w*|monthly)\\b"
+          "\\b(?:refund\\w*|monthly)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The tenant must pay all the rent left in the lock-in period."
       },
@@ -563,7 +571,8 @@
           "\\b(?:leav\\w*|early|before|breach|break\\w*|default|late|vacat\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|actual (?:loss|damage)|reasonable)\\b"
+          "\\b(?:not|never|actual (?:loss|damage)|reasonable)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
         ],
         "finding": "The landlord may keep the whole deposit.",
         "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
@@ -576,7 +585,22 @@
           "\\b(?:adjust\\w*|appropriat\\w*|keep\\w*|retain\\w*|forfeit\\w*|tak\\w*|pocket\\w*)\\b.{0,15}\\b(?:entire|whole|full|all(?: of)?|complete)\\b.{0,12}\\b(?:deposit|advance)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|actual (?:loss|damage)|refund\\w*|return\\w*)\\b"
+          "\\b(?:not|never|actual (?:loss|damage)|refund\\w*|return\\w*)\\b",
+          "\\bdeposit\\b (?!.{0,12}\\b(?:not|never|no)\\b).{0,10}\\b(?:back|returned|refunded|goes back)\\b|(?<!not )(?<!never )(?<!refuse to )\\b(?:returns?|refunds?|repays?|gives? back)\\b.{0,30}\\bdeposit\\b(?!.{0,30}\\b(?:only if|unless)\\b)"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bdeposit\\b",
+          "\\b(?:never|not|no)\\b.{0,10}\\b(?:refund\\w*|return\\w*|give back|given back|repaid)\\b",
+          "\\b(?:landlord|lessor|owner|licensor|tenant|lessee|licen[cs]ee|we)\\b"
+        ],
+        "none_of": [
+          "\\b(?:if|until|unless) (?:the )?(?:landlord|lessor|owner|licensor)\\b|\\bif (?:it is |the deposit is )?not\\b|\\bwithin \\w+ days\\b|\\binterest\\b"
         ],
         "finding": "The landlord may keep the whole deposit.",
         "reason": "A deposit that is kept whatever the loss may be a penalty. Only reasonable compensation can be recovered (section 74)."

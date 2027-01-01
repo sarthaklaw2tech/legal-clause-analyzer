@@ -1021,7 +1021,8 @@
           "\\bcourts?\\b.{0,80}\\b(?:also|either|alternatively|or)\\b.{0,60}\\b(?:decide|try|settle|resolve|adjudicat\\w*|hear|jurisdiction|power)|\\b(?:arbitration or (?:by |in |before |through )?(?:the |a |any )?(?:\\w+ )?courts?|courts? or (?:by |to |through )?arbitrat)"
         ],
         "none_of": [
-          "\\binterim\\b|\\binjunct|\\bset aside|\\bsection (?:9|11|34|37)|\\benforce|\\bsupervis|\\bsubject to (?:the )?arbitrat|\\bseat\\b|\\baward\\b|\\bappoint"
+          "\\binterim\\b|\\binjunct|\\bset aside|\\bsection (?:9|11|34|37)|\\benforce|\\bsupervis|\\bsubject to (?:the )?arbitrat|\\bseat\\b|\\baward\\b|\\bappoint",
+          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b"
         ],
         "finding": "The same disputes can go to arbitration or to a court.",
         "reason": "A clause that offers both can be read as no binding agreement to arbitrate (Wellington Associates v. Kirit Mehta, 2000). Choose one. If it is arbitration, leave the courts only interim relief and supervision."
@@ -1034,7 +1035,8 @@
           "\\b(?:disputes?|differences?|claims?|matters?|either|option)\\b"
         ],
         "none_of": [
-          "\\b(?:award|interim|appoint\\w*|pending|proceedings (?:or|against)|no (?:suit|arbitration|litigation)|insolven\\w*|threatened|order of|costs?|tribunal or court|in aid|litigation or arbitration|neither|not|notice)\\b"
+          "\\b(?:award|interim|appoint\\w*|pending|proceedings (?:or|against)|no (?:suit|arbitration|litigation)|insolven\\w*|threatened|order of|costs?|tribunal or court|in aid|litigation or arbitration|neither|not|notice)\\b",
+          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b"
         ],
         "finding": "The same disputes can go to arbitration or to a court."
       }

@@ -305,7 +305,8 @@
         ],
         "none_of": [
           "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -317,7 +318,8 @@
         ],
         "none_of": [
           "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       },
@@ -333,7 +335,8 @@
         "none_of": [
           "\\b(?:no|nil|without|free of|not)\\b.{0,40}\\b(?:charges?|fees?|penalt\\w*|premium|cost)\\b",
           "\\bfixed rate\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -359,7 +362,8 @@
         ],
         "none_of": [
           "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -372,7 +376,8 @@
         ],
         "none_of": [
           "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfloating\\b|\\bfixed[- ]rate\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       },
@@ -385,7 +390,8 @@
         ],
         "none_of": [
           "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfixed[- ]rate\\b|\\b(?:return|document|deed)\\w*\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       }

@@ -351,7 +351,9 @@
           "\\bwithout (?:any )?(?:charge|fee|penalty|cost)\\b",
           "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
         ],
         "finding": "Early repayment is refused."
       },
@@ -365,7 +367,9 @@
           "\\b(?:charges?|fees?|penalty|cost)\\b",
           "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
         ],
         "finding": "Early repayment is refused."
       },
@@ -380,7 +384,9 @@
           "\\bnotice\\b",
           "\\bwithout (?:any )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
           "\\bwithout (?:any )?(?:\\w+ )?(?:premium|charges?|fees?|penalt\\w*|cost)\\b",
-          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b",
+          "^(?!.*(?:%|\\bper ?cent|\\brs\\b|₹)).*(?:\\b(?:no|nil|zero|nothing|not|never|free of|without)\\b.{0,25}\\b(?:charges?|charged|fees?|penalt\\w*|premium|cost|extra)\\b|\\bcharges? nothing\\b|\\bcosts? nothing\\b|\\bat no (?:charge|cost|fee)\\b)",
+          "\\b(?:borrower|you) (?:may|can|is free to|are free to|shall be free to|shall be entitled to) (?:(?!not\\b|never\\b|only\\b)\\w+ )?(?:prepay|foreclose|repay|close|clear|pay off)\\b(?!.{0,80}\\b(?:charge|fee|penalty|premium) of\\b)"
         ],
         "finding": "Early repayment of the loan is barred or penalised."
       }
@@ -419,7 +425,8 @@
           "\\bfor any (?:reason )?(?:or no )?reason\\b|\\bwithout (?:having to )?(?:give|giving|explain\\w*|show\\w*)\\b.{0,20}\\b(?:reason|cause)|\\bwithout (?:assigning |giving |stating |any |a |reasonable )*(?:reasons?|cause)\\b|\\b(?:sole|absolute) discretion\\b"
         ],
         "none_of": [
-          "\\b(?:either|any) party\\b|\\bboth parties\\b"
+          "\\b(?:either|any) party\\b|\\bboth parties\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|terminate|close)\\b"
         ],
         "finding": "The business can terminate on its own without cause."
       },
@@ -431,7 +438,8 @@
           "\\bfor any (?:reason )?(?:or no )?reason\\b|\\bwithout (?:having to )?(?:give|giving|explain\\w*|show\\w*)\\b.{0,20}\\b(?:reason|cause)|\\bwithout (?:assigning |giving |stating |any |a |reasonable )*(?:reasons?|cause)\\b|\\b(?:sole|absolute) discretion\\b"
         ],
         "none_of": [
-          "\\b(?:either|any) party\\b|\\bboth parties\\b"
+          "\\b(?:either|any) party\\b|\\bboth parties\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|terminate|close)\\b"
         ],
         "finding": "One side can terminate without cause. Check which side."
       },
@@ -444,7 +452,8 @@
           "\\bwithout\\b.{0,25}\\b(?:reasons?|cause)\\b|\\bwhen(?:ever)? (?:it|we|they|the \\w+) (?:likes?|wants?|wish\\w*|chooses?)|\\bat (?:its|our) (?:sole |absolute )?(?:discretion|will|option)\\b|\\bfor no reason\\b"
         ],
         "none_of": [
-          "\\b(?:shall not|may not|cannot|consumer may|customer may|you may|you can|subscriber may|either party)\\b"
+          "\\b(?:shall not|may not|cannot|consumer may|customer may|you may|you can|subscriber may|either party)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|terminate|close)\\b"
         ],
         "finding": "One side can terminate without cause. Check which side."
       },
@@ -457,7 +466,8 @@
           "\\b(?:without|no)\\b.{0,20}\\b(?:reasons?|cause|refund|explanation)\\b|\\bany reason\\b"
         ],
         "none_of": [
-          "\\b(?:you (?:may|can)|customer (?:may|can)|consumer (?:may|can)|student (?:may|can)|buyer (?:may|can)|non-?payment|breach|misconduct|shall not|may not|notice and)\\b"
+          "\\b(?:you (?:may|can)|customer (?:may|can)|consumer (?:may|can)|student (?:may|can)|buyer (?:may|can)|non-?payment|breach|misconduct|shall not|may not|notice and)\\b",
+          "^(?!.*\\b(?:we|company|operator|business|builder|school|club|gym|provider|agency|seller|bank|vendor) (?:may|can|will|reserves?)\\b).*\\b(?:you|(?:customer|client|consumer|subscriber|member|guest|buyer|user|passenger|student|patient)) (?:may|can) (?:\\w+ or )?(?:cancel|stop|end|pause|leave|terminate|close)\\b"
         ],
         "finding": "The business can end the contract without a reasonable cause."
       }
@@ -560,7 +570,10 @@
         "all_of": [
           "\\b(?:charge|fee|amount|price)s?\\b.{0,80}\\b(?:sole discretion|as it (?:deems|thinks) fit|without (?:prior )?notice|from time to time)|\\b(?:sole discretion|without (?:prior )?notice)\\b.{0,80}\\b(?:charge|fee|price)s?\\b"
         ],
-        "finding": "The business can add or change charges on its own."
+        "finding": "The business can add or change charges on its own.",
+        "none_of": [
+          "\\bwithout (?:any )?(?:extra |additional )?(?:charge|fee|cost)\\b"
+        ]
       },
       {
         "type": "clause",
@@ -571,7 +584,8 @@
           "<<at_will>>|<<no_notice>>|\\bhave to pay it\\b"
         ],
         "none_of": [
-          "\\b(?:no (?:further|other|additional|extra)|shall not|may not|fixed for|only with|not (?:be )?(?:increas\\w*|rais\\w*|chang\\w*))\\b"
+          "\\b(?:no (?:further|other|additional|extra)|shall not|may not|fixed for|only with|not (?:be )?(?:increas\\w*|rais\\w*|chang\\w*))\\b",
+          "\\bwithout (?:any )?(?:extra |additional )?(?:charge|fee|cost)\\b"
         ],
         "finding": "The business can add or change charges on its own."
       },
@@ -584,7 +598,8 @@
           "\\b(?:after (?:booking|purchase|payment|the order|delivery|sign\\w*|admission|enrol\\w*|you (?:book|pay|order))|later|at any (?:time|stage)|as we (?:like|wish|see fit))\\b"
         ],
         "none_of": [
-          "\\b(?:agree\\w*|consent|only if|unless|not|never|at your request|you (?:ask|request|choose))\\b"
+          "\\b(?:agree\\w*|consent|only if|unless|not|never|at your request|you (?:ask|request|choose))\\b",
+          "\\bwithout (?:any )?(?:extra |additional )?(?:charge|fee|cost)\\b"
         ],
         "finding": "The business can add charges after the deal is made."
       },
@@ -597,7 +612,8 @@
           "\\b(?:later|afterwards|at any (?:time|stage)|after (?:you|booking|sign\\w*|payment)|midway|mid-?term)\\b"
         ],
         "none_of": [
-          "\\b(?:agree\\w*|consent|not|never|only if|notice)\\b"
+          "\\b(?:agree\\w*|consent|not|never|only if|notice)\\b",
+          "\\bwithout (?:any )?(?:extra |additional )?(?:charge|fee|cost)\\b"
         ],
         "finding": "The business can add charges after the deal is made."
       },
@@ -609,7 +625,8 @@
           "\\bafter\\b.{0,20}\\b(?:booked|booking|paid|payment|signed|signing|ordered|sale|purchase|admission|joined|joining|confirm\\w*|issued?)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no|agree\\w*|consent|tax imposed|government)\\b"
+          "\\b(?:not|never|no|agree\\w*|consent|tax imposed|government)\\b",
+          "\\bwithout (?:any )?(?:extra |additional )?(?:charge|fee|cost)\\b"
         ],
         "finding": "The business can add charges after the deal is made."
       }

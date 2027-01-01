@@ -851,7 +851,10 @@
           "before": "\\b(?:with|giving|on|upon|by|of|within)(?: a)?(?: prior)?(?: written)?(?: notice of)?",
           "at_most_days": 29
         },
-        "finding": "Retrenchment notice is shorter than one month."
+        "finding": "Retrenchment notice is shorter than one month.",
+        "none_of": [
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
+        ]
       },
       {
         "type": "clause",
@@ -860,7 +863,10 @@
           "\\bretrench|\\bredundan",
           "\\bwithout\\b.{0,40}\\b(?:notice|compensation)|\\bno (?:notice|compensation)"
         ],
-        "finding": "Retrenchment is allowed without notice or compensation."
+        "finding": "Retrenchment is allowed without notice or compensation.",
+        "none_of": [
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
+        ]
       },
       {
         "type": "clause",
@@ -888,7 +894,8 @@
           "\\b(?:notice|intimation|warning)\\b"
         ],
         "none_of": [
-          "\\bone month|\\bthirty\\b|\\bnotice of (?:change|dispute)"
+          "\\bone month|\\bthirty\\b|\\bnotice of (?:change|dispute)",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "duration": {
           "before": "\\b(?:with|giving|gives?|by|on|of|only|after|least|within|a)",
@@ -904,7 +911,8 @@
           "\\b(?:no|not|without|nothing)\\b.{0,40}\\b(?:compensation|notice|owe|more|payment|dues|liab\\w*|paid)\\b|\\bowe\\b.{0,15}\\bnothing\\b|\\bsame day\\b|\\bat once\\b|\\bimmediate(?:ly)?\\b|\\bforthwith\\b"
         ],
         "none_of": [
-          "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\bnot be retrenched\\b|\\bno (?:workman|worker|employee)\\b"
+          "\\b(?:unless|except|save|other than|only if|only after|subject to)\\b|\\bnot be retrenched\\b|\\bno (?:workman|worker|employee)\\b",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "finding": "Retrenchment is allowed without notice or compensation."
       },
@@ -919,7 +927,10 @@
           "before": "\\b(?:with|giving|gives?|by|on|of|only|after|least|within|a)",
           "at_most_days": 29
         },
-        "finding": "Retrenchment notice is shorter than one month."
+        "finding": "Retrenchment notice is shorter than one month.",
+        "none_of": [
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
+        ]
       },
       {
         "type": "clause",
@@ -929,7 +940,8 @@
           "\\b(?:a|one) (?:day|week|fortnight)'?s?'? (?:notice|warning)\\b|\\bwithout notice\\b|\\bat once\\b|\\bimmediately\\b|\\bovernight\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|no)\\b.{0,15}\\b(?:cut|lay|laid|reduce)\\b"
+          "\\b(?:not|never|no)\\b.{0,15}\\b(?:cut|lay|laid|reduce)\\b",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "finding": "Retrenchment notice is shorter than one month."
       },
@@ -942,7 +954,8 @@
           "<<remove>>|\\bretrench\\w*|\\blay off\\b"
         ],
         "none_of": [
-          "\\bcompensation\\b"
+          "\\bcompensation\\b",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "duration": {
           "before": "\\b(?:with|giving|gives?|by|on|upon|of|only|after|least|within|a)",
@@ -959,7 +972,8 @@
           "\\b(?:fifteen|ten|seven|five|three|two|one|[1-9]|1\\d|2\\d) days?'? (?:salary|wages|pay|notice)\\b|\\bone week\\b|\\ba week'?s\\b"
         ],
         "none_of": [
-          "\\b(?:for (?:each|every) (?:completed )?year|one month)\\b"
+          "\\b(?:for (?:each|every) (?:completed )?year|one month)\\b",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "finding": "Retrenchment notice is shorter than one month."
       },
@@ -971,7 +985,8 @@
           "\\b(?:ends?|ceases?|terminat\\w*|leaves?|let go|released?|over)\\b"
         ],
         "none_of": [
-          "\\bcompensation\\b|\\bmonth'?s\\b"
+          "\\bcompensation\\b|\\bmonth'?s\\b",
+          "^(?!.*\\b(?:notice|weeks?|immediately|at once)\\b).*\\b(?:dues|wages?|salary|settlement|paid|accounts?)\\b.{0,40}\\bwithin (?:two|2) (?:\\(2\\) )?(?:working )?days\\b|\\bin (?:two|2) (?:working )?days\\b.{0,20}\\b(?:wages|dues)\\b|\\b(?:wages|dues)\\b.{0,15}\\bin (?:two|2) (?:working )?days\\b"
         ],
         "duration": {
           "before": "",
