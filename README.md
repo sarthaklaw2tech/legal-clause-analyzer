@@ -142,7 +142,8 @@ them yet.** Every finding says "not yet reviewed".
 - Words that mean the same, such as salary, wages and pay, are kept once in
   `rulebook/words.json`. A rule uses a list by its name, as in `<<pay>>`.
 - A problem is raised only when the words that show it stand within 200 characters
-  of each other, because real contracts have very long sentences.
+  of each other, because real contracts have very long sentences. A rule can set a
+  wider limit with `within`, as the rule on competing after leaving does.
 - Ten rules cannot be tested from the wording alone, such as whether enough
   stamp duty was paid. They are listed for a person to check.
 

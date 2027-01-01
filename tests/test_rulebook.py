@@ -310,9 +310,39 @@ def test_initials_in_a_name_do_not_end_the_sentence():
 
 def test_words_far_apart_in_one_sentence_are_not_joined_into_a_problem():
     near = "The Employee shall not, after leaving the Company, join any competitor."
-    filler = "as set out in the schedule and in the notes to the schedule and " * 5
+    filler = "as set out in the schedule and in the notes to the schedule and " * 12
     far = ("The Employee shall not smoke in the office, " + filler + "after leaving the Company, "
            + filler + "may join any competitor.")
-    assert len(far) > 2 * engine.FAR_APART
     assert "VAL-03" in ids(near)
     assert "VAL-03" not in ids(far)
+
+
+@pytest.mark.parametrize("text, banned", [
+    ("The Executive hereby covenants and agrees with the Company that, for a period of twenty- "
+    "four (24) months commencing from the date on which his employment under this Agreement "
+    "comes to an end for any reason whatsoever, whether by resignation, retirement, dismissal "
+    "or otherwise, he shall not, whether directly or indirectly, and whether on his own "
+    "account or as a partner, director, shareholder, consultant, adviser, agent or employee "
+    "of any other person, firm or body corporate, within the territory of India, engage in, "
+    "be concerned with or be interested in any business which competes with the business of "
+    "the Company. ", True),
+    ("The Employee undertakes that upon the cessation of the employment for any cause, and in "
+    "consideration of the salary, allowances, training and other benefits which the Employee "
+    "has received from the Employer during the years of service, and having regard to the "
+    "confidential nature of the knowledge gained, the Employee shall not for three years take "
+    "up any employment, office or engagement of any description with any person who carries "
+    "on a business in competition with the Employer. ", True),
+    ("The Manager shall not, either alone or jointly with or on behalf of any other person, "
+    "and whether as principal, agent, partner, shareholder, director, employee or consultant, "
+    "engage in, carry on or be interested in any business that is the same as or similar to "
+    "the business of the Company in any State in which the Company has an office, a branch, a "
+    "warehouse or a dealer at the relevant time, for a period of one year from the date on "
+    "which the Manager ceases to be employed. ", True),
+    ("During the employment the Employee, who shall be entitled to the salary, allowances, "
+    "leave and other benefits set out in the First Schedule as revised by the Company from "
+    "year to year according to its policy, and who shall report to the head of the "
+    "department, shall not work for any competitor of the Company. ", False),
+])
+def test_ban_on_competing_is_found_in_a_long_formal_sentence(text, banned):
+    found = ids(text, {"agreement_type": "employment"})
+    assert (found.get("VAL-03") == "non_compliant") is banned

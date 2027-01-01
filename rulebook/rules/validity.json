@@ -267,7 +267,8 @@
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
         "finding": "The restriction on competing after the contract ends is void.",
-        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
+        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -315,7 +316,8 @@
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
         "finding": "The restriction on competing after the contract ends is void.",
-        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
+        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -337,7 +339,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -360,7 +363,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -381,7 +385,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -403,7 +408,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -425,7 +431,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -447,7 +454,8 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       },
       {
         "type": "clause",
@@ -470,7 +478,22 @@
           "\\bextends? beyond the (?:termination|expiration)\\b|\\bcure period\\b|\\bpurchase price increase\\b|\\bsection [\\d.]+ \\(",
           "\\bsecurities act\\b|\\bwhile it is providing\\b"
         ],
-        "finding": "The restriction on competing after the contract ends is void."
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:employees?|executive|managers?|directors?|officers?|consultants?|he|she|they)\\b",
+          "\\b(?:after|following|from|upon|on|once|when)\\b.{0,70}?\\b(?:terminat\\w*|cessation|ceas\\w*|expir\\w*|resign\\w*|leav(?:e|es|ing)|end(?:s|ed|ing)?|separation)\\b",
+          "\\b(?:shall|will|must|agrees?|undertakes?|covenants?)(?: \\w+)? not\\b(?:(?!disclos|divulg|reveal|solicit|assign|\\buse\\b|\\bshare\\b|\\bwhile\\b).){0,450}?\\b(?:engag\\w*|employment|carry on|interested in|join|work|serve|business|concerned)\\b(?:(?!disclos|divulg|reveal|solicit).){0,200}?(?:\\bcompet(?:e|es|ing|itors?|itive|ition)\\b|\\brival\\b|\\b(?:same|similar)\\b.{0,25}\\b(?:business|trade)\\b)"
+        ],
+        "none_of": [
+          "\\bduring\\b.{0,40}\\bshall not\\b|\\bgood-? ?will\\b|\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited)\\b|\\btrade ?marks?\\b"
+        ],
+        "finding": "The restriction on competing after the contract ends is void.",
+        "within": 600
       }
     ]
   },
