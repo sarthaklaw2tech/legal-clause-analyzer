@@ -123,6 +123,20 @@
         ],
         "finding": "This restriction on competing does not say when it applies.",
         "reason": "If it continues after the contract ends, section 27 makes it void to that extent. State that it applies only during the contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,140}\\b(?:join|work|take (?:up )?(?:a |any )?(?:job|post|position|employment|role)|be employed|accept employment|set up|start|carry on)\\b.{0,100}\\b(?:competitors?|rivals?|compet\\w* (?:firm|business|company|entity|organi[sz]ation)|similar (?:business|trade|line|work)|same (?:industry|line|trade|field|business))\\b",
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
+        ],
+        "none_of": [
+          "\\bgood-? ?will\\b",
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bwithout\\b.{0,20}\\b(?:disclos|us(?:e|ing))"
+        ],
+        "finding": "The restriction on competing after the contract ends is void.",
+        "reason": "Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill."
       }
     ]
   },
@@ -183,6 +197,19 @@
         "none_of": [
           "\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\b(?:after|following|from|upon|on|of)\\b.{0,50}?(?:\\bterminat|\\bcessation|\\bceas|\\bexpir|\\bresign|\\bleav(?:e|es|ing)\\b|\\bseparation|\\bend of)|\\bafter (?:the |his |her |their )?(?:employment|engagement|agreement|contract)\\b",
           "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bnot (?:be )?(?:restrained|prevented|prohibited|restricted)\\b|\\bno (?:restriction|restraint)\\b"
+        ],
+        "finding": "Exclusive service applies only during the job.",
+        "reason": "A restriction that operates during employment is generally not a restraint of trade under section 27 (2025 INSC 691, paragraphs 13 to 15)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,140}\\b(?:second|other|another|outside|any|part-? ?time|dual)\\b.{0,20}\\b(?:job|employment|work|business|occupation|assignment)\\b|\\b(?:whole|full|entire)[- ]?(?:working )?time\\b.{0,60}\\b(?:attention|service|duties|work|business)",
+          "\\b(?:during|throughout) (?:the |his |her |your |their |this |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service|tenure)|\\b(?:while|as long as|so long as)\\b.{0,30}\\b(?:employ\\w*|service|rolls|work(?:s|ing)? (?:for|with|here)|staff)"
+        ],
+        "none_of": [
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
         ],
         "finding": "Exclusive service applies only during the job.",
         "reason": "A restriction that operates during employment is generally not a restraint of trade under section 27 (2025 INSC 691, paragraphs 13 to 15)."
@@ -258,6 +285,22 @@
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+          "at_most_days": 1094
+        },
+        "finding": "The clause cuts short the time to enforce rights under the contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:raise|bring|make|lodge|submit|notify|file|claims?|sue|grievance)\\b",
+          "\\b(?:right|claim|remedy)\\b.{0,50}\\b(?:gone|lost|ends?|extinguish\\w*|expires?|waived|barred|lapses?|forfeit\\w*|cease)\\b|\\b(?:failing which|otherwise|or else)\\b.{0,60}\\b(?:no (?:claim|right)|waived|barred|lost|gone|forfeit\\w*)"
+        ],
+        "none_of": [
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat|\\bforce majeure|\\bwarranty\\b|\\bdeposit\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|before|inside)(?: a)?(?: period of)?",
           "at_most_days": 1094
         },
         "finding": "The clause cuts short the time to enforce rights under the contract."
@@ -363,6 +406,33 @@
         ],
         "finding": "The fixed sum for breach may not be recoverable in full.",
         "reason": "The injured party gets reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:late|delay\\w*|default\\w*|breach\\w*|fail\\w*)\\b",
+          "\\b(?:loses?|forfeits?|not be paid|no payment|shall not be entitled|gives? up)\\b.{0,60}\\b(?:whole|entire|full|total|all)\\b.{0,20}\\b(?:contract price|price|fees?|payment|consideration|amount|sum|contract value)\\b"
+        ],
+        "none_of": [
+          "\\bloan\\b|\\binstal"
+        ],
+        "finding": "The whole price is lost for a breach, however small.",
+        "reason": "Section 74 gives reasonable compensation for loss, up to the sum named. Losing the whole price for any breach is likely to be treated as a penalty."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:delay\\w*|late)\\b",
+          "\\bper ?cent|%",
+          "\\b(?:up to|maximum|cap(?:ped)?|not exceed\\w*|subject to|no more than|ceiling)\\b"
+        ],
+        "none_of": [
+          "\\binterest\\b|\\brent\\b|\\bpenal\\b|\\bemi\\b"
+        ],
+        "finding": "The sum for delay is a rate with an upper limit.",
+        "reason": "A rate that grows with the delay and stops at a limit looks like a fair estimate of loss under section 74. Whether the figure is fair was not tested."
       }
     ]
   },
@@ -425,6 +495,17 @@
         },
         "absent": "\\b(?:without|notwithstanding|despite|irrespective of|regardless of)\\b.{0,100}\\b(?:variation|amend\\w*|change|alter\\w*|modif\\w*|consent|reference to the guarantor)|\\b(?:variation|amendment|change|alteration|modification)\\b.{0,120}\\bshall not (?:discharge|release|affect)|\\bconsents?\\b.{0,80}\\b(?:variation|amendment|change)",
         "finding": "The guarantor does not agree in advance to changes in the main contract."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bguarantors?\\b|\\bsurety\\b",
+          "\\b(?:agrees?|consents?|waives?|without (?:affecting|discharging|releasing|ending)|shall not (?:be )?(?:discharge\\w*|release\\w*|affect\\w*)|continu\\w*)\\b",
+          "\\b(?:time|indulgence|var(?:y|ied|iation)|amend\\w*|chang\\w*|modif\\w*|compromise|extension)\\b"
+        ],
+        "finding": "The guarantor agrees in advance to changes or extra time.",
+        "reason": "A change made without the guarantor's consent ends the guarantee for later dealings (section 133). Consent given in advance avoids that."
       }
     ]
   },
@@ -503,6 +584,19 @@
         },
         "absent": "stamp dut.{0,160}\\b(?:borne|paid|payable|shared|met)\\b.{0,20}\\bby\\b|\\b(?:shall|will|must) (?:pay|bear|share)\\b.{0,120}\\bstamp",
         "finding": "The contract mentions stamp duty but not who pays it."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bstamp(?:ing)? (?:dut|charges|paper)",
+          "\\b(?:borne|paid|payable|shared|met|bear|pay|share)\\b"
+        ],
+        "none_of": [
+          "\\bproof\\b|\\bnot (?:be )?(?:paid|stamped)|\\bunstamped\\b"
+        ],
+        "finding": "The clause says who pays stamp duty.",
+        "reason": "Section 29 sets who pays if the contract is silent, so the parties may choose."
       }
     ]
   },
@@ -841,6 +935,377 @@
           "\\bforce majeure\\b|\\bacts? of god\\b"
         ],
         "finding": "This is a force majeure clause, which the law allows."
+      }
+    ]
+  },
+  {
+    "id": "VAL-12",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "62",
+    "citation": "Indian Contract Act, 1872, section 62",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Ssangyong v. NHAI, Supreme Court, 2019 (news report)",
+        "url": "https://indialegallive.com/constitutional-law-news/supreme-court-news/a-unilateral-alteration-to-contract-cannot-be-enforced-sc/"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All agreements",
+    "looks_for": "One party may change the terms without the other agreeing",
+    "law": "A contract is altered by agreement of the parties, not by one side alone.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Changes that one side may make within limits set by the contract, such as a fixed rent increase, are not aimed at."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|rewrit|redefin|replac|reduc|withdraw)\\w*",
+          "\\b(?:terms?|conditions?|agreement|contract|scope|fees?|price|pay|salary|remuneration|compensation|benefits?|duties|designation|grade|role|charges|policy|policies|specifications?|deliverables)\\b",
+          "\\b(?:may|can|could|reserves? the right|is free to|(?:is |be )?entitled to|has the (?:right|power))\\b.{0,80}\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|rewrit|redefin|replac|reduc|withdraw)\\w*",
+          "\\b(?:sole|absolute|own|its|their) (?:and absolute )?discretion\\b|\\bat any (?:time|stage)\\b|\\bwhen(?:ever)? (?:it|they|he|she) (?:likes?|wish\\w*|wants?|chooses?|pleases?)|\\bwithout\\b.{0,40}\\b(?:consent|notice|agreement|approval|sign\\w*|consult\\w*|reason)|\\bunilateral|\\bfrom time to time\\b|\\b(?:must|shall|will) (?:accept|be bound|be deemed)"
+        ],
+        "none_of": [
+          "\\b(?:mutual|both (?:the )?(?:parties|sides)|each party|written (?:consent|agreement)|agreed (?:in writing|between)|prior (?:written )?(?:consent|approval))\\b",
+          "\\binterest\\b|\\bemi\\b|\\brent\\b"
+        ],
+        "finding": "One party can change the terms alone.",
+        "reason": "A contract is altered when the parties agree to alter it (section 62). The Supreme Court has said that a change made by one side cannot be imposed on an unwilling party. Ask for a right to agree to, or refuse, each change."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:chang|amend|revis|modif|alter|vary|varied|variation|rewrit|redefin|replac|reduc|withdraw)\\w*",
+          "\\b(?:writing|written|sign\\w*|agree\\w*)\\b",
+          "\\b(?:both|each|all|mutual\\w*|the) (?:of )?(?:the )?(?:parties|sides|you|party)\\b|\\bmutual|\\bby (?:or on behalf of )?both\\b|\\bboth\\b"
+        ],
+        "none_of": [
+          "\\bdiscretion\\b|\\bunilateral|\\bwithout\\b.{0,40}\\b(?:consent|notice|agreement)|\\bneed not\\b"
+        ],
+        "finding": "Changes need the agreement of both sides.",
+        "reason": "Section 62 works by agreement between the parties, and this clause asks for it."
+      }
+    ]
+  },
+  {
+    "id": "VAL-13",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "28",
+    "citation": "Indian Contract Act, 1872, section 28",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report)",
+        "url": "https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "All agreements",
+    "looks_for": "Which courts will hear disputes",
+    "law": "A clause may choose between competent courts. It may not stop a party from suing, or give a court power it does not have.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bcourts?\\b",
+          "\\bjurisdiction\\b|\\b(?:hear|heard|hears|decid\\w*|try|tried|settled?|resolv\\w*|adjudicat\\w*|determin\\w*)\\b",
+          "\\b(?:singapore|england|english|london|united kingdom|u\\.?k\\.?|new york|delaware|california|u\\.?s\\.?a|united states|dubai|difc|hong kong|germany|german|france|french|switzerland|swiss|netherlands|dutch|ireland|irish|australia\\w*|canad\\w*|japan\\w*|china|chinese|mauritius|luxembourg)\\b"
+        ],
+        "none_of": [
+          "\\barbitrat"
+        ],
+        "finding": "Disputes go to a foreign court.",
+        "reason": "A court choice is valid only if it does not stop a party from suing altogether and the chosen court is already competent to hear the case. A foreign court may not suit a contract made and performed in India, and its judgment must then be enforced here."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bcourts?\\b",
+          "\\bjurisdiction\\b|\\b(?:hear|heard|hears|decid\\w*|try|tried|settled?|resolv\\w*|adjudicat\\w*|determin\\w*)\\b",
+          "\\b(?:disputes?|jurisdiction|claims?|suits?|matters?|proceedings?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:singapore|england|english|london|united kingdom|u\\.?k\\.?|new york|delaware|california|u\\.?s\\.?a|united states|dubai|difc|hong kong|germany|german|france|french|switzerland|swiss|netherlands|dutch|ireland|irish|australia\\w*|canad\\w*|japan\\w*|china|chinese|mauritius|luxembourg)\\b",
+          "\\barbitrat|\\bno court|\\bwaive|\\b(?:shall|will|may|must|can)(?: \\w+)? not\\b.{0,60}\\bcourt|\\bfinal\\b.{0,40}\\bnot be (?:questioned|challenged)|\\bhigh court\\b.{0,60}\\bappoint|\\binterim\\b|\\bbefore any court\\b|\\bany court\\b"
+        ],
+        "finding": "Choosing courts for disputes is allowed.",
+        "reason": "Section 28 does not bar a clause that sends disputes to particular courts, if those courts are already competent to hear them. Whether the named court is competent was not tested."
+      }
+    ]
+  },
+  {
+    "id": "VAL-14",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "124",
+    "citation": "Indian Contract Act, 1872, section 124",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official (Act), list of sections only; the text of section 124 was not read",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All agreements",
+    "looks_for": "An indemnity that covers the other side's own fault",
+    "law": "A party may promise to save another from loss, but not for an object that is fraudulent or against public policy.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: that an indemnity for the other side's own deliberate wrong is against public policy. No judgment was read on this."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bindemnif\\w*|\\bindemnity\\b|\\bhold\\b.{0,30}\\bharmless\\b|\\b(?:make good|compensate|reimburse|bear)\\b.{0,60}\\b(?:every|any|all)\\b.{0,20}\\b(?:loss\\w*|damages?|claims?)\\b",
+          "\\b(?:own|sole)\\b.{0,30}\\b(?:fraud\\w*|wilful\\w*|willful\\w*|gross(?:ly)? negligen\\w*|negligen\\w*|misconduct|default|fault|breach\\w*|dishonest\\w*)|\\b(?:regardless|irrespective) of\\b.{0,40}\\b(?:fault|cause|negligen\\w*)|\\bwhether or not\\b.{0,60}\\b(?:fault|caused|negligen\\w*|due)|\\beven (?:if|where|when)\\b.{0,80}\\b(?:caused|fault|negligen\\w*|responsible)"
+        ],
+        "none_of": [
+          "\\b(?:except|excluding|save|other than|unless|to the extent|but not|not (?:apply|extend|cover))\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault.",
+        "reason": "Section 124 covers a promise to save another from loss. A promise to cover the other side's own fraud or deliberate wrong can fail under section 23 as against public policy. Limit the indemnity to loss caused by the party giving it.",
+        "section": "124, 23"
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bindemnif\\w*|\\bindemnity\\b|\\bhold\\b.{0,30}\\bharmless\\b|\\b(?:make good|compensate|reimburse|bear)\\b.{0,60}\\b(?:every|any|all)\\b.{0,20}\\b(?:loss\\w*|damages?|claims?)\\b",
+          "\\b(?:aris\\w*|caused|resulting|results?|due|attributable|because|on account|by reason|in connection|from|out of)\\b"
+        ],
+        "none_of": [
+          "\\b(?:own|sole)\\b.{0,30}\\b(?:fraud\\w*|wilful\\w*|willful\\w*|gross(?:ly)? negligen\\w*|negligen\\w*|misconduct|default|fault|breach\\w*|dishonest\\w*)|\\b(?:regardless|irrespective) of\\b.{0,40}\\b(?:fault|cause|negligen\\w*)|\\bwhether or not\\b.{0,60}\\b(?:fault|caused|negligen\\w*|due)|\\beven (?:if|where|when)\\b.{0,80}\\b(?:caused|fault|negligen\\w*|responsible)"
+        ],
+        "finding": "The indemnity is tied to a stated cause.",
+        "reason": "Section 124 allows a promise to save the other party from loss caused by the promisor or another person."
+      }
+    ]
+  },
+  {
+    "id": "VAL-15",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "23, 73",
+    "citation": "Indian Contract Act, 1872, section 23, 73",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Limits on liability in Indian contracts (commentary)",
+        "url": "https://cms.law/en/int/expert-guides/limitations-and-exclusions-of-liability-in-b2b-contracts/india"
+      }
+    ],
+    "source_check": "Official (Act); secondary (how courts treat caps)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All agreements",
+    "looks_for": "All liability is excluded, or fraud and injury are not carved out",
+    "law": "An agreement with an unlawful object is void. Caps on liability are generally upheld.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|no|nor|neither|nil|free from|without|waives?|excludes?|disclaims?|released? from)\\b.{0,60}\\bliab\\w*|\\bliab\\w*.{0,40}\\b(?:is|are|stands?|shall be) (?:fully |completely |entirely )?(?:excluded|disclaimed|nil|waived)",
+          "\\b(?:even|including|whether)\\b.{0,80}\\b(?:fraud\\w*|wilful\\w*|willful\\w*|gross\\w* negligen\\w*|death|injur\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b"
+        ],
+        "finding": "Liability is excluded even for fraud, deliberate wrong or serious harm.",
+        "reason": "An agreement that allows fraud, or injury to a person, has an unlawful object and is void (section 23). Carve these out of the exclusion."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:not|never|no|nor|neither|nil|free from|without|waives?|excludes?|disclaims?|released? from)\\b.{0,60}\\bliab\\w*|\\bliab\\w*.{0,40}\\b(?:is|are|stands?|shall be) (?:fully |completely |entirely )?(?:excluded|disclaimed|nil|waived)",
+          "\\b(?:any|all|every|whatsoever|howsoever|whatever|any kind|any nature|no circumstances|no event)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|save|excluding|other than|unless|shall not apply|does not apply|do not apply|but not|nothing in)\\b",
+          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*",
+          "\\b(?:indirect|consequential|special|incidental|punitive|loss of profits?)\\b|\\bin respect of\\b|\\bif\\b|\\bstamp|\\btax|\\bforce majeure|\\bbeyond\\b.{0,20}\\bcontrol"
+        ],
+        "unless_clause": [
+          "\\bforce majeure\\b|\\bact of god\\b"
+        ],
+        "finding": "One side excludes all liability.",
+        "reason": "Limits on liability are generally upheld. A clause that leaves the other side with no remedy at all can be struck down, and liability for fraud or injury cannot be excluded (section 23)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bliab\\w*.{0,160}\\b(?:exceed\\w*|limited to|restricted to|capped|cap|maximum|more than|ceiling)\\b|\\b(?:maximum|aggregate|total|overall|cap on)\\b.{0,40}\\bliab\\w*"
+        ],
+        "none_of": [
+          "\\bunlimited\\b|\\bwithout (?:any )?limit"
+        ],
+        "finding": "A cap on liability is generally allowed.",
+        "reason": "Courts generally uphold a cap, because the parties may limit the damages that section 73 would give. Check that fraud and deliberate wrong are carved out. That was not tested."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:not|never|no|nor|neither|nil|free from|without|waives?|excludes?|disclaims?|released? from)\\b.{0,60}\\bliab\\w*|\\bliab\\w*.{0,40}\\b(?:is|are|stands?|shall be) (?:fully |completely |entirely )?(?:excluded|disclaimed|nil|waived)",
+          "\\b(?:indirect|consequential|special|incidental|punitive|loss of profits?)\\b"
+        ],
+        "none_of": [
+          "\\bdirect (?:or|and)\\b|\\bfraud"
+        ],
+        "finding": "Leaving out indirect loss is generally allowed.",
+        "reason": "Section 73 itself does not give damages for remote and indirect loss."
+      }
+    ]
+  },
+  {
+    "id": "VAL-16",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27, 23",
+    "citation": "Indian Contract Act, 1872, section 27, 23",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Non-solicitation in employment agreements (commentary)",
+        "url": "https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls"
+      }
+    ],
+    "source_check": "Official (Act); secondary (confidentiality)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All agreements",
+    "looks_for": "Confidentiality terms, and bans on reporting to authorities",
+    "law": "A confidentiality duty is allowed. A term that hides an offence or defeats a law is not.",
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "How long the duty lasts and what counts as confidential are not assessed."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,120}\\b(?:report\\w*|complain\\w*|inform|tell|approach|disclos\\w*|reveal\\w*|cooperat\\w*|speak)\\b.{0,160}\\b(?:police|regulators?|authorit(?:y|ies)|government|law enforcement|sebi|rbi|tax department|labour (?:office|department|inspector)|courts?|tribunals?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:unless|except|save|required by|other than|without (?:prior )?(?:written )?notice)\\b",
+          "\\b(?:suit|claim|dispute)s?\\b|\\blender\\b|\\bborrower\\b"
+        ],
+        "finding": "The clause stops a person from reporting to the authorities.",
+        "reason": "An agreement that hides an offence or defeats a law is against public policy and void (section 23). Allow disclosure that a law or authority requires.",
+        "section": "23"
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bconfiden\\w*|\\btrade secrets?\\b|\\bproprietary information\\b|\\bsecre(?:t|cy)\\b|\\bnon-? ?disclosure\\b",
+          "\\b(?:keep|keeps|kept|protect\\w*|maintain\\w*|hold|held|safeguard\\w*|preserv\\w*|treat\\w*)\\b|(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,80}\\b(?:disclos\\w*|divulg\\w*|reveal\\w*|share|pass on|publish|leak)\\b|\\bno\\b.{0,60}\\b(?:disclos\\w*|divulg\\w*|reveal\\w*|share|pass on|publish|leak)\\b"
+        ],
+        "none_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,200}\\b(?:police|regulators?|authorit(?:y|ies)|government|law enforcement|sebi|rbi|tax department|labour (?:office|department|inspector)|courts?|tribunals?)\\b(?!.{0,80}\\b(?:requir|order|direct))(?<!court)",
+          "\\bcompet(?:e|ing|itor)"
+        ],
+        "finding": "A duty to keep information confidential is allowed.",
+        "reason": "A duty of confidence does not stop a person from working or trading, so section 27 does not make it void, even after the contract ends.",
+        "section": "27"
+      }
+    ]
+  },
+  {
+    "id": "VAL-17",
+    "area": "validity",
+    "act": "Indian Contract Act, 1872",
+    "section": "27",
+    "citation": "Indian Contract Act, 1872, section 27",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Non-solicitation in employment agreements (commentary)",
+        "url": "https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls"
+      }
+    ],
+    "source_check": "Official (Act); secondary (cases)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All agreements",
+    "looks_for": "A non-solicitation or no-hire term that runs after the contract ends",
+    "law": "An agreement that restrains a lawful trade or profession is void to that extent.",
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,120}\\b(?:solicit\\w*|poach\\w*|entic\\w*|canvass\\w*|hire|hires|hiring|recruit\\w*|employ|employs|engage|engages|approach\\w*|induc\\w*|lure\\w*|contact|deal with|do business with)\\b.{0,100}\\b(?:clients?|customers?|employees?|staff|personnel|workers?|team members?|consultants?|suppliers?|vendors?|anyone who works|any person (?:who|employed))\\b",
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
+        ],
+        "none_of": [
+          "\\bnothing (?:in|contained)\\b|\\bfree to\\b|\\bgood-? ?will\\b"
+        ],
+        "finding": "A ban on approaching clients or staff continues after the contract ends.",
+        "reason": "Courts often refuse to enforce a ban on approaching any client, as a restraint of trade under section 27. Bans tied to confidential information, and no-hire terms between two businesses, have been upheld. Narrow the clause to those."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "(?:\\b(?:shall|will|must|may|agrees?|undertakes?|covenants?|can|do|does)(?: \\w+)? (?:not|never)\\b|\\bnot to\\b|\\brefrain from\\b|\\b(?:prohibited|restrained|barred) from\\b|\\bwon't\\b).{0,120}\\b(?:solicit\\w*|poach\\w*|entic\\w*|canvass\\w*|hire|hires|hiring|recruit\\w*|employ|employs|engage|engages|approach\\w*|induc\\w*|lure\\w*|contact|deal with|do business with)\\b.{0,100}\\b(?:clients?|customers?|employees?|staff|personnel|workers?|team members?|consultants?|suppliers?|vendors?|anyone who works|any person (?:who|employed))\\b",
+          "\\b(?:during|throughout) (?:the |his |her |your |their |this |its )?(?:\\w+ )?(?:term|employment|continuance|engagement|currency|period of|service|tenure)|\\b(?:while|as long as|so long as)\\b.{0,30}\\b(?:employ\\w*|service|rolls|work(?:s|ing)? (?:for|with|here)|staff)"
+        ],
+        "none_of": [
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
+        ],
+        "finding": "The ban on approaching clients or staff applies only while the contract runs.",
+        "reason": "A restriction that operates during the contract is generally not a restraint of trade under section 27."
       }
     ]
   }

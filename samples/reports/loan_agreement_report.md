@@ -2,7 +2,7 @@
 
 File: sample\_loan\_agreement.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 130. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -10,8 +10,8 @@ File: sample\_loan\_agreement.pdf. Law tested as on 1 January 2027.
 | --- | --- | --- | --- |
 | Non-compliant | 1 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 0 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 4 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 2 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 2 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 4. Points to check by hand: 4. Other parts are the opening, recitals, schedules and signatures.
 
@@ -35,9 +35,9 @@ These were given by the person who ran the report. They were not checked against
 | Title and opening | Not checked | - |
 | ARTICLE 1. DEFINITIONS AND INTERPRETATION | Not checked | - |
 | ARTICLE 2. THE LOAN | Not checked | - |
-| ARTICLE 3. INTEREST AND REPAYMENT | Non-compliant | A default raises the interest rate. (RBI circular on penal charges, 2023) |
-| ARTICLE 4. EVENTS OF DEFAULT | Not checked | - |
-| ARTICLE 5. MISCELLANEOUS | Not checked | - |
+| ARTICLE 3. INTEREST AND REPAYMENT | Non-compliant | A default raises the interest rate. (RBI circular on penal charges, 2023)<br>The interest rate is stated. (Indian Contract Act, 1872, section 29) |
+| ARTICLE 4. EVENTS OF DEFAULT | No issue found | The loan can be recalled on default, after notice. (RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16) |
+| ARTICLE 5. MISCELLANEOUS | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | Signatures | Not checked | - |
 
 ### ARTICLE 3. INTEREST AND REPAYMENT: Non-compliant
@@ -51,8 +51,55 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Loan from an RBI-regulated lender |
 | **Where** | Clause 3.3. Default Interest |
 | **Wording** | Default Interest An overdue amount carries further interest at 2% per annum from the due date until it is paid. |
+| **Notes** | For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have their own Directions, which were not read. |
 | **Rule** | LOA-01. Not yet reviewed. Source checked: Official |
 | **Source** | RBI circular on penal charges, 18 August 2023: https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&amp;Mode=0 |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, section 29 |
+| **Finding** | The interest rate is stated. |
+| **Tested for** | No fixed rate, or a rate the lender sets as it likes |
+| **Why it matters** | A stated rate is certain, as section 29 requires. State limits on interest were not tested here. |
+| **Applies to** | All loans |
+| **Where** | Clause 3.1. Interest |
+| **Wording** | Interest The Loan carries interest at 12.5% per annum, calculated on the daily balance and payable on the last Business Day of each month. |
+| **Notes** | This rule was added after the 129-rule list. |
+| **Rule** | LOA-15. Not yet reviewed. Source checked: Official |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+### ARTICLE 4. EVENTS OF DEFAULT: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16 |
+| **Finding** | The loan can be recalled on default, after notice. |
+| **Tested for** | Recall of the loan at any time or without notice |
+| **Why it matters** | Recalling a loan must follow the loan agreement, and this clause sets the event and the notice. |
+| **Applies to** | Loan from an RBI-regulated lender |
+| **Where** | Clause 4.2 |
+| **Wording** | On an Event of Default, the Lender may by notice demand the whole Loan at once. |
+| **Notes** | This rule was added after the 129-rule list.<br>The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read. |
+| **Rule** | LOA-17. Not yet reviewed. Source checked: Official |
+| **Source** | RBI (NBFC - Responsible Business Conduct) Directions, 2025: https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1 |
+
+### ARTICLE 5. MISCELLANEOUS: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, section 28 |
+| **Finding** | Choosing courts for disputes is allowed. |
+| **Tested for** | Which courts will hear disputes |
+| **Why it matters** | Section 28 does not bar a clause that sends disputes to particular courts, if those courts are already competent to hear them. Whether the named court is competent was not tested. |
+| **Applies to** | All agreements |
+| **Where** | Clause 5.2. Governing law |
+| **Wording** | Governing law This Agreement is governed by the laws of India, and the courts at Mumbai have jurisdiction. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
+| **Rule** | VAL-13. Not yet reviewed. Source checked: Official (Act); secondary (case) |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473 (news report): https://www.livelaw.in/amp/top-stories/s28-contract-act-doesnt-bar-exclusive-jurisdiction-clauses-in-contracts-supreme-court-288852 |
 
 ## 4. Terms that may be missing
 

@@ -1,0 +1,109 @@
+id,wording,area,clause_text,facts,expected_status,review_status
+EMF-01,usual,employment,"Your shift will run for eleven hours each day, six days in the week, and no further payment is due for the long hours.","{""agreement_type"": ""employment"", ""worker"": true}",non_compliant,draft
+EMF-02,usual,employment,Production staff will be rostered on all seven days of the week until the order book is cleared.,"{""agreement_type"": ""employment"", ""worker"": true}",non_compliant,draft
+EMF-03,usual,employment,Pay for any month is credited to the staff account on the 20th of the month after it.,"{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-04,usual,employment,Management may cut from the monthly pay any sum it thinks fit for poor performance.,"{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-05,usual,employment,Female staff in the same grade shall draw ten per cent less than their male colleagues.,"{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-06,usual,employment,"If a woman on the rolls is found to be expecting a child, her service comes to an end from that day.","{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-07,usual,employment,"Both halves of the provident fund contribution, yours and ours, will be taken out of your monthly pay.","{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-08,usual,employment,Once you have moved on from the firm you will not take a job with any of its rivals for eighteen months.,"{""agreement_type"": ""employment""}",non_compliant,draft
+EMF-09,usual,employment,"For a year after the last working day, the executive will not approach any customer of the firm for business.","{""agreement_type"": ""employment""}",needs_review,draft
+EMF-10,usual,employment,"The firm can revise your pay, grade and duties downwards whenever it likes, and you will be bound without signing anything.","{""agreement_type"": ""employment""}",needs_review,draft
+EMF-11,usual,employment,"A staff member who quits inside three years must hand over Rs 5 lakh, whatever the firm spent on training.","{""agreement_type"": ""employment""}",needs_review,draft
+EMF-12,usual,employment,"Anything you invent within two years of leaving, on any subject, belongs to the firm.","{""agreement_type"": ""employment""}",needs_review,draft
+EMF-13,usual,employment,"Normal working time is eight hours a day and forty-eight hours a week, with Sunday as the weekly holiday.","{""agreement_type"": ""employment"", ""worker"": true}",compliant,draft
+EMF-14,usual,employment,Each month's salary will reach your bank account by the 5th of the following month.,"{""agreement_type"": ""employment""}",compliant,draft
+EMF-15,usual,employment,You will keep the firm's trade secrets and client lists confidential while you work here and after you leave.,"{""agreement_type"": ""employment""}",compliant,draft
+EMF-16,usual,employment,Copyright in reports and designs that you prepare as part of your job belongs to the firm.,"{""agreement_type"": ""employment""}",compliant,draft
+EMF-17,usual,employment,Indian law applies to this letter of appointment and the courts of Chennai will hear any dispute.,"{""agreement_type"": ""employment""}",compliant,draft
+EMF-18,usual,employment,Any change in these terms needs the written agreement of both you and the firm.,"{""agreement_type"": ""employment""}",compliant,draft
+EMF-19,usual,employment,"You will earn one day of paid leave for every 20 days you work, and unused days are paid out when you leave.","{""agreement_type"": ""employment"", ""worker"": true}",compliant,draft
+EMF-20,usual,employment,While you are on the rolls you will not hold a second job with a competing firm.,"{""agreement_type"": ""employment""}",compliant,draft
+SVF-01,usual,services,"The agency has to raise any grievance about unpaid bills in four months, failing which its right is gone for good.","{""agreement_type"": ""services""}",non_compliant,draft
+SVF-02,usual,services,Bills will be cleared ninety days after the client signs off the work.,"{""agreement_type"": ""services"", ""supplier_size"": ""small"", ""foreign_party"": false}",non_compliant,draft
+SVF-03,usual,services,The client has sixty days from delivery to object to the work before it is treated as accepted.,"{""agreement_type"": ""services"", ""supplier_size"": ""small"", ""foreign_party"": false}",needs_review,draft
+SVF-04,usual,services,"The vendor shall have no liability of any kind, even where it has acted fraudulently or with gross negligence.","{""agreement_type"": ""services""}",needs_review,draft
+SVF-05,usual,services,"The consultant must make good every loss the client suffers, including loss caused by the client's own wilful misconduct.","{""agreement_type"": ""services""}",needs_review,draft
+SVF-06,usual,services,The contractor shall not report anything it learns about the client to the police or any regulator.,"{""agreement_type"": ""services""}",needs_review,draft
+SVF-07,usual,services,"Should the parties fall out, the client's managing director will name the one arbitrator who decides the matter.","{""agreement_type"": ""services""}",non_compliant,draft
+SVF-08,usual,services,"For two years after the project closes, the agency shall not hire anyone who works for the client.","{""agreement_type"": ""services""}",needs_review,draft
+SVF-09,usual,services,"The client may rewrite the scope and the fee at any time by sending an email, and the agency must accept the new version.","{""agreement_type"": ""services""}",needs_review,draft
+SVF-10,usual,services,If the vendor is late by even one day it loses the whole contract price.,"{""agreement_type"": ""services""}",needs_review,draft
+SVF-11,usual,services,"All rights in the software pass to the client, with nothing further said about territory or duration.","{""agreement_type"": ""services""}",needs_review,draft
+SVF-12,usual,services,All disputes will be heard only by the courts of Singapore under Singapore law.,"{""agreement_type"": ""services""}",needs_review,draft
+SVF-13,usual,services,The client will clear every undisputed bill in thirty days of getting it.,"{""agreement_type"": ""services"", ""supplier_size"": ""small"", ""foreign_party"": false}",compliant,draft
+SVF-14,usual,services,"Neither side's total liability will exceed the fees paid in the last twelve months, save for fraud, wilful default and breach of confidence.","{""agreement_type"": ""services""}",compliant,draft
+SVF-15,usual,services,The agency will indemnify the client against third-party claims that arise from the agency's breach of this contract.,"{""agreement_type"": ""services""}",compliant,draft
+SVF-16,usual,services,"Any dispute shall be finally settled by arbitration under the 1996 Act, before one arbitrator whom both parties agree on, sitting in Hyderabad.","{""agreement_type"": ""services""}",compliant,draft
+SVF-17,usual,services,"For each week of delay the agency will allow a credit of half a per cent of the fee, up to five per cent in all.","{""agreement_type"": ""services""}",compliant,draft
+SVF-18,usual,services,"Each side will protect the other's confidential material, but may disclose what a court or a law requires.","{""agreement_type"": ""services""}",compliant,draft
+SVF-19,usual,services,No amendment counts unless both parties sign it.,"{""agreement_type"": ""services""}",compliant,draft
+SVF-20,usual,services,"The Bengaluru courts alone will have jurisdiction, and the law of India applies.","{""agreement_type"": ""services""}",compliant,draft
+LSF-01,usual,lease,"If the tenant falls behind with the rent, the owner may change the locks and put the tenant's goods on the street.","{""agreement_type"": ""lease""}",non_compliant,draft
+LSF-02,usual,lease,The owner can switch off the water and power to the flat to make a defaulting tenant go.,"{""agreement_type"": ""lease""}",non_compliant,draft
+LSF-03,usual,lease,"Before moving in, the tenant shall hand over ten months' rent as a refundable deposit.","{""agreement_type"": ""lease"", ""state"": ""Tamil Nadu""}",needs_review,draft
+LSF-04,usual,lease,The security deposit for this house is equal to six months' rent.,"{""agreement_type"": ""lease"", ""state"": ""Uttar Pradesh""}",needs_review,draft
+LSF-05,usual,lease,"Whatever the reason for leaving, the owner keeps the full deposit.","{""agreement_type"": ""lease""}",needs_review,draft
+LSF-06,usual,lease,A tenant who leaves during the three-year lock-in has to pay the rent for all the months that remain.,"{""agreement_type"": ""lease""}",needs_review,draft
+LSF-07,usual,lease,The owner may put up the rent by any amount and at any time.,"{""agreement_type"": ""lease""}",needs_review,draft
+LSF-08,usual,lease,The owner and his agents may walk into the flat at any hour without telling the tenant.,"{""agreement_type"": ""lease""}",needs_review,draft
+LSF-09,usual,lease,The tenant must go on paying full rent even if fire or flood leaves the building unfit to live in.,"{""agreement_type"": ""lease""}",needs_review,draft
+LSF-10,usual,lease,The letting is for five years and the parties have decided that the deed will not be registered.,"{""agreement_type"": ""lease""}",non_compliant,draft
+LSF-11,usual,lease,"The owner may ask the tenant to leave by word of mouth, and the tenant must go within three days.","{""agreement_type"": ""lease""}",needs_review,draft
+LSF-12,usual,lease,The tenant gives up every protection that the State rent control law would otherwise give.,"{""agreement_type"": ""lease""}",needs_review,draft
+LSF-13,usual,lease,After each year the rent goes up by six per cent.,"{""agreement_type"": ""lease""}",compliant,draft
+LSF-14,usual,lease,"The owner will give back the deposit within 15 days of the keys being handed over, less unpaid rent and the cost of any damage beyond normal wear.","{""agreement_type"": ""lease""}",compliant,draft
+LSF-15,usual,lease,The tenant shall not sublet or part with the flat without the owner's written approval.,"{""agreement_type"": ""lease""}",compliant,draft
+LSF-16,usual,lease,"So long as the rent is paid, the tenant may enjoy the flat without disturbance by the owner.","{""agreement_type"": ""lease""}",compliant,draft
+LSF-17,usual,lease,"The owner may visit to check the state of the flat on a day's notice, between 10 am and 6 pm.","{""agreement_type"": ""lease""}",compliant,draft
+LSF-18,usual,lease,Either of us may close this tenancy with two months' notice in writing.,"{""agreement_type"": ""lease""}",compliant,draft
+LSF-19,usual,lease,"The tenant will keep the flat in good order, apart from ordinary wear and tear, and the owner will see to structural repairs.","{""agreement_type"": ""lease""}",compliant,draft
+LSF-20,usual,lease,"The flat may be used for living in only, and not for any shop or office.","{""agreement_type"": ""lease""}",compliant,draft
+LNF-01,usual,loan,"Should an EMI bounce, the rate on the whole loan moves up by three points until the account is regular.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",non_compliant,draft
+LNF-02,usual,loan,A borrower who clears the floating rate loan ahead of time pays two per cent of what is left.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",non_compliant,draft
+LNF-03,usual,loan,"The sum of Rs 3,00,000 has been handed to the borrower in cash today.","{""agreement_type"": ""loan""}",non_compliant,draft
+LNF-04,usual,loan,"The borrower will return the Rs 5 lakh in cash, in ten monthly parts.","{""agreement_type"": ""loan""}",non_compliant,draft
+LNF-05,usual,loan,The bank will return the title deeds within ninety days of the loan being fully repaid.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",needs_review,draft
+LNF-06,usual,loan,"If one instalment is missed, the company's agents may take away the vehicle without any warning.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",needs_review,draft
+LNF-07,usual,loan,On default the lender can sell the pledged gold at once and need not tell the borrower.,"{""agreement_type"": ""loan""}",non_compliant,draft
+LNF-08,usual,loan,"If the loan is not cleared by March, the mortgaged house becomes the lender's own and the borrower can never claim it back.","{""agreement_type"": ""loan""}",non_compliant,draft
+LNF-09,usual,loan,Interest will be charged at whatever rate the lender chooses from month to month.,"{""agreement_type"": ""loan""}",needs_review,draft
+LNF-10,usual,loan,The bank may raise the EMI or stretch the tenure when rates change and is not bound to tell the borrower.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",needs_review,draft
+LNF-11,usual,loan,Late charges that stay unpaid are added to the principal and carry interest with it.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",non_compliant,draft
+LNF-12,usual,loan,The borrower shall not go to any court or tribunal against the lender for any reason.,"{""agreement_type"": ""loan""}",needs_review,draft
+LNF-13,usual,loan,The loan bears simple interest at eleven per cent a year.,"{""agreement_type"": ""loan""}",compliant,draft
+LNF-14,usual,loan,"A missed EMI attracts a flat penal charge of Rs 500, and no interest runs on that charge.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",compliant,draft
+LNF-15,usual,loan,The lender will send the money to the borrower's bank account by NEFT.,"{""agreement_type"": ""loan""}",compliant,draft
+LNF-16,usual,loan,"The guarantor is liable along with the borrower, and agrees that the lender may give more time without ending the guarantee.","{""agreement_type"": ""loan""}",compliant,draft
+LNF-17,usual,loan,"Before selling the pledged shares, the lender will give the borrower fifteen days' written notice.","{""agreement_type"": ""loan""}",compliant,draft
+LNF-18,usual,loan,All original property papers go back to the borrower in 20 days from full repayment.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true}",compliant,draft
+LNF-19,usual,loan,"If a default is not cured within 30 days of a written notice, the lender may call for the whole balance.","{""agreement_type"": ""loan""}",compliant,draft
+LNF-20,usual,loan,The borrower may clear the loan early at any time without paying any charge.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",compliant,draft
+EMH-01,unusual,employment,"Once the relationship is over, Ms. Rao cannot open or assist any bakery within Pune for a year and a half.","{""agreement_type"": ""employment"", ""worker"": true}",non_compliant,draft
+EMH-02,unusual,employment,A lady executive who conceives in her first year of service will have her contract treated as cancelled.,"{""agreement_type"": ""employment"", ""worker"": true}",non_compliant,draft
+EMH-03,unusual,employment,"The guard is posted from 7 a.m. to 7 p.m. every day he is on site, and this is his ordinary day.","{""agreement_type"": ""employment"", ""worker"": true}",needs_review,draft
+EMH-04,unusual,employment,Salary for any month reaches staff in the third week of the month that follows.,"{""agreement_type"": ""employment"", ""worker"": true}",non_compliant,draft
+EMH-05,unusual,employment,"HR may rewrite your job description, grade and take-home pay as business needs dictate, and you will go along with it.","{""agreement_type"": ""employment"", ""worker"": true}",needs_review,draft
+EMH-06,unusual,employment,"Every Sunday is a rest day, and the working day is eight hours long with a one-hour lunch break.","{""agreement_type"": ""employment"", ""worker"": true}",compliant,draft
+EMH-07,unusual,employment,"You will look after passwords, price lists and customer data carefully and not pass them to outsiders.","{""agreement_type"": ""employment"", ""worker"": true}",compliant,draft
+SVH-01,unusual,services,The agency gets its money one quarter after it raises a bill.,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",non_compliant,draft
+SVH-02,unusual,services,"Whatever goes wrong, and whoever is to blame, the consultant picks up the entire bill for the client.","{""agreement_type"": ""services"", ""supplier_size"": ""small""}",needs_review,draft
+SVH-03,unusual,services,"The designer has no claim of any kind against the client, even if the client has cheated.","{""agreement_type"": ""services"", ""supplier_size"": ""small""}",needs_review,draft
+SVH-04,unusual,services,"Any quarrel goes to Mr. Sen, a full-time director of the client, whose ruling as arbitrator ends the matter.","{""agreement_type"": ""services"", ""supplier_size"": ""small""}",non_compliant,draft
+SVH-05,unusual,services,The client may take up to two months to decide whether the website is acceptable.,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",needs_review,draft
+SVH-06,unusual,services,Neither side will have to pay the other more than the fees of the last twelve months.,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",compliant,draft
+SVH-07,unusual,services,No alteration counts until the two of them have put it on paper and signed it.,"{""agreement_type"": ""services"", ""supplier_size"": ""small""}",compliant,draft
+LSH-01,unusual,lease,If rent is a week late the owner can padlock the shop and keep the goods inside.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",non_compliant,draft
+LSH-02,unusual,lease,The owner has a spare key and may look around the flat whenever he pleases.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",needs_review,draft
+LSH-03,unusual,lease,The advance of six months is gone if the tenant leaves for whatever reason.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",needs_review,draft
+LSH-04,unusual,lease,Next year's rent will be whatever the landlady considers fair.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",needs_review,draft
+LSH-05,unusual,lease,The tenant promises never to take shelter under the Maharashtra Rent Control Act.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",non_compliant,draft
+LSH-06,unusual,lease,"The deposit comes back within a month of the keys being handed over, minus unpaid electricity bills.","{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",compliant,draft
+LSH-07,unusual,lease,The flat is for the family to live in and no shop or clinic may be run from it.,"{""agreement_type"": ""lease"", ""state"": ""Maharashtra""}",compliant,draft
+LNH-01,unusual,loan,"If an EMI is missed, two per cent more interest will run on the whole balance from that day.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",non_compliant,draft
+LNH-02,unusual,loan,"After the last EMI, the sale deed of the house will reach you in about three months.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",non_compliant,draft
+LNH-03,unusual,loan,"The friend handed over Rs. 3,00,000 in notes and will take it back in notes.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": false}",non_compliant,draft
+LNH-04,unusual,loan,The gold chain may be auctioned the day after a missed payment and you need not be told.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",non_compliant,draft
+LNH-05,unusual,loan,The company can ask for every rupee back on any day it chooses.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",needs_review,draft
+LNH-06,unusual,loan,"If the money is not back by Diwali, the plot given as mortgage is the lender's for good.","{""agreement_type"": ""loan"", ""rbi_regulated_lender"": false}",non_compliant,draft
+LNH-07,unusual,loan,You may close the loan early at no extra cost.,"{""agreement_type"": ""loan"", ""rbi_regulated_lender"": true, ""individual_borrower"": true}",compliant,draft

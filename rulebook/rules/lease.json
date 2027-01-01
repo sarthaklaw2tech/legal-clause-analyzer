@@ -94,6 +94,38 @@
         "type": "missing",
         "absent": "\\bnotice\\b",
         "finding": "The lease does not set a notice period."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:leave|vacate|quit|go|end|terminat\\w*)\\b",
+          "\\b(?:tenants?|lessees?|licensees?|occupants?|occupiers?|renters?)\\b",
+          "\\b(?:by word of mouth|orally|verbally|oral|verbal|without (?:any )?(?:prior )?(?:written )?notice|by (?:phone|telephone))\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,10}\\boral"
+        ],
+        "finding": "The tenant can be told to leave without written notice.",
+        "reason": "Notice to end a lease must be in writing and signed (section 106)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bnotice\\b",
+          "\\b(?:end|ends|terminat\\w*|close|vacate|determine|leave|quit|cancel)\\b",
+          "\\b(?:writ\\w+|section 106)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,15}\\bwriting|\\bwithout\\b.{0,20}\\bnotice"
+        ],
+        "duration": {
+          "before": "\\b(?:with|by|giving|gives?|of|on|least|than|upon|serving|within|other|a)(?: the other)?(?: a| an)?(?: prior)?(?: written)?(?: notice of)?(?: at least| not less than)?",
+          "more_than_days": 14
+        },
+        "finding": "Ending the lease needs written notice of 15 days or more.",
+        "reason": "The notice must be in writing. Fifteen days is the period for a monthly lease if the contract is silent (section 106)."
       }
     ]
   },
@@ -158,6 +190,638 @@
         "type": "missing",
         "absent": "\\bre-?ent(?:er|ry)\\b|\\bforfeit|(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b).{0,160}\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears)|\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears).{0,160}(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b)",
         "finding": "The landlord has no clear right to end the lease for breach."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
+          "\\bre-?ent|\\bterminat|\\bforfeit|\\b(?:end|cancel|determine) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b",
+          "\\b(?:breach|default|unpaid|arrears|fail\\w*|non-?payment)\\b",
+          "\\bnotice\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,20}\\bnotice|\\bdeposit\\b|\\bat once\\b|\\bimmediately\\b"
+        ],
+        "finding": "The landlord may end the lease for breach, after notice.",
+        "reason": "A lease ends by forfeiture if it gives the landlord a right to re-enter on breach and the landlord gives written notice (section 111(g))."
+      }
+    ]
+  },
+  {
+    "id": "LSE-05",
+    "area": "lease",
+    "act": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+    "section": "11",
+    "citation": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017, section 11",
+    "sources": [
+      {
+        "name": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21810/1/2017tn42.pdf"
+      }
+    ],
+    "source_check": "Official copy, which says it may omit amendments",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Lease in Tamil Nadu",
+    "looks_for": "A security deposit above the State limit",
+    "law": "A deposit above three months' rent is not allowed unless the parties agree otherwise. Check that the tenant really agreed to the higher sum.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ],
+      "state": [
+        "Tamil Nadu"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The check reads a deposit given as a number of months of rent, not as an amount."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:security|deposit|advance)\\b",
+          "\\b(?:[4-9]|1\\d|2\\d|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen) (?:\\(\\w+\\) )?(?:times\\b.{0,20}\\brent\\b|months?'?s?'? (?:of )?(?:the )?(?:\\w+ )?rent\\b)"
+        ],
+        "finding": "The deposit may be above the State limit.",
+        "reason": "A deposit above three months' rent is not allowed unless the parties agree otherwise. Check that the tenant really agreed to the higher sum."
+      }
+    ]
+  },
+  {
+    "id": "LSE-06",
+    "area": "lease",
+    "act": "Uttar Pradesh Regulation of Urban Premises Tenancy Act, 2021",
+    "section": "11",
+    "citation": "Uttar Pradesh Regulation of Urban Premises Tenancy Act, 2021, section 11",
+    "sources": [
+      {
+        "name": "Uttar Pradesh Regulation of Urban Premises Tenancy Act, 2021, sections 8 to 11 (copy)",
+        "url": "https://www.vidhijudicial.com/sec-8-to-11-%28chapter-iii-rent%29the-uttar-pradesh-regulation-of-urban-premises-short-title,-extent,-tenancy-act,-2021.html"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Lease in Uttar Pradesh",
+    "looks_for": "A security deposit above the State limit",
+    "law": "The deposit may not be more than two months' rent for a home, or six months' rent for other premises.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ],
+      "state": [
+        "Uttar Pradesh"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The check reads a deposit given as a number of months of rent, not as an amount."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:security|deposit|advance)\\b",
+          "\\b(?:[3-9]|1\\d|2\\d|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen) (?:\\(\\w+\\) )?(?:times\\b.{0,20}\\brent\\b|months?'?s?'? (?:of )?(?:the )?(?:\\w+ )?rent\\b)"
+        ],
+        "finding": "The deposit may be above the State limit.",
+        "reason": "The deposit may not be more than two months' rent for a home, or six months' rent for other premises."
+      }
+    ]
+  },
+  {
+    "id": "LSE-07",
+    "area": "lease",
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "citation": "Indian Contract Act, 1872, section 74",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Kailash Nath Associates v. DDA, Supreme Court, 2015",
+        "url": "https://api.sci.gov.in/jonew/judis/42243.pdf"
+      },
+      {
+        "name": "Enforceability of lock-in periods in leases (commentary)",
+        "url": "https://www.lkslaw.com/insights/articles/rent-lease-agreements-enforceability-of-lock-in-period"
+      }
+    ],
+    "source_check": "Official (Act and judgment); secondary (lock-in)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Leases and licences",
+    "looks_for": "The whole deposit or all remaining rent is taken on early exit",
+    "law": "Compensation for breach must be reasonable and up to the sum named. Loss is needed.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:security|deposit)\\b",
+          "\\b(?:keeps?|retains?|forfeit\\w*|not (?:be )?(?:refund\\w*|return\\w*|repaid)|non-? ?refundable|no refund)\\b"
+        ],
+        "none_of": [
+          "\\b(?:only|after deduct\\w*|less|damage\\w*|unpaid|arrears|to the extent|cost of|extent of)\\b"
+        ],
+        "finding": "The landlord may keep the whole deposit.",
+        "reason": "Section 74 gives reasonable compensation for loss that a breach causes. Keeping the whole deposit without any loss can be struck down as a penalty."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\block-? ?in\\b|\\bminimum (?:period|term)\\b|\\b(?:unexpired|remaining|balance)\\b",
+          "\\brent\\b|\\blicen[cs]e fee\\b",
+          "\\b(?:remaining|remain|balance|unexpired|rest of|entire|whole|full)\\b",
+          "\\b(?:pay\\w*|liable|due|owes?|forfeit\\w*)\\b"
+        ],
+        "finding": "The tenant must pay all the rent left in the lock-in period.",
+        "reason": "Courts treat this as a sum fixed for breach under section 74. The landlord gets reasonable compensation up to that sum, and must take reasonable steps to let the premises again."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:security|deposit)\\b",
+          "\\b(?:refund\\w*|return\\w*|give back|gives back|repa(?:y|id)|deduct\\w*)\\b",
+          "\\b(?:after|less|within|on|upon|only|subject to|at the (?:end|time))\\b"
+        ],
+        "none_of": [
+          "\\bnot (?:be )?(?:refund|return|repa)|\\bforfeit|\\bno refund|\\bnon-? ?refund|\\bdiscretion\\b"
+        ],
+        "finding": "The deposit is refunded, less stated dues.",
+        "reason": "Keeping back only unpaid dues and the cost of damage fits the rule that compensation must match the loss (section 74)."
+      }
+    ]
+  },
+  {
+    "id": "LSE-08",
+    "area": "lease",
+    "act": "Indian Contract Act, 1872",
+    "section": "29",
+    "citation": "Indian Contract Act, 1872, section 29",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Leases and licences",
+    "looks_for": "A rent increase with no fixed rate or method",
+    "law": "Agreements whose meaning is not certain are void.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:rent|licen[cs]e fee|rental)\\b",
+          "\\b(?:increas\\w*|escalat\\w*|enhanc\\w*|rais(?:e|ed|es)|goes up|go up|put up|hike[sd]?|revis\\w*|rise[sn]?)\\b",
+          "\\b(?:any (?:amount|sum|extent|rate)|at any time|discretion|as (?:the )?(?:\\w+ )?(?:decides?|deems?|thinks?|likes?|wish\\w*)|whenever|market (?:rate|rent)|from time to time)\\b"
+        ],
+        "none_of": [
+          "%|\\bper ?cent|\\bmutual|\\bboth\\b|\\bagreed\\b"
+        ],
+        "finding": "The landlord may raise the rent by an amount that is not fixed.",
+        "reason": "A term whose meaning cannot be made certain is void (section 29). State the percentage or a clear method. Some States also limit rent increases."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:rent|licen[cs]e fee|rental)\\b",
+          "\\b(?:increas\\w*|escalat\\w*|enhanc\\w*|rais(?:e|ed|es)|goes up|go up|put up|hike[sd]?|revis\\w*|rise[sn]?)\\b",
+          "%|\\bper ?cent|(?:\\brs\\b|₹|\\brupees\\b)\\s*\\d"
+        ],
+        "none_of": [
+          "\\bdiscretion\\b|\\bor such\\b|\\bat least\\b|\\bminimum\\b"
+        ],
+        "finding": "The rent increase is a fixed rate.",
+        "reason": "A fixed rate is certain, as section 29 requires. State limits on rent increases were not tested."
+      }
+    ]
+  },
+  {
+    "id": "LSE-09",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(j)",
+    "citation": "Transfer of Property Act, 1882, section 108(j)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Leases and licences",
+    "looks_for": "A limit on subletting",
+    "law": "The tenant may sublet or transfer unless the contract says otherwise.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bsub-? ?(?:let|lets|letting|lease|leases|leasing|licen[cs]e|tenan\\w*)\\b|\\bpart with\\b|\\b(?:assign|transfer)\\b.{0,40}\\b(?:lease|tenancy|premises|possession)",
+          "\\b(?:not|never|without|no)\\b",
+          "\\b(?:consent|permission|approv\\w*|not|never)\\b"
+        ],
+        "finding": "A limit on subletting is allowed.",
+        "reason": "A tenant may sublet unless the contract says otherwise (section 108(j)). This contract says otherwise, which the section allows."
+      }
+    ]
+  },
+  {
+    "id": "LSE-10",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(m), 108(c)",
+    "citation": "Transfer of Property Act, 1882, section 108(m), 108(c)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Leases and licences",
+    "looks_for": "Entry by the landlord without notice or at any hour",
+    "law": "The tenant must allow inspection at reasonable times, and may hold the premises without interruption.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
+          "\\b(?:enter\\w*|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
+          "\\b(?:at any (?:time|hour)|any hour|whenever|without\\b.{0,30}\\b(?:notice|telling|informing|permission|consent|intimation)|day or night)\\b"
+        ],
+        "none_of": [
+          "\\bemergenc|\\bre-?ent"
+        ],
+        "finding": "The landlord may enter at any time or without notice.",
+        "reason": "The tenant must allow entry at reasonable times only (section 108(m)), and is entitled to hold the premises without interruption (section 108(c)). Ask for notice and reasonable hours."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
+          "\\b(?:enter\\w*|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
+          "\\b(?:reasonable|notice|prior|between|appointment|intimation)\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,30}\\bnotice|\\bre-?ent|\\bterminat|\\bunpaid\\b|\\brepossess|\\bevict"
+        ],
+        "finding": "The landlord enters only at reasonable times or on notice.",
+        "reason": "Section 108(m) requires the tenant to allow inspection at all reasonable times."
+      }
+    ]
+  },
+  {
+    "id": "LSE-11",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(c)",
+    "citation": "Transfer of Property Act, 1882, section 108(c)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Leases and licences",
+    "looks_for": "Quiet enjoyment",
+    "law": "A tenant who pays rent and keeps the terms may hold the premises without interruption.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:quiet(?:ly)?|peaceful(?:ly)?|peaceable|undisturbed|uninterrupted|without (?:any )?(?:interruption|disturbance|interference|hindrance))\\b",
+          "\\b(?:enjoy\\w*|possess\\w*|hold|occup\\w*|use)\\b"
+        ],
+        "none_of": [
+          "\\bno (?:right|claim)|\\bnot (?:be )?entitled"
+        ],
+        "finding": "The tenant gets undisturbed possession.",
+        "reason": "The landlord is taken to promise that a tenant who pays the rent may hold the premises without interruption (section 108(c))."
+      }
+    ]
+  },
+  {
+    "id": "LSE-12",
+    "area": "lease",
+    "act": "Specific Relief Act, 1963",
+    "section": "6",
+    "citation": "Specific Relief Act, 1963, section 6",
+    "sources": [
+      {
+        "name": "Specific Relief Act, 1963, section 6 (Delhi government copy)",
+        "url": "https://session.delhi.gov.in/session/specific-relief-act"
+      },
+      {
+        "name": "Krishna Ram Mahale v. Shobha Venkat Rao, Supreme Court, 1989",
+        "url": "https://www.casemine.com/judgement/in/5609ac44e4b014971140e72e"
+      },
+      {
+        "name": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act, 2017",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/21810/1/2017tn42.pdf"
+      },
+      {
+        "name": "Disconnection of essential utilities by landlords (commentary)",
+        "url": "https://www.scconline.com/blog/post/2024/10/30/disconnection-of-essential-utilities-by-landlords-experts-corner/"
+      }
+    ],
+    "source_check": "Official (Act); copy (judgment); secondary (supplies)",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Leases and licences",
+    "looks_for": "Eviction by changing locks, by force or by cutting supplies",
+    "law": "Possession can be taken back only through the legal process.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:chang\\w*|replac\\w*|break\\w*|put|fix|affix)\\b.{0,20}\\blocks?\\b|\\block (?:out|up|the (?:premises|flat|shop|door))\\b|\\b(?:throw|remove|evict|put|dispossess|eject)\\w*\\b.{0,60}\\b(?:belongings|goods|possessions|by force|forcibly|on the street|without (?:any )?(?:court|legal|due|recourse|order|notice))|\\bforcibl[ey]\\b|\\b(?:take|resume|recover)\\b.{0,20}\\bpossession\\b.{0,40}\\bwithout\\b.{0,30}\\b(?:court|legal|suit|process|order)",
+          "\\b(?:tenant|lessee|licensee|occupant|owner|landlord|lessor|licensor|premises)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b"
+        ],
+        "finding": "The landlord may remove the tenant without going to court.",
+        "reason": "A person put out of immovable property without consent, except in due course of law, can sue to get it back (section 6). The Supreme Court has held that an owner must use the legal process even against a person who has no right to stay."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:cut\\w*|disconnect\\w*|switch\\w*|turn\\w*|stop\\w*|withhold\\w*|suspend\\w*)\\b.{0,40}\\b(?:water|electricity|power|lifts?|essential|utilit\\w*|supply|services)\\b",
+          "\\b(?:landlords?|lessors?|licensors?|owners?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b"
+        ],
+        "finding": "The landlord may cut off water, power or other essential supply.",
+        "reason": "Courts have called electricity and water basic needs that cannot be cut to force a tenant out. Several States, including Tamil Nadu and Maharashtra, ban it by law."
+      }
+    ]
+  },
+  {
+    "id": "LSE-13",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(e)",
+    "citation": "Transfer of Property Act, 1882, section 108(e)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Leases and licences",
+    "looks_for": "Rent still due after fire or flood",
+    "law": "The tenant may end the lease if the premises are destroyed or permanently unfit, unless the contract says otherwise.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:fire|flood|earthquake|destroy\\w*|damaged?|storm|calamity|unfit|uninhabitable|act of god)\\b",
+          "\\b(?:rent|licen[cs]e fee|rental)\\b",
+          "\\b(?:continue\\w*|go on|keep|still|full|without (?:any )?(?:reduction|abatement|suspension)|not (?:be )?(?:entitled|reduced|suspended|abated))\\b"
+        ],
+        "none_of": [
+          "\\b(?:shall|will) (?:abate|be suspended|be reduced|not be (?:payable|due))\\b|\\bno rent\\b"
+        ],
+        "finding": "Rent continues even if the premises are destroyed or unfit.",
+        "reason": "If fire, flood or similar force destroys the premises or makes them permanently unfit, the tenant may end the lease, unless the contract says otherwise (section 108(e)). This clause takes that protection away."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:fire|flood|earthquake|destroy\\w*|storm|calamity|unfit|uninhabitable|act of god)\\b",
+          "\\b(?:tenant|lessee|licensee|either party)\\b.{0,60}\\b(?:may|can|shall be entitled to|has the right to)\\b.{0,40}\\b(?:end|terminat\\w*|vacate|avoid)|\\brent\\b.{0,40}\\b(?:abate\\w*|suspend\\w*|reduced|cease\\w*)"
+        ],
+        "finding": "The tenant may leave, or rent stops, if the premises are destroyed."
+      }
+    ]
+  },
+  {
+    "id": "LSE-14",
+    "area": "lease",
+    "act": "Indian Contract Act, 1872",
+    "section": "23",
+    "citation": "Indian Contract Act, 1872, section 23",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      },
+      {
+        "name": "Murlidhar Agarwal v. State of U.P., Supreme Court, 1974 (commentary)",
+        "url": "https://www.casemine.com/commentary/in/supreme-court-clarifies-non-waivability-of-tenant-protections-under-u.p.-rent-control-and-eviction-act,-1947/view"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Leases and licences",
+    "looks_for": "The tenant waives rent law protection",
+    "law": "An agreement that would defeat a law is void.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:waiv\\w*|gives? up|surrender\\w*|relinquish\\w*|not (?:be )?(?:claim|entitled|seek|rely)|forgo\\w*|shall not apply|no (?:protection|benefit))\\b",
+          "\\brent (?:control|act|authority|restriction)|\\btenancy (?:act|law)|\\brent\\b.{0,20}\\b(?:act|law)\\b|\\bprotection of (?:the )?(?:law|tenan)"
+        ],
+        "finding": "The tenant gives up the protection of rent law.",
+        "reason": "The Supreme Court has held that a tenant cannot waive protection that a rent control law gives in the public interest. Such a term is void under section 23."
+      }
+    ]
+  },
+  {
+    "id": "LSE-15",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(m)",
+    "citation": "Transfer of Property Act, 1882, section 108(m)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Leases and licences",
+    "looks_for": "Repairs and normal wear and tear",
+    "law": "The tenant returns the premises in good condition, apart from reasonable wear.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:wear and tear|wear|reasonable use)\\b",
+          "\\b(?:keep|maintain\\w*|return\\w*|good (?:order|condition|repair)|damage\\w*|hand over|repair\\w*|restor\\w*|deduct\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bincluding\\b.{0,20}\\bwear\\b|\\bwear and tear\\b.{0,30}\\b(?:shall be|is) (?:borne|paid) by the (?:tenant|lessee|licensee)"
+        ],
+        "finding": "The tenant is not charged for normal wear and tear.",
+        "reason": "The tenant must keep and return the premises in good condition, apart from reasonable wear and tear (section 108(m))."
+      }
+    ]
+  },
+  {
+    "id": "LSE-16",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "108(o)",
+    "citation": "Transfer of Property Act, 1882, section 108(o)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 108",
+        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Leases and licences",
+    "looks_for": "Permitted use",
+    "law": "The tenant may not put the premises to another use.",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:use|used|using)\\b.{0,80}\\b(?:only|solely|exclusively|not for)\\b|\\bnot\\b.{0,60}\\b(?:use|carry on)\\b",
+          "\\b(?:premises|flat|house|shop|office|property|building|apartment|unit|room|residen\\w*|living)\\b",
+          "\\b(?:residen\\w*|living|commercial|trade|business|office|shop|lawful|illegal|unlawful|purpose)\\b"
+        ],
+        "none_of": [
+          "\\b(?:parking|common area|confidential)\\b"
+        ],
+        "finding": "Limits on how the premises are used are allowed.",
+        "reason": "The tenant may not put the premises to a use other than the one they were let for (section 108(o)). The parties may state that use."
       }
     ]
   }

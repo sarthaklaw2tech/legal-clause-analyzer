@@ -38,7 +38,35 @@
           "\\bno penal|\\bnot\\b|\"[^\"]*\\binterest\\b[^\"]*\" (?:shall )?(?:means?|has the meaning|have the meaning|refers? to)\\b(?!.*(?:%|\\bper ?cent\\b))"
         ],
         "finding": "A default raises the interest rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:rate|interest)\\b.{0,80}\\b(?:mov\\w* up|goes up|go up|increas\\w*|ris(?:e|es)|rais\\w*|jump\\w*|higher|stepped up|step up)\\b|\\b(?:higher|increased|extra|additional|further) (?:rate|interest)\\b",
+          "\\b(?:bounc\\w*|default\\w*|overdue|late|delay\\w*|miss\\w*|unpaid|irregular|dishonou?r\\w*|fail\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bno penal|\\bnot\\b|\\bbenchmark|\\brepo\\b|\\bmeans\\b"
+        ],
+        "finding": "A default raises the interest rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bpenal charges?\\b|\\b(?:flat|fixed) (?:late |penal )?(?:charge|fee)\\b",
+          "\\b(?:miss\\w*|default\\w*|late|delay\\w*|overdue|bounc\\w*)\\b",
+          "\\d|\\bper ?cent"
+        ],
+        "none_of": [
+          "\\bpenal interest|\\badded to\\b|\\bcapitali|\\bcompound"
+        ],
+        "finding": "Default leads to a separate penal charge, not added interest."
       }
+    ],
+    "assumptions": [
+      "For NBFCs, the penal charge rules now sit in paragraph 30 of the RBI (NBFC - Responsible Business Conduct) Directions, 2025, which repealed the earlier instructions from 28 November 2025. The duty is the same. Banks have their own Directions, which were not read."
     ]
   },
   {
@@ -80,6 +108,28 @@
           "\\bnot\\b|\\bno\\b"
         ],
         "finding": "Penal charges earn interest."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:penal|late (?:payment )?(?:charges?|fees?)|default charges?|bounce charges?)\\b",
+          "\\b(?:added to|form part of|merged with|become part of|capitali[sz]\\w*|compound\\w*)\\b",
+          "\\b(?:principal|loan|outstanding|interest)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b|\\bnever\\b"
+        ],
+        "finding": "Penal charges are added to the loan and earn interest."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:penal|late (?:payment )?(?:charges?|fees?)|default charges?|bounce charges?)\\b",
+          "\\b(?:no (?:further )?interest|not (?:be )?(?:capitali[sz]ed|compounded|added)|without interest)\\b"
+        ],
+        "finding": "No interest runs on penal charges."
       }
     ]
   },
@@ -178,6 +228,33 @@
           "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pre-?pa(?:y|id)\\w*|foreclos\\w*|ahead of (?:time|schedule)|before (?:the )?(?:due|time|end|maturity|tenure)|early|part-? ?pay\\w*)\\b",
+          "\\b(?:charges?|fees?|penalt\\w*|premium|pays? .{0,20}per ?cent|pays? .{0,10}%)",
+          "\\b(?:loan|borrower|principal|outstanding|emi)\\b",
+          "\\bfloating\\b"
+        ],
+        "none_of": [
+          "\\b(?:no|nil|without|free of|not)\\b.{0,40}\\b(?:charges?|fees?|penalt\\w*|premium|cost)\\b",
+          "\\bfixed rate\\b"
+        ],
+        "finding": "A floating-rate loan carries a fee for early repayment."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:pre-?pa(?:y|id)\\w*|foreclos\\w*|ahead of (?:time|schedule)|before (?:the )?(?:due|time|end|maturity|tenure)|early|part-? ?pay\\w*)\\b",
+          "\\b(?:no|nil|without|free of|not)\\b.{0,40}\\b(?:charges?|fees?|penalt\\w*|premium|cost)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,20}\\b(?:allowed|permitted|entitled)"
+        ],
+        "finding": "Early repayment is free."
       }
     ]
   },
@@ -226,6 +303,19 @@
         "type": "missing",
         "absent": "\\bpre-?pay|\\bforeclos|\\bearly repay",
         "finding": "The agreement does not mention pre-payment charges."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:pre-?pa(?:y|id)\\w*|foreclos\\w*|ahead of (?:time|schedule)|before (?:the )?(?:due|time|end|maturity|tenure)|early|part-? ?pay\\w*)\\b",
+          "\\b(?:no|nil|without|free of|not)\\b.{0,40}\\b(?:charges?|fees?|penalt\\w*|premium|cost)\\b",
+          "\\b(?:loan|borrower|principal|outstanding|emi)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,20}\\b(?:allowed|permitted|entitled)"
+        ],
+        "finding": "The agreement says early repayment is free."
       }
     ]
   },
@@ -366,6 +456,624 @@
         },
         "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
         "finding": "Title deeds are deposited and registration is not mentioned."
+      }
+    ]
+  },
+  {
+    "id": "LOA-09",
+    "area": "loan",
+    "act": "Income-tax Act, 2025",
+    "section": "185",
+    "citation": "Income-tax Act, 2025, section 185",
+    "sources": [
+      {
+        "name": "Income-tax Act, 2025, section 185",
+        "url": "https://www.incometaxindia.gov.in/w/section-185-79"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loans, except from or to a bank or the Government",
+    "looks_for": "A loan of Rs 20,000 or more moves in cash",
+    "law": "A loan of Rs 20,000 or more may be taken only by account payee cheque or draft, or by electronic transfer (section 185).",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "never_when": {
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Loans from banks and the Government are exempt. To avoid false alarms, this rule is skipped for every RBI-regulated lender, although NBFCs are not in the list of exempt bodies."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bin cash\\b|\\bcash (?:payment|loan|instal\\w*)\\b|\\bby cash\\b",
+          "\\b(?:lend\\w*|lent|given|handed|disburs\\w*|receiv\\w*|advanc\\w*|paid to the borrower|send|credit\\w*|releas\\w*|transferr?\\w*)\\b",
+          "(?:\\brs\\b|₹|\\binr\\b|\\brupees\\b)\\s*(?:[2-9]\\d,?\\d{3}\\b|\\d,?\\d{2},?\\d{3}\\b|\\d{2},?\\d{2},?\\d{3}\\b|\\d(?:,?\\d{2}){2},?\\d{3}\\b|\\d{1,3}(?:\\.\\d+)? ?(?:lakh|crore)s?\\b)|\\b(?:lakh|crore)s?\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|nor)\\b.{0,40}\\bcash\\b",
+          "\\b(?:repa(?:y|id)|return|instal)\\w*"
+        ],
+        "finding": "The loan is given in cash.",
+        "reason": "A loan of Rs 20,000 or more may be taken only by account payee cheque or draft, or by electronic transfer (section 185)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bin cash\\b|\\bcash (?:payment|loan|instal\\w*)\\b|\\bby cash\\b",
+          "\\b(?:lend\\w*|lent|given|handed|disburs\\w*|receiv\\w*|advanc\\w*|paid to the borrower|send|credit\\w*|releas\\w*|transferr?\\w*)\\b",
+          "\\b(?:loan|lender|lend\\w*|borrow\\w*|principal|advance)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|nor)\\b.{0,40}\\bcash\\b",
+          "\\b(?:repa(?:y|id)|return|instal)\\w*"
+        ],
+        "finding": "The loan is given in cash, and the amount is not clear from this clause.",
+        "reason": "A loan of Rs 20,000 or more may be taken only by account payee cheque or draft, or by electronic transfer (section 185)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:neft|rtgs|imps|upi|bank transfer|electronic\\w*|account payee|cheque|demand draft|nach|ecs|bank account|standing instruction|auto-? ?debit)\\b",
+          "\\b(?:lend\\w*|lent|given|handed|disburs\\w*|receiv\\w*|advanc\\w*|paid to the borrower|send|credit\\w*|releas\\w*|transferr?\\w*)\\b",
+          "\\b(?:loan|lender|lend\\w*|borrow\\w*|principal|advance)\\b"
+        ],
+        "none_of": [
+          "(?<!not )\\bin cash\\b|\\bor cash\\b|\\bstatement|\\bsecurity cheque|\\bblank\\b|\\bprotect",
+          "\\b(?:repa(?:y|id)|return|instal)\\w*"
+        ],
+        "finding": "The loan is paid through a bank.",
+        "reason": "A loan of Rs 20,000 or more may be taken only by account payee cheque or draft, or by electronic transfer (section 185)."
+      }
+    ]
+  },
+  {
+    "id": "LOA-10",
+    "area": "loan",
+    "act": "Income-tax Act, 2025",
+    "section": "188",
+    "citation": "Income-tax Act, 2025, section 188",
+    "sources": [
+      {
+        "name": "Income-tax Act, 2025, section 188",
+        "url": "https://www.incometaxindia.gov.in/w/section-188-79"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loans, except from or to a bank or the Government",
+    "looks_for": "A loan of Rs 20,000 or more moves in cash",
+    "law": "A loan of Rs 20,000 or more may be repaid only by account payee cheque or draft, or by electronic transfer (section 188).",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "never_when": {
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "Loans from banks and the Government are exempt. To avoid false alarms, this rule is skipped for every RBI-regulated lender, although NBFCs are not in the list of exempt bodies."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bin cash\\b|\\bcash (?:payment|loan|instal\\w*)\\b|\\bby cash\\b",
+          "\\b(?:repa(?:y|id|ys|yment)\\w*|return\\w*|instal\\w*|emi|pay back)\\b",
+          "(?:\\brs\\b|₹|\\binr\\b|\\brupees\\b)\\s*(?:[2-9]\\d,?\\d{3}\\b|\\d,?\\d{2},?\\d{3}\\b|\\d{2},?\\d{2},?\\d{3}\\b|\\d(?:,?\\d{2}){2},?\\d{3}\\b|\\d{1,3}(?:\\.\\d+)? ?(?:lakh|crore)s?\\b)|\\b(?:lakh|crore)s?\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|nor)\\b.{0,40}\\bcash\\b",
+          "$^"
+        ],
+        "finding": "The loan is repaid in cash.",
+        "reason": "A loan of Rs 20,000 or more may be repaid only by account payee cheque or draft, or by electronic transfer (section 188)."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bin cash\\b|\\bcash (?:payment|loan|instal\\w*)\\b|\\bby cash\\b",
+          "\\b(?:repa(?:y|id|ys|yment)\\w*|return\\w*|instal\\w*|emi|pay back)\\b",
+          "\\b(?:loan|lender|lend\\w*|borrow\\w*|principal|advance)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never|nor)\\b.{0,40}\\bcash\\b",
+          "$^"
+        ],
+        "finding": "The loan is repaid in cash, and the amount is not clear from this clause.",
+        "reason": "A loan of Rs 20,000 or more may be repaid only by account payee cheque or draft, or by electronic transfer (section 188)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:neft|rtgs|imps|upi|bank transfer|electronic\\w*|account payee|cheque|demand draft|nach|ecs|bank account|standing instruction|auto-? ?debit)\\b",
+          "\\b(?:repa(?:y|id|ys|yment)\\w*|return\\w*|instal\\w*|emi|pay back)\\b",
+          "\\b(?:loan|lender|lend\\w*|borrow\\w*|principal|advance)\\b"
+        ],
+        "none_of": [
+          "(?<!not )\\bin cash\\b|\\bor cash\\b|\\bstatement|\\bsecurity cheque|\\bblank\\b|\\bprotect",
+          "$^"
+        ],
+        "finding": "The loan is repaid through a bank.",
+        "reason": "A loan of Rs 20,000 or more may be repaid only by account payee cheque or draft, or by electronic transfer (section 188)."
+      }
+    ]
+  },
+  {
+    "id": "LOA-11",
+    "area": "loan",
+    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+    "section": "paras 35 and 39",
+    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, paras 35 and 39",
+    "sources": [
+      {
+        "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+        "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "Property documents held for more than 30 days after repayment",
+    "law": "Original property documents must be released within 30 days of full repayment.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:title deeds?|title documents?|property (?:papers|documents)|original (?:\\w+ )?(?:documents?|papers|deeds?)|security documents)\\b",
+          "\\b(?:return\\w*|release\\w*|hand\\w*|give back|go(?:es)? back|deliver\\w*)\\b",
+          "\\b(?:repa(?:y|id|yment)\\w*|closure|settle\\w*|clear\\w*|paid (?:in full|off))\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|up to|by|take)(?: a)?(?: period of)?(?: up to)?",
+          "more_than_days": 30
+        },
+        "finding": "Property documents are returned later than 30 days after repayment.",
+        "reason": "The lender must release original property documents within 30 days of full repayment. Delay that it causes costs Rs 5,000 a day."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:title deeds?|title documents?|property (?:papers|documents)|original (?:\\w+ )?(?:documents?|papers|deeds?)|security documents)\\b",
+          "\\b(?:return\\w*|release\\w*|hand\\w*|give back|go(?:es)? back|deliver\\w*)\\b",
+          "\\b(?:repa(?:y|id|yment)\\w*|closure|settle\\w*|clear\\w*|paid (?:in full|off))\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|in|after|up to|by|take)(?: a)?(?: period of)?(?: up to)?",
+          "at_most_days": 30
+        },
+        "finding": "Property documents are returned within 30 days of repayment.",
+        "reason": "The lender must release original property documents within 30 days of full repayment."
+      }
+    ]
+  },
+  {
+    "id": "LOA-12",
+    "area": "loan",
+    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+    "section": "para 26",
+    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 26",
+    "sources": [
+      {
+        "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+        "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Vehicle and asset loans from an RBI-regulated lender",
+    "looks_for": "Repossession without notice",
+    "law": "The agreement must cover notice, waiver of notice, and a last chance to repay.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read.",
+      "The paragraph is about vehicles. GUESS: the same is expected for other financed assets."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:repossess\\w*|seiz\\w*|take (?:away|possession|back|over)|taking possession|tow)\\b",
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b"
+        ],
+        "finding": "The lender may take the asset without notice.",
+        "reason": "The loan agreement must set the notice period before possession, when notice may be waived, and a last chance to repay before sale. A clause with no notice does not meet this."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:repossess\\w*|seiz\\w*|take (?:away|possession|back|over)|taking possession|tow)\\b",
+          "\\bnotice\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b"
+        ],
+        "finding": "The lender gives notice before taking the asset.",
+        "reason": "The loan agreement must set a notice period before possession. The other required terms were not tested."
+      }
+    ]
+  },
+  {
+    "id": "LOA-13",
+    "area": "loan",
+    "act": "Indian Contract Act, 1872",
+    "section": "176",
+    "citation": "Indian Contract Act, 1872, section 176",
+    "sources": [
+      {
+        "name": "PTC India Financial Services v. Venkateswarlu Kari, Supreme Court, 2022",
+        "url": "https://ibbi.gov.in/uploads/order/01655f216994e6a18fea9fd3ddc0290f.pdf"
+      }
+    ],
+    "source_check": "Official (judgment)",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Loans against a pledge",
+    "looks_for": "Sale of pledged goods without notice",
+    "law": "Reasonable notice of sale is required and cannot be waived.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pledg\\w*|pawn\\w*|gold|ornaments|jewell?ery)\\b",
+          "\\b(?:sell|sells|selling|sale|sold|auction\\w*|dispose)\\b",
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b|\\bat once\\b"
+        ],
+        "finding": "Pledged goods may be sold without notice.",
+        "reason": "The lender must give the borrower reasonable notice before selling pledged goods. The Supreme Court has held that the parties cannot agree to drop this notice (PTC India Financial Services v. Venkateswarlu Kari, 2022, paragraph 7.8)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:pledg\\w*|pawn\\w*|gold|ornaments|jewell?ery)\\b",
+          "\\b(?:sell|sells|selling|sale|sold|auction\\w*|dispose)\\b",
+          "\\bnotice\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b"
+        ],
+        "finding": "The borrower gets notice before pledged goods are sold.",
+        "reason": "Section 176 requires reasonable notice of the sale. Whether the period is reasonable was not tested."
+      }
+    ]
+  },
+  {
+    "id": "LOA-14",
+    "area": "loan",
+    "act": "Transfer of Property Act, 1882",
+    "section": "60",
+    "citation": "Transfer of Property Act, 1882, section 60",
+    "sources": [
+      {
+        "name": "Transfer of Property Act, 1882, section 60 (Delhi government copy)",
+        "url": "https://session.delhi.gov.in/session/transfer-property-act"
+      }
+    ],
+    "source_check": "Official copy (section 60); the case law was not read",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Loans against a mortgage",
+    "looks_for": "The borrower loses the property for good on default",
+    "law": "A mortgagor may redeem the property on payment, until that right is ended by the parties' later act or by a court.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: a mortgage by conditional sale is treated the same way, because it too needs a court order to end the right to redeem."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bmortgag\\w*|\\btitle deeds?\\b",
+          "\\b(?:become\\w*|belongs?|vests?|pass(?:es)?|owner|absolute\\w*|own)\\b",
+          "\\b(?:default\\w*|fail\\w*|not (?:be )?(?:repaid|cleared|paid|redeem\\w*)|unpaid|never|no right)\\b",
+          "\\b(?:lender|mortgagee|bank|creditor)\\b"
+        ],
+        "none_of": [
+          "\\b(?:court|decree|sarfaesi|public auction|covenants?|represents?|warrants?)\\b"
+        ],
+        "finding": "The lender becomes owner of the mortgaged property on default.",
+        "reason": "A borrower may redeem the property by paying the debt until the parties later end that right or a court does (section 60). A term in the mortgage that takes this right away is generally void."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bmortgag\\w*",
+          "\\b(?:re-?convey\\w*|releas\\w*|redeem\\w*|re-?transfer\\w*|discharg\\w*)\\b",
+          "\\b(?:repa(?:y|id|yment)\\w*|closure|settle\\w*|clear\\w*|paid (?:in full|off))\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b"
+        ],
+        "finding": "The property is released when the loan is repaid.",
+        "reason": "Section 60 gives the borrower this right once the mortgage money is paid."
+      }
+    ]
+  },
+  {
+    "id": "LOA-15",
+    "area": "loan",
+    "act": "Indian Contract Act, 1872",
+    "section": "29",
+    "citation": "Indian Contract Act, 1872, section 29",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All loans",
+    "looks_for": "No fixed rate, or a rate the lender sets as it likes",
+    "law": "Agreements whose meaning is not certain are void.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\binterest\\b",
+          "\\b(?:whatever|any) rate\\b|\\brate\\b.{0,60}\\b(?:chooses?|decides?|fix(?:es)?|likes?|thinks?|deems?|discretion|from month to month|prevailing)\\b|\\b(?:sole|absolute|own) discretion\\b.{0,60}\\binterest\\b"
+        ],
+        "none_of": [
+          "\\b(?:benchmark|repo|mclr|eblr|spread|plus|%|per ?cent)\\b"
+        ],
+        "finding": "The interest rate is left to the lender.",
+        "reason": "A term whose meaning cannot be made certain is void (section 29). State the rate, or a public benchmark and a margin."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\binterest\\b",
+          "\\d\\s*(?:%|per ?cent)|\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|twenty|twenty-? ?four)\\b.{0,15}(?:%|\\bper ?cent)",
+          "\\b(?:per annum|p\\.?a\\.?|a year|per year|per month|a month|yearly|annual\\w*|monthly)\\b"
+        ],
+        "none_of": [
+          "\\b(?:default|overdue|late|penal|delay\\w*|discretion|miss\\w*)\\b"
+        ],
+        "finding": "The interest rate is stated.",
+        "reason": "A stated rate is certain, as section 29 requires. State limits on interest were not tested here."
+      }
+    ]
+  },
+  {
+    "id": "LOA-16",
+    "area": "loan",
+    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+    "section": "paras 15 and 31(1)",
+    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, paras 15 and 31(1)",
+    "sources": [
+      {
+        "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+        "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "Rate, EMI or tenure changes without telling the borrower",
+    "law": "Changes must be notified and apply only from then on.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:interest|rates?|emi|instal\\w*|tenure|tenor|charges)\\b",
+          "\\b(?:chang\\w*|rais\\w*|increas\\w*|revis\\w*|stretch\\w*|extend\\w*|vary|reset\\w*)\\b",
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b|\\bnot (?:bound|required|obliged|liable)\\b.{0,20}\\b(?:tell|inform|notify|give)"
+        ],
+        "finding": "The lender may change the rate, EMI or tenure without telling the borrower.",
+        "reason": "The lender must give notice of changes in interest and charges, which apply only from then on. It must tell the borrower at once when a rate change increases the EMI or the tenure."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:interest|rates?|emi|tenure|tenor|charges)\\b",
+          "\\b(?:chang\\w*|increas\\w*|revis\\w*|extend\\w*|vary|reset\\w*)\\b",
+          "\\b(?:notice|notify|notif\\w*|inform\\w*|intimat\\w*|communicat\\w*)\\b",
+          "\\b(?:borrower|customer)\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,40}\\b(?:notice|warning|intimation|informing|telling)|\\bno (?:prior )?(?:notice|warning)|\\b(?:need|is) not (?:bound |required |obliged )?(?:to )?(?:give|tell|inform|notify)|\\bimmediately\\b|\\bnot\\b|\\bborrower (?:shall|will|must) (?:notify|inform|intimate)"
+        ],
+        "finding": "The borrower is told about changes in the rate, EMI or tenure."
+      }
+    ]
+  },
+  {
+    "id": "LOA-17",
+    "area": "loan",
+    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+    "section": "para 16",
+    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 16",
+    "sources": [
+      {
+        "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+        "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "Recall of the loan at any time or without notice",
+    "law": "A decision to recall a loan must be in line with the loan agreement.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:recall\\w*|accelerat\\w*|call (?:for|in|up)|demand\\w*|become\\w* (?:immediately )?(?:due|payable))\\b.{0,80}\\b(?:loan|balance|outstanding|whole|entire|amount|dues|principal)\\b|\\b(?:loan|balance|outstanding|whole|entire|amount|dues|principal)\\b.{0,60}\\b(?:recall\\w*|accelerat\\w*|demand\\w*|become\\w* (?:immediately )?(?:due|payable))",
+          "\\bat any time\\b|\\bwithout\\b.{0,30}\\b(?:reason|notice|cause)|\\bdiscretion\\b|\\bon demand\\b"
+        ],
+        "none_of": [
+          "\\bpromissory\\b"
+        ],
+        "finding": "The lender may recall the loan without a default or notice.",
+        "reason": "Recalling a loan must follow the loan agreement. A right to recall at any time leaves the borrower with no fixed repayment period. State the events and the notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:recall\\w*|accelerat\\w*|call (?:for|in|up)|demand\\w*|become\\w* (?:immediately )?(?:due|payable))\\b.{0,80}\\b(?:loan|balance|outstanding|whole|entire|amount|dues|principal)\\b|\\b(?:loan|balance|outstanding|whole|entire|amount|dues|principal)\\b.{0,60}\\b(?:recall\\w*|accelerat\\w*|demand\\w*|become\\w* (?:immediately )?(?:due|payable))",
+          "\\b(?:default|breach|fail\\w*)\\b",
+          "\\bnotice\\b"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,30}\\bnotice|\\bdiscretion\\b"
+        ],
+        "finding": "The loan can be recalled on default, after notice.",
+        "reason": "Recalling a loan must follow the loan agreement, and this clause sets the event and the notice."
+      }
+    ]
+  },
+  {
+    "id": "LOA-18",
+    "area": "loan",
+    "act": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+    "section": "para 29",
+    "citation": "RBI (NBFC - Responsible Business Conduct) Directions, 2025, para 29",
+    "sources": [
+      {
+        "name": "RBI (NBFC - Responsible Business Conduct) Directions, 2025",
+        "url": "https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Loan to an individual from an RBI-regulated lender",
+    "looks_for": "No Key Facts Statement",
+    "law": "The lender must give the borrower a Key Facts Statement with the full cost of the loan.",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ],
+      "individual_borrower": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Directions read were those for NBFCs, in force from 28 November 2025. Banks and other lenders have their own Directions, which were not read."
+    ],
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\bkey facts?\\b|\\bkfs\\b",
+        "finding": "The agreement does not mention a Key Facts Statement."
       }
     ]
   }

@@ -17,6 +17,7 @@ from rulebook.engine import FACTS
 ROOT = Path(__file__).parent.parent
 SAMPLES = ROOT / "samples"
 AS_OF = datetime.date(2027, 1, 1)
+OK = "no_issue_found"
 
 spec = importlib.util.spec_from_file_location("make_reports", SAMPLES / "make_reports.py")
 make_reports = importlib.util.module_from_spec(spec)
@@ -41,11 +42,23 @@ def found(report):
 
 
 @pytest.mark.parametrize("word, findings, missing", [
-    ("employment", {("Clause 6", "VAL-03", "non_compliant")}, {"EMP-01", "STA-01", "COM-01"}),
-    ("services", {("Clause 3.1", "MSM-01", "no_issue_found"), ("Clause 3.2", "TDS-06", "no_issue_found")},
+    ("employment", {("Clause 3.1", "EMP-05", OK), ("Clause 3.1", "EMP-18", OK), ("Clause 3.2", "EMP-03", OK),
+                    ("Clause 5.1", "VAL-16", OK), ("Clause 5.2", "CPY-04", OK),
+                    ("Clause 6", "VAL-03", "non_compliant"), ("Clause 6", "VAL-17", "needs_review"),
+                    ("Clause 8", "VAL-13", OK)},
+     {"EMP-01", "STA-01", "COM-01"}),
+    ("services", {("Clause 3.1", "MSM-01", OK), ("Clause 3.2", "TDS-06", OK), ("Clause 3.2", "GST-01", OK),
+                  ("Clause 4", "VAL-16", OK), ("Clause 5", "CPY-02", "needs_review"),
+                  ("Clause 6.1", "ARB-01", OK), ("Clause 6.2", "ARB-05", OK)},
      {"CPY-02", "CPY-03", "MSM-03", "STA-01", "STA-03", "STD-01", "COM-01"}),
-    ("lease", {("Clause 1", "REG-01", "no_issue_found")}, {"LSE-03", "TDS-03", "GST-03"}),
-    ("loan", {("Clause 3.3", "LOA-01", "non_compliant")}, {"LOA-05", "CCA-01", "IBC-04", "STA-02"}),
+    ("lease", {("Clause 1", "REG-01", OK), ("Clause 2", "GST-01", OK), ("Clause 2", "LSE-08", OK),
+               ("Clause 4(iii)", "LSE-09", OK), ("Clause 4(iv)", "LSE-16", OK), ("Clause 5(i)", "LSE-11", OK),
+               ("Clause 6", "LSE-02", OK), ("Clause 6", "LSE-04", OK), ("Clause 7", "STA-02", OK),
+               ("Clause 8", "VAL-13", OK)},
+     {"LSE-03", "TDS-03", "GST-03"}),
+    ("loan", {("Clause 3.1", "LOA-15", OK), ("Clause 3.3", "LOA-01", "non_compliant"), ("Clause 4.2", "LOA-17", OK),
+              ("Clause 5.2", "VAL-13", OK)},
+     {"LOA-05", "CCA-01", "IBC-04", "STA-02"}),
 ])
 def test_samples(word, findings, missing):
     report = sample(word)

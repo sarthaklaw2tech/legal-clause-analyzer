@@ -2,16 +2,16 @@
 
 File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 130. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
-| Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 5 | 7 | No rule looked at it. This is not a pass. Read it yourself. |
+| Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
+| No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 2 | 7 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 7. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -37,10 +37,10 @@ These were given by the person who ran the report. They were not checked against
 | Recitals (B) | Not checked | - |
 | Clause 1. Definitions | Not checked | - |
 | Clause 2. Services | Not checked | - |
-| Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393) |
-| Clause 4. Confidentiality | Not checked | - |
-| Clause 5. Intellectual Property | Not checked | - |
-| Clause 6. Dispute Resolution | Not checked | - |
+| Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
+| Clause 4. Confidentiality | No issue found | A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
+| Clause 5. Intellectual Property | Needs review | This assignment of rights does not say where it applies or for how long. (Copyright Act, 1957, sections 19(5), 19(6)) |
+| Clause 6. Dispute Resolution | No issue found | Disputes must go to arbitration. (Arbitration and Conciliation Act, 1996, section 7)<br>The seat of arbitration is named. (Arbitration and Conciliation Act, 1996, section 20) |
 | ANNEXURE A | Not checked | - |
 | ANNEXURE A 1 | Not checked | - |
 | ANNEXURE A 2 | Not checked | - |
@@ -75,6 +75,79 @@ These were given by the person who ran the report. They were not checked against
 | **Notes** | The rate is not checked. |
 | **Rule** | TDS-06. Not yet reviewed. Source checked: Official |
 | **Source** | Income-tax Act 2025 s.393: https://www.incometaxindia.gov.in/w/section-393-6 |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | CGST Act, 2017, section 15 |
+| **Finding** | The clause says whether GST is included or extra. |
+| **Tested for** | Price does not say whether GST is included or extra |
+| **Why it matters** | Stating whether the price includes GST settles who bears it. |
+| **Applies to** | Taxable supply |
+| **Where** | Clause 3.2 |
+| **Wording** | The Fees do not include GST. The Client may deduct income-tax at source as the law requires. |
+| **Rule** | GST-01. Not yet reviewed. Source checked: Official |
+| **Source** | CGST Act s.15: https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf |
+
+### Clause 4. Confidentiality: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Indian Contract Act, 1872, section 27 |
+| **Finding** | A duty to keep information confidential is allowed. |
+| **Tested for** | Confidentiality terms, and bans on reporting to authorities |
+| **Why it matters** | A duty of confidence does not stop a person from working or trading, so section 27 does not make it void, even after the contract ends. |
+| **Applies to** | All agreements |
+| **Where** | Clause 4. Confidentiality |
+| **Wording** | Confidentiality Each party shall keep the other’s confidential information secret for 3 years after this Agreement ends. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>This rule was added after the 129-rule list.<br>How long the duty lasts and what counts as confidential are not assessed. |
+| **Rule** | VAL-16. Not yet reviewed. Source checked: Official (Act); secondary (confidentiality) |
+| **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Non-solicitation in employment agreements (commentary): https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls |
+
+### Clause 5. Intellectual Property: Needs review
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | Copyright Act, 1957, sections 19(5), 19(6) |
+| **Finding** | This assignment of rights does not say where it applies or for how long. |
+| **Reason** | If the assignment does not state its term, it lasts five years. If it does not state its territory, it covers India only (section 19(5) and (6)). Say "worldwide" and "for the full term of copyright" if that is meant. |
+| **Applies to** | Assignment of copyright |
+| **Where** | Clause 5. Intellectual Property |
+| **Wording** | Intellectual Property On full payment of the Fees, the Service Provider assigns to the Client all copyright in the Deliverables. |
+| **Rule** | CPY-02. Not yet reviewed. Source checked: Official |
+| **Source** | Copyright Act s.19(5), s.19(6): https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html |
+
+### Clause 6. Dispute Resolution: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Arbitration and Conciliation Act, 1996, section 7 |
+| **Finding** | Disputes must go to arbitration. |
+| **Tested for** | “May” or “can” be referred to arbitration |
+| **Why it matters** | Section 7 needs a clear agreement to refer disputes to arbitration, and this wording is mandatory. How the arbitrator is appointed was not tested here. |
+| **Applies to** | Arbitration clause |
+| **Where** | Clause 6.1 |
+| **Wording** | Disputes shall be referred to a sole arbitrator under the Arbitration and Conciliation Act, 1996. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | ARB-01. Not yet reviewed. Source checked: Official (Act); secondary (case) |
+| **Source** | Arbitration Act s.7: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf<br>Nagreeka v. Cargocare, SC: https://www.scobserver.in/journal/sco-review-2026-arbitration/ |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Arbitration and Conciliation Act, 1996, section 20 |
+| **Finding** | The seat of arbitration is named. |
+| **Tested for** | No seat, only a venue, or a seat that conflicts with the court named |
+| **Why it matters** | The seat decides which court supervises the arbitration (section 20). Whether it fits the court named elsewhere was not tested. |
+| **Applies to** | Arbitration clause |
+| **Where** | Clause 6.2 |
+| **Wording** | The seat of arbitration is Bengaluru. |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | ARB-05. Not yet reviewed. Source checked: Official (Act); secondary (cases) |
+| **Source** | Arbitration Act s.20: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf<br>2026 seat cases: https://www.scobserver.in/journal/sco-review-2026-arbitration/ |
 
 ## 4. Terms that may be missing
 

@@ -138,7 +138,7 @@ def test_bad_rules_are_rejected(change):
 
 def test_every_rule_is_a_draft_with_a_source():
     rules = load_rules()
-    assert len(rules) == 130  # the 129-rule list, and force majeure from the first version
+    assert len(rules) == 165  # the 129-rule list, force majeure, and 35 for common agreement clauses
     assert {r["review"] for r in rules} == {"not yet reviewed"}
     for rule in rules:
         assert rule["sources"] or rule["id"] in ("STD-01", "STD-02")
@@ -221,3 +221,9 @@ def test_manual_points_are_worded_as_checks_not_as_findings():
 def test_landlord_right_to_end_for_breach_is_read_in_plain_words(clause, missing):
     report = check_whole_contract([clause], {"agreement_type": "lease"})
     assert ("LSE-04" in [f["rule_id"] for f in report["missing"]]) is missing
+
+
+def test_unless_clause_reads_the_whole_clause():
+    assign = "The Designer assigns all copyright in the designs to the Client."
+    assert "CPY-02" in ids(assign)
+    assert "CPY-02" not in ids(assign + " This applies throughout the world.")

@@ -599,6 +599,23 @@
         },
         "absent": "\\bperpetu|\\bfull term\\b|\\b(?:term|period|duration) of (?:the )?(?:copyright|assignment|protection)|\\bfor (?:a period of )?[\\w()\\s]{1,20}years\\b",
         "finding": "Copyright is assigned and no term is stated."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:assign(?:s|ed)?|transfer(?:s|red)?|pass(?:es)?)\\b",
+          "\\b(?:copyrights?|intellectual property|ip rights?|all rights)\\b",
+          "\\b(?:software|deliverables|works?|designs?|reports?|copyrights?|intellectual property|materials?)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,10}\\b(?:assign|transfer)|\\blicen[cs]e[sd]? to\\b|\\b(?:this|the) (?:agreement|lease) (?:shall|may|will|cannot)|\\bshares?\\b"
+        ],
+        "unless_clause": [
+          "\\bworld-?wide\\b|\\bthroughout the world\\b|\\bperpetu|\\b(?:term|period|duration) of (?:the )?(?:copyright|assignment|protection)|\\bin the course of\\b.{0,20}\\bemployment|\\bcourse of\\b.{0,20}\\b(?:employment|service)|\\bwithin india\\b"
+        ],
+        "finding": "This assignment of rights does not say where it applies or for how long.",
+        "reason": "If the assignment does not state its term, it lasts five years. If it does not state its territory, it covers India only (section 19(5) and (6)). Say \"worldwide\" and \"for the full term of copyright\" if that is meant."
       }
     ]
   },
@@ -678,6 +695,21 @@
           "\\bassign(?:s|ed|ment|or)?\\b"
         ],
         "finding": "The clause relies on payment to pass ownership, with no assignment."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:course of|part of|in the performance of|during)\\b.{0,30}\\b(?:employment|service|job|duties|work)\\b",
+          "\\b(?:copyrights?|intellectual property|ip rights?|ipr|inventions?|designs?|software|source code|reports?|works?|deliverables|materials?|creations?|rights)\\b",
+          "\\b(?:assign(?:s|ed|ment)?|belongs?|vests?|vested|transfer(?:s|red)?|pass(?:es)?|property of|owned by|owns?)\\b"
+        ],
+        "none_of": [
+          "\\b(?:after|following|from|upon|once|since|of)\\b.{0,70}\\b(?:leav(?:e|es|ing)|left|quit\\w*|exit\\w*|resign\\w*|terminat\\w*|cessation|ceas\\w*|expir\\w*|separation|moved? on|ends?|ended|end of|completion|complete[sd]?|clos(?:es?|ed|ure)|last (?:working )?day)\\b|\\bpost-? ?(?:employment|termination|contract)|\\bthereafter\\b|\\bafter (?:the |his |her |your |this )?(?:employment|engagement|service|agreement|contract)\\b"
+        ],
+        "finding": "Work made in the job belongs to the employer.",
+        "reason": "The employer is the first owner of copyright in work made in the course of employment, unless the contract says otherwise (section 17(c)). Inventions need a separate assignment.",
+        "section": "17(c)"
       }
     ]
   },
