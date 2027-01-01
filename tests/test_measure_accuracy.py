@@ -57,6 +57,10 @@ class Scoring(unittest.TestCase):
         self.assertFalse(same(("Income-tax Act, 1961", "393"), ("Income-tax Act, 2025", "393(1)")))
         self.assertFalse(same(("Commercial Courts Act, 2015", "12"), ("Commercial Courts Act, 2015", "12A")))
 
+    def test_default_engine_runs_on_every_clause(self):
+        results = m.evaluate(m.load_engine(m.DEFAULT_ENGINE), ROWS)
+        self.assertEqual(len(results), len(ROWS))
+
 
 if __name__ == "__main__":
     unittest.main()

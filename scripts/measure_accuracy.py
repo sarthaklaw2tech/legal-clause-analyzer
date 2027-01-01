@@ -1,10 +1,10 @@
 """Measure how often a clause checker agrees with the labelled test clauses.
 
-Current notebook analyzer (default):
+The rules engine (default):
     python scripts/measure_accuracy.py
 
-A rules engine, given as file:function or module:function:
-    python scripts/measure_accuracy.py --engine rulebook/engine.py:check_clause
+Another checker, given as file:function or module:function:
+    python scripts/measure_accuracy.py --engine path/to/file.py:function
 
 Only the Python standard library is needed.
 
@@ -14,7 +14,6 @@ returns a dict with "status" and "findings". Each finding has "act" and
 "needs_review" and "not_covered" are shown separately and never count as correct.
 """
 import argparse
-import ast
 import csv
 import importlib
 import importlib.util
@@ -26,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEST_SET = ROOT / "data" / "test_clauses.csv"
-NOTEBOOK = ROOT / "notebooks" / "clause_analyzer.ipynb"
+DEFAULT_ENGINE = "rulebook.engine:check_clause"
 AREAS = ["validity", "money_tax", "data_ip", "liability_competition", "disputes"]
 STATUSES = {"compliant", "non_compliant", "needs_review", "not_covered"}
 STATUS_ALIASES = {"no_issue_found": "compliant"}
@@ -73,33 +72,6 @@ def accepted_citations(row):
     for item in filter(None, row["also_accept"].split(";")):
         accepted.append(tuple(item.rsplit(":", 1)))
     return accepted
-
-
-def notebook_checker(notebook, min_score):
-    """Wrap analyze_clause from the notebook without running the other cells."""
-    cells = json.loads(Path(notebook).read_text(encoding="utf-8"))["cells"]
-    found = None
-    for cell in cells:
-        if cell["cell_type"] != "code":
-            continue
-        try:
-            tree = ast.parse("".join(cell["source"]))
-        except SyntaxError:  # cells with notebook commands such as %matplotlib
-            continue
-        for node in tree.body:
-            if isinstance(node, ast.FunctionDef) and node.name == "analyze_clause":
-                found = node
-    if found is None:
-        sys.exit(f"No analyze_clause function in {notebook}. Use --engine instead.")
-    scope = {}
-    exec(compile(ast.Module([found], []), str(notebook), "exec"), scope)
-
-    def check(text):
-        score = scope["analyze_clause"](text)["risk_score"]
-        # The old analyzer gives a risk score, never an Act or section.
-        return {"status": "non_compliant" if score >= min_score else "compliant",
-                "findings": []}
-    return check
 
 
 def load_engine(spec):
@@ -182,9 +154,8 @@ def report(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--engine", help="file.py:function or module:function")
-    parser.add_argument("--min-score", type=int, default=8,
-                        help="notebook only: risk score that counts as non-compliant (default 8, HIGH RISK)")
+    parser.add_argument("--engine", default=DEFAULT_ENGINE,
+                        help="file.py:function or module:function (default %(default)s)")
     parser.add_argument("--test-set", type=Path, default=TEST_SET)
     parser.add_argument("--reviewed-only", action="store_true",
                         help="use only clauses whose review_status is approved")
@@ -201,7 +172,7 @@ def main():
     elif pending:
         print(f"Note: {pending} of {len(rows)} labels still await legal review.\n")
 
-    check = load_engine(args.engine) if args.engine else notebook_checker(NOTEBOOK, args.min_score)
+    check = load_engine(args.engine)
     results = evaluate(check, rows)
     print(report(results))
     if args.output:
