@@ -121,6 +121,15 @@ def test_bad_answers_are_refused(port, facts):
     assert check(port, b"x", facts)[0] == 422
 
 
+def test_a_refusal_arrives_while_a_big_file_is_still_being_sent(port, monkeypatch):
+    big = b"x" * 5_000_000
+    assert check(port, big, {"agreement_type": "made up"})[0] == 422
+    assert send(port, "/nothing", {}, big)[0].status == 404
+    assert send(port, "/check", {}, big, Origin="https://evil.example")[0].status == 403
+    monkeypatch.setattr(web, "MAX_BYTES", 2_000_000)
+    assert check(port, big)[0] == 422
+
+
 def test_other_websites_cannot_use_it(port):
     assert send(port, "/", method="GET", Host="evil.example")[0].status == 403
     assert send(port, "/questions", Origin="https://evil.example")[0].status == 403

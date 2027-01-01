@@ -99,6 +99,8 @@ def _finding(f):
 
 
 class Handler(BaseHTTPRequestHandler):
+    unread = 0  # bytes of the uploaded file that are still on their way
+
     def do_GET(self):
         if not self._is_local():
             return
@@ -108,6 +110,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, (PAGE / name).read_bytes(), kind)
 
     def do_POST(self):
+        length = self.headers.get("Content-Length", "")
+        self.unread = int(length) if length.isdigit() else 0
         if not self._is_local():
             return
         try:
@@ -149,11 +153,10 @@ class Handler(BaseHTTPRequestHandler):
         return facts
 
     def _body(self):
-        length = self.headers.get("Content-Length", "")
-        size = int(length) if length.isdigit() else 0
-        if size > MAX_BYTES:
+        if self.unread > MAX_BYTES:
             raise BadRequest(f"This file is larger than {MAX_BYTES // 1024 ** 2} MB. Save a smaller copy and try again.")
-        data = self.rfile.read(size)
+        data = self.rfile.read(self.unread)
+        self.unread = 0
         if not data:
             raise BadRequest("This file is empty. Choose another file.")
         return data
@@ -161,7 +164,26 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, status, value):
         self._send(status, json.dumps(value).encode("utf-8"), "application/json")
 
+    def _skip_the_rest(self):
+        """Take in a refused file without using it. If the connection closes with part of the
+        file unread, the browser can lose the answer, above all on Windows."""
+        left = min(self.unread, 10 * MAX_BYTES)
+        self.unread = 0
+        try:
+            self.connection.settimeout(5)
+            while left > 0:
+                piece = self.rfile.read(min(left, 65536))
+                if not piece:
+                    break
+                left -= len(piece)
+        except OSError:
+            pass  # the sender stopped, so there is nothing more to wait for
+        finally:
+            self.connection.settimeout(None)
+
     def _send(self, status, body, kind):
+        if self.unread:
+            self._skip_the_rest()
         self.send_response(status)
         self.send_header("Content-Type", kind + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
