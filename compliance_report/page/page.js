@@ -93,10 +93,10 @@ function question(q) {
       el("option", { value: UNKNOWN }, "I don't know"));
     select.value = answers[q.fact] ?? "";
     select.addEventListener("change", () => set(select.value));
-    return el("div", { class: "question" }, el("label", { for: q.fact }, q.question), select);
+    return el("div", { class: "question", "data-fact": q.fact }, el("label", { for: q.fact }, q.question), select);
   }
   const choices = [...q.options.map((o, i) => [String(i), o.label]), [UNKNOWN, "I don't know"]];
-  return el("fieldset", { class: "question" }, el("legend", {}, q.question),
+  return el("fieldset", { class: "question", "data-fact": q.fact }, el("legend", {}, q.question),
     el("div", { class: "choices" }, choices.map(([value, label]) => {
       const input = el("input", { type: "radio", name: q.fact, id: q.fact + "-" + value, value });
       input.checked = answers[q.fact] === value;
