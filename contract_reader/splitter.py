@@ -8,7 +8,7 @@ in `guesses`.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .model import MAIN, PARTIES, RECITALS, Clause, Contract, Line
 from .numbers import from_letters, from_roman
@@ -34,6 +34,7 @@ _RUN_IN = re.compile(r"^(.{2,90}?)\s*(\.\s*[-–—]+|:\s*[-–—]*|[-–—]{1
 _WHEREAS = re.compile(r"^(?:and\s+)?whereas\b", re.I)
 _RECITAL_TITLE = re.compile(r"^(?:recitals?|background|preamble)\s*[:.]?$", re.I)
 _NOW = re.compile(r"^(?:now[,\s]|it is (?:hereby )?(?:mutually )?agreed\b|(?:this|the) \w+ (?:now )?witness)", re.I)
+_NOW_INSIDE = re.compile(r"(?<=[.;:,]\s)now[,\s]+(?:it is|this|these|therefore)\b", re.I)
 _NOW_FULL = re.compile(r"witness|therefore|hereby agree|agreed", re.I)
 _CLOSING = re.compile(r"^(?:in\s+witness\s+(?:whereof|thereof)|signed[,\s]+sealed|signed and delivered)", re.I)
 _CONTENTS = re.compile(r"^(?:table of contents|contents|index)\s*:?$", re.I)
@@ -88,6 +89,7 @@ class _Splitter:
             if not first.auto_label and not _marks(first.text):
                 contract.title = first.text
                 self.lines = self.lines[1:]
+        self.split_now = self._split_now_from_recital()
         self.previous = contract.title
         for i, line in enumerate(self.lines):
             if not self._special(line, i):
@@ -103,6 +105,24 @@ class _Splitter:
         if not contract.clauses:
             contract.warnings.append("No clauses were found.")
         return contract
+
+    def _split_now_from_recital(self):
+        """Give "Now it is hereby agreed" its own line if it ends the last recital. Returns its place, or -1."""
+        recitals = False
+        for i, line in enumerate(self.lines):
+            text = line.text
+            recitals = recitals or bool(_RECITAL_TITLE.match(text) or _WHEREAS.match(text))
+            if not recitals:
+                continue
+            if _NOW.match(text) and _NOW_FULL.search(text + " " + self._next_text(i)):
+                break
+            now = _NOW_INSIDE.search(text)
+            if now and _NOW_FULL.search(text[now.start():] + " " + self._next_text(i)):
+                before, after = text[:now.start()].rstrip(), text[now.start():]
+                self.lines[i:i + 1] = [replace(line, text=before, bold_chars=min(line.bold_chars, len(before))),
+                                       replace(line, text=after, bold_chars=0, auto_label="", new_paragraph=True)]
+                return i + 1
+        return -1
 
     def _without_contents_list(self, lines):
         kept, inside = [], False
@@ -161,7 +181,11 @@ class _Splitter:
             self._flush_group()
             if self.part == MAIN:
                 self._enter_recitals()
-            self.part, self.stack, self.current = MAIN, [], None
+            self.part, self.current = MAIN, None
+            following = (_marks(f"{l.auto_label} {l.text}".strip()) for l in self.lines[i + 1:])
+            first = next((m for m in following if m), [])
+            if i != self.split_now or not first or any(m.kind == "decimal" and m.value == (1,) for m, _ in first):
+                self.stack = []  # Otherwise the recitals' numbers go on: 3, 3(i), 4.
             self.preamble.append(text)
             return True
         return False
