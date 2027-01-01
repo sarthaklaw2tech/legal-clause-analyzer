@@ -145,6 +145,45 @@ them yet.** Every finding says "not yet reviewed".
   stamp duty was paid. They are listed for a person to check.
 
 ## Accuracy
+The fairest figures come from 240 invented clauses that the rule writers did not
+see. They cover employment, services, lease and loan agreements, half in formal
+and half in everyday wording. "Flagged" means `non_compliant` or `needs_review`.
+These results use the rules and the everyday-wording reader together, as the page
+and the report do (version 8316051, 2 January 2027):
+
+| Unseen clauses | All | Formal | Everyday |
+|---|---|---|---|
+| Clauses that break the law, flagged | 67 of 88 (76%) | 34 of 44 | 33 of 44 |
+| of these, called non-compliant outright | 39 | 25 | 14 |
+| Clauses that break the law, shown as not checked | 21 of 88 | 10 of 44 | 11 of 44 |
+| Risky clauses, flagged | 22 of 40 (55%) | 13 of 20 | 9 of 20 |
+| Lawful clauses called non-compliant | 0 of 112 | 0 of 56 | 0 of 56 |
+| Lawful clauses sent for review needlessly | 4 of 112 | 0 of 56 | 4 of 56 |
+| Lawful clauses shown as not checked | 63 of 112 | 23 of 56 | 40 of 56 |
+
+**So about 1 in 4 unlawful clauses and nearly half of the risky ones are not
+flagged.** Most of those say "Not checked", which is why that result must be read
+as "read it yourself". Without the reader, 48 of the 88 are flagged.
+
+How independent this is: 160 of the clauses were fixed before the rules were
+widened, and the rules then caught 17 of their 64 violations. After the rules
+were widened, six kinds of wrong flag on that set were described to the rule
+writer, without the clauses, and fixed. So 80 fresh clauses were added. On those
+alone, 17 of 24 violations were flagged, and of 48 lawful clauses none was called
+non-compliant and 2 were sent for review. Claude wrote both the
+clauses and the rules, in separate sessions, and no label has had legal review.
+See
+[data/TEST_CLAUSES.md](data/TEST_CLAUSES.md) to run the measurement.
+
+**On real drafting, expect more wrong flags.** The same version was run on five
+contract forms that government bodies publish online. The rules made 10 findings,
+and 9 look fair on a first reading. The everyday-wording reader added 9 more, and
+only 2 of those look fair. Treat a finding marked "spotted from the meaning of the
+words" as a hint. No lawyer has checked these readings.
+
+The other figures below come from clauses whose author also worked on the rules
+or the reader, so they are higher than you should expect.
+
 On 54 invented test clauses, the rulebook gives the right answer for 28 (52%).
 It catches 13 of the 30 problem clauses, each with the right Act and section,
 and raises no false alarms on the 24 acceptable ones. It had no rule for 21.
@@ -176,12 +215,6 @@ in batches, and each batch was scored before the rules were changed to fit it:
 The misses and wrong flags were then fixed, and the clauses are now kept in
 `tests/wordings.csv` as a test. One author wrote both sides here too, so expect
 a lower score on contracts written by other people.
-
-The rules were also run on five contract forms that government bodies publish
-online. The first run gave many wrong findings, such as a fixed sum for breach
-in a clause that names no sum. Those were fixed, so the forms are no longer a
-fair test. What the rules still flag there looks right on a first reading, such
-as one side choosing the only arbitrator. No lawyer has checked this.
 
 The figures above are for the rules alone, except where the table says otherwise.
 The everyday-wording reader was scored on 266 other invented clauses that it had
