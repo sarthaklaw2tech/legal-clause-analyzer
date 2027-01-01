@@ -143,7 +143,7 @@ them yet.** Every finding says "not yet reviewed".
   stamp duty was paid. They are listed for a person to check.
 
 ## Accuracy
-On 54 invented test clauses, the rulebook gives the right answer for 27 (50%).
+On 54 invented test clauses, the rulebook gives the right answer for 28 (52%).
 It catches 13 of the 30 problem clauses, each with the right Act and section,
 and raises no false alarms on the 24 acceptable ones. It had no rule for 21.
 The first run scored 21 of 54 and caught 9 of the 30.
@@ -165,7 +165,8 @@ in batches, and each batch was scored before the rules were changed to fit it:
 
 | New clauses, on first sight | Result |
 |---|---|
-| Problems in legal or plain wording, 6 batches | 323 of 470 flagged (69%) |
+| Problems in long, standard legal clauses, 1 batch | 44 of 46 flagged (96%) |
+| Problems in short or plain wording, 6 batches | 323 of 470 flagged (69%) |
 | Problems hinted at in a roundabout way, 1 batch | 12 of 57 flagged (21%) |
 | Lawful clauses that look like problems | about 1 in 20 wrongly flagged |
 

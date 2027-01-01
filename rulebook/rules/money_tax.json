@@ -362,7 +362,10 @@
           "\\bnot (?:attract|carry|bear|earn)\\b.{0,20}\\binterest|\\bno interest\\b|\\bwithout (?:any )?interest\\b|\\bnot (?:be )?(?:liable|entitled|required|claim|charge|pay)\\b.{0,60}\\binterest\\b|\\bwaives?\\b.{0,60}\\binterest\\b",
           "\\b(?:delayed|delay\\w*|late|overdue|outstanding|unpaid)\\b"
         ],
-        "finding": "The clause takes away interest the supplier is entitled to by law."
+        "finding": "The clause takes away interest the supplier is entitled to by law.",
+        "none_of": [
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+        ]
       },
       {
         "type": "clause",
@@ -374,7 +377,10 @@
           "before": "\\binterest\\b.{0,60}?\\b(?:at|of)(?: the)?(?: rate)?(?: of)?",
           "less_than": 18.75
         },
-        "finding": "The late-payment interest rate is below the legal rate."
+        "finding": "The late-payment interest rate is below the legal rate.",
+        "none_of": [
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
+        ]
       },
       {
         "type": "clause",
@@ -397,7 +403,8 @@
           "\\b(?:no|not|never|nor|cannot|without|waives?|gives? up|free of)\\b.{0,70}\\b(?:interest|extra money|late fees?|surcharge)\\b|\\binterest\\b.{0,50}\\b(?:not (?:be )?(?:payable|paid|claimed|charged|accrue\\w*|due|applicable)|waived|nil|excluded)\\b"
         ],
         "none_of": [
-          "\\b(?:tax|gst|loan|deposit|without prejudice|not (?:be )?(?:less|lower)|conflict)\\b"
+          "\\b(?:tax|gst|loan|deposit|without prejudice|not (?:be )?(?:less|lower)|conflict)\\b",
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
         ],
         "finding": "The clause takes away interest the supplier is entitled to by law."
       },
@@ -410,7 +417,8 @@
           "\\b(?:right|claim|entitle\\w*|act|late|delay\\w*|overdue)\\b"
         ],
         "none_of": [
-          "\\b(?:unless|shall not waive|beneficial interest|conflict|loan|borrower|title and interest|right, title|not (?:affect|prejudice|limit))\\b"
+          "\\b(?:unless|shall not waive|beneficial interest|conflict|loan|borrower|title and interest|right, title|not (?:affect|prejudice|limit))\\b",
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
         ],
         "finding": "The supplier's right to late-payment interest is waived."
       },
@@ -423,7 +431,8 @@
           "\\b(?:supplier|vendor|agency|service provider|contractor|consultant|msme)\\b"
         ],
         "none_of": [
-          "\\b(?:unless|loan|borrower|tenant|does not (?:affect|waive))\\b"
+          "\\b(?:unless|loan|borrower|tenant|does not (?:affect|waive))\\b",
+          "\\bshall pay (?:the )?(?:buyer|allottee|customer) interest\\b"
         ],
         "finding": "The supplier's right to late-payment interest is waived."
       }
@@ -568,7 +577,8 @@
           "\\bmonthly\\b.{0,20}\\bfee",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
         ]
       },
       {
@@ -582,7 +592,8 @@
           "\\b(?:whether or not|even if|not (?:depend|conditional|wait)|regardless|commission)\\b",
           "\\b(?:overseas|foreign) (?:customer|buyer)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -597,7 +608,8 @@
         "none_of": [
           "\\b(?:not (?:be )?(?:contingent|conditional|dependent|subject)|whether or not|regardless|irrespective|(?:receipt|receiving) (?:of )?(?:the |an? |its |such )?(?:\\w+ )?(?:invoices?|bill|goods|notice)|commission|interest|loan)\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -611,7 +623,8 @@
         "none_of": [
           "\\b(?:whether or not|even if|regardless|irrespective|loan|interest|commission|salary|wages|deposit|until the (?:buyer|client|customer) (?:pays|has paid))\\b",
           "\\b(?:overseas|foreign) client\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       },
@@ -624,7 +637,8 @@
         ],
         "none_of": [
           "\\b(?:not depend|whether or not|regardless|salary|loan|interest|title|refund)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b"
         ],
         "finding": "Payment waits until the buyer is paid by someone else."
       }
@@ -1056,7 +1070,9 @@
         "none_of": [
           "\\bmonthly\\b.{0,20}\\bfee|\\bfor a period\\b",
           "\\b(?:retain|keep|preserve)\\b.{0,15}\\b(?:original )?(?:invoices?|books|records)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
         ]
       },
       {
@@ -1069,7 +1085,9 @@
         "none_of": [
           "\\b(?:records?|documents?|books|data|copies|deposit|salary|wages)\\b",
           "\\b(?:retain|keep|preserve)\\b.{0,15}\\b(?:original )?(?:invoices?|books|records)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
         ],
         "duration": {
           "before": "\\b(?:for|until|after|within|a)",
@@ -1088,7 +1106,9 @@
         ],
         "none_of": [
           "\\b(?:per annum|interest|increase\\w*|a year|every|each year|deposit|salary|wages|rent|advance|records?)\\b(?! after)",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
         ],
         "finding": "Payment or retention may pass 180 days from the invoice."
       },
@@ -1103,7 +1123,9 @@
         ],
         "none_of": [
           "\\b(?:deposit|rent|interest|records?)\\b",
-          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b"
+          "\\b(?:may|shall|must|can|will) (?:bill|invoice|raise|submit|claim)\\b",
+          "\\btotal liability\\b|\\bliability\\b.{0,40}\\bexceed\\b",
+          "\\b(?:overseas|foreign) (?:client|buyer|customer)\\b|\\bexport invoice\\b"
         ],
         "finding": "Payment or retention may pass 180 days from the invoice."
       }

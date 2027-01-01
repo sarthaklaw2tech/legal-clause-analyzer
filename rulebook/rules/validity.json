@@ -880,7 +880,9 @@
           "\\bpenal interest|\\bpre-?pay|\\bsalary\\b|\\bleave\\b",
           "\\bforce majeure|\\bact of god|\\brepresent\\w* and warrant|\\brepresents\\b|\\bwarrants\\b|\\bmeans\\b|\\b(?:no|without(?: any)?|not (?:be )?(?:liable|levied|subject)\\b.{0,30}) (?:penalty|liquidated damages|forfeiture)",
           "\\badjusting\\b|\\bless any\\b",
-          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full.",
         "reason": "The injured party gets reasonable compensation up to the sum named, whether or not actual loss is proved. The sum is a ceiling, not an automatic entitlement. Check that it is a fair estimate of likely loss."
@@ -894,7 +896,9 @@
         ],
         "none_of": [
           "\\bloan\\b|\\binstal",
-          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The whole price is lost for a breach, however small.",
         "reason": "Section 74 gives reasonable compensation for loss, up to the sum named. Losing the whole price for any breach is likely to be treated as a penalty."
@@ -924,7 +928,9 @@
         ],
         "none_of": [
           "\\b(?:penal interest|salary|leave|force majeure|act of god|tax\\w*|gst|statut\\w*|government|law|adjusting|maximum|up to|cap(?:ped)?|not exceed\\w*|ceiling of|subject to)\\b|\\b(?:no|not|without(?: any)?) (?:penalty|liquidated|fine)",
-          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b"
+          "\\b(?:release|return|hand over)\\b.{0,40}\\b(?:title|property|original) (?:documents?|papers|deeds?|title)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full."
       },
@@ -937,7 +943,9 @@
           "<<sum>>"
         ],
         "none_of": [
-          "\\b(?:actual loss|rent|reasonable|not (?:pay|owe)|refund\\w*|returns?)\\b"
+          "\\b(?:actual loss|rent|reasonable|not (?:pay|owe)|refund\\w*|returns?)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full."
       },
@@ -949,7 +957,9 @@
           "\\b(?:without (?:any )?proof of (?:loss|damage)|whether or not (?:any )?(?:loss|damage)|even if (?:there is )?no (?:loss|damage)|irrespective of (?:the )?(?:actual )?(?:loss|damage)|regardless of (?:actual )?(?:loss|damage)|whatever the loss|no need to prove)\\b"
         ],
         "none_of": [
-          "\\b(?:insur\\w*|reasonable compensation)\\b"
+          "\\b(?:insur\\w*|reasonable compensation)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full."
       },
@@ -963,7 +973,9 @@
           "\\b(?:twice|double|three times|two times) the\\b|\\beven (?:one|a|a single) day\\b|\\bone day late\\b"
         ],
         "none_of": [
-          "\\b(?:wages|salary|overtime|bonus|actual loss)\\b"
+          "\\b(?:wages|salary|overtime|bonus|actual loss)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full."
       },
@@ -976,7 +988,9 @@
           "\\b(?:rs|inr)\\b ?[\\d,]+|₹|\\b(?:lakhs?|crores?)\\b"
         ],
         "none_of": [
-          "\\b(?:employee|notice|rent|loan|actual|refund)\\b"
+          "\\b(?:employee|notice|rent|loan|actual|refund)\\b",
+          "\\b(?:bank rate|msmed act)\\b",
+          "\\breal estate\\b.{0,40}\\bact\\b"
         ],
         "finding": "The fixed sum for breach may not be recoverable in full."
       }
@@ -1896,6 +1910,18 @@
         ],
         "none_of": [
           "\\b(?:not|except|excluding|unless)\\b"
+        ],
+        "finding": "One side must cover loss that the other side causes by its own fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:indemnif\\w*|harmless|make good|reimburse\\w*)\\b",
+          "\\b(?:including|even if|even where|whether or not|also|notwithstanding)\\b.{0,50}\\b(?:negligence|fault|default|acts?|omissions?|breach|misconduct)\\b.{0,15}\\b(?:of|by|on the part of)\\b.{0,8}\\b(?:client|owner|company|buyer|employer|principal|lessor|bank|customer|indemnified|indemnitee)\\b"
+        ],
+        "none_of": [
+          "\\b(?:except|excluding|other than|unless|save)\\b"
         ],
         "finding": "One side must cover loss that the other side causes by its own fault."
       }

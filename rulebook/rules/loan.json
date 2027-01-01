@@ -304,7 +304,8 @@
           "\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end))).{0,80}\\b(?:charge|fee|penalty|premium|lock)|\\b(?:charge|fee|penalty|premium|lock-?in)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
         ],
         "none_of": [
-          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b"
+          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -315,7 +316,8 @@
           "\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end))).{0,80}\\b(?:charge|fee|penalty|premium)|\\b(?:charge|fee|penalty|premium|lock-?in)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
         ],
         "none_of": [
-          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b"
+          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       },
@@ -330,7 +332,8 @@
         ],
         "none_of": [
           "\\b(?:no|nil|without|free of|not)\\b.{0,40}\\b(?:charges?|fees?|penalt\\w*|premium|cost)\\b",
-          "\\bfixed rate\\b"
+          "\\bfixed rate\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -355,7 +358,8 @@
           "\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
         ],
         "none_of": [
-          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount"
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "A floating-rate loan carries a fee for early repayment."
       },
@@ -367,7 +371,8 @@
           "\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
         ],
         "none_of": [
-          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfloating\\b|\\bfixed[- ]rate\\b"
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfloating\\b|\\bfixed[- ]rate\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       },
@@ -379,7 +384,8 @@
           "\\bcosts?\\b|\\b(?:fees?|charges?|penalty|premium|per ?cent|pay us)\\b|%"
         ],
         "none_of": [
-          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfixed[- ]rate\\b|\\b(?:return|document|deed)\\w*\\b"
+          "\\b(?:no|not|nil|without|free|never|waived?)\\b|\\binvoice|\\bdiscount|\\bfixed[- ]rate\\b|\\b(?:return|document|deed)\\w*\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
       }
@@ -1222,7 +1228,8 @@
         ],
         "none_of": [
           "\\b(?:benchmark|repo|mclr|eblr|spread|plus|%|per ?cent)\\b",
-          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The interest rate is left to the lender.",
         "reason": "A term whose meaning cannot be made certain is void (section 29). State the rate, or a public benchmark and a margin."
@@ -1250,7 +1257,8 @@
         ],
         "none_of": [
           "\\b(?:benchmark|repo|mclr|eblr|external|spread)\\b|\\b(?:reserve bank|rbi|government)\\b",
-          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The lender can set or change the interest rate from time to time.",
         "reason": "A term whose meaning cannot be made certain is void (section 29). Tie changes to a public benchmark and a margin, with notice to the borrower."
@@ -1265,7 +1273,8 @@
         ],
         "none_of": [
           "\\b(?:benchmark|repo|mclr|eblr|external|spread|margin|reserve bank|rbi|linked|notice|per ?cent|date|instal\\w*|emi|default\\w*|calculat\\w*)\\b|%",
-          "\\b(?:tell|inform|notify|intimate) the borrower\\b"
+          "\\b(?:tell|inform|notify|intimate) the borrower\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The interest rate is left to the lender.",
         "reason": "A term whose meaning cannot be made certain is void (section 29). State the rate, or tie it to a public benchmark and a margin."
@@ -1279,7 +1288,8 @@
           "<<at_will>>"
         ],
         "none_of": [
-          "\\b(?:shall not|may not|repo|benchmark|external|mclr|notice|inform\\w*|intimat\\w*)\\b"
+          "\\b(?:shall not|may not|repo|benchmark|external|mclr|notice|inform\\w*|intimat\\w*)\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The lender may set the interest rate alone."
       },
@@ -1291,7 +1301,8 @@
           "<<at_will>>|\\bwithout\\b"
         ],
         "none_of": [
-          "\\b(?:repo|benchmark|notice|inform you|tell you)\\b"
+          "\\b(?:repo|benchmark|notice|inform you|tell you)\\b",
+          "\\b(?:only )?after the (?:lender|bank) has (?:informed|told|notified)\\b|\\bborrower may (?:then )?choose\\b"
         ],
         "finding": "The lender may set the interest rate alone."
       }

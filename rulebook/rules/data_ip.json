@@ -269,6 +269,19 @@
           "\\b(?:not|never|trade secrets?|confidentiality)\\b"
         ],
         "finding": "Personal data is kept with no end date."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:personal (?:data|information)|customer data|user data)\\b",
+          "\\b(?:keep|hold|retain|store|kept|stored|retained|held)\\w*\\b",
+          "\\b(?:as long as|for such (?:period|time) as|until)\\b.{0,15}\\b(?:it|we|the (?:company|vendor|service provider|processor|agency|platform))\\b.{0,12}\\b(?:consider\\w*|like\\w*|wish\\w*|want\\w*|deem\\w*|think\\w*|decides?|choos\\w*|see\\w*)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|never|required by law)\\b"
+        ],
+        "finding": "Personal data is kept with no end date."
       }
     ]
   },

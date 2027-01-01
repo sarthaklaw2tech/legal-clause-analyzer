@@ -571,7 +571,10 @@
           "\\bovertime\\b|\\bextra hours\\b|\\badditional hours\\b",
           "\\bno overtime\\b|\\bno (?:extra |additional |overtime |further )*(?:pay|payment|compensation|wages|remuneration)|\\bnot (?:be )?(?:paid|entitled|payable|eligible)|\\bwithout\\b.{0,30}\\b(?:pay|compensation)|\\bincluded in\\b|\\binclusive of\\b"
         ],
-        "finding": "Overtime is unpaid or treated as included in salary."
+        "finding": "Overtime is unpaid or treated as included in salary.",
+        "none_of": [
+          "\\bworking days? after\\b|\\bnotice not served\\b"
+        ]
       },
       {
         "type": "clause",
@@ -593,7 +596,8 @@
           "\\b(?:no|not|never|without|nor)\\b.{0,40}\\b(?:extra|additional|separate|further|overtime|more)?\\s?(?:pay|paid|payment|money|remuneration|compensation|wages|allowance|claim\\w*)\\b|\\b(?:ordinary|normal|same|single|regular|usual|basic) (?:hourly )?(?:rates?|wages?|pay)\\b|\\b(?:covers?|includes?|inclusive of|included in|part of|compensates? for)\\b.{0,40}\\b(?:hours|salary|pay|work|overtime)\\b|\\btime off\\b|\\bcompensatory off\\b|\\boff in lieu\\b"
         ],
         "none_of": [
-          "\\btwice\\b|\\bdouble\\b|\\b(?:two|2) times\\b|\\b1\\.5\\b|\\bnot be (?:required|made|asked|forced)|\\bno (?:worker|employee|person)|\\bwithout (?:the )?(?:\\w+ )?consent\\b|\\bafter (?:termination|leaving|the)\\b.{0,20}\\bemployment"
+          "\\btwice\\b|\\bdouble\\b|\\b(?:two|2) times\\b|\\b1\\.5\\b|\\bnot be (?:required|made|asked|forced)|\\bno (?:worker|employee|person)|\\bwithout (?:the )?(?:\\w+ )?consent\\b|\\bafter (?:termination|leaving|the)\\b.{0,20}\\bemployment",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       },
@@ -605,7 +609,8 @@
           "\\b(?:no|without|not|never)\\b.{0,20}\\b(?:extra|additional|separate|further) (?:pay|payment|money|wages|allowance)\\b|\\b(?:full|complete|entire|whole|sole) (?:and final )?(?:payment|compensation|consideration|remuneration)\\b|\\bincluded in\\b"
         ],
         "none_of": [
-          "\\bdouble\\b|\\btwice\\b|\\bcompensatory\\b|\\bpaid holiday"
+          "\\bdouble\\b|\\btwice\\b|\\bcompensatory\\b|\\bpaid holiday",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       },
@@ -617,7 +622,8 @@
           "\\b(?:nothing (?:more|extra|further|else)|no (?:more|extra|additional|further) (?:is paid|pay|money|payment|wages|amount)|no payment|unpaid|without pay\\w*|free of (?:cost|charge))\\b"
         ],
         "none_of": [
-          "\\btwice\\b|\\bdouble\\b"
+          "\\btwice\\b|\\bdouble\\b",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       },
@@ -629,7 +635,8 @@
           "\\b(?:remuneration|salary|pay|compensation|wages|ctc)\\b.{0,30}\\b(?:inclusive|includes?|covers?|compensates|deemed|takes? (?:this |it )?into account)\\b"
         ],
         "none_of": [
-          "\\btwice\\b|\\bdouble\\b|\\bexclu\\w*"
+          "\\btwice\\b|\\bdouble\\b|\\bexclu\\w*",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       },
@@ -641,7 +648,8 @@
           "\\b(?:already |fully )?(?:counted|included|covered|built|factored|part) (?:in|into|by|of) (?:your|the|his|her|their) (?:pay|salary|wages|package)\\b"
         ],
         "none_of": [
-          "\\btwice\\b|\\bdouble\\b|\\bnot\\b"
+          "\\btwice\\b|\\bdouble\\b|\\bnot\\b",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       },
@@ -653,7 +661,8 @@
           "\\b(?:no concept|does not (?:exist|apply|arise)|not applicable|not recogni[sz]ed|gives? up|waives?|forgoes?|foregoes?|not (?:be )?(?:entitled|eligible|claim\\w*)|no entitlement|no such thing|exempt\\w*)\\b"
         ],
         "none_of": [
-          "\\btwice\\b|\\bdouble\\b|\\bmanagers? only\\b"
+          "\\btwice\\b|\\bdouble\\b|\\bmanagers? only\\b",
+          "\\bworking days? after\\b|\\bnotice not served\\b"
         ],
         "finding": "Overtime is unpaid or treated as included in salary."
       }
