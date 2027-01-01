@@ -139,16 +139,16 @@ def test_bad_rules_are_rejected(change):
 
 def test_every_rule_is_a_draft_with_a_source():
     rules = load_rules()
-    assert len(rules) == 165  # the 129-rule list, force majeure, and 35 for common agreement clauses
+    assert len(rules) == 180  # the 129-rule list, force majeure, and 50 for common agreement clauses
     assert {r["review"] for r in rules} == {"not yet reviewed"}
     for rule in rules:
         assert rule["sources"] or rule["id"] in ("STD-01", "STD-02")
 
 
 def test_unconfirmed_rules_never_say_non_compliant():
-    clause = "Disputes may be referred to arbitration."
-    finding = check_clause(clause)["findings"][0]
-    assert (finding["rule_id"], finding["verdict"]) == ("ARB-01", "needs_review")
+    clause = "The tenant waives the protection of the Rent Control Act."
+    finding = check_clause(clause, {"agreement_type": "lease"})["findings"][0]
+    assert (finding["rule_id"], finding["verdict"]) == ("LSE-14", "needs_review")
     assert finding["review"] == "not yet reviewed"
     assert any(note.startswith("UNCONFIRMED") for note in finding["assumptions"])
 
@@ -245,9 +245,21 @@ def test_second_reader_only_adds_reviews():
     assert result["status"] == "needs_review" and len(result["findings"]) == 1
     assert result["findings"][0]["assumptions"][0] == engine.BY_MEANING
     assert result["findings"][0]["section"] == "27"
+    assert result["findings"][0]["found_by"] == "meaning" and "suggestion" not in result["findings"][0]
+    advised = check_clause(clause, reader=lambda text: [{**hit, "suggestion": "Delete it."}])["findings"][0]
+    assert advised["suggestion"] == "Delete it."
     # The rule's own answer wins, and a rule that does not apply stays silent.
     plain = "After leaving service the Manager shall not work for a rival."
     assert check_clause(plain, reader=lambda text: [hit]) == check_clause(plain)
     lease = {**hit, "rule_id": "LSE-12"}
     assert not check_clause(clause, {"agreement_type": "loan"}, reader=lambda text: [lease])["findings"]
     assert not check_clause(clause, reader=lambda text: [lease])["findings"]
+
+
+def test_each_item_of_a_list_is_read_alone():
+    clause = ("The Agency promises that: (a) no penalties are pending against it; (b) it has all licences; "
+              "(c) it has paid no bribe for this work.")
+    assert "VAL-09" not in {f["rule_id"] for f in check_clause(clause)["findings"]}
+    clause = ("The Manager shall not, after leaving service: (a) keep any papers; (b) use the Company's name; "
+              "(c) work for a rival.")
+    assert "VAL-03" in {f["rule_id"] for f in check_clause(clause)["findings"]}

@@ -9,9 +9,9 @@
   "Maharashtra": {
     "employment_and_services": "Rs 500 if no other entry applies (Art. 5(h)(B)). See STD-03 for agreements with a money value",
     "lease": "Licence up to 60 months: 0.25% of total rent, non-refundable deposit and 10% yearly interest on the refundable deposit (Art. 36A). Lease up to 5 years: sale-deed rate on 10% of market value (Art. 36)",
-    "loan_without_security": "0.1% up to Rs 10 lakh, 0.2% above (2019-20 table)",
-    "loan_secured_by_title_deeds": "Mortgage without possession: 0.1% or 0.3%, up to Rs 20 lakh (Art. 40(b)). The current Art. 6 rate is not confirmed",
-    "source_check": "Fixed duty Official; lease and mortgage Copy; unsecured loan Secondary"
+    "loan_without_security": "0.1% up to Rs 10 lakh, 0.2% above (Art. 5(h)(A)(iv))",
+    "loan_secured_by_title_deeds": "0.1% up to Rs 5 lakh, 0.3% above, up to Rs 20 lakh (Art. 6)",
+    "source_check": "Fixed duty and loans Official, text of 1 June 2022; lease Copy"
   },
   "Karnataka": {
     "employment_and_services": "Rs 500 (Art. 5(j))",
@@ -29,23 +29,23 @@
   },
   "Telangana": {
     "employment_and_services": "Rs 50 to Rs 200 by value (Art. 6)",
-    "lease": "0.4% of total rent under 1 year; 0.5% (homes) or 1% of average yearly rent for 1 to 5 years; 1% or 2% for 5 to 10 years (Art. 31)",
+    "lease": "0.4% of total rent under 1 year; 0.5% (homes) or 1% of average yearly rent for 1 to 5 years; 1% or 2% for 5 to 10; 6% for 10 to 20; 15% for 20 to 30",
     "loan_without_security": "Rs 50 to Rs 200 if Art. 6 applies (my reading)",
     "loan_secured_by_title_deeds": "0.5%, up to Rs 50,000 (Art. 7)",
-    "source_check": "Copy"
+    "source_check": "Lease and secured loan Official; the rest Copy"
   },
   "Haryana": {
-    "employment_and_services": "Rs 2,000 in the 2018 Bill (Art. 5(c)). I did not confirm it became law",
-    "lease": "1.5% of total rent under 1 year; 1.5% of average yearly rent for 1 to 5 years; 3% for 5 to 10 years",
+    "employment_and_services": "Rs 2,000 (Art. 5(c)), Haryana Act 26 of 2018",
+    "lease": "1.5% up to 5 years; 3% for 5 to 10; 6% for 10 to 20; 9% for 20 to 30; 12% above 30 years",
     "loan_without_security": "Not confirmed",
     "loan_secured_by_title_deeds": "Not found",
-    "source_check": "Secondary"
+    "source_check": "Copy of the Gazette; lease rates from a 2026 CAG report"
   },
   "Uttar Pradesh": {
     "employment_and_services": "Rs 100 (Art. 5), from an old official text",
     "lease": "Fixed caps from October 2026: Rs 1,000 to Rs 13,000 for terms up to 10 years and yearly rent up to Rs 10 lakh",
     "loan_without_security": "Not confirmed",
-    "loan_secured_by_title_deeds": "Not found",
+    "loan_secured_by_title_deeds": "Not confirmed. Check the rate on the State portal",
     "source_check": "Fixed duty Official but dated; lease caps Secondary"
   },
   "Gujarat": {

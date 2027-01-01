@@ -7,12 +7,12 @@
     "citation": "Maharashtra Rent Control Act s.55",
     "sources": [
       {
-        "name": "Maharashtra Rent Control Act s.55",
-        "url": "https://www.advocatekhoj.com/library/bareacts/maharashtrarentcontrol/55.php"
+        "name": "Maharashtra Rent Control Act, 1999 (State government copy)",
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502102019840579.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Tenancy or licence in Maharashtra, for any length of time",
@@ -61,12 +61,12 @@
     "citation": "Transfer of Property Act s.106",
     "sources": [
       {
-        "name": "Transfer of Property Act s.106",
-        "url": "https://future.indiankanoon.org/doc/80042"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "The lease does not set a notice period",
@@ -137,17 +137,17 @@
     "citation": "Transfer of Property Act s.116",
     "sources": [
       {
-        "name": "Transfer of Property Act s.116",
-        "url": "https://blog.ipleaders.in/lease-under-tpa-1882/"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "The tenant may stay after the term ends",
     "looks_for": "Nothing covers staying on or rent after expiry",
-    "law": "Accepting rent can continue the tenancy",
+    "law": "If the landlord accepts rent or agrees to the tenant staying on, the lease renews month to month or year to year, unless the contract says otherwise.",
     "applies_when": {
       "agreement_type": [
         "lease"
@@ -169,17 +169,17 @@
     "citation": "Transfer of Property Act s.111(g)",
     "sources": [
       {
-        "name": "Transfer of Property Act s.111(g)",
-        "url": "https://blog.ipleaders.in/lease-under-tpa-1882/"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "The landlord wants to end the lease for breach",
     "looks_for": "No clear right to end the lease and re-enter",
-    "law": "The landlord may not be able to forfeit the lease for that breach",
+    "law": "The lease must say the landlord may re-enter on breach, and written notice is needed. Except for unpaid rent or subletting, the tenant must first get a reasonable time to fix the breach (section 114A).",
     "applies_when": {
       "agreement_type": [
         "lease"
@@ -205,6 +205,22 @@
         ],
         "finding": "The landlord may end the lease for breach, after notice.",
         "reason": "A lease ends by forfeiture if it gives the landlord a right to re-enter on breach and the landlord gives written notice (section 111(g))."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
+          "\\bre-?ent|\\bterminat|\\bforfeit|\\b(?:end|cancel|determine) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b",
+          "\\b(?:breach\\w*|default|violat\\w*|fail\\w*)\\b",
+          "\\bat once\\b|\\bimmediately\\b|\\bforthwith\\b|\\bwithout\\b.{0,30}\\b(?:notice|chance|time|opportunity)\\b|\\bwith immediate effect\\b"
+        ],
+        "none_of": [
+          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b"
+        ],
+        "finding": "The lease can end for a breach with no time to put it right.",
+        "reason": "For a breach other than unpaid rent or subletting, the landlord must give written notice and a reasonable time to fix it, if it can be fixed (section 114A).",
+        "section": "111(g), 114A"
       }
     ]
   },
@@ -370,6 +386,19 @@
         ],
         "finding": "The deposit is refunded, less stated dues.",
         "reason": "Keeping back only unpaid dues and the cost of damage fits the rule that compensation must match the loss (section 74)."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\block-? ?in\\b",
+          "\\b(?:period|month|year)s?\\b"
+        ],
+        "none_of": [
+          "\\b(?:remaining|unexpired|balance|entire|whole|forfeit\\w*)\\b"
+        ],
+        "finding": "A lock-in period is allowed.",
+        "reason": "The parties may agree not to end the lease early. If one of them does, the other gets reasonable compensation, not automatically all the rent that is left (section 74)."
       }
     ]
   },
@@ -439,12 +468,12 @@
     "citation": "Transfer of Property Act, 1882, section 108(j)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Low",
     "applies": "Leases and licences",
@@ -480,12 +509,12 @@
     "citation": "Transfer of Property Act, 1882, section 108(m), 108(c)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Leases and licences",
@@ -505,7 +534,7 @@
         "verdict": "needs_review",
         "all_of": [
           "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
-          "\\b(?:enter\\w*|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
+          "\\b(?:enter\\w*(?! (?:into|upon) (?:an?|this|the|between|by)\\b)|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
           "\\b(?:at any (?:time|hour)|any hour|whenever|without\\b.{0,30}\\b(?:notice|telling|informing|permission|consent|intimation)|day or night)\\b"
         ],
         "none_of": [
@@ -519,8 +548,8 @@
         "verdict": "no_issue_found",
         "all_of": [
           "\\b(?:landlords?|lessors?|licensors?|owners?)\\b",
-          "\\b(?:enter\\w*|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
-          "\\b(?:reasonable|notice|prior|between|appointment|intimation)\\b"
+          "\\b(?:enter\\w*(?! (?:into|upon) (?:an?|this|the|between|by)\\b)|walk in\\w*|inspect\\w*|visit\\w*|come in\\w*|access)\\b",
+          "\\b(?:reasonable|notice|prior|between (?:\\d|[a-z]+ (?:and|to|a\\.?m|o.clock))|appointment|intimation)\\b"
         ],
         "none_of": [
           "\\bwithout\\b.{0,30}\\bnotice|\\bre-?ent|\\bterminat|\\bunpaid\\b|\\brepossess|\\bevict"
@@ -538,12 +567,12 @@
     "citation": "Transfer of Property Act, 1882, section 108(c)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Low",
     "applies": "Leases and licences",
@@ -649,17 +678,17 @@
     "citation": "Transfer of Property Act, 1882, section 108(e)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Leases and licences",
     "looks_for": "Rent still due after fire or flood",
-    "law": "The tenant may end the lease if the premises are destroyed or permanently unfit, unless the contract says otherwise.",
+    "law": "The tenant may end the lease if a material part is destroyed or permanently unfit, unless the tenant caused it or the contract says otherwise.",
     "applies_when": {
       "agreement_type": [
         "lease"
@@ -746,12 +775,12 @@
     "citation": "Transfer of Property Act, 1882, section 108(m)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Low",
     "applies": "Leases and licences",
@@ -789,12 +818,12 @@
     "citation": "Transfer of Property Act, 1882, section 108(o)",
     "sources": [
       {
-        "name": "Transfer of Property Act, 1882, section 108",
-        "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php"
+        "name": "Transfer of Property Act, 1882 (Andhra Pradesh High Court copy)",
+        "url": "https://www.aphc.gov.in/docs/6_20241130055616.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Low",
     "applies": "Leases and licences",

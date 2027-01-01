@@ -350,16 +350,16 @@
     "citation": "Industrial Relations Code s.2(o); Social Security Code s.53",
     "sources": [
       {
-        "name": "Industrial Relations Code s.2(o)",
-        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+        "name": "Industrial Relations Code, 2020 (Gazette)",
+        "url": "https://egazette.gov.in/WriteReadData/2020/222118.pdf"
       },
       {
-        "name": "Social Security Code s.53",
-        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251122702601.pdf"
+        "name": "Labour Ministry FAQs on the Labour Codes, October 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf"
       }
     ],
-    "source_check": "Copy; gratuity from a government summary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Fixed-term employment",
@@ -391,17 +391,17 @@
     "citation": "Industrial Relations Code s.70",
     "sources": [
       {
-        "name": "Industrial Relations Code s.70",
-        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+        "name": "Industrial Relations Code, 2020 (Gazette)",
+        "url": "https://egazette.gov.in/WriteReadData/2020/222118.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Retrenchment of a worker with one year of service",
     "looks_for": "Less than one month of written notice or pay, or no compensation",
-    "law": "Notice with reasons and 15 days of average pay for each year are required",
+    "law": "One month of written notice with reasons (or pay instead), 15 days of average pay for each completed year, and notice to the Government are required.",
     "applies_when": {
       "agreement_type": [
         "employment"
@@ -460,12 +460,12 @@
     "citation": "Industrial Relations Code s.40",
     "sources": [
       {
-        "name": "Industrial Relations Code s.40",
-        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+        "name": "Industrial Relations Code, 2020 (Gazette)",
+        "url": "https://egazette.gov.in/WriteReadData/2020/222118.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Employer may change a worker’s listed service conditions",
@@ -565,6 +565,31 @@
         ],
         "finding": "Yearly leave is at least what a full year of work would earn.",
         "reason": "One day for every 20 worked comes to about 15 days for 300 working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:[1-9]|1[0-4]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen) (?:\\(\\w+\\) )?(?:working |calendar )?days?'?\\b.{0,30}\\b(?:paid |earned |annual |privilege |casual )?leaves?\\b",
+          "\\b(?:year|annual\\w*|yearly|annum)\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b|\\bmaternity|\\bpaternity|\\bbereave|\\bunpaid\\b|\\bwithout pay|\\bnotice\\b|\\bcarr(?:y|ied)|\\bconsecutive|\\bat a (?:time|stretch)|\\bin advance|\\bmonth\\b|\\baccumulat"
+        ],
+        "finding": "Yearly leave may be below the legal minimum.",
+        "reason": "A worker who has worked 180 days in a year earns one day of leave for every 20 days worked. That comes to about 15 days for 300 working days."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:paid |earned |annual |privilege |casual )?leaves?\\b",
+          "\\b(?:one|1|a) day'?s?\\b.{0,30}\\b(?:for|per) (?:every |each )?(?:2[1-9]|[3-9]\\d|twenty-? ?[a-z]+|thirty|forty|fifty|sixty)\\b"
+        ],
+        "none_of": [
+          "\\bsick\\b|\\bcasual\\b"
+        ],
+        "finding": "Leave is earned more slowly than one day for every 20 worked."
       }
     ],
     "assumptions": [
@@ -579,12 +604,16 @@
     "citation": "Social Security Code s.53 and later sections",
     "sources": [
       {
-        "name": "Social Security Code s.53 and later sections",
-        "url": "https://www.taxmann.com/post/blog/analysis-gratuity-under-code-on-social-security/"
+        "name": "Labour Ministry Compliance Handbook, 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf"
+      },
+      {
+        "name": "Labour Ministry FAQs on the Labour Codes, October 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "The employee qualifies for gratuity",
@@ -603,7 +632,10 @@
           "\\bgratuity\\b",
           "\\bnot (?:be )?(?:applicable|apply|payable|entitled|eligible|paid|receive)|\\bno gratuity\\b|\\bdiscretion|\\bexcluded\\b|\\bwaives?\\b"
         ],
-        "finding": "Gratuity is excluded or optional."
+        "finding": "Gratuity is excluded or optional.",
+        "none_of": [
+          "\\b(?:before|less than|until|unless|till)\\b.{0,40}\\b(?:five|5|one|1) years?\\b"
+        ]
       },
       {
         "type": "clause",
@@ -625,11 +657,11 @@
     "sources": [
       {
         "name": "Vijaya Bank v. Prashant Narnaware, 2025 INSC 691",
-        "url": "https://www.livelaw.in/supreme-court/2025-livelaw-sc-565-vijaya-bank-anr-vs-prashant-b-narnaware-292284"
+        "url": "https://api.sci.gov.in/supremecourt/2014/40179/40179_2014_9_1503_61700_Judgement_14-May-2025.pdf"
       }
     ],
-    "source_check": "Secondary",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Medium",
     "applies": "Service bond with a payment for leaving early",
@@ -697,7 +729,7 @@
     },
     "assumptions": [
       "This rule was added after the 129-rule list.",
-      "GUESS: the 48-hour weekly limit. It comes from rules under the Code, which were not read."
+      "The 48-hour week is in the rules for workplaces under the Central Government. State rules were not read."
     ],
     "checks": [
       {
@@ -847,12 +879,12 @@
     "citation": "Code on Social Security, 2020, section 68",
     "sources": [
       {
-        "name": "Code on Social Security, 2020, section 68",
-        "url": "https://www.advocatekhoj.com/library/bareacts/codeonsocialsecurity/68.php"
+        "name": "Labour Ministry Compliance Handbook, 2026",
+        "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "Critical",
     "applies": "Women employees",
@@ -890,12 +922,12 @@
     "citation": "Employees' Provident Funds Scheme, 2026, para 21",
     "sources": [
       {
-        "name": "Employees' Provident Funds Scheme, 2026 (copy)",
-        "url": "https://www.taxguru.in/corporate-law/employees-provident-funds-scheme-2026.html"
+        "name": "Employees' Provident Fund Scheme, 2026 (Gazette, Hindi part)",
+        "url": "https://egazette.gov.in/WriteReadData/2026/273957.pdf"
       }
     ],
-    "source_check": "Copy",
-    "confirmed": false,
+    "source_check": "Official",
+    "confirmed": true,
     "review": "not yet reviewed",
     "severity": "High",
     "applies": "Employer covered by the provident fund",
@@ -981,6 +1013,335 @@
         ],
         "finding": "The employer claims work made after the job ends.",
         "reason": "Claiming what a person creates after leaving can restrain them from their profession, which section 27 makes void to that extent. Limit it to work that uses the employer's confidential information."
+      }
+    ]
+  },
+  {
+    "id": "EMP-20",
+    "area": "employment",
+    "act": "Model Standing Orders, 2026",
+    "section": "para 2(5)",
+    "citation": "Model Standing Orders, 2026, para 2(5)",
+    "sources": [
+      {
+        "name": "Model Standing Orders, 2026, S.O. 2312(E), 8 May 2026 (copy)",
+        "url": "https://www.taxheal.com/model-standing-orders-2026.html"
+      },
+      {
+        "name": "Note on the Model Standing Orders, 2026 (law firm)",
+        "url": "https://www.jsalaw.com/wp-content/uploads/2026/05/JSA-Prism-Employment-May-2026-MSO.Final_.pdf"
+      }
+    ],
+    "source_check": "Copy and law firm note",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Workers, in an establishment with 300 or more",
+    "looks_for": "Probation longer than nine months, or with no limit",
+    "law": "Probation is six months, extendable by up to three months.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Model Standing Orders apply to establishments with 300 or more workers, in mining, manufacturing and services. Smaller ones follow State law, which was not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bprobation\\w*"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bterminat|\\bdischarg"
+        ],
+        "duration": {
+          "before": "\\b(?:of|for|be|is|last|lasts|period|to|within|least|another|further)(?: a)?(?: further)?(?: period of)?(?: up to)?",
+          "more_than_days": 275
+        },
+        "finding": "Probation is longer than nine months.",
+        "reason": "Probation is six months, and may be extended by up to three months after a review of performance."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bprobation\\w*",
+          "\\bexten\\w*|\\bcontinu\\w*|\\bprolong\\w*",
+          "\\b(?:any number of|as many times|as often as|indefinite\\w*|from time to time|until|without (?:any )?limit|for any (?:length|period)|as long as|discretion|such (?:further|other|longer) period)\\b"
+        ],
+        "none_of": [
+          "\\bonce\\b|\\bup to\\b|\\bnot (?:more than|exceed)|\\bmaximum\\b"
+        ],
+        "finding": "Probation can be extended without a limit.",
+        "reason": "Probation may be extended only once the six months end, by up to three months, after a review of performance."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bprobation\\w*"
+        ],
+        "none_of": [
+          "\\bnotice\\b|\\bterminat|\\bdischarg|\\bdiscretion|\\bany number|\\bas many|\\bindefinite|\\bfrom time to time"
+        ],
+        "duration": {
+          "before": "\\b(?:of|for|be|is|last|lasts|period|to|within|by|another|further)(?: a)?(?: further)?(?: period of)?(?: up to)?",
+          "at_most_days": 185
+        },
+        "finding": "Probation is within the usual period.",
+        "reason": "Probation is six months, and may be extended by up to three months after a review of performance."
+      }
+    ]
+  },
+  {
+    "id": "EMP-21",
+    "area": "employment",
+    "act": "Model Standing Orders, 2026",
+    "section": "para 24",
+    "citation": "Model Standing Orders, 2026, para 24",
+    "sources": [
+      {
+        "name": "Model Standing Orders, 2026, S.O. 2312(E), 8 May 2026 (copy)",
+        "url": "https://www.taxheal.com/model-standing-orders-2026.html"
+      },
+      {
+        "name": "Industrial Relations Code, 2020",
+        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+      }
+    ],
+    "source_check": "Copy (standing orders); official (Code)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Workers, in an establishment with 300 or more",
+    "looks_for": "Dismissal for misconduct without an enquiry",
+    "law": "The employer may punish misconduct only after an enquiry and a reasonable chance to answer.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The Model Standing Orders apply to establishments with 300 or more workers, in mining, manufacturing and services. Smaller ones follow State law, which was not read.",
+      "Managers and others who are not workers are not covered by this rule."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:misconduct\\w*|indiscipline|insubordinat\\w*|dishonest\\w*|fraud|theft|charges?|guilty)\\b",
+          "\\b(?:dismiss\\w*|terminat\\w*|remov\\w*|discharg\\w*|sack\\w*|end)\\b",
+          "\\b(?:without|no|not|need not|dispens\\w*)\\b.{0,50}\\b(?:enquir\\w*|inquir\\w*|hearing|heard|charge-? ?sheet\\w*|opportunity|show-? ?cause|explain\\w*|explanation)\\b"
+        ],
+        "none_of": [
+          "\\b(?:not|no|never)\\b.{0,40}\\b(?:dismiss|terminat|remov|discharg)\\w*.{0,80}\\b(?:without|unless|until|except)\\b|\\bno (?:worker|employee|person|workman)\\b"
+        ],
+        "finding": "A worker can be dismissed for misconduct without an enquiry.",
+        "reason": "Dismissal for misconduct needs a charge, a fair enquiry and a chance to answer the proposed penalty. The worker may also appeal within 21 days."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:misconduct\\w*|indiscipline|insubordinat\\w*|dishonest\\w*|fraud|theft|charges?|guilty)\\b",
+          "\\b(?:dismiss\\w*|terminat\\w*|remov\\w*|discharg\\w*|sack\\w*|end)\\b|\\bpunish\\w*|\\bpenalt\\w*",
+          "\\b(?:enquir\\w*|inquir\\w*|hearing|heard|charge-? ?sheet\\w*|opportunity|show-? ?cause|explain\\w*|explanation)\\b"
+        ],
+        "none_of": [
+          "^(?!.*\\b(?:not|no|never)\\b.{0,60}\\b(?:dismiss|terminat|remov|discharg)).*\\b(?:without|no|not|need not|dispens\\w*)\\b.{0,50}\\b(?:enquir\\w*|inquir\\w*|hearing|heard|charge-? ?sheet\\w*|opportunity|show-? ?cause|explain\\w*|explanation)\\b"
+        ],
+        "finding": "Dismissal for misconduct comes after an enquiry or a chance to explain.",
+        "reason": "The standing orders need a charge, a fair enquiry and a chance to answer. The other steps were not tested."
+      }
+    ]
+  },
+  {
+    "id": "EMP-22",
+    "area": "employment",
+    "act": "Industrial Relations Code, 2020",
+    "section": "38",
+    "citation": "Industrial Relations Code, 2020, section 38",
+    "sources": [
+      {
+        "name": "Industrial Relations Code, 2020",
+        "url": "https://PRSINDIA.org/files/bills_acts/acts_parliament/2020/Industrial%20Relations%20Code,%202020.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Workers, in an establishment with 300 or more",
+    "looks_for": "Suspension without a subsistence allowance",
+    "law": "A worker suspended pending enquiry must get a subsistence allowance.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ],
+      "worker": [
+        true
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "This chapter of the Code applies to establishments with 300 or more workers."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bsuspen(?:d|ded|sion)\\b",
+          "\\b(?:without (?:any )?(?:pay|wages|salary|allowance)|no (?:pay|wages|salary|allowance|subsistence)|not (?:be )?(?:entitled|paid|eligible|receive)\\b.{0,60}\\b(?:pay|wages|salary|allowance|remuneration)|unpaid)\\b"
+        ],
+        "none_of": [
+          "\\bstrike\\b|\\bpunishment\\b|\\bpenalty\\b|\\bas a punish"
+        ],
+        "finding": "A suspended worker gets no allowance.",
+        "reason": "While an enquiry is pending, the worker must get a subsistence allowance of 50% of wages for the first 90 days, and 75% after that if the delay is not the worker's fault."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bsuspen(?:d|ded|sion)\\b",
+          "\\bsubsistence\\b|\\b(?:half|50|fifty|75|seventy-? ?five)\\b.{0,15}\\b(?:wages|salary|pay|per ?cent)|\\b50 ?%"
+        ],
+        "none_of": [
+          "\\bno subsistence|\\bnot\\b.{0,30}\\bsubsistence|\\bwithout\\b.{0,20}\\bsubsistence"
+        ],
+        "finding": "A suspended worker gets a subsistence allowance.",
+        "reason": "Section 38 requires 50% of wages for the first 90 days and then 75%. Check the rates in the clause."
+      }
+    ]
+  },
+  {
+    "id": "EMP-23",
+    "area": "employment",
+    "act": "Indian Contract Act, 1872",
+    "section": "27, 23",
+    "citation": "Indian Contract Act, 1872, section 27, 23",
+    "sources": [
+      {
+        "name": "Indian Contract Act, 1872",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "All employees",
+    "looks_for": "The employer can refuse a resignation",
+    "law": "A person cannot be tied to a job.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "GUESS: that sections 23 and 27 apply to a refusal of resignation. No judgment was read on this."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bresign\\w*",
+          "\\b(?:refus\\w*|reject\\w*|withhold\\w*|not (?:be )?(?:permitted|allowed|entitled|free) to (?:resign|leave)|may not resign|shall not resign|cannot resign|only (?:if|when|after|upon)\\b.{0,40}\\b(?:accept\\w*|approv\\w*)|not (?:be )?(?:effective|valid|accepted))\\b"
+        ],
+        "none_of": [
+          "\\bdisciplinary\\b|\\benquiry\\b"
+        ],
+        "finding": "The employer can refuse a resignation.",
+        "reason": "No one can be made to keep working for an employer. A term that ties a person to the job can be a restraint on their profession (section 27) or against public policy (section 23). The employer may ask for notice, or pay in place of notice."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:terminat\\w*|end|ends|resign\\w*|leave|separat\\w*|bring\\b.{0,20}\\bto an end)\\b",
+          "\\bnotice\\b",
+          "\\b(?:either|both|each) (?:party|side|of them)\\b|\\b(?:employee|manager|executive|you|officer)\\b.{0,40}\\b(?:may|can)\\b.{0,30}\\b(?:resign|terminat|leave|end)"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,20}\\bnotice|\\bno notice|\\bloan\\b|\\bretrench"
+        ],
+        "finding": "The employee can leave by giving notice.",
+        "reason": "A notice period, or pay in place of notice, is a usual term and does not restrain the employee after the job ends. State shops and establishments law may set a minimum, which was not tested."
+      }
+    ]
+  },
+  {
+    "id": "EMP-24",
+    "area": "employment",
+    "act": "Dr. G. Srinivasan v. Union of India, Supreme Court, 2026",
+    "section": "",
+    "citation": "Dr. G. Srinivasan v. Union of India, Supreme Court, 2026",
+    "sources": [
+      {
+        "name": "Dr. G. Srinivasan v. Union of India, Supreme Court, 2026 INSC 1218",
+        "url": "https://www.livelaw.in/pdf_upload/2026/11/17/document-9ff4b882-6144-45d1-a391-5a5eed4003ba-711804.pdf"
+      }
+    ],
+    "source_check": "Judgment (news site copy)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "All employees",
+    "looks_for": "How a job can end during probation",
+    "law": "A probationer may be discharged as unsuitable. A removal that is really a punishment needs a fair process.",
+    "applies_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "This rule was added after the 129-rule list.",
+      "The case was about a public institution. GUESS: a private employer is treated the same way for a clear contract term."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bprobation\\w*",
+          "\\b(?:misconduct|fraud|theft|dishonest\\w*|guilty)\\b",
+          "\\b(?:dismiss\\w*|terminat\\w*|remov\\w*|discharg\\w*|sack\\w*|end)\\b",
+          "\\b(?:without|no|not|need not|dispens\\w*)\\b.{0,50}\\b(?:enquir\\w*|inquir\\w*|hearing|heard|charge-? ?sheet\\w*|opportunity|show-? ?cause|explain\\w*|explanation)\\b"
+        ],
+        "none_of": [
+          "\\bno (?:probationer|employee)\\b"
+        ],
+        "finding": "A person on probation can be removed for misconduct without an enquiry.",
+        "reason": "Ending probation because a person is not suitable is allowed. If the real reason is misconduct, it is a punishment and needs a fair process."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bprobation\\w*",
+          "\\b(?:terminat\\w*|discontinu\\w*|discharg\\w*|end|ends|releas\\w*|not (?:be )?confirm\\w*)\\b",
+          "\\b(?:notice|performance|suitab\\w*|unsuitab\\w*|unsatisfactor\\w*|satisfactor\\w*|assess\\w*|perform\\w*)\\b"
+        ],
+        "none_of": [
+          "\\bmisconduct\\b|\\bfraud\\b|\\btheft\\b|\\bdishonest"
+        ],
+        "finding": "Ending the job during probation for unsuitability is allowed.",
+        "reason": "The Supreme Court upheld the discharge of a probationer found unsuitable, where it was not a punishment for misconduct."
       }
     ]
   }
