@@ -25,6 +25,7 @@ AREAS = {"validity", "money_tax", "data_ip", "liability_competition", "disputes"
 
 # Most serious first. "not_covered" means no rule looked at the clause. It is not a pass.
 STATUSES = ["non_compliant", "needs_review", "no_issue_found", "not_covered"]
+BY_MEANING = "Spotted from the meaning of the words, not from a set pattern, so it is less certain."
 VERDICTS = set(STATUSES[:3])
 REVIEW_STATES = {"not yet reviewed", "approved"}
 
@@ -278,17 +279,21 @@ def _finding(rule, verdict, finding, today, unknown=(), evidence=(), check=None)
     }
 
 
-def check_clause(text, facts=None, rules=None, as_of=None):
+def check_clause(text, facts=None, rules=None, as_of=None, reader=None):
     """Return {"status", "findings"} for one clause.
 
     as_of is the date to test the law on, as a datetime.date. The default is today.
+    reader is a second way to spot problems, for wording that the rules do not know.
+    reader(text) returns a list of {"rule_id", "finding", "quote"}. Each one is shown
+    as needs_review, and only if that rule applies and found nothing itself.
     """
     facts = _check_facts(facts)
     today = as_of or datetime.date.today()
+    rules = load_rules() if rules is None else rules
     whole = _normalise(text)
     sentences = _sentences(whole)
     findings = []
-    for rule in load_rules() if rules is None else rules:
+    for rule in rules:
         applies, unknown = _applies(rule, facts, today)
         if not applies:
             continue
@@ -313,8 +318,28 @@ def check_clause(text, facts=None, rules=None, as_of=None):
                                     today, unknown, evidence, check))
         if matched:  # one finding for each rule, the most serious
             findings.append(min(matched, key=lambda f: STATUSES.index(f["verdict"])))
+    if reader:
+        findings += _read_by_meaning(reader(text), rules, facts, today, {f["rule_id"] for f in findings})
     findings.sort(key=lambda f: STATUSES.index(f["verdict"]))
     return {"status": findings[0]["verdict"] if findings else "not_covered", "findings": findings}
+
+
+def _read_by_meaning(hits, rules, facts, today, found):
+    """Turn what the second reader spotted into findings, with the law taken from the rule."""
+    by_id = {r["id"]: r for r in rules}
+    findings = []
+    for hit in hits:
+        rule = by_id.get(hit["rule_id"])
+        if rule is None or rule["id"] in found:
+            continue
+        applies, unknown = _applies(rule, facts, today)
+        if not applies or unknown:
+            continue
+        finding = _finding(rule, "needs_review", hit["finding"], today, evidence=[hit["quote"]])
+        finding["assumptions"].insert(0, BY_MEANING)
+        findings.append(finding)
+        found.add(rule["id"])
+    return findings
 
 
 def check_contract(clauses, facts=None, as_of=None):
