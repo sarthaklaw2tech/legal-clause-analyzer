@@ -172,6 +172,11 @@ and the report do (version 952e365, 2 January 2027):
 flagged.** All of those say "Not checked", which is why that result must be read
 as "read it yourself". Without the reader, 50 of the 88 are flagged.
 
+How independent this is: some kinds of mistake on the older clauses were described to
+the rule writer and fixed. The cleanest figure is therefore the first score of the 80
+clauses added last: 17 of 24 violations flagged, and of 48 lawful clauses none called
+non-compliant and 2 sent for review.
+
 Claude wrote both the clauses and the rules, in separate sessions, and no label has
 had legal review. [docs/accuracy.md](docs/accuracy.md) says how independent the
 clauses are and gives the older figures. See
