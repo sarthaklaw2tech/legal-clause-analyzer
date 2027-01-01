@@ -1,0 +1,4 @@
+pdfplumber>=0.11
+python-docx>=1.1
+# Needed only to run the tests and rebuild the sample contracts:
+# pytest, reportlab
