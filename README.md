@@ -1,52 +1,172 @@
-# Legal Clause Analyzer v2 — Indian Contract Act Edition
+# Legal Clause Analyzer v3: Indian Law Rulebook
 
-A Python tool that analyzes real sections of the Indian 
-Contract Act, 1872, automatically classifying clause types 
-and scoring legal risk using NLP-based pattern recognition.
+A Python tool that reads a PDF or Word contract, checks each clause against
+rules of Indian law, and writes a compliance report. Each finding names the
+Act and section and gives the reason.
+
+It is a first screen for a lawyer to review, not legal advice.
 
 ## Built By
 Sarthak Sharma | Lawyer → Data Science & AI
 
-## What This Does
-- Extracts text directly from the Indian Contract Act PDF
-- Classifies 18 real legal sections into 16 clause categories
-  (Coercion, Fraud, Indemnity, Guarantee, Bailment, Agency, etc.)
-- Assigns a risk score (1-10) to each section based on 
-  legal risk factors
-- Generates a professional two-panel risk dashboard
-- Exports full analysis to CSV
+## Get a Report in Four Steps
+1. Install [Python](https://www.python.org/downloads/) 3.9 or later. On
+   Windows, tick "Add Python to PATH" while installing.
+2. Download this project: **Code > Download ZIP** on GitHub, then unzip it.
+3. Open a terminal in the unzipped folder and install what it needs:
+   ```
+   python -m pip install -r requirements.txt
+   ```
+4. Run it on a contract. This one is a made-up sample:
+   ```
+   python -m compliance_report samples/sample_employment_agreement.docx
+   ```
+
+It asks a few questions, such as the State and the kind of agreement. Press
+Enter if you do not know an answer, and the report will list it as missing.
+The report is saved as a Word file in the `reports` folder.
+
+On a Mac, type `python3` instead of `python`.
+
+**See sample reports:**
+[employment](samples/reports/employment_agreement_report.md)
+([Word version](samples/reports/employment_agreement_report.docx)),
+[services](samples/reports/services_agreement_report.md),
+[lease](samples/reports/lease_deed_report.md) and
+[loan](samples/reports/loan_agreement_report.md).
+
+To skip the questions, give the answers in the command:
+```
+python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease --state Delhi --no-questions -o reports/lease.md
+```
+`python -m compliance_report --help` lists every option.
+
+## What Is in the Report
+1. A summary, with the number of clauses for each result
+2. The facts used, and which rules were held back by a missing fact
+3. Each clause with its result, and the Act, section, finding and reason
+4. Terms that may be missing from the contract
+5. Points that a person must check by hand
+
+"Not checked" means that no rule looked at the clause. It is not a pass. In
+the sample reports most clauses are "Not checked", so read those yourself.
+
+Scanned contracts, old `.doc` files and Indian-language contracts cannot be
+read yet. See [contract_reader/README.md](contract_reader/README.md).
+
+## How It Works
+- `contract_reader/` splits the contract into clauses
+- `rulebook/` checks them, using the facts about the contract
+- `compliance_report/` asks for the facts and writes the report
+- Checks each clause against the rules in `rulebook/rules/`
+- Reports one of four results for each clause:
+  - `non_compliant`: a rule says the clause breaks the law
+  - `needs_review`: the answer depends on a missing fact, an unconfirmed
+    source, a duty that has not started, or judgement
+  - `no_issue_found`: a rule looked at the clause and found no problem
+  - `not_covered`: no rule looked at the clause, which is not a pass. The
+    report calls this "Not checked"
+- Looks at the whole contract for terms that are missing, such as
+  registration or stamp duty
+
+To use the rules from your own code:
+
+```python
+from rulebook import check_contract, check_whole_contract
+
+clauses = ["The Buyer shall pay each invoice within 120 days of receipt."]
+facts = {"agreement_type": "supply", "supplier_size": "small"}
+
+check_contract(clauses, facts)        # non_compliant: MSMED Act, 2006, section 15
+check_whole_contract(clauses, facts)  # missing terms, and points for a person to check
+```
+
+Include the parties and signature parts of the contract in the list. Some
+rules look for details that only appear there.
+
+## The Rules
+There are 130 rules. **All of them are drafts, and a lawyer has not reviewed
+them yet.** Every finding says "not yet reviewed".
+
+| Area | Laws |
+|---|---|
+| Validity | Contract, Stamp, Registration and Companies Acts |
+| Money and tax | MSMED, Income-tax and CGST Acts, FEMA |
+| Data and IP | DPDP, IT, Copyright, Patents and Trade Marks Acts |
+| Liability and competition | Competition and Consumer Protection Acts, Insolvency Code |
+| Disputes | Arbitration, Commercial Courts and Limitation Acts |
+| State stamp duty | Ten States |
+| Agreement types | Employment, services, lease and loan |
+
+- Each rule gives its Act and section, its sources and how they were checked.
+- 37 rules rest on a copy or a commentary, at least in part. These are marked
+  "UNCONFIRMED" and never say more than `needs_review`.
+- Notes that start with "GUESS" are assumptions to confirm.
+- Ten rules cannot be tested from the wording alone, such as whether enough
+  stamp duty was paid. They are listed for a person to check.
+
+## Accuracy
+On 54 invented test clauses, the rulebook gives the right answer for 24 (44%).
+It catches 11 of the 30 problem clauses, each with the right Act and section,
+and raises no false alarms on the 24 acceptable ones. It gave no answer on 26.
+
+The first run scored 21 of 54 and caught 9 of the 30. The wording patterns were
+then widened using other examples. About seven of the test clauses had been
+seen by then, so the first run is the fairer measure.
+
+The test labels have not had legal review either. The rules look for set
+wording, so a problem written in an unusual way can be missed.
 
 ## Why I Built This
 As a law graduate transitioning into Data Science and AI, 
 I wanted to combine real legal domain knowledge with NLP 
 and data analysis — moving beyond toy datasets to work with 
 actual statutory text. This tool demonstrates how legal 
-expertise can directly inform risk-scoring logic that a 
-pure engineer wouldn't know to build.
+expertise can directly inform rules that a pure engineer 
+wouldn't know to build.
 
-## Key Results
-- 55.6% of analyzed sections flagged High Risk 
-  (Coercion, Fraud, Undue Influence, Void agreements)
-- 33.3% flagged Medium Risk (Breach, Penalty, Indemnity)
-- 11.1% flagged Low/Minimal Risk
+## Corrections to Version 2
+Version 2 gave sections of the Contract Act a keyword risk score from 1 to 10.
+Version 3 removes that score because it was wrong on ordinary clauses. For
+example, it labelled a force majeure clause as Coercion, 10 out of 10.
+
+Some version 2 figures in this README were also wrong. The notebook output was:
+- 18 sections in 10 categories, not 16
+- 10 High Risk (55.6%), 5 Medium Risk (27.8%, not 33.3%) and
+  3 Low Risk (16.7%, not 11.1%)
+
+The version 2 output is kept in `data/ica_risk_analysis.csv` and
+`data/risk_analysis_dashboard.png` for reference only.
+
+The notebook also printed "Classifier accuracy: 100%" as fixed text. It now
+counts matches on its 8 sample clauses and says this is not an accuracy score.
 
 ## Tools Used
-- Python 3.9
-- PyPDF2 (PDF text extraction)
-- Pandas (data structuring)
-- Matplotlib (visualization)
-- Custom NLP-style risk classification logic
+- Python 3.9 or later
+- The rulebook uses only the standard library
+- pdfplumber and python-docx to read contracts and write reports
+- Pandas, Matplotlib and PyPDF2 for the notebook
+- pytest for the tests
 
 ## Project Structure
-- notebooks/ — Full Jupyter notebook with all analysis
-- data/ — Source PDF, output CSV, and dashboard image
+- compliance_report/: the command that writes the report
+- contract_reader/: reads PDF and Word contracts
+- samples/: made-up contracts, and their reports in `samples/reports/`
+- rulebook/: the rules (`rules/`), State stamp rates and the code that applies them
+- scripts/: measures accuracy on the test clauses in `data/`
+- tests/: tests for every part
+- notebooks/: Jupyter notebook with worked examples
+- data/: source PDF and outputs
 
-## How to Run It
-1. Clone this repository
-2. Install requirements: pandas, matplotlib, PyPDF2
-3. Open notebooks/clause_analyzer.ipynb
-4. Run all cells
+## Tests and Notebook
+```
+python -m pip install pytest reportlab pandas matplotlib PyPDF2
+python -m pytest
+```
+- The notebook with worked examples is `notebooks/clause_analyzer.ipynb`
+- After changing a rule, run `python samples/make_reports.py` to rebuild the
+  sample reports
 
-## Risk Analysis Dashboard
-
-![Risk Analysis Dashboard](data/risk_analysis_dashboard.png)
+This repository is public, so do not add real client contracts or their
+reports to it. Git ignores the `contracts` and `reports` folders, so keep them
+there.

@@ -1,0 +1,614 @@
+[
+  {
+    "id": "CMP-01",
+    "area": "liability_competition",
+    "act": "Competition Act, 2002",
+    "section": "3(1)-(3)",
+    "citation": "Competition Act s.3(1)-(3)",
+    "sources": [
+      {
+        "name": "Competition Act s.3(1)-(3)",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Parties are competitors",
+    "looks_for": "Fixing prices, limiting output, sharing markets or customers, or agreeing bids",
+    "law": "Presumed to harm competition, and void. Efficiency-raising joint ventures are an exception.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bcompet(?:ing|itors?)\\b|\\brivals?\\b|\\bbidders?\\b",
+          "\\b(?:fix|maintain|agree (?:on|upon))\\b.{0,40}\\b(?:common|uniform|same|minimum|selling|sale)\\b.{0,20}\\b(?:price|rate)s?|\\b(?:same|uniform|identical|common) (?:\\w+ )?(?:price|rate)s?\\b|\\bnot (?:sell|quote|price)\\b.{0,60}\\bbelow\\b|\\bneither\\b.{0,40}\\b(?:sell|supply)\\b.{0,40}\\bother's\\b|\\b(?:divide|allocate|share|split|carve)\\b.{0,60}\\b(?:markets?|customers?|territor\\w+|regions?)\\b|\\beach\\b.{0,60}\\bnot (?:sell|supply|solicit|approach)\\b.{0,60}\\b(?:other's|others)\\b|\\b(?:limit|restrict|reduce|cap|curtail)\\b.{0,40}\\b(?:output|production|supply)\\b|\\b(?:bid|bids|tender|tenders|quotation)s?\\b.{0,100}\\b(?:rotat\\w*|take turns|in turn|not (?:submit|bid)|higher (?:bid|price)|cover|agreed (?:price|rate)|win)\\b|\\b(?:decide|agree)\\b.{0,80}\\b(?:lowest|winning|who (?:will|shall) (?:win|bid|quote)|which of them)\\b|\\b(?:not (?:submit|bid)|rotat\\w*|take turns|higher)\\b.{0,60}\\b(?:bid|tender)s?\\b"
+        ],
+        "none_of": [
+          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b"
+        ],
+        "finding": "Competitors agree on prices, output, markets or bids."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:parties|both|each|all|neither|manufacturers|suppliers|firms|dealers|companies|them)\\b",
+          "\\b(?:fix|maintain|agree (?:on|upon))\\b.{0,40}\\b(?:common|uniform|same|minimum|selling|sale)\\b.{0,20}\\b(?:price|rate)s?|\\b(?:same|uniform|identical|common) (?:\\w+ )?(?:price|rate)s?\\b|\\bnot (?:sell|quote|price)\\b.{0,60}\\bbelow\\b|\\bneither\\b.{0,40}\\b(?:sell|supply)\\b.{0,40}\\bother's\\b|\\b(?:divide|allocate|share|split|carve)\\b.{0,60}\\b(?:markets?|customers?|territor\\w+|regions?)\\b|\\beach\\b.{0,60}\\bnot (?:sell|supply|solicit|approach)\\b.{0,60}\\b(?:other's|others)\\b|\\b(?:limit|restrict|reduce|cap|curtail)\\b.{0,40}\\b(?:output|production|supply)\\b|\\b(?:bid|bids|tender|tenders|quotation)s?\\b.{0,100}\\b(?:rotat\\w*|take turns|in turn|not (?:submit|bid)|higher (?:bid|price)|cover|agreed (?:price|rate)|win)\\b|\\b(?:decide|agree)\\b.{0,80}\\b(?:lowest|winning|who (?:will|shall) (?:win|bid|quote)|which of them)\\b|\\b(?:not (?:submit|bid)|rotat\\w*|take turns|higher)\\b.{0,60}\\b(?:bid|tender)s?\\b"
+        ],
+        "none_of": [
+          "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b"
+        ],
+        "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
+      }
+    ]
+  },
+  {
+    "id": "CMP-02",
+    "area": "liability_competition",
+    "act": "Competition Act, 2002",
+    "section": "3(4)",
+    "citation": "Competition Act s.3(4)",
+    "sources": [
+      {
+        "name": "Competition Act s.3(4)",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Supplier and distributor, or other levels of a supply chain",
+    "looks_for": "Exclusive dealing, tie-in, minimum resale price, exclusive territory, or refusal to deal",
+    "law": "Unlawful only if it causes or is likely to cause an appreciable adverse effect. Check market position.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bexclusive (?:distribut\\w+|dealer\\w*|supply|territor\\w+|purchas\\w+|basis)\\b|\\b(?:shall|will|must)(?: \\w+)? not (?:sell|deal in|stock|buy|purchase|market)\\b.{0,80}\\b(?:compet|other|any third)|\\b(?:shall|will|must)(?: \\w+)? not (?:re-?)?sell\\b.{0,60}\\bbelow\\b|\\bminimum (?:resale|retail|selling) price|\\bresale price\\b|\\b(?:shall|must|will) (?:re-?)?sell\\b.{0,40}\\bprices?\\b.{0,40}\\b(?:fixed|set|decided|prescribed)\\b"
+        ],
+        "finding": "The clause restricts dealing, territory or resale price."
+      }
+    ]
+  },
+  {
+    "id": "CMP-03",
+    "area": "liability_competition",
+    "act": "Competition Act, 2002",
+    "section": "4",
+    "citation": "Competition Act s.4",
+    "sources": [
+      {
+        "name": "Competition Act s.4",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "One party is dominant in its market",
+    "looks_for": "Unfair or discriminatory terms or prices",
+    "law": "May be abuse of dominance.",
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\b(?:supplier|distributor|dealer|platform)\\b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "CMP-04",
+    "area": "liability_competition",
+    "act": "Competition Act, 2002",
+    "section": "3(5)",
+    "citation": "Competition Act s.3(5)",
+    "sources": [
+      {
+        "name": "Competition Act s.3(5)",
+        "url": "https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "IP licence with restrictions",
+    "looks_for": "Restrictions wider than needed to protect the IP",
+    "law": "Only reasonable conditions to protect IP rights are exempt.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\blicen[cs]",
+          "\\bpatent|\\btrade ?-?mark|\\bcopyright|\\bsoftware|\\bintellectual property",
+          "\\b(?:shall|will|must|may)(?: \\w+)? not\\b.{0,100}\\b(?:compet\\w*|outside|price|other (?:products|technolog\\w+))"
+        ],
+        "finding": "The IP licence carries a restriction that may go beyond protecting the IP."
+      }
+    ]
+  },
+  {
+    "id": "CON-01",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer contract",
+    "looks_for": "Manifestly excessive security deposit",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:security|refundable|advance|interest-free) deposit\\b"
+        ],
+        "finding": "Check whether the security deposit is excessive."
+      }
+    ]
+  },
+  {
+    "id": "CON-02",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer contract",
+    "looks_for": "Penalty wholly out of proportion to the loss",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bpenalt(?:y|ies)\\b|\\bliquidated damages\\b|\\bforfeit",
+          "\\b(?:pay|pays|paid|payable|liable|forfeit\\w*)\\b"
+        ],
+        "finding": "Check whether the penalty is out of proportion to the loss."
+      }
+    ]
+  },
+  {
+    "id": "CON-03",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer loan or credit",
+    "looks_for": "Refusal to accept early repayment with the applicable penalty",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:loans?|credit|borrower|emi)\\b",
+          "\\b(?:not|no|never)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
+        ],
+        "none_of": [
+          "\\bno (?:charge|fee|penalty|pre-?payment (?:charge|fee|penalty))|\\bnot (?:be )?(?:charge|liable|levied)"
+        ],
+        "finding": "Early repayment is refused."
+      }
+    ]
+  },
+  {
+    "id": "CON-04",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer contract",
+    "looks_for": "Business can terminate on its own without reasonable cause",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:company|business|service provider|provider|seller|supplier|vendor|bank|lender|operator|platform|builder|developer|insurer|hospital|we|us)\\b.{0,60}\\b(?:may|can|shall be entitled to|has the right to|reserves the right to)\\b.{0,60}\\b(?:terminate|cancel|close|end|discontinue)\\b",
+          "\\bfor any (?:reason )?(?:or no )?reason\\b|\\bwithout (?:having to )?(?:give|giving|explain\\w*|show\\w*)\\b.{0,20}\\b(?:reason|cause)|\\bwithout (?:assigning |giving |stating |any |a |reasonable )*(?:reasons?|cause)\\b|\\b(?:sole|absolute) discretion\\b"
+        ],
+        "none_of": [
+          "\\b(?:either|any) party\\b|\\bboth parties\\b"
+        ],
+        "finding": "The business can terminate on its own without cause."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:terminate|cancel|close|discontinue)\\b",
+          "\\bfor any (?:reason )?(?:or no )?reason\\b|\\bwithout (?:having to )?(?:give|giving|explain\\w*|show\\w*)\\b.{0,20}\\b(?:reason|cause)|\\bwithout (?:assigning |giving |stating |any |a |reasonable )*(?:reasons?|cause)\\b|\\b(?:sole|absolute) discretion\\b"
+        ],
+        "none_of": [
+          "\\b(?:either|any) party\\b|\\bboth parties\\b"
+        ],
+        "finding": "One side can terminate without cause. Check which side."
+      }
+    ]
+  },
+  {
+    "id": "CON-05",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer contract",
+    "looks_for": "Business can assign to the consumer’s detriment without consent",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:company|business|service provider|provider|seller|supplier|vendor|bank|lender|operator|platform|builder|developer|insurer|hospital|we|us)\\b.{0,80}\\b(?:may|can|entitled to)\\b.{0,40}\\b(?:assign|transfer)\\b",
+          "\\bwithout\\b.{0,60}\\bconsent\\b"
+        ],
+        "none_of": [
+          "\\b(?:data|information)\\b"
+        ],
+        "finding": "The business can assign without the consumer's consent."
+      }
+    ]
+  },
+  {
+    "id": "CON-06",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(46)",
+    "citation": "Consumer Protection Act s.2(46)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(46)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer contract",
+    "looks_for": "Unreasonable charge, obligation or condition that puts the consumer at a disadvantage",
+    "law": "Listed as an unfair contract term. The State or National Commission can declare it void.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:charge|fee|amount|price)s?\\b.{0,80}\\b(?:sole discretion|as it (?:deems|thinks) fit|without (?:prior )?notice|from time to time)|\\b(?:sole discretion|without (?:prior )?notice)\\b.{0,80}\\b(?:charge|fee|price)s?\\b"
+        ],
+        "finding": "The business can add or change charges on its own."
+      }
+    ]
+  },
+  {
+    "id": "CON-07",
+    "area": "liability_competition",
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(47)",
+    "citation": "Consumer Protection Act s.2(47)",
+    "sources": [
+      {
+        "name": "Consumer Protection Act s.2(47)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Consumer sale or service",
+    "looks_for": "“No refund” or “no return” even for defects",
+    "law": "Refusing is an unfair trade practice. The period is the one on the bill, or 30 days if none is stated.",
+    "applies_when": {
+      "consumer": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:sales?|purchases?) (?:is|are) final\\b|\\bnot be taken back\\b|\\bonce sold\\b.{0,40}\\bnot\\b|\\bno (?:refunds?|returns?|exchange)\\b|\\bnon-?refundable\\b|\\bnot (?:be )?(?:refund|return|replac|exchang|accept (?:any )?returns)|\\bnot (?:give|provide|allow) (?:any )?(?:refund|return)",
+          "\\bdefect|\\bdamaged\\b|\\bfaulty\\b|\\bany (?:reason|circumstances?)\\b|\\bwhatsoever\\b"
+        ],
+        "none_of": [
+          "\\bexcept\\b|\\bunless\\b|\\bother than\\b|\\bsave\\b"
+        ],
+        "finding": "Refunds or returns are refused even for defects."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:sales?|purchases?) (?:is|are) final\\b|\\bnot be taken back\\b|\\bonce sold\\b.{0,40}\\bnot\\b|\\bno (?:refunds?|returns?|exchange)\\b|\\bnon-?refundable\\b|\\bnot (?:be )?(?:refund|return|replac|exchang|accept (?:any )?returns)|\\bnot (?:give|provide|allow) (?:any )?(?:refund|return)"
+        ],
+        "finding": "Refunds or returns are refused. Check that defects are excepted."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bdefect|\\bdamaged\\b|\\bfaulty\\b",
+          "\\b(?:refund|replace|return)"
+        ],
+        "none_of": [
+          "\\b(?:sales?|purchases?) (?:is|are) final\\b|\\bnot be taken back\\b|\\bonce sold\\b.{0,40}\\bnot\\b|\\bno (?:refunds?|returns?|exchange)\\b|\\bnon-?refundable\\b|\\bnot (?:be )?(?:refund|return|replac|exchang|accept (?:any )?returns)|\\bnot (?:give|provide|allow) (?:any )?(?:refund|return)",
+          "\\bnot\\b"
+        ],
+        "finding": "Defective goods or services can be refunded, returned or replaced."
+      }
+    ]
+  },
+  {
+    "id": "IBC-01",
+    "area": "liability_competition",
+    "act": "Insolvency and Bankruptcy Code, 2016",
+    "section": "14",
+    "citation": "Gujarat Urja v. Amit Gupta, SC 2021 (IBBI note)",
+    "sources": [
+      {
+        "name": "Gujarat Urja v. Amit Gupta, SC 2021 (IBBI note)",
+        "url": "https://www.ibbi.gov.in/uploads/legalframwork/6a638b7d5cb6127680a4e0aeb470a3c5.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "A company is a party",
+    "looks_for": "Termination only because the other side enters insolvency",
+    "law": "The tribunal can stop it where the contract is central and ending it would cause the company’s corporate death. General validity was left open.",
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bterminat",
+          "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
+        ],
+        "finding": "The contract can be ended because the other side enters insolvency."
+      }
+    ]
+  },
+  {
+    "id": "IBC-02",
+    "area": "liability_competition",
+    "act": "Insolvency and Bankruptcy Code, 2016",
+    "section": "14",
+    "citation": "TCS v. Vishal Ghisulal Jain, SC 2021",
+    "sources": [
+      {
+        "name": "TCS v. Vishal Ghisulal Jain, SC 2021",
+        "url": "https://ibbi.gov.in//uploads/order/2021-11-24-132402-q13wc-38a193da542f816583fbd5890456dcae.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "A company is a party",
+    "looks_for": "No separate right to terminate for poor performance",
+    "law": "Termination for genuine performance failure was outside the insolvency tribunal’s power. Keep that right separate from insolvency.",
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bterminat",
+            "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
+          ]
+        },
+        "absent": "\\bterminat\\w*.{0,200}\\b(?:breach|default|fail|perform)|\\b(?:breach|default|fail\\w*|perform\\w*)\\b.{0,200}\\bterminat",
+        "finding": "There is an insolvency exit but no separate right to end the contract for poor performance."
+      }
+    ]
+  },
+  {
+    "id": "IBC-03",
+    "area": "liability_competition",
+    "act": "Insolvency and Bankruptcy Code, 2016",
+    "section": "14(2), quoted in TCS",
+    "citation": "IBC s.14(2), quoted in TCS",
+    "sources": [
+      {
+        "name": "IBC s.14(2), quoted in TCS",
+        "url": "https://ibbi.gov.in//uploads/order/2021-11-24-132402-q13wc-38a193da542f816583fbd5890456dcae.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Supplier of essential goods or services",
+    "looks_for": "Right to stop supply when the customer enters insolvency",
+    "law": "Essential supplies cannot be stopped during the moratorium.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:electricity|water|telecom\\w*|information technology|it services|essential)\\b",
+          "\\b(?:stop|suspend|discontinue|disconnect|cut off|withhold|terminate)\\w*\\b",
+          "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b"
+        ],
+        "finding": "Essential supplies can be stopped when the customer enters insolvency."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:stop|suspend|discontinue|withhold)\\w*\\b.{0,60}\\bsuppl|\\bsuppl\\w*.{0,60}\\b(?:stop|suspend|discontinue|withhold)",
+          "\\binsolven|\\bwinding[- ]up|\\bliquidat(?:ion|or)|\\bcirp\\b|\\bbankrupt|\\bmoratorium\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b"
+        ],
+        "finding": "Supplies can be stopped on insolvency. Check whether they are essential."
+      }
+    ]
+  },
+  {
+    "id": "IBC-04",
+    "area": "liability_competition",
+    "act": "Insolvency and Bankruptcy Code (Amendment) Act, 2026",
+    "section": "31(6)",
+    "citation": "IBC Amendment Act 2026, s.31(6)",
+    "sources": [
+      {
+        "name": "IBC Amendment Act 2026, s.31(6)",
+        "url": "https://ibbi.gov.in/uploads/legalframwork/2026-04-07-115842-i5nsk-7ed69ef2a4d23a8b0d472cc0fcd55e79.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Credit, advance or indemnity given to a company",
+    "looks_for": "No guarantee or security behind a large unsecured exposure",
+    "law": "Claims from before plan approval end unless the plan keeps them. Claims against guarantors survive.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\badvance (?:payment|of)\\b|\\bunsecured\\b|\\bindemnif|\\bloan\\b"
+          ]
+        },
+        "absent": "\\bguarantees?\\b|\\bsecured by\\b|\\bcharge over\\b|\\bhypothecat|\\bmortgage",
+        "finding": "Money is advanced with no guarantee or security."
+      }
+    ]
+  },
+  {
+    "id": "IBC-05",
+    "area": "liability_competition",
+    "act": "Insolvency and Bankruptcy Code (Amendment) Act, 2026",
+    "section": "3(31)",
+    "citation": "IBC Amendment Act 2026, s.3(31)",
+    "sources": [
+      {
+        "name": "IBC Amendment Act 2026, s.3(31)",
+        "url": "https://ibbi.gov.in/uploads/legalframwork/2026-04-07-115842-i5nsk-7ed69ef2a4d23a8b0d472cc0fcd55e79.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "A party relies on security",
+    "looks_for": "Security claimed from law alone, with no agreed charge",
+    "law": "A security interest must come from an agreement between parties.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bstatutory (?:charge|lien)\\b|\\b(?:lien|charge|security)\\b.{0,60}\\b(?:by|under) (?:operation of )?law\\b"
+        ],
+        "finding": "Security is claimed from law alone."
+      }
+    ]
+  }
+]

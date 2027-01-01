@@ -1,0 +1,989 @@
+[
+  {
+    "id": "MSM-01",
+    "area": "money_tax",
+    "act": "MSMED Act, 2006",
+    "section": "15",
+    "citation": "MSMED Act s.15",
+    "sources": [
+      {
+        "name": "MSMED Act s.15",
+        "url": "https://dcmsme.gov.in/old/MSMED2006.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Supplier is a registered micro or small enterprise",
+    "looks_for": "Payment period over 45 days from acceptance",
+    "law": "45 days is the legal maximum, whatever the contract says.",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "The supplier must fall within the Act's definition of supplier in section 2(n). Medium enterprises are not covered.",
+      "GUESS: months are counted as 30 days, and the payment clock does not start later than acceptance."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 45
+        },
+        "finding": "The payment period is longer than the 45 days the law allows.",
+        "reason": "The period agreed in writing with a micro or small supplier shall in no case exceed 45 days from acceptance or deemed acceptance. Late payment carries compound interest at three times the RBI bank rate under section 16."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "at_most_days": 45
+        },
+        "finding": "The payment period is within the 45-day limit.",
+        "reason": "Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier."
+      }
+    ]
+  },
+  {
+    "id": "MSM-02",
+    "area": "money_tax",
+    "act": "MSMED Act, 2006",
+    "section": "2(b), 15",
+    "citation": "MSMED Act s.2(b), s.15",
+    "sources": [
+      {
+        "name": "MSMED Act s.2(b), s.15",
+        "url": "https://dcmsme.gov.in/old/MSMED2006.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Supplier is a registered micro or small enterprise",
+    "looks_for": "No written payment date",
+    "law": "Payment falls due after 15 days from acceptance. Goods count as accepted if there is no written objection within 15 days.",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:pay|paid|payment|price|fees?)\\b"
+          ]
+        },
+        "absent": "\\b(?:pay|pays|paid|payments?|payable|invoices?|due)\\b.{0,160}\\b(?:days?|weeks?|months?|advance|on delivery|monthly)\\b|\\b(?:days?|weeks?|months?)\\b.{0,100}\\b(?:pay|paid|payment|payable)\\b",
+        "finding": "No payment date is written."
+      }
+    ]
+  },
+  {
+    "id": "MSM-03",
+    "area": "money_tax",
+    "act": "MSMED Act, 2006",
+    "section": "16",
+    "citation": "MSMED Act s.16; RBI, 4 Dec 2026",
+    "sources": [
+      {
+        "name": "MSMED Act s.16",
+        "url": "https://dcmsme.gov.in/old/MSMED2006.pdf"
+      },
+      {
+        "name": "RBI, 4 Dec 2026",
+        "url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR163843FDA98975D54FE597ED30D1060FD5BF.PDF"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Supplier is a registered micro or small enterprise",
+    "looks_for": "No late-payment interest, or a rate below the legal one",
+    "law": "Compound interest with monthly rests at three times the Bank Rate applies despite the contract. At a Bank Rate of 6.25% that is 18.75% a year.",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "GUESS: the comparison uses a Bank Rate of 6.25%, so 18.75% a year. Update the rule when the Bank Rate changes."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bnot (?:attract|carry|bear|earn)\\b.{0,20}\\binterest|\\bno interest\\b|\\bwithout (?:any )?interest\\b|\\bnot (?:be )?(?:liable|entitled|required|claim|charge|pay)\\b.{0,60}\\binterest\\b|\\bwaives?\\b.{0,60}\\binterest\\b",
+          "\\b(?:delayed|delay\\w*|late|overdue|outstanding|unpaid)\\b"
+        ],
+        "finding": "The clause takes away interest the supplier is entitled to by law."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:delayed|delay\\w*|late|overdue|outstanding|unpaid)\\b"
+        ],
+        "percent": {
+          "before": "\\binterest\\b.{0,60}?\\b(?:at|of)(?: the)?(?: rate)?(?: of)?",
+          "less_than": 18.75
+        },
+        "finding": "The late-payment interest rate is below the legal rate."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bthree times\\b.{0,30}\\bbank rate\\b"
+        ],
+        "finding": "The late-payment interest matches the legal rate."
+      },
+      {
+        "type": "missing",
+        "absent": "\\binterest\\b",
+        "finding": "The contract has no late-payment interest clause."
+      }
+    ]
+  },
+  {
+    "id": "MSM-04",
+    "area": "money_tax",
+    "act": "MSMED Act, 2006",
+    "section": "18, 24",
+    "citation": "MSMED Act s.18, s.24",
+    "sources": [
+      {
+        "name": "MSMED Act s.18, s.24",
+        "url": "https://dcmsme.gov.in/old/MSMED2006.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Supplier is a registered micro or small enterprise",
+    "looks_for": "Clause says payment disputes may go only to a named court or arbitrator",
+    "law": "The supplier can still go to the Facilitation Council. Sections 15 to 23 override other laws.",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:exclusive\\w*|only|solely|alone)\\b",
+          "\\b(?:courts?|arbitrat\\w*)\\b",
+          "\\b(?:disputes?|claims?|jurisdiction)\\b"
+        ],
+        "finding": "The clause sends disputes only to a named court or arbitrator."
+      }
+    ]
+  },
+  {
+    "id": "MSM-05",
+    "area": "money_tax",
+    "act": "MSMED (Amendment) Act, 2026",
+    "section": "15A",
+    "citation": "MSMED Amendment Act 2026, s.15A; start date",
+    "sources": [
+      {
+        "name": "MSMED Amendment Act 2026, s.15A",
+        "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf"
+      },
+      {
+        "name": "start date",
+        "url": "https://taxguru.in/corporate-law/msme-amendment-act-2026-sections-effective-15-october-15-december.html"
+      }
+    ],
+    "source_check": "Official (Act); secondary (date)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Buyer is a Central public sector enterprise",
+    "looks_for": "No settlement through a TReDS platform",
+    "law": "TReDS routing required from 15 October 2026.",
+    "applies_when": {
+      "public_sector_buyer": [
+        true
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "in_force_from": "2026-10-15",
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\btreds\\b|\\btrade receivables",
+        "finding": "A Central public sector buyer does not settle invoices through a TReDS platform."
+      }
+    ]
+  },
+  {
+    "id": "MSM-06",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "37(2)(g)",
+    "citation": "Income-tax Act 2025 s.37(2)(g)",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.37(2)(g)",
+        "url": "https://www.incometaxindia.gov.in/w/section-37-169"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium (for the buyer)",
+    "applies": "Buyer claims the cost as a deduction",
+    "looks_for": "Payment later than the section 15 limit",
+    "law": "Deduction is allowed only in the year of actual payment.",
+    "applies_when": {
+      "supplier_size": [
+        "micro",
+        "small"
+      ]
+    },
+    "never_when": {
+      "agreement_type": [
+        "employment",
+        "lease",
+        "loan"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 45
+        },
+        "finding": "Late payment may delay the buyer's tax deduction."
+      }
+    ]
+  },
+  {
+    "id": "TDS-01",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393(1), item 6(iii)",
+    "citation": "Income-tax Act 2025 s.393(1), item 6(iii)",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393(1), item 6(iii)",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Professional or technical fees, or royalty, to a resident above ₹50,000 a year",
+    "looks_for": "No TDS clause, or the old section 194J",
+    "law": "10%, or 2% for technical services. Cite section 393.",
+    "applies_when": {
+      "foreign_party": [
+        false
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b194-? ?j\\b"
+        ],
+        "finding": "The clause cites the old section 194J."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:professional|technical|consult\\w*|royalt(?:y|ies))\\b.{0,80}\\b(?:fees?|charges|services)\\b"
+          ]
+        },
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "finding": "Professional or technical fees are payable and the contract has no TDS clause."
+      }
+    ]
+  },
+  {
+    "id": "TDS-02",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393(1), item 6(i)",
+    "citation": "Income-tax Act 2025 s.393(1), item 6(i)",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393(1), item 6(i)",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Contract work by a resident, above ₹30,000 for one payment or ₹1,00,000 a year",
+    "looks_for": "No TDS clause, or the old section 194C",
+    "law": "1% for an individual or HUF contractor, 2% for others.",
+    "applies_when": {
+      "foreign_party": [
+        false
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b194-? ?c\\b"
+        ],
+        "finding": "The clause cites the old section 194C."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:contractor|job work|manpower|works contract|construction)\\b"
+          ]
+        },
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "finding": "Contract work is payable and the contract has no TDS clause."
+      }
+    ]
+  },
+  {
+    "id": "TDS-03",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393(1), item 2(ii)",
+    "citation": "Income-tax Act 2025 s.393(1), item 2(ii)",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393(1), item 2(ii)",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Rent above ₹50,000 a month",
+    "looks_for": "No TDS clause, or the old section 194-I",
+    "law": "10% for land, building or furniture. 2% for plant and machinery.",
+    "applies_when": {
+      "foreign_party": [
+        false
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b194-? ?i\\b"
+        ],
+        "finding": "The clause cites the old section 194-I."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\brent\\b"
+          ]
+        },
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "finding": "Rent is payable and the contract has no TDS clause."
+      }
+    ]
+  },
+  {
+    "id": "TDS-04",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393(1), item 6(iii), 26(2)(h)",
+    "citation": "Income-tax Act 2025 s.393(1), item 6(iii), s.26(2)(h)",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393(1), item 6(iii)",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      },
+      {
+        "name": "s.26(2)(h)",
+        "url": "https://www.incometaxindia.gov.in/w/section-26-212"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Payment for a business or professional non-compete, or for not sharing know-how, above ₹50,000",
+    "looks_for": "Fee with no TDS treatment",
+    "law": "10% TDS.",
+    "applies_when": {
+      "foreign_party": [
+        false
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bnon-?\\s?compete (?:fee|consideration|payment)|\\b(?:fee|consideration|sum|pay)\\b.{0,100}\\bnot (?:to )?compet"
+          ]
+        },
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "finding": "A fee is paid for a non-compete and the contract has no TDS clause."
+      }
+    ]
+  },
+  {
+    "id": "TDS-05",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393(2), item 17",
+    "citation": "Income-tax Act 2025 s.393(2), item 17",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393(2), item 17",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Payment to a non-resident that is taxable in India",
+    "looks_for": "No withholding clause, or a gross-up with no treaty documents required",
+    "law": "Withholding at the rates in force, with no minimum amount. Ask for treaty paperwork.",
+    "applies_when": {
+      "foreign_party": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bnot\\b.{0,20}\\bwithh\\w*.{0,20}\\btax|\\bgross(?:ed)?[- ]?up\\b|\\bnet of (?:all )?tax|\\bfree (?:and clear )?of\\b.{0,40}\\b(?:tax|deduct|withh)"
+        ],
+        "none_of": [
+          "\\btreaty\\b|\\btax residen|\\bdtaa\\b|\\bform 10f\\b"
+        ],
+        "finding": "The payer carries the tax, and no treaty papers are required."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:pay|paid|payment|fees?|royalt)"
+          ]
+        },
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "finding": "A foreign party is paid and the contract has no withholding clause."
+      }
+    ]
+  },
+  {
+    "id": "TDS-06",
+    "area": "money_tax",
+    "act": "Income-tax Act, 2025",
+    "section": "393",
+    "citation": "Income-tax Act 2025 s.393",
+    "sources": [
+      {
+        "name": "Income-tax Act 2025 s.393",
+        "url": "https://www.incometaxindia.gov.in/w/section-393-6"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Any payment covered by TDS",
+    "looks_for": "“Payment without any deduction”, with no exception for tax",
+    "law": "Conflicts with the payer’s duty to deduct at credit or payment, whichever is earlier.",
+    "assumptions": [
+      "The rate is not checked."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:make|making) no deduct|\\bno deductions?\\b|\\bwithout (?:any )?(?:deduct|withh|tax deduct|tds)|\\bno (?:tax|tds)\\b.{0,40}\\b(?:deduct|withh)|\\b(?:shall|will|may|must) not (?:deduct|withhold)\\b.{0,60}\\b(?:tax|tds)"
+        ],
+        "none_of": [
+          "\\bexcept\\b|\\bsave\\b|\\bother than\\b|\\bunless\\b|\\bsubject to\\b|\\brequired by law\\b|\\bas required\\b"
+        ],
+        "finding": "Payment is to be made with no deduction, and tax is not excepted."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:shall|will|may|must)\\b.{0,40}\\b(?:deduct|withhold)\\b.{0,60}\\b(?:tax|tds)\\b|\\b(?:tax|tds)\\b.{0,40}\\b(?:shall|will|may|must) be (?:deducted|withheld)"
+        ],
+        "none_of": [
+          "\\b(?:shall|will|may|must) not (?:deduct|withhold|be deducted)|\\b194"
+        ],
+        "finding": "The clause allows tax to be deducted."
+      }
+    ]
+  },
+  {
+    "id": "GST-01",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "15",
+    "citation": "CGST Act s.15",
+    "sources": [
+      {
+        "name": "CGST Act s.15",
+        "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Taxable supply",
+    "looks_for": "Price does not say whether GST is included or extra",
+    "law": "Who bears GST is open to dispute. State it.",
+    "applies_when": {
+      "agreement_type": [
+        "services",
+        "lease",
+        "sale",
+        "supply",
+        "distribution",
+        "licence",
+        "assignment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:price|fees?|consideration|charges|rent)\\b"
+          ]
+        },
+        "absent": "\\bgst\\b|\\bgoods and services tax\\b|\\b(?:inclusive|exclusive) of\\b.{0,30}\\btax|\\btaxes\\b.{0,30}\\b(?:extra|as applicable)",
+        "finding": "The price does not say whether GST is included or extra."
+      }
+    ]
+  },
+  {
+    "id": "GST-02",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "16(2)",
+    "citation": "CGST Act s.16(2)",
+    "sources": [
+      {
+        "name": "CGST Act s.16(2)",
+        "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Buyer claims input tax credit",
+    "looks_for": "Payment term or retention beyond 180 days from invoice",
+    "law": "Buyer must pay back the credit with interest, and can claim it again after paying.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 180
+        },
+        "finding": "Payment or retention runs beyond 180 days."
+      }
+    ]
+  },
+  {
+    "id": "GST-03",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "16(2)",
+    "citation": "CGST Act s.16(2)",
+    "sources": [
+      {
+        "name": "CGST Act s.16(2)",
+        "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Buyer claims input tax credit",
+    "looks_for": "No supplier duty to issue a valid invoice, report it and pay the tax",
+    "law": "Buyer’s credit depends on the supplier doing these. Add the duty and an indemnity.",
+    "applies_when": {
+      "agreement_type": [
+        "services",
+        "lease",
+        "sale",
+        "supply",
+        "distribution",
+        "licence",
+        "assignment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bgst\\b|\\bgoods and services tax\\b"
+          ]
+        },
+        "absent": "\\b(?:valid|tax|gst|proper) (?:tax )?invoices?\\b|\\binput tax credit\\b",
+        "finding": "The supplier has no duty to give a valid tax invoice."
+      }
+    ]
+  },
+  {
+    "id": "GST-04",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "31",
+    "citation": "CGST Act s.31",
+    "sources": [
+      {
+        "name": "CGST Act s.31",
+        "url": "https://cbic-gst.gov.in/pdf/CGST-Act-Updated-31082021.pdf"
+      }
+    ],
+    "source_check": "Official, 2021 version",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Taxable supply",
+    "looks_for": "Invoice timing that conflicts with the law",
+    "law": "For goods, invoice at or before removal or delivery. For services, within the prescribed period.",
+    "assumptions": [
+      "GUESS: 30 days is used as the prescribed period for services. The Rules were not read."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:issue|raise|submit)\\w*\\b.{0,80}\\binvoices?\\b"
+        ],
+        "duration": {
+          "before": "\\binvoices?\\b.{0,80}?\\b(?:within|after)",
+          "more_than_days": 30
+        },
+        "finding": "The invoice may be issued too late."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\b(?:issue|raise)\\w*\\b.{0,60}\\binvoices?\\b.{0,60}\\b(?:on or before|before|at the time of|at or before|at|on) (?:the )?(?:delivery|removal|dispatch|supply)\\b"
+        ],
+        "none_of": [
+          "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b"
+        ],
+        "finding": "The invoice is issued by the time of delivery."
+      }
+    ]
+  },
+  {
+    "id": "GST-05",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "15(3)(b)",
+    "citation": "CGST Act s.15(3)(b)",
+    "sources": [
+      {
+        "name": "CGST Act s.15(3)(b)",
+        "url": "https://taxguru.in/goods-and-service-tax/gst-post-sale-discounts-prior-agreement-requirement-removed-1-november-2026.html"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Discount after supply",
+    "looks_for": "No credit note, or no duty on the buyer to reverse credit",
+    "law": "From 1 November 2026 a prior agreement is no longer needed. A credit note and credit reversal are.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\b(?:discount|rebate)s?\\b"
+          ]
+        },
+        "absent": "\\bcredit notes?\\b",
+        "finding": "Discounts are given after supply, and no credit note is mentioned."
+      }
+    ]
+  },
+  {
+    "id": "GST-06",
+    "area": "money_tax",
+    "act": "CGST Act, 2017",
+    "section": "9(3)",
+    "citation": "CGST Act s.9(3)",
+    "sources": [
+      {
+        "name": "CGST Act s.9(3)",
+        "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Supply under reverse charge",
+    "looks_for": "Supplier is to charge GST",
+    "law": "The recipient pays the tax. The list of reverse charge supplies must be checked separately.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\breverse charge\\b",
+          "\\b(?:supplier|service provider|contractor|vendor)\\b.{0,60}\\b(?:charge|collect|levy|add)\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b"
+        ],
+        "finding": "The supplier charges GST on a reverse charge supply."
+      }
+    ]
+  },
+  {
+    "id": "FEM-01",
+    "area": "money_tax",
+    "act": "FEMA, 1999",
+    "section": "8",
+    "citation": "FEMA s.8; 2026 export and import rules",
+    "sources": [
+      {
+        "name": "FEMA s.8",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf"
+      },
+      {
+        "name": "2026 export and import rules",
+        "url": "https://www.corplawupdates.in/updates/rbi-fema-23r-export-import-amendment-regulations-2026"
+      }
+    ],
+    "source_check": "Official (Act); secondary (periods)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Indian party exports goods or services",
+    "looks_for": "Payment due later than 9 months, or 12 months if invoiced or settled in rupees",
+    "law": "Exporter must bring the money in within the period. Limits apply from 1 October 2026.",
+    "applies_when": {
+      "foreign_party": [
+        true
+      ]
+    },
+    "in_force_from": "2026-10-01",
+    "assumptions": [
+      "GUESS: nine months is counted as 270 days and twelve months as 360."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bexport|\\boverseas\\b|\\bforeign\\b|\\boutside india\\b|\\binto india\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 360
+        },
+        "finding": "Export money is due later than any permitted period."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bexport|\\boverseas\\b|\\bforeign\\b|\\boutside india\\b|\\binto india\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "more_than_days": 270
+        },
+        "finding": "Export money is due later than nine months."
+      },
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bexport|\\boverseas\\b|\\bforeign\\b|\\boutside india\\b|\\binto india\\b",
+          "\\bnot be required to (?:bring|repatriate|realis|realiz)|\\b(?:keep|retain|hold|park|leave)\\b.{0,80}\\b(?:outside india|abroad|overseas|offshore|foreign (?:bank )?account|account in (?!india))\\b"
+        ],
+        "none_of": [
+          "\\bshall not (?:keep|retain|hold)|\\bpermi(?:t|ssion)"
+        ],
+        "finding": "Export money may be kept outside India."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bexport|\\boverseas\\b|\\bforeign\\b|\\boutside india\\b|\\binto india\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}?(?:\\b(?:within|net|after|in|up to|not later than|no later than)|\\b(?:period|term|credit|maximum|terms) (?:of|is|shall be))(?: an?| the)?(?: (?:maximum|credit))?(?: (?:period|term) of)?(?: up to)?|\\b(?:paid|payable|due|net)|\\b(?:buyer|client|customer|purchaser)\\b.{0,20}\\b(?:has|have|gets?|takes?)\\b(?=.{0,80}\\bto (?:pay|settle|clear))|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,60}?\\b(?:goods|services)|\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained|realis\\w*|realiz\\w*|repatriat\\w*|bring|brought|received?)\\b(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,40}?\\b(?:released|made|cleared)|\\b(?=[\\w\\s()-]{1,40}?(?:day|week|month)s?'? credit\\b)|\\b(?:within|after)(?: a period of)?(?=(?:(?!notice|terminat|interest|disput|\\brent\\b).){0,120}\\b(?:pay|pays|paid|remit|settle)\\b)",
+          "at_most_days": 270
+        },
+        "finding": "Export money is due within the permitted period."
+      }
+    ]
+  },
+  {
+    "id": "FEM-02",
+    "area": "money_tax",
+    "act": "FEMA, 1999",
+    "section": "3, 10(5)",
+    "citation": "FEMA s.3, s.10(5)",
+    "sources": [
+      {
+        "name": "FEMA s.3, s.10(5)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "A party is foreign",
+    "looks_for": "Payment outside a bank, or to a third party on behalf of a non-resident",
+    "law": "Payments must go through an authorised person unless permitted. Penalty can be three times the sum.",
+    "applies_when": {
+      "foreign_party": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b",
+          "\\b(?:in|by|through) (?:cash|crypto\\w*|hawala|bitcoin)\\b|\\boutside (?:the )?bank"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b"
+        ],
+        "finding": "Payment is made outside a bank."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:pay|pays|paid|payable|payments?|settle|settled|cleared?|bills?|remit|remitted|invoices?|credit|due|balance|remaind?er|remaining|instal?lments?|retention|retained)\\b",
+          "\\b(?:third party|another person|nominee|on behalf of)\\b.{0,60}\\b(?:non-?resident|overseas|foreign|outside india)|\\bto (?:a|any) third party\\b"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b"
+        ],
+        "finding": "Payment goes to a third party for a foreign party."
+      }
+    ]
+  },
+  {
+    "id": "FEM-03",
+    "area": "money_tax",
+    "act": "FEMA export and import rules, 2026",
+    "section": "",
+    "citation": "2026 export and import rules",
+    "sources": [
+      {
+        "name": "2026 export and import rules",
+        "url": "https://jivaca.com/insights/fema-export-import-regulations-2026"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Indian party both exports to and imports from the same group",
+    "looks_for": "Automatic set-off of amounts owed",
+    "law": "The bank must be satisfied and allow it. Make set-off subject to that.",
+    "applies_when": {
+      "foreign_party": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bset-? ?off\\b|\\bnetting\\b|\\bnetted\\b"
+        ],
+        "none_of": [
+          "\\bbank\\b"
+        ],
+        "finding": "Amounts are set off without the bank's approval."
+      }
+    ]
+  }
+]

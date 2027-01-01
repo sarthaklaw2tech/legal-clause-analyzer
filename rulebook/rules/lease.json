@@ -1,0 +1,164 @@
+[
+  {
+    "id": "LSE-01",
+    "area": "lease",
+    "act": "Maharashtra Rent Control Act, 1999",
+    "section": "55",
+    "citation": "Maharashtra Rent Control Act s.55",
+    "sources": [
+      {
+        "name": "Maharashtra Rent Control Act s.55",
+        "url": "https://www.advocatekhoj.com/library/bareacts/maharashtrarentcontrol/55.php"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Tenancy or licence in Maharashtra, for any length of time",
+    "looks_for": "The agreement is not registered, or registration is left to the tenant",
+    "law": "The landlord must register it. If not, the tenant’s version of the terms is accepted unless disproved, and the landlord can be fined or jailed",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ],
+      "state": [
+        "Maharashtra"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:not|without|no|need not)\\b.{0,40}\\bregist|\\bunregistered\\b"
+        ],
+        "none_of": [
+          "\\bregistered office"
+        ],
+        "finding": "The agreement is not to be registered."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\b(?:tenant|licensee|lessee)\\b.{0,60}\\b(?:shall|will|must|responsible)\\b.{0,40}\\bregist"
+        ],
+        "finding": "Registration is left to the tenant."
+      },
+      {
+        "type": "missing",
+        "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
+        "finding": "The agreement has no registration clause."
+      }
+    ]
+  },
+  {
+    "id": "LSE-02",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "106",
+    "citation": "Transfer of Property Act s.106",
+    "sources": [
+      {
+        "name": "Transfer of Property Act s.106",
+        "url": "https://future.indiankanoon.org/doc/80042"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "The lease does not set a notice period",
+    "looks_for": "No notice period, or notice need not be in writing",
+    "law": "The default is 15 days, or six months for farming or manufacturing. Notice must be written and signed",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bnotice\\b",
+          "\\boral|\\bverbal|\\bneed not be in writing"
+        ],
+        "none_of": [
+          "\\bnot\\b.{0,10}\\boral"
+        ],
+        "finding": "Notice need not be in writing."
+      },
+      {
+        "type": "missing",
+        "absent": "\\bnotice\\b",
+        "finding": "The lease does not set a notice period."
+      }
+    ]
+  },
+  {
+    "id": "LSE-03",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "116",
+    "citation": "Transfer of Property Act s.116",
+    "sources": [
+      {
+        "name": "Transfer of Property Act s.116",
+        "url": "https://blog.ipleaders.in/lease-under-tpa-1882/"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "The tenant may stay after the term ends",
+    "looks_for": "Nothing covers staying on or rent after expiry",
+    "law": "Accepting rent can continue the tenancy",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\boverstay|\\bhold(?:ing|s)? over\\b|\\bcontinu\\w* (?:in|to) occup|\\bvacate|\\bunauthori[sz]ed occup|\\bhand over\\b.{0,40}\\bpossession",
+        "finding": "Nothing covers the tenant staying on after the term."
+      }
+    ]
+  },
+  {
+    "id": "LSE-04",
+    "area": "lease",
+    "act": "Transfer of Property Act, 1882",
+    "section": "111(g)",
+    "citation": "Transfer of Property Act s.111(g)",
+    "sources": [
+      {
+        "name": "Transfer of Property Act s.111(g)",
+        "url": "https://blog.ipleaders.in/lease-under-tpa-1882/"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "The landlord wants to end the lease for breach",
+    "looks_for": "No clear right to end the lease and re-enter",
+    "law": "The landlord may not be able to forfeit the lease for that breach",
+    "applies_when": {
+      "agreement_type": [
+        "lease"
+      ]
+    },
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\bre-?ent(?:er|ry)\\b|\\bforfeit|(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b).{0,160}\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears)|\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears).{0,160}(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b)",
+        "finding": "The landlord has no clear right to end the lease for breach."
+      }
+    ]
+  }
+]

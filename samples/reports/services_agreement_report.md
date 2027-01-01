@@ -1,0 +1,184 @@
+# Compliance report: SERVICES AGREEMENT
+
+File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
+
+> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 130. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+
+## 1. Summary
+
+| Result | Clauses | Other parts | What it means |
+| --- | --- | --- | --- |
+| Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
+| Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
+| No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
+| Not checked | 5 | 7 | No rule looked at it. This is not a pass. Read it yourself. |
+
+Terms that may be missing: 7. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
+
+## 2. Facts used
+
+These were given by the person who ran the report. They were not checked against the contract.
+
+| Fact | Answer | Effect |
+| --- | --- | --- |
+| Agreement type | services |  |
+| State | Karnataka |  |
+| Supplier's size (MSMED Act) | small |  |
+| Consumer | No |  |
+| Foreign party | No |  |
+| Public sector buyer | No |  |
+
+## 3. Clause by clause
+
+| Part of the contract | Result | Finding |
+| --- | --- | --- |
+| Title and opening | Not checked | - |
+| Recitals (A) | Not checked | - |
+| Recitals (B) | Not checked | - |
+| Clause 1. Definitions | Not checked | - |
+| Clause 2. Services | Not checked | - |
+| Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393) |
+| Clause 4. Confidentiality | Not checked | - |
+| Clause 5. Intellectual Property | Not checked | - |
+| Clause 6. Dispute Resolution | Not checked | - |
+| ANNEXURE A | Not checked | - |
+| ANNEXURE A 1 | Not checked | - |
+| ANNEXURE A 2 | Not checked | - |
+| Signatures | Not checked | - |
+
+### Clause 3. Fees and Taxes: No issue found
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | MSMED Act, 2006, section 15 |
+| **Finding** | The payment period is within the 45-day limit. |
+| **Tested for** | Payment period over 45 days from acceptance |
+| **Why it matters** | Section 15 allows a written payment period of up to 45 days from acceptance or deemed acceptance for a micro or small supplier. |
+| **Applies to** | Supplier is a registered micro or small enterprise |
+| **Where** | Clause 3.1 |
+| **Wording** | The Client shall pay each valid invoice within 45 days of receiving it. |
+| **Notes** | The supplier must fall within the Act's definition of supplier in section 2(n). Medium enterprises are not covered.<br>GUESS: months are counted as 30 days, and the payment clock does not start later than acceptance. |
+| **Rule** | MSM-01. Not yet reviewed. Source checked: Official |
+| **Source** | MSMED Act s.15: https://dcmsme.gov.in/old/MSMED2006.pdf |
+
+| | |
+|---|---|
+| **Result** | No issue found |
+| **Law** | Income-tax Act, 2025, section 393 |
+| **Finding** | The clause allows tax to be deducted. |
+| **Tested for** | “Payment without any deduction”, with no exception for tax |
+| **Why it matters** | Conflicts with the payer’s duty to deduct at credit or payment, whichever is earlier. |
+| **Applies to** | Any payment covered by TDS |
+| **Where** | Clause 3.2 |
+| **Wording** | The Fees do not include GST. The Client may deduct income-tax at source as the law requires. |
+| **Notes** | The rate is not checked. |
+| **Rule** | TDS-06. Not yet reviewed. Source checked: Official |
+| **Source** | Income-tax Act 2025 s.393: https://www.incometaxindia.gov.in/w/section-393-6 |
+
+## 4. Terms that may be missing
+
+No part of the contract that could be read has wording the rule expects. All of these need review.
+
+### Copyright is assigned and no territory is stated.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | Copyright Act, 1957, sections 19(5), 19(6) |
+| **Reason** | Treated as five years and India only. Write “worldwide” and the full term if intended. |
+| **Applies to** | Assignment of copyright |
+| **Words that led here** | assigns, copyright |
+| **Rule** | CPY-02. Not yet reviewed. Source checked: Official |
+| **Source** | Copyright Act s.19(5), s.19(6): https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html |
+
+### The contract has no late-payment interest clause.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | MSMED Act, 2006, section 16 |
+| **Reason** | Compound interest with monthly rests at three times the Bank Rate applies despite the contract. At a Bank Rate of 6.25% that is 18.75% a year. |
+| **Applies to** | Supplier is a registered micro or small enterprise |
+| **Notes** | GUESS: the comparison uses a Bank Rate of 6.25%, so 18.75% a year. Update the rule when the Bank Rate changes. |
+| **Rule** | MSM-03. Not yet reviewed. Source checked: Official |
+| **Source** | MSMED Act s.16: https://dcmsme.gov.in/old/MSMED2006.pdf<br>RBI, 4 Dec 2026: https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR163843FDA98975D54FE597ED30D1060FD5BF.PDF |
+
+### The contract says nothing about stamp duty, and shows no e-stamp certificate.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | Indian Stamp Act, 1899, sections 17, 33, 35 |
+| **Reason** | Must be stamped before or at signing. Until duty and penalty are paid, it cannot be used in evidence. Penalty can be ten times the shortfall under the central Act. |
+| **Applies to** | Any document chargeable with duty |
+| **Rule** | STA-01. Not yet reviewed. Source checked: Official |
+| **Source** | Stamp Act s.17, s.33, s.35: https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf |
+
+### A company is a party, and nothing shows the signatory's authority.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: High |
+| **Law** | Companies Act, 2013, section 21 |
+| **Reason** | Authority to sign is not shown. Ask for the Board authorisation. |
+| **Applies to** | A party is an Indian company |
+| **Words that led here** | Private Limited |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | COM-01. Not yet reviewed. Source checked: Copy |
+| **Source** | Companies Act s.21: https://ca2013.com/authentication-of-documents-proceedings-and-contracts/ |
+
+### Copyright is assigned and the one-year lapse is not excluded.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: Medium |
+| **Law** | Copyright Act, 1957, section 19(4) |
+| **Reason** | Unused rights lapse after one year unless the contract says otherwise. |
+| **Applies to** | Assignment of copyright |
+| **Words that led here** | assigns, copyright |
+| **Rule** | CPY-03. Not yet reviewed. Source checked: Official |
+| **Source** | Copyright Act s.19(4): https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html |
+
+### No place of signing or location of the property is given.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: Medium |
+| **Law** | State stamp schedules |
+| **Reason** | The correct State rate cannot be chosen |
+| **Applies to** | All four agreement types |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | STD-01. Not yet reviewed. Source checked: Copy |
+| **Source** | State stamp schedules, as in the table above |
+
+### There is an arbitration clause, and nothing shows that the contract is stamped.
+
+| | |
+|---|---|
+| **Result** | Needs review. Severity: Medium |
+| **Law** | Indian Stamp Act, 1899, section 35 |
+| **Reason** | The arbitration agreement is not void. The defect is curable by paying duty and penalty. |
+| **Applies to** | Unstamped contract with an arbitration clause |
+| **Words that led here** | arbitrator |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part.<br>The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead. |
+| **Rule** | STA-03. Not yet reviewed. Source checked: Secondary |
+| **Source** | In re Interplay, SC 2023, seven judges: https://www.scobserver.in/?p=11898 |
+
+## 5. Points to check by hand
+
+These rules apply, but the wording alone cannot settle them. They were not tested.
+
+### State stamp schedules: The duty paid is stated or visible
+
+| | |
+|---|---|
+| **Result** | Not tested. Severity: High |
+| **Law** | State stamp schedules |
+| **Problem to look for** | The amount is lower than the table gives |
+| **Why it matters** | The agreement may be under-stamped. Confirm the rate on the State portal |
+| **Applies to** | The duty paid is stated or visible |
+| **State rate** | Karnataka, for a first check only.<br>Rs 500 (Art. 5(j))<br>How checked: 2023 Bill text; lease rates Secondary |
+| **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
+| **Rule** | STD-02. Not yet reviewed. Source checked: Copy |
+| **Source** | State stamp schedules, as in the table above |

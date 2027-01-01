@@ -1,0 +1,545 @@
+[
+  {
+    "id": "ARB-01",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "7",
+    "citation": "Arbitration Act s.7; Nagreeka v. Cargocare, SC",
+    "sources": [
+      {
+        "name": "Arbitration Act s.7",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      },
+      {
+        "name": "Nagreeka v. Cargocare, SC",
+        "url": "https://www.scobserver.in/journal/sco-review-2026-arbitration/"
+      }
+    ],
+    "source_check": "Official (Act); secondary (case)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Arbitration clause",
+    "looks_for": "“May” or “can” be referred to arbitration",
+    "law": "Read as a possibility that needs fresh consent. Use “shall”.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrat",
+          "\\b(?:may|can|could)(?: (?:be|mutually|also|jointly|then|choose to|elect to|opt to|agree to|decide to))* (?:refer|submit|settle|resolve|go to)\\w*\\b.{0,80}\\barbitrat|\\barbitrat\\w*.{0,60}\\bif (?:both )?(?:the )?parties (?:so |mutually |then )?(?:agree|decide|wish)"
+        ],
+        "none_of": [
+          "\\bshall be (?:finally )?(?:referred|settled|resolved|submitted)"
+        ],
+        "finding": "Arbitration is optional, not binding."
+      }
+    ]
+  },
+  {
+    "id": "ARB-02",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "12(5)",
+    "citation": "Arbitration Act s.12(5); Bhadra International v. AAI, 2026 INSC 6",
+    "sources": [
+      {
+        "name": "Arbitration Act s.12(5)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      },
+      {
+        "name": "Bhadra International v. AAI, 2026 INSC 6",
+        "url": "https://api.sci.gov.in/supremecourt/2025/25327/25327_2025_7_1502_67143_Judgement_05-Jan-2026.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Arbitration clause",
+    "looks_for": "One party, or its officer, appoints the sole arbitrator",
+    "law": "Appointment is void from the start. Waiver needs an express written agreement after the dispute arises.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\b(?:appointed|nominated|named|selected|chosen)\\b.{0,20}\\bby (?:the )?(?:\\w+'s )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b.{0,40}\\b(?:shall|may|will|has the right to|is entitled to)\\b.{0,30}\\b(?:appoint|nominate|select|choose)|\\b(?:managing director|director|chairman|officer|nominee)\\b.{0,60}\\b(?:shall|will)\\b.{0,20}\\b(?:act as|be) (?:the )?(?:sole )?arbitrator"
+        ],
+        "none_of": [
+          "\\bmutual|\\bjoint|\\bboth parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint"
+        ],
+        "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\barbitrator\\b",
+          "\\bappoint",
+          "\\bmutual|\\bjoint|\\bboth parties\\b|\\bagreement (?:of|between) the parties"
+        ],
+        "none_of": [
+          "\\bfail\\w*.{0,100}\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b.{0,30}\\bappoint"
+        ],
+        "finding": "Both sides appoint the arbitrator."
+      }
+    ]
+  },
+  {
+    "id": "ARB-03",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "18",
+    "citation": "CORE v. ECI-SPIC, SC Constitution Bench",
+    "sources": [
+      {
+        "name": "CORE v. ECI-SPIC, SC Constitution Bench",
+        "url": "https://taxguru.in/corporate-law/unilateral-arbitrator-appointment-violates-equal-participation-supreme-court.html"
+      }
+    ],
+    "source_check": "Secondary",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Contract with a public sector body",
+    "looks_for": "Other side must choose from a panel the public body alone prepared",
+    "law": "Breaches equal treatment of the parties.",
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat",
+          "\\bpanel\\b.{0,100}\\b(?:prepared|maintained|drawn|kept|provided|proposed|of)\\b.{0,40}\\b(?:by|the)\\b"
+        ],
+        "finding": "The arbitrator must come from a panel one side prepared."
+      }
+    ]
+  },
+  {
+    "id": "ARB-04",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "10",
+    "citation": "Arbitration Act s.10",
+    "sources": [
+      {
+        "name": "Arbitration Act s.10",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Arbitration clause",
+    "looks_for": "Two or four arbitrators",
+    "law": "The number cannot be even. If none is stated, there is one arbitrator.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:two|four|six|2|4|6)\\b(?: \\(\\w+\\))? (?:arbitrators|members)\\b",
+          "\\barbitra"
+        ],
+        "none_of": [
+          "\\bthird\\b|\\bpresiding\\b|\\bumpire\\b|\\bthree\\b"
+        ],
+        "finding": "The number of arbitrators is even."
+      }
+    ]
+  },
+  {
+    "id": "ARB-05",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "20",
+    "citation": "Arbitration Act s.20; 2026 seat cases",
+    "sources": [
+      {
+        "name": "Arbitration Act s.20",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      },
+      {
+        "name": "2026 seat cases",
+        "url": "https://www.scobserver.in/journal/sco-review-2026-arbitration/"
+      }
+    ],
+    "source_check": "Official (Act); secondary (cases)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Arbitration clause",
+    "looks_for": "No seat, only a venue, or a seat that conflicts with the court named",
+    "law": "The seat decides which courts supervise. A venue is not automatically the seat.",
+    "checks": [
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\barbitrat"
+          ]
+        },
+        "absent": "\\bseat\\b",
+        "finding": "There is an arbitration clause and no seat is named."
+      }
+    ]
+  },
+  {
+    "id": "ARB-06",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "28(1)",
+    "citation": "Arbitration Act s.28(1)",
+    "sources": [
+      {
+        "name": "Arbitration Act s.28(1)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Both parties are Indian and the seat is in India",
+    "looks_for": "Foreign governing law",
+    "law": "The tribunal must apply Indian substantive law.",
+    "applies_when": {
+      "foreign_party": [
+        false
+      ]
+    },
+    "assumptions": [
+      "GUESS: the seat is in India."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bgovern|\\bconstrued\\b",
+          "\\blaws? of (?!india|the republic of india|the land)(?:the )?(?:england|singapore|new york|delaware|hong kong|united|dubai|uae|california|switzerland|germany|france|japan|mauritius)|\\b(?:english|singapore|american|swiss) law\\b"
+        ],
+        "finding": "A foreign law governs a contract between Indian parties."
+      }
+    ]
+  },
+  {
+    "id": "ARB-07",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "31A(5)",
+    "citation": "Arbitration Act s.31A(5)",
+    "sources": [
+      {
+        "name": "Arbitration Act s.31A(5)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Arbitration clause",
+    "looks_for": "One party always pays costs, or each pays its own whatever the result",
+    "law": "Valid only if agreed after the dispute arises.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat",
+          "\\bcosts?\\b|\\bexpenses\\b",
+          "\\b(?:own costs|(?:borne|paid) (?:solely|entirely|only|wholly)? ?by the (?!losing|unsuccessful|parties)|irrespective|regardless|whatever)\\b"
+        ],
+        "finding": "Arbitration costs are fixed before any dispute arises."
+      }
+    ]
+  },
+  {
+    "id": "ARB-08",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "31(7)",
+    "citation": "Arbitration Act s.31(7)",
+    "sources": [
+      {
+        "name": "Arbitration Act s.31(7)",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Low",
+    "applies": "Arbitration clause",
+    "looks_for": "No interest clause, or a bar on interest",
+    "law": "If silent, the tribunal may award reasonable interest before the award. A contractual bar is followed for that period.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat",
+          "\\bno interest\\b|\\bnot award\\b.{0,30}\\binterest\\b"
+        ],
+        "finding": "Interest on the claim is barred."
+      }
+    ]
+  },
+  {
+    "id": "ARB-09",
+    "area": "disputes",
+    "act": "Arbitration and Conciliation Act, 1996",
+    "section": "43",
+    "citation": "Arbitration Act s.43",
+    "sources": [
+      {
+        "name": "Arbitration Act s.43",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Arbitration clause",
+    "looks_for": "Claim lost unless arbitration starts within a short fixed time",
+    "law": "A court may extend the time for undue hardship. Read with VAL-06.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\barbitrat",
+          "\\b(?:barred|waived|lost|extinguish\\w*|forfeit\\w*|lapse|no claim)\\b"
+        ],
+        "duration": {
+          "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+          "at_most_days": 1094
+        },
+        "finding": "A claim is lost unless arbitration starts within a short time."
+      }
+    ]
+  },
+  {
+    "id": "CCA-01",
+    "area": "disputes",
+    "act": "Commercial Courts Act, 2015",
+    "section": "12A",
+    "citation": "Commercial Courts Act s.12A; Patil Automation, applied by Delhi HC",
+    "sources": [
+      {
+        "name": "Commercial Courts Act s.12A",
+        "url": "https://www.casemine.com/act/in/5a979da34a93263ca60b71a5"
+      },
+      {
+        "name": "Patil Automation, applied by Delhi HC",
+        "url": "https://delhihighcourt.nic.in/app/showFileJudgment/59604082025SC3992025_104127.pdf"
+      }
+    ],
+    "source_check": "Copy (Act); official (case)",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Commercial dispute of ₹3 lakh or more going to court",
+    "looks_for": "Right to sue at once, with no mediation step",
+    "law": "Mediation before suit is mandatory unless urgent interim relief is sought. A suit filed without it is rejected.",
+    "never_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "assumptions": [
+      "Applies to commercial disputes of Rs 3 lakh or more."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bwithout\\b.{0,40}\\bmediation|\\b(?:immediately|directly|straight ?away|at once|forthwith)\\b.{0,80}\\b(?:suit|court|sue)\\b|\\b(?:suit|sue|court)\\b.{0,60}\\b(?:immediately|directly|straight ?away|at once|forthwith)\\b"
+        ],
+        "none_of": [
+          "\\burgent|\\binterim"
+        ],
+        "finding": "A party may sue at once, with no mediation step."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\bmediation\\b.{0,120}\\b(?:before|prior to)\\b.{0,60}\\b(?:suit|court|proceedings)|\\b(?:before|prior to)\\b.{0,60}\\b(?:suit|court|proceedings)\\b.{0,120}\\bmediation"
+        ],
+        "none_of": [
+          "\\bwithout\\b.{0,40}\\bmediation"
+        ],
+        "finding": "Mediation comes before a suit."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\bcourts?\\b.{0,80}\\bjurisdiction|\\bjurisdiction\\b.{0,80}\\bcourts?\\b"
+          ]
+        },
+        "absent": "\\bmediat",
+        "finding": "Disputes go to court and no mediation step is mentioned."
+      }
+    ]
+  },
+  {
+    "id": "CCA-02",
+    "area": "disputes",
+    "act": "Commercial Courts Act, 2015",
+    "section": "2(1)(c), 2(1)(i)",
+    "citation": "Commercial Courts Act s.2(1)(c), s.2(1)(i)",
+    "sources": [
+      {
+        "name": "Commercial Courts Act s.2(1)(c), s.2(1)(i)",
+        "url": "https://www.casemine.com/act/in/5a979da34a93263ca60b71a5"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Commercial dispute going to court",
+    "looks_for": "Names a court that cannot hear commercial suits of that value",
+    "law": "Name the city and “courts of competent jurisdiction” instead of one specific court.",
+    "never_when": {
+      "agreement_type": [
+        "employment"
+      ]
+    },
+    "checks": [
+      {
+        "type": "manual",
+        "when": {
+          "all_of": [
+            "\\b(?:district|civil|small causes|munsif|city civil)\\b.{0,20}\\b(?:court|judge)"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "LIM-01",
+    "area": "disputes",
+    "act": "Limitation Act, 1963",
+    "section": "3, Art. 55",
+    "citation": "Limitation Act s.3, Art. 55",
+    "sources": [
+      {
+        "name": "Limitation Act s.3, Art. 55",
+        "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act,%202019.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Every contract",
+    "looks_for": "Claim period shorter than three years from breach",
+    "law": "The legal period for breach of contract is three years. A shorter one is void under VAL-06.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:claims?|suits?|legal (?:action|proceedings?)|actions?|rights?|sue)\\b.{0,160}\\b(?:brought|filed|instituted|commenced|barred|extinguished|discharged|waived|lapses?|lost|forfeited)\\b|\\bmust (?:sue|file|bring)\\b"
+        ],
+        "none_of": [
+          "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat"
+        ],
+        "duration": {
+          "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
+          "at_most_days": 1094
+        },
+        "finding": "The claim period is shorter than three years."
+      }
+    ]
+  },
+  {
+    "id": "LIM-02",
+    "area": "disputes",
+    "act": "Limitation Act, 1963",
+    "section": "3",
+    "citation": "Limitation Act s.3",
+    "sources": [
+      {
+        "name": "Limitation Act s.3",
+        "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act,%202019.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Every contract",
+    "looks_for": "Claims may be brought at any time, or limitation is waived",
+    "law": "The court must dismiss a late claim even if no one raises it.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\b(?:sue|claims?|suit)\\b.{0,80}\\b(?:any length of time|no time limit|without (?:any )?(?:time )?limit|however (?:old|late))\\b|\\b(?:claims?|suits?|sue|legal action)\\b.{0,100}\\bat any time\\b|\\bat any time\\b.{0,80}\\b(?:sue|file (?:a )?(?:suit|claim)|bring (?:a )?(?:suit|claim|action))|\\b(?:waives?|exclude[sd]?|not apply|no)\\b.{0,60}\\b(?:law of limitation|limitation (?:act|period)|period of limitation|(?:plea|defence) of limitation)|\\b(?:law of limitation|limitation (?:act|period)|period of limitation|(?:plea|defence) of limitation)\\b.{0,60}\\b(?:waived|excluded|not apply|inapplicable)"
+        ],
+        "finding": "The limitation period is waived or ignored."
+      }
+    ]
+  },
+  {
+    "id": "LIM-03",
+    "area": "disputes",
+    "act": "Limitation Act, 1963",
+    "section": "18",
+    "citation": "Limitation Act s.18",
+    "sources": [
+      {
+        "name": "Limitation Act s.18",
+        "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act,%202019.pdf"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Medium",
+    "applies": "Debt or running account",
+    "looks_for": "Balance confirmations not signed, or signed after the period ends",
+    "law": "A signed written acknowledgment restarts the period only if made before it expires.",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\backnowledg|\\bbalance confirmation|\\bconfirm\\w*.{0,40}\\bbalance",
+          "\\b(?:debt|balance|outstanding|dues|liability|amount due)\\b",
+          "\\boral|\\bverbal|\\bunsigned\\b|\\bnot (?:be )?signed|\\bdeemed\\b|\\bafter\\b.{0,40}\\b(?:limitation|expir)"
+        ],
+        "finding": "The debt is acknowledged without a signature, or too late."
+      },
+      {
+        "type": "clause",
+        "verdict": "no_issue_found",
+        "all_of": [
+          "\\backnowledg|\\bbalance confirmation|\\bconfirm\\w*.{0,40}\\bbalance",
+          "\\b(?:debt|balance|outstanding|dues|liability|amount due)\\b",
+          "\\bsign"
+        ],
+        "none_of": [
+          "\\boral|\\bverbal|\\bunsigned\\b|\\bnot (?:be )?signed|\\bafter\\b.{0,40}\\b(?:limitation|expir)"
+        ],
+        "finding": "The debt is acknowledged in a signed document."
+      }
+    ]
+  }
+]

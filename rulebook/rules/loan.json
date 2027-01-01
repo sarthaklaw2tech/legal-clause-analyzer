@@ -1,0 +1,372 @@
+[
+  {
+    "id": "LOA-01",
+    "area": "loan",
+    "act": "RBI circular on penal charges, 2023",
+    "section": "",
+    "citation": "RBI circular on penal charges, 18 August 2023",
+    "sources": [
+      {
+        "name": "RBI circular on penal charges, 18 August 2023",
+        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&Mode=0"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "A higher interest rate or “penal interest” on default",
+    "law": "A default penalty must be a separate charge, not added interest",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bpenal (?:rate of )?interest\\b|\\b(?:additional|higher|default|further|enhanced|increased) (?:rate of )?interest\\b|\\binterest\\b.{0,60}\\b(?:increas\\w*|higher rate|goes up|go up|rises?|stepped up)",
+          "\\b(?:default|overdue|delay\\w*|late)\\b|\\bmiss"
+        ],
+        "none_of": [
+          "\\bno penal|\\bnot\\b|\"[^\"]*\\binterest\\b[^\"]*\" (?:shall )?(?:means?|has the meaning|have the meaning|refers? to)\\b(?!.*(?:%|\\bper ?cent\\b))"
+        ],
+        "finding": "A default raises the interest rate."
+      }
+    ]
+  },
+  {
+    "id": "LOA-02",
+    "area": "loan",
+    "act": "RBI circular on penal charges, 2023",
+    "section": "",
+    "citation": "RBI circular on penal charges",
+    "sources": [
+      {
+        "name": "RBI circular on penal charges",
+        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&Mode=0"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "Penal charges are added to the loan and earn interest",
+    "law": "Interest on penal charges is not allowed",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bpenal\\b",
+          "\\bcapitali[sz]|\\badded to\\b.{0,40}\\b(?:principal|loan|outstanding)|\\bcompound|\\bbear interest|\\binterest on\\b.{0,20}\\bpenal"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b"
+        ],
+        "finding": "Penal charges earn interest."
+      }
+    ]
+  },
+  {
+    "id": "LOA-03",
+    "area": "loan",
+    "act": "RBI circular on penal charges, 2023",
+    "section": "",
+    "citation": "RBI circular on penal charges",
+    "sources": [
+      {
+        "name": "RBI circular on penal charges",
+        "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12527&Mode=0"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loan from an RBI-regulated lender",
+    "looks_for": "The amount or reason for a penal charge is missing",
+    "law": "Both must be disclosed in the agreement",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bpenal charges?\\b"
+        ],
+        "none_of": [
+          "\\d|\\bper ?cent|\\bschedule\\b|\\bno penal"
+        ],
+        "finding": "Penal charges are mentioned without an amount."
+      }
+    ]
+  },
+  {
+    "id": "LOA-04",
+    "area": "loan",
+    "act": "RBI Pre-payment Charges Directions, 2025",
+    "section": "para 5",
+    "citation": "RBI Pre-payment Charges Directions 2025, para 5",
+    "sources": [
+      {
+        "name": "RBI Pre-payment Charges Directions 2025, para 5",
+        "url": "https://website.rbi.org.in/documents/d/rbi/circularonforeclosurecharges02072025-1-"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Floating-rate loan to an individual for non-business use, approved or renewed from 1 January 2026",
+    "looks_for": "A fee or lock-in for early repayment",
+    "law": "No pre-payment charge is allowed. Many business loans to individuals and small firms are also covered",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ],
+      "individual_borrower": [
+        true
+      ]
+    },
+    "in_force_from": "2026-01-01",
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bfloating\\b",
+          "\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end))).{0,80}\\b(?:charge|fee|penalty|premium|lock)|\\b(?:charge|fee|penalty|premium|lock-?in)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
+        ],
+        "none_of": [
+          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b"
+        ],
+        "finding": "A floating-rate loan carries a fee for early repayment."
+      },
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end))).{0,80}\\b(?:charge|fee|penalty|premium)|\\b(?:charge|fee|penalty|premium|lock-?in)\\b.{0,80}\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))"
+        ],
+        "none_of": [
+          "\\bno\\b|\\bnot\\b|\\bnil\\b|\\bwithout\\b"
+        ],
+        "finding": "Early repayment carries a fee. Check whether the loan is at a floating rate."
+      }
+    ]
+  },
+  {
+    "id": "LOA-05",
+    "area": "loan",
+    "act": "RBI Pre-payment Charges Directions, 2025",
+    "section": "paras 8 and 9",
+    "citation": "RBI Pre-payment Charges Directions 2025, paras 8 and 9",
+    "sources": [
+      {
+        "name": "RBI Pre-payment Charges Directions 2025, paras 8 and 9",
+        "url": "https://website.rbi.org.in/documents/d/rbi/circularonforeclosurecharges02072025-1-"
+      }
+    ],
+    "source_check": "Official",
+    "confirmed": true,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Any loan covered by those Directions",
+    "looks_for": "The agreement is silent on pre-payment charges, or charges apply when the lender recalls the loan",
+    "law": "Undisclosed charges, and charges when the lender asks for early payment, are not allowed",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "rbi_regulated_lender": [
+        true
+      ]
+    },
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\bclos(?:e|ing)\\b.{0,30}\\bearly\\b|\\b(?:pre-?pay\\w*|foreclos\\w*|early repay\\w*|repay\\w*.{0,30}\\b(?:early|before (?:the )?(?:due|end)))|\\bprepayment\\b",
+          "\\b(?:recall|demand)",
+          "\\b(?:charge|fee|penalty)\\b"
+        ],
+        "none_of": [
+          "\\bno\\b|\\bnot\\b"
+        ],
+        "finding": "A pre-payment charge applies when the lender recalls the loan."
+      },
+      {
+        "type": "missing",
+        "absent": "\\bpre-?pay|\\bforeclos|\\bearly repay",
+        "finding": "The agreement does not mention pre-payment charges."
+      }
+    ]
+  },
+  {
+    "id": "LOA-06",
+    "area": "loan",
+    "act": "Maharashtra Money-Lending (Regulation) Act, 2014",
+    "section": "13",
+    "citation": "Maharashtra Money-Lending Act 2014 s.13",
+    "sources": [
+      {
+        "name": "Maharashtra Money-Lending Act 2014 s.13",
+        "url": "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2014/2014MH8.pdf"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Private lender in the business of lending, Maharashtra",
+    "looks_for": "No money-lending licence is stated",
+    "law": "A court must dismiss the claim if the lender had no valid licence",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "state": [
+        "Maharashtra"
+      ],
+      "rbi_regulated_lender": [
+        false
+      ]
+    },
+    "assumptions": [
+      "Applies only to a lender in the business of lending."
+    ],
+    "checks": [
+      {
+        "type": "missing",
+        "absent": "\\bmoney-? ?lend\\w*.{0,60}\\blicen|\\blicen[cs]e.{0,60}\\bmoney-? ?lend",
+        "finding": "No money-lending licence is stated."
+      }
+    ]
+  },
+  {
+    "id": "LOA-07",
+    "area": "loan",
+    "act": "Maharashtra Money-Lending (Regulation) Act, 2014",
+    "section": "31",
+    "citation": "Maharashtra Money-Lending Act 2014 s.31",
+    "sources": [
+      {
+        "name": "Maharashtra Money-Lending Act 2014 s.31",
+        "url": "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2014/2014MH8.pdf"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "Critical",
+    "applies": "Loan covered by that Act",
+    "looks_for": "Compound interest, interest above the State limit, or total interest above the principal",
+    "law": "Interest beyond these limits is void",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ],
+      "state": [
+        "Maharashtra"
+      ],
+      "rbi_regulated_lender": [
+        false
+      ]
+    },
+    "assumptions": [
+      "State rate limits and total interest are not checked."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "non_compliant",
+        "all_of": [
+          "\\bcompound(?:ed|ing)?\\b.{0,40}\\b(?:interest|monthly|quarterly|yearly|annually)|\\binterest\\b.{0,60}\\bcompound"
+        ],
+        "none_of": [
+          "\\bnot\\b|\\bno\\b"
+        ],
+        "finding": "The loan carries compound interest."
+      }
+    ]
+  },
+  {
+    "id": "LOA-08",
+    "area": "loan",
+    "act": "Registration Act, 1908",
+    "section": "17",
+    "citation": "State of Haryana v. Navir Singh (2013)",
+    "sources": [
+      {
+        "name": "State of Haryana v. Navir Singh (2013)",
+        "url": "https://indiankanoon.org/doc/40314983/"
+      }
+    ],
+    "source_check": "Copy",
+    "confirmed": false,
+    "review": "not yet reviewed",
+    "severity": "High",
+    "applies": "Loan secured by depositing title deeds",
+    "looks_for": "A signed memorandum sets the loan or security terms and is not registered",
+    "law": "A document that creates the rights must be registered. A simple record of a completed deposit need not be",
+    "applies_when": {
+      "agreement_type": [
+        "loan"
+      ]
+    },
+    "assumptions": [
+      "The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead."
+    ],
+    "checks": [
+      {
+        "type": "clause",
+        "verdict": "needs_review",
+        "all_of": [
+          "\\btitle deeds?\\b",
+          "\\bmemorandum\\b"
+        ],
+        "none_of": [
+          "\\bregister"
+        ],
+        "finding": "A memorandum covers the deposit of title deeds, with no registration."
+      },
+      {
+        "type": "missing",
+        "when": {
+          "all_of": [
+            "\\btitle deeds?\\b.{0,80}\\bdeposit|\\bdeposit\\w*.{0,80}\\btitle deeds?"
+          ]
+        },
+        "absent": "\\bregist(?:er|ered|ration)\\b(?! office)",
+        "finding": "Title deeds are deposited and registration is not mentioned."
+      }
+    ]
+  }
+]

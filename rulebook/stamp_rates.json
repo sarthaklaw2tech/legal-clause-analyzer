@@ -1,0 +1,72 @@
+{
+  "Delhi": {
+    "employment_and_services": "Rs 50 (Art. 5(c))",
+    "lease": "2% of total rent under 1 year; 2% of average yearly rent for 1 to 5 years; 3% for 5 to 10 years; 6% for 10 to 20 years",
+    "loan_without_security": "Rs 50",
+    "loan_secured_by_title_deeds": "0.5%, up to Rs 50,000 (Art. 6)",
+    "source_check": "Copy; lease rates Secondary"
+  },
+  "Maharashtra": {
+    "employment_and_services": "Rs 500 if no other entry applies (Art. 5(h)(B)). See STD-03 for agreements with a money value",
+    "lease": "Licence up to 60 months: 0.25% of total rent, non-refundable deposit and 10% yearly interest on the refundable deposit (Art. 36A). Lease up to 5 years: sale-deed rate on 10% of market value (Art. 36)",
+    "loan_without_security": "0.1% up to Rs 10 lakh, 0.2% above (2019-20 table)",
+    "loan_secured_by_title_deeds": "Mortgage without possession: 0.1% or 0.3%, up to Rs 20 lakh (Art. 40(b)). The current Art. 6 rate is not confirmed",
+    "source_check": "Fixed duty Official; lease and mortgage Copy; unsecured loan Secondary"
+  },
+  "Karnataka": {
+    "employment_and_services": "Rs 500 (Art. 5(j))",
+    "lease": "0.5% of yearly rent plus deposit up to 1 year, with a Rs 500 cap for homes; 1% for 1 to 10 years; 2% for 10 to 20; 3% for 20 to 30 (Art. 30)",
+    "loan_without_security": "Rs 500 if Art. 5(j) applies (my reading)",
+    "loan_secured_by_title_deeds": "0.5%, at least Rs 500 (Art. 6)",
+    "source_check": "2023 Bill text; lease rates Secondary"
+  },
+  "Tamil Nadu": {
+    "employment_and_services": "Rs 200 (Art. 5(j))",
+    "lease": "1% under 30 years; 4% for 30 to 99; 7% above 99. The deposit counts",
+    "loan_without_security": "Rs 200 if Art. 5(j) applies (my reading)",
+    "loan_secured_by_title_deeds": "0.5%, up to Rs 30,000",
+    "source_check": "2023 Bill text; percentages Secondary"
+  },
+  "Telangana": {
+    "employment_and_services": "Rs 50 to Rs 200 by value (Art. 6)",
+    "lease": "0.4% of total rent under 1 year; 0.5% (homes) or 1% of average yearly rent for 1 to 5 years; 1% or 2% for 5 to 10 years (Art. 31)",
+    "loan_without_security": "Rs 50 to Rs 200 if Art. 6 applies (my reading)",
+    "loan_secured_by_title_deeds": "0.5%, up to Rs 50,000 (Art. 7)",
+    "source_check": "Copy"
+  },
+  "Haryana": {
+    "employment_and_services": "Rs 2,000 in the 2018 Bill (Art. 5(c)). I did not confirm it became law",
+    "lease": "1.5% of total rent under 1 year; 1.5% of average yearly rent for 1 to 5 years; 3% for 5 to 10 years",
+    "loan_without_security": "Not confirmed",
+    "loan_secured_by_title_deeds": "Not found",
+    "source_check": "Secondary"
+  },
+  "Uttar Pradesh": {
+    "employment_and_services": "Rs 100 (Art. 5), from an old official text",
+    "lease": "Fixed caps from October 2026: Rs 1,000 to Rs 13,000 for terms up to 10 years and yearly rent up to Rs 10 lakh",
+    "loan_without_security": "Not confirmed",
+    "loan_secured_by_title_deeds": "Not found",
+    "source_check": "Fixed duty Official but dated; lease caps Secondary"
+  },
+  "Gujarat": {
+    "employment_and_services": "Rs 300 (Art. 5(h))",
+    "lease": "Under 1 year: Rs 500 for homes, Rs 1,000 for business. 1 to 5 years: 1% of average yearly rent, at least Rs 1,000 or Rs 5,000 (Art. 30)",
+    "loan_without_security": "Not confirmed",
+    "loan_secured_by_title_deeds": "0.25%, up to Rs 5,000 for loans up to Rs 1 crore; 0.25% up to Rs 10 crore; 0.5% above, up to Rs 15 lakh (Art. 6)",
+    "source_check": "2025 Bill text, in force 10 April 2025; fixed duty Secondary"
+  },
+  "West Bengal": {
+    "employment_and_services": "Rs 10 (Art. 5(e))",
+    "lease": "Up to 1 year: bond duty on total rent, about 4%. 1 to 10 years: sale-deed rate on twice the average yearly rent (Art. 35)",
+    "loan_without_security": "Rs 10 if Art. 5(e) applies (my reading)",
+    "loan_secured_by_title_deeds": "Rs 10 for every Rs 1,000 (Art. 6)",
+    "source_check": "Copy, date of text unknown; lease rates Secondary"
+  },
+  "Rajasthan": {
+    "employment_and_services": "Rs 500 (Art. 5(g))",
+    "lease": "A sliding share of market value, not of rent (Art. 33). Use the State calculator",
+    "loan_without_security": "0.25%, up to Rs 15 lakh (Art. 5(d))",
+    "loan_secured_by_title_deeds": "0.25%, up to Rs 15 lakh; half if repayable within 3 months (Art. 6)",
+    "source_check": "Secondary (2025 calculator note)"
+  }
+}
