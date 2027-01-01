@@ -156,7 +156,7 @@
     "checks": [
       {
         "type": "missing",
-        "absent": "\\bre-?ent(?:er|ry)\\b|\\bforfeit|\\bterminat\\w*.{0,160}\\b(?:breach|default|non-?payment|fail)|\\b(?:breach|default|non-?payment|fails?)\\b.{0,160}\\bterminat",
+        "absent": "\\bre-?ent(?:er|ry)\\b|\\bforfeit|(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b).{0,160}\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears)|\\b(?:breach|default|non-?payment|fail|unpaid|not paid|arrears).{0,160}(?:\\bterminat|\\b(?:end|cancel|determine|revoke) (?:this|the) (?:lease|licen[cs]e|tenancy|agreement|deed)\\b)",
         "finding": "The landlord has no clear right to end the lease for breach."
       }
     ]

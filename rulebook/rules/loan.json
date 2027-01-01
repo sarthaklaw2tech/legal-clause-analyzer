@@ -35,7 +35,7 @@
           "\\b(?:default|overdue|delay\\w*|late)\\b|\\bmiss"
         ],
         "none_of": [
-          "\\bno penal|\\bnot\\b"
+          "\\bno penal|\\bnot\\b|\"[^\"]*\\binterest\\b[^\"]*\" (?:shall )?(?:means?|has the meaning|have the meaning|refers? to)\\b(?!.*(?:%|\\bper ?cent\\b))"
         ],
         "finding": "A default raises the interest rate."
       }

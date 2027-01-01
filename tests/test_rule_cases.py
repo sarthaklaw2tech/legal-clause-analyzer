@@ -124,6 +124,8 @@ CASES = [
     ("LSE-01", CHECK, LEASE_MH, "The licensee shall get this agreement registered."),
     ("LSE-02", CHECK, LEASE_MH, "Notice may be given orally."),
     ("LOA-01", BAD, BANK_LOAN, "On default, penal interest of 2% applies."),
+    ("LOA-01", None, BANK_LOAN, "“Overdue Interest” shall mean the default interest described in Schedule 4."),
+    ("LOA-01", BAD, BANK_LOAN, "“Overdue Interest” shall mean default interest of 3% a month."),
     ("LOA-02", BAD, BANK_LOAN, "Penal charges are added to the principal."),
     ("LOA-03", CHECK, BANK_LOAN, "The Bank may levy penal charges."),
     ("LOA-04", BAD, BANK_LOAN, "A floating rate loan attracts a prepayment charge of 2%."),
