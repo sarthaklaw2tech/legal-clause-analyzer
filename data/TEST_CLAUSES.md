@@ -7,13 +7,14 @@ owner has reviewed it.** Nothing here is legal advice.
 ## Measure accuracy
 
 ```
-python scripts/measure_accuracy.py                                      # notebook analyzer
-python scripts/measure_accuracy.py --engine rulebook/engine.py:check_clause   # a rules engine
+python scripts/measure_accuracy.py                                      # the rules engine
+python scripts/measure_accuracy.py --engine path/to/file.py:function    # another checker
 ```
 
 Add `--output results.csv` for the result of each clause, or `--reviewed-only` to
-use approved labels alone. `accuracy_baseline.csv` is the result for the notebook
-analyzer on 1 January 2027, counting its HIGH RISK score as "non-compliant".
+use approved labels alone. `accuracy_baseline.csv` is the result for the
+original notebook analyzer, since removed, counting its HIGH RISK score as
+"non-compliant". It got 21 of 54 right and caught none of the 30 problems.
 
 ## Review a label
 
