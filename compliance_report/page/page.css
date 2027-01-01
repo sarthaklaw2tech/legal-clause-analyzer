@@ -125,8 +125,8 @@ button:disabled { opacity: .65; cursor: progress; }
 .entry .clause { font-weight: 600; margin-bottom: 4px; }
 .finding + .finding { margin-top: 24px; }
 .law { margin-top: 4px; font-weight: 600; }
-.non_compliant .law { color: var(--red); }
-.needs_review .law { color: var(--amber); }
+.finding.non_compliant .law { color: var(--red); }
+.finding.needs_review .law { color: var(--amber); }
 .reason { margin-top: 8px; max-width: 72ch; }
 .status { margin-top: 12px; font-size: 14px; color: var(--soft); }
 .change { margin-top: 12px; padding: 2px 0 2px 16px; border-left: 5px solid var(--ink); max-width: 72ch; }

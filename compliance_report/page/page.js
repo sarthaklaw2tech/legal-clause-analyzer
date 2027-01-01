@@ -179,10 +179,12 @@ function status(text, f) {
     [text, f.found_by === "meaning" ? "" : `Rule ${rule}.`].filter(Boolean).join(" "));
 }
 
-function finding(f, part) {
+function finding(f, part, partStatus) {
   const settled = f.verdict === "no_issue_found";
-  return el("div", { class: "finding" },
-    el("h3", {}, (settled ? LABEL.no_issue_found + ": " : "") + f.finding),
+  // A clause can have several findings. Name the result of each one that differs from the clause's own.
+  const differs = settled || (partStatus && f.verdict !== partStatus);
+  return el("div", { class: "finding " + f.verdict },
+    el("h3", {}, (differs ? LABEL[f.verdict] + ": " : "") + f.finding),
     f.quote ? el("blockquote", { class: "sheet wording" },
       f.where === part ? "" : el("b", {}, f.where + "\n"), f.quote) : null,
     el("p", { class: "law" }, f.law),
@@ -200,7 +202,7 @@ function group(status, title, about, entries, id) {
 
 function flagged(r, status) {
   const entries = r.parts.map((p, i) => p.status === status
-    ? el("article", { class: "entry " + status, id: "part-" + i }, el("p", { class: "clause" }, p.name), p.findings.map((f) => finding(f, p.name))) : null);
+    ? el("article", { class: "entry " + status, id: "part-" + i }, el("p", { class: "clause" }, p.name), p.findings.map((f) => finding(f, p.name, p.status))) : null);
   return group(status, LABEL[status], ABOUT[status], entries.filter(Boolean));
 }
 
