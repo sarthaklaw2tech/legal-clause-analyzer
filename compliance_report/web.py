@@ -86,9 +86,11 @@ def check(data, name, facts):
 def _finding(f):
     return {
         "verdict": f["verdict"], "severity": f["severity"], "law": law(f), "finding": f["finding"],
-        "reason": f["reason"], "applies": f["applies"], "looks_for": f["looks_for"],
+        "reason": f["reason"], "suggestion": f.get("suggestion", ""),
+        "applies": f["applies"], "looks_for": f["looks_for"],
         "only_if": " ".join(text for _, text in _depends(f)),
-        "where": f.get("where", ""), "quote": f.get("quote", ""), "evidence": f["evidence"],
+        "where": f.get("where", ""), "quote": f.get("quote", ""), "passage": f.get("passage", ""),
+        "evidence": f["evidence"],
         "notes": f["assumptions"], "rule": review_note(f),
         "sources": [{"name": s["name"], "url": s.get("url") or ""} for s in f["sources"]],
     }

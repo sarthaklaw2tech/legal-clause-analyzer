@@ -2,7 +2,7 @@
 
 File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 180. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -11,7 +11,7 @@ File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 2 | 7 | No rule looked at it. This is not a pass. Read it yourself. |
+| Not checked | 2 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 7. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -33,17 +33,14 @@ These were given by the person who ran the report. They were not checked against
 | Part of the contract | Result | Finding |
 | --- | --- | --- |
 | Title and opening | Not checked | - |
-| Recitals (A) | Not checked | - |
-| Recitals (B) | Not checked | - |
+| Recitals (2 parts) | Not checked | - |
 | Clause 1. Definitions | Not checked | - |
 | Clause 2. Services | Not checked | - |
 | Clause 3. Fees and Taxes | No issue found | The payment period is within the 45-day limit. (MSMED Act, 2006, section 15)<br>The clause allows tax to be deducted. (Income-tax Act, 2025, section 393)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 4. Confidentiality | No issue found | A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
 | Clause 5. Intellectual Property | Needs review | This assignment of rights does not say where it applies or for how long. (Copyright Act, 1957, sections 19(5), 19(6)) |
 | Clause 6. Dispute Resolution | No issue found | Disputes must go to arbitration. (Arbitration and Conciliation Act, 1996, section 7)<br>The seat of arbitration is named. (Arbitration and Conciliation Act, 1996, section 20)<br>The number of arbitrators is odd. (Arbitration and Conciliation Act, 1996, section 10) |
-| ANNEXURE A | Not checked | - |
-| ANNEXURE A 1 | Not checked | - |
-| ANNEXURE A 2 | Not checked | - |
+| ANNEXURE A (3 parts) | Not checked | - |
 | Signatures | Not checked | - |
 
 ### Clause 3. Fees and Taxes: No issue found
@@ -113,6 +110,7 @@ These were given by the person who ran the report. They were not checked against
 | **Law** | Copyright Act, 1957, sections 19(5), 19(6) |
 | **Finding** | This assignment of rights does not say where it applies or for how long. |
 | **Reason** | If the assignment does not state its term, it lasts five years. If it does not state its territory, it covers India only (section 19(5) and (6)). Say "worldwide" and "for the full term of copyright" if that is meant. |
+| **What to change** | State the territory and the term of the assignment, for example "worldwide, for the full term of copyright", if that is what both sides intend. |
 | **Applies to** | Assignment of copyright |
 | **Where** | Clause 5. Intellectual Property |
 | **Wording** | Intellectual Property On full payment of the Fees, the Service Provider assigns to the Client all copyright in the Deliverables. |
@@ -172,6 +170,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Copyright Act, 1957, sections 19(5), 19(6) |
 | **Reason** | Treated as five years and India only. Write “worldwide” and the full term if intended. |
+| **What to change** | State the territory and the term of the assignment, for example "worldwide, for the full term of copyright", if that is what both sides intend. |
 | **Applies to** | Assignment of copyright |
 | **Words that led here** | assigns, copyright |
 | **Rule** | CPY-02. Not yet reviewed. Source checked: Official |
@@ -184,6 +183,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | MSMED Act, 2006, section 16 |
 | **Reason** | Compound interest with monthly rests at three times the Bank Rate applies despite the contract. At a Bank Rate of 6.25% that is 18.75% a year. |
+| **What to change** | State that late payment carries compound interest with monthly rests at three times the Bank Rate notified by the RBI. |
 | **Applies to** | Supplier is a registered micro or small enterprise |
 | **Notes** | GUESS: the comparison uses a Bank Rate of 6.25%, so 18.75% a year. Update the rule when the Bank Rate changes. |
 | **Rule** | MSM-03. Not yet reviewed. Source checked: Official |
@@ -196,6 +196,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Indian Stamp Act, 1899, sections 17, 33, 35 |
 | **Reason** | Must be stamped before or at signing. Until duty and penalty are paid, it cannot be used in evidence. Penalty can be ten times the shortfall under the central Act. |
+| **What to change** | Pay the stamp duty before or at signing, and mention the e-stamp certificate or stamp paper in the document. |
 | **Applies to** | Any document chargeable with duty |
 | **Rule** | STA-01. Not yet reviewed. Source checked: Official |
 | **Source** | Stamp Act s.17, s.33, s.35: https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf |
@@ -207,6 +208,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Companies Act, 2013, section 21 |
 | **Reason** | Authority to sign is not shown. Ask for the Board authorisation. |
+| **What to change** | Mention the Board resolution or other authority that lets the person sign for the company, and attach a copy. |
 | **Applies to** | A party is an Indian company |
 | **Words that led here** | Private Limited |
 | **Rule** | COM-01. Not yet reviewed. Source checked: Official |
@@ -219,6 +221,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | Copyright Act, 1957, section 19(4) |
 | **Reason** | Unused rights lapse after one year unless the contract says otherwise. |
+| **What to change** | If the rights should last even when unused, add that section 19(4) of the Copyright Act will not apply and the rights will not lapse. |
 | **Applies to** | Assignment of copyright |
 | **Words that led here** | assigns, copyright |
 | **Rule** | CPY-03. Not yet reviewed. Source checked: Official |
@@ -231,6 +234,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | State stamp schedules |
 | **Reason** | The correct State rate cannot be chosen |
+| **What to change** | State the place of signing. For a lease, also give the full address and State of the property. |
 | **Applies to** | All four agreement types |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
 | **Rule** | STD-01. Not yet reviewed. Source checked: Copy |
@@ -243,6 +247,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | Indian Stamp Act, 1899, section 35 |
 | **Reason** | The arbitration agreement is not void. The defect is curable by paying duty and penalty. |
+| **What to change** | Stamp the contract before or at signing, so that the arbitration clause can be used without delay. |
 | **Applies to** | Unstamped contract with an arbitration clause |
 | **Words that led here** | arbitrator |
 | **Notes** | The section number was chosen for this rulebook. The rule list cites a judgment or schedule instead. |
@@ -261,6 +266,7 @@ These rules apply, but the wording alone cannot settle them. They were not teste
 | **Law** | State stamp schedules |
 | **Problem to look for** | The amount is lower than the table gives |
 | **Why it matters** | The agreement may be under-stamped. Confirm the rate on the State portal |
+| **What to do** | Compare the duty paid with the current rate on the State's stamp duty portal, and pay any shortfall before signing. |
 | **Applies to** | The duty paid is stated or visible |
 | **State rate** | Karnataka, for a first check only.<br>Rs 500 (Art. 5(j))<br>How checked: 2023 Bill text; lease rates Secondary |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |

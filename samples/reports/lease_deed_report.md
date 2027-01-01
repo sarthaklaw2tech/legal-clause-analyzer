@@ -2,7 +2,7 @@
 
 File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 180. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -11,7 +11,7 @@ File: sample\_lease\_deed.pdf. Law tested as on 1 January 2027.
 | Non-compliant | 0 | 0 | A rule says that the wording breaks the law. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 7 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 1 | 5 | No rule looked at it. This is not a pass. Read it yourself. |
+| Not checked | 1 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -31,8 +31,7 @@ These were given by the person who ran the report. They were not checked against
 | Part of the contract | Result | Finding |
 | --- | --- | --- |
 | Title and opening | Not checked | - |
-| Recitals. WHEREAS the Lessor is the absolute ... | Not checked | - |
-| Recitals. AND WHEREAS the Lessee has approached ... | Not checked | - |
+| Recitals (2 parts) | Not checked | - |
 | Clause 1 | No issue found | The lease is to be registered. (Registration Act, 1908, sections 17(1)(d), 49) |
 | Clause 2 | No issue found | The rent increase is a fixed rate. (Indian Contract Act, 1872, section 29)<br>The clause says whether GST is included or extra. (CGST Act, 2017, section 15) |
 | Clause 3 | Not checked | - |
@@ -205,6 +204,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | Transfer of Property Act, 1882, section 116 |
 | **Reason** | If the landlord accepts rent or agrees to the tenant staying on, the lease renews month to month or year to year, unless the contract says otherwise. |
+| **What to change** | Say what happens if the tenant stays on after the term, including the rent payable and that staying on does not renew the lease. |
 | **Applies to** | The tenant may stay after the term ends |
 | **Rule** | LSE-03. Not yet reviewed. Source checked: Official |
 | **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
@@ -216,6 +216,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | Income-tax Act, 2025, section 393(1), item 2(ii) |
 | **Reason** | 10% for land, building or furniture. 2% for plant and machinery. |
+| **What to change** | Add that the tenant will deduct tax from rent under section 393 of the Income-tax Act, 2025, where it applies. Remove any reference to section 194-I. |
 | **Applies to** | Rent above ₹50,000 a month |
 | **Words that led here** | rent |
 | **Rule** | TDS-03. Not yet reviewed. Source checked: Official |
@@ -228,6 +229,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: Medium |
 | **Law** | CGST Act, 2017, section 16(2) |
 | **Reason** | Buyer’s credit depends on the supplier doing these. Add the duty and an indemnity. |
+| **What to change** | Require the supplier to give a valid tax invoice, report it on time and pay the tax, and to make good any credit the buyer loses. |
 | **Applies to** | Buyer claims input tax credit |
 | **Words that led here** | GST |
 | **Rule** | GST-03. Not yet reviewed. Source checked: Official |
@@ -245,6 +247,7 @@ These rules apply, but the wording alone cannot settle them. They were not teste
 | **Law** | State stamp schedules |
 | **Problem to look for** | The amount is lower than the table gives |
 | **Why it matters** | The agreement may be under-stamped. Confirm the rate on the State portal |
+| **What to do** | Compare the duty paid with the current rate on the State's stamp duty portal, and pay any shortfall before signing. |
 | **Applies to** | The duty paid is stated or visible |
 | **State rate** | Delhi, for a first check only.<br>2% of total rent under 1 year; 2% of average yearly rent for 1 to 5 years; 3% for 5 to 10 years; 6% for 10 to 20 years<br>How checked: Copy; lease rates Secondary |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |

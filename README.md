@@ -1,13 +1,18 @@
-# Legal Clause Analyzer v3: Indian Law Rulebook
+# Contract Checker for Indian Law
 
-A Python tool that reads a PDF or Word contract, checks each clause against
-rules of Indian law, and writes a compliance report. Each finding names the
-Act and section and gives the reason.
+[![Tests](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml)
 
-It is a first screen for a lawyer to review, not legal advice.
+Upload a contract and see which clauses violate Indian law, which are risky and
+which terms may be missing. Each finding shows the clause, the Act and section,
+the reason and a suggestion of what to change.
 
-## Built By
-Sarthak Sharma | Lawyer → Data Science & AI
+It runs on your own computer, so the contract stays private. It is made for
+employment, services, lease and loan agreements first.
+
+**This is a first screen for a lawyer, not legal advice.** The rules and
+suggestions are drafts that a lawyer has not reviewed yet.
+
+Built by Sarthak Sharma | Lawyer → Data Science & AI
 
 ![The result page for a made-up employment agreement](docs/result.png)
 
@@ -41,6 +46,9 @@ it. The contract is kept in memory only while it is checked. It is not saved,
 logged or sent anywhere. The result goes when you close the page, unless you
 download the report.
 
+Screenshots: [the questions](docs/questions.png), [a phone-sized screen](docs/phone.png) and
+[the message for a scanned file](docs/scan-message.png).
+
 ## Use It From the Command Line
 ```
 python -m pip install -r requirements.txt
@@ -66,13 +74,14 @@ python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease
 ## What Is in the Report
 1. A summary, with the number of clauses for each result
 2. The facts used, and which rules were held back by a missing fact
-3. Each clause with its result, and the Act, section, finding and reason
+3. Each clause with its result, and the Act, section, finding, reason
+   and a suggestion of what to change
 4. Terms that may be missing from the contract
 5. Points that a person must check by hand
 
 "Not checked" means that no rule looked at the clause. It is not a pass. In
 the four sample reports, 8 of the 27 numbered clauses are "Not checked". Some
-are real terms, such as probation or ending a job for misconduct, so read those
+are real terms, such as probation, hours of work and leave, so read those
 yourself.
 
 Scanned contracts, old `.doc` files and Indian-language contracts cannot be
@@ -83,7 +92,8 @@ read yet. See [contract_reader/README.md](contract_reader/README.md).
 - `rulebook/` checks them, using the facts about the contract
 - `compliance_report/` asks for the facts and writes the report. Its `web.py`
   and `page/` are the upload page
-- Checks each clause against the rules in `rulebook/rules/`
+- Checks each clause against the rules in `rulebook/rules/`, and takes the
+  suggestion from `rulebook/suggestions.json`
 - Reports one of four results for each clause:
   - `non_compliant`: a rule says the clause breaks the law
   - `needs_review`: the answer depends on a missing fact, an unconfirmed
@@ -163,30 +173,6 @@ as one side choosing the only arbitrator. No lawyer has checked this.
 The test labels have not had legal review either. The rules look for set
 wording, so a problem written in an unusual way can be missed.
 
-## Why I Built This
-As a law graduate transitioning into Data Science and AI, 
-I wanted to combine real legal domain knowledge with NLP 
-and data analysis — moving beyond toy datasets to work with 
-actual statutory text. This tool demonstrates how legal 
-expertise can directly inform rules that a pure engineer 
-wouldn't know to build.
-
-## Corrections to Version 2
-Version 2 gave sections of the Contract Act a keyword risk score from 1 to 10.
-Version 3 removes that score because it was wrong on ordinary clauses. For
-example, it labelled a force majeure clause as Coercion, 10 out of 10.
-
-Some version 2 figures in this README were also wrong. The notebook output was:
-- 18 sections in 10 categories, not 16
-- 10 High Risk (55.6%), 5 Medium Risk (27.8%, not 33.3%) and
-  3 Low Risk (16.7%, not 11.1%)
-
-The version 2 output is kept in `data/ica_risk_analysis.csv` and
-`data/risk_analysis_dashboard.png` for reference only.
-
-The notebook also printed "Classifier accuracy: 100%" as fixed text. It now
-counts matches on its 8 sample clauses and says this is not an accuracy score.
-
 ## Tools Used
 - Python 3.9 or later
 - The rulebook uses only the standard library
@@ -199,7 +185,7 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 - compliance_report/: the upload page, and the command that writes the report
 - contract_reader/: reads PDF and Word contracts
 - samples/: made-up contracts, and their reports in `samples/reports/`
-- rulebook/: the rules (`rules/`), State stamp rates and the code that applies them
+- rulebook/: the rules (`rules/`), suggestions, State stamp rates and the code that applies them
 - scripts/: measure accuracy on the test clauses in `data/`
 - tests/: tests for every part
 - notebooks/: Jupyter notebook with worked examples
@@ -210,10 +196,25 @@ counts matches on its 8 sample clauses and says this is not an accuracy score.
 python -m pip install pytest reportlab pandas matplotlib PyPDF2
 python -m pytest
 ```
+- On every change, GitHub runs the tests on Windows, Mac and Linux. It also opens
+  the start file on each, and checks all four samples in Edge, Safari's engine
+  and Firefox, including phone size and accessibility (`tests/browser/check.js`)
 - The notebook with worked examples is `notebooks/clause_analyzer.ipynb`
+- After adding a rule, add its suggestion to `rulebook/suggestions.json`
 - After changing a rule, run `python samples/make_reports.py` to rebuild the
   sample reports
 
 This repository is public, so do not add real client contracts or their
 reports to it. Git ignores the `contracts` and `reports` folders, so keep them
 there.
+
+## Why I Built This
+As a law graduate transitioning into Data Science and AI,
+I wanted to combine real legal domain knowledge with NLP
+and data analysis — moving beyond toy datasets to work with
+actual statutory text. This tool demonstrates how legal
+expertise can directly inform rules that a pure engineer 
+wouldn't know to build.
+
+Version 2 was a notebook with keyword risk scores. Its corrections are in
+[docs/version-2.md](docs/version-2.md).

@@ -256,6 +256,14 @@ def test_second_reader_only_adds_reviews():
     assert not check_clause(clause, reader=lambda text: [lease])["findings"]
 
 
+def test_every_rule_that_can_flag_has_a_suggestion():
+    from rulebook import load_rules, load_suggestions
+    suggestions = load_suggestions()
+    can_flag = {r["id"] for r in load_rules() if any(c.get("verdict") != "no_issue_found" for c in r["checks"])}
+    assert not can_flag - suggestions.keys(), "Add these to rulebook/suggestions.json"
+    assert all(text.strip().endswith(".") for text in suggestions.values())
+
+
 def test_each_item_of_a_list_is_read_alone():
     clause = ("The Agency promises that: (a) no penalties are pending against it; (b) it has all licences; "
               "(c) it has paid no bribe for this work.")
