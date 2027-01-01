@@ -375,6 +375,18 @@ def test_recitals_without_a_now_line():
     assert numbers(c) == ["1", "1.1"]
 
 
+def test_now_it_is_agreed_inside_the_last_recital():
+    opening = ("T", "WHEREAS:", "1. The Agency wants money.",
+               "2. The Lender has approved it. Now it is hereby agreed by the parties as follows:")
+    c = split(*opening, "i. The Lender may lend.", "ii. The Agency shall repay.", "3. Interest is yearly.", "4. Delhi courts.")
+    assert numbers(c, "recitals") == ["1", "2"]
+    assert numbers(c) == ["2(i)", "2(ii)", "3", "4"]
+    assert c.clauses[1].text == "The Lender has approved it."
+    assert "No clause numbers" not in " ".join(c.warnings)
+    c = split(*opening, "1. The Lender may lend.", "2. The Agency shall repay.")
+    assert numbers(c, "recitals") == ["1", "2"] and numbers(c) == ["1", "2"]
+
+
 def test_contract_without_numbers():
     c = split("AGREEMENT", "Made between A and B.", "TERM", "One year.", "PRICE", "Rs. 5.", "IN WITNESS WHEREOF signed.")
     assert rows(c) == [("", "TERM", "One year."), ("", "PRICE", "Rs. 5.")]
