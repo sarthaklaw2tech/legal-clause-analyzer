@@ -197,7 +197,7 @@ clauses. Here "flagged" means `non_compliant` or `needs_review`:
 | Usual wording, before the agreement rules | 4 of 48 | 2 of 32 | 1 |
 | Usual wording, now | 48 of 48 | 32 of 32 | 0 |
 | Unusual wording, rules alone | 4 of 21 | 2 of 7 | 0 |
-| Unusual wording, with the everyday-wording reader | 18 of 21 | 2 of 7 | 0 |
+| Unusual wording, with the everyday-wording reader | 18 of 21 | 2 of 7 | 1 |
 
 **Do not read 48 of 48 as the accuracy on a real contract.** The same author
 wrote those clauses and the rules, and had seen the clauses first.
@@ -223,7 +223,7 @@ not seen:
 | Everyday wording | Problems flagged | Acceptable clauses wrongly flagged |
 |---|---|---|
 | Rules alone | 50 of 144 | 2 of 122 |
-| Rules and the reader | 132 of 144 | 3 of 122 |
+| Rules and the reader | 131 of 144 | 4 of 122 |
 
 One author wrote those clauses and the examples it learned from, so expect less
 on a real contract. See [meaning_reader/README.md](meaning_reader/README.md) for
