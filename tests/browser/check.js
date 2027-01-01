@@ -87,6 +87,7 @@ async function main() {
     await page.click("#go");
     await page.waitForSelector("#result h1");
     expect(await page.locator("#result").getByText("Not yet reviewed").count() > 0, "says that the rules are not reviewed");
+    expect(!/violates? the law/i.test(await page.locator("#result").innerText()), "a likely violation is not stated as settled");
     expect(await page.getByText("The everyday-wording reader is " + READER).count() > 0, "the everyday-wording reader is " + READER);
     const unchecked = await page.locator(".map a.not_covered").count();
     expect(!unchecked || await page.getByText("This is not a pass").count() > 0, "unchecked parts are not shown as a pass");

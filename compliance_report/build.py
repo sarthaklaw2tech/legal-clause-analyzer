@@ -45,6 +45,12 @@ class Report:
     def clauses(self):
         return [p for p in self.parts if p.is_clause]
 
+    @property
+    def violations_confirmed(self):
+        """Has a lawyer approved every rule that calls something a violation here?"""
+        return all(f["review"] == "approved" for p in self.parts for f in p.findings
+                   if f["verdict"] == "non_compliant") and self.reviewed > 0
+
 
 def all_texts(contract: Contract) -> list[str]:
     """Every part of the document. Some rules look for details that only the

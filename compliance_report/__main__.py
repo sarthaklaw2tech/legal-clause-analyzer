@@ -8,7 +8,7 @@ from contract_reader import ContractReadError, read_contract
 
 from .build import all_texts, build_report
 from .facts import LABELS, ask, parse
-from .layout import STATUS
+from .layout import words
 from .writers import save_report
 
 
@@ -58,7 +58,7 @@ def main(argv=None):
     except (KeyboardInterrupt, EOFError):
         sys.exit("\nStopped. No report was written.")
 
-    counts = ", ".join(f"{sum(p.status == s for p in report.clauses)} {label.lower()}" for s, label in STATUS.items())
+    counts = ", ".join(f"{sum(p.status == s for p in report.clauses)} {label.lower()}" for s, label in words(report)[0].items())
     print(f"Clauses: {counts}.")
     print(f"Terms that may be missing: {len(report.missing)}. Points to check by hand: {len(report.manual)}.")
     missing = [LABELS[f][0] for f in LABELS if f in report.facts_needed]
