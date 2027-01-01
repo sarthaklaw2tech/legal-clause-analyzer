@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const SAMPLES = path.join(ROOT, "samples");
 const SHOTS = path.join(__dirname, "screenshots");
 const ADDRESS = process.env.ADDRESS || "http://127.0.0.1:8750/";
+const READER = process.env.READER || "on"; // "off" to check the page without numpy
 const NO = { consumer: "No", foreign_party: "No" };
 const CONTRACTS = {
   "sample_employment_agreement.docx": { agreement_type: "Employment", state: "Karnataka", worker: "No", ...NO },
@@ -86,6 +87,7 @@ async function main() {
     await page.click("#go");
     await page.waitForSelector("#result h1");
     expect(await page.locator("#result").getByText("Not yet reviewed").count() > 0, "says that the rules are not reviewed");
+    expect(await page.getByText("The everyday-wording reader is " + READER).count() > 0, "the everyday-wording reader is " + READER);
     const unchecked = await page.locator(".map a.not_covered").count();
     expect(!unchecked || await page.getByText("This is not a pass").count() > 0, "unchecked parts are not shown as a pass");
     for (const entry of await page.locator(".entry.non_compliant, .entry.needs_review").all()) {

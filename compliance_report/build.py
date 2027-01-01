@@ -83,6 +83,7 @@ def build_report(source, facts=None, as_of=None, by_meaning=True) -> Report:
             finding["applies"], finding["looks_for"] = rule["applies"], rule["looks_for"]
             finding["suggestion"] = finding.get("suggestion") or suggestions.get(finding["rule_id"], "")
             part.findings.append(finding)
+    _drop_repeats_in_definitions(pairs)
 
     whole = check_whole_contract([part.text for part, _ in pairs], facts, as_of)
     for finding in whole["missing"] + whole["manual"]:
@@ -128,6 +129,17 @@ def _each_definition_alone(result, text, facts, rules, as_of, reader):
     like one term. Keep a finding only if one line gives it by itself."""
     alone = {f["rule_id"] for line in text.split("\n") for f in check_clause(line, facts, rules, as_of, reader)["findings"]}
     return _result([f for f in result["findings"] if f["rule_id"] in alone])
+
+
+def _drop_repeats_in_definitions(pairs):
+    """"Default Interest means the rate in clause 3" reads to the everyday-wording reader like the
+    term itself. Leave it out if the same problem is already shown in the clause that sets the term."""
+    for part, clause in pairs:
+        if clause and DEFINITIONS.search(clause.heading):
+            elsewhere = {f["rule_id"] for other, _ in pairs if other is not part for f in other.findings
+                         if f["verdict"] != "no_issue_found"}
+            part.findings = [f for f in part.findings if f.get("found_by") != "meaning" or f["rule_id"] not in elsewhere]
+            part.status = _result(part.findings)["status"]
 
 
 def _join_unchecked(parts):
