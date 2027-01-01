@@ -10,7 +10,7 @@ const ABOUT = {
   non_compliant: "A rule says that the wording breaks the law. The Word report calls these Non-compliant.",
   needs_review: "There may be a problem, but it depends on a missing fact, an unconfirmed source, " +
     "a law not yet in force, or judgement. The Word report calls these Needs review.",
-  no_issue_found: "A rule looked at one point in the clause and found no problem. Other points were not tested.",
+  no_issue_found: "The points that the rules test are fine. Other points were not tested.",
   not_covered: "No rule looked at these. This is not a pass. Read them yourself.",
 };
 const UNKNOWN = "unknown";
@@ -143,8 +143,9 @@ const mark = (status) => el("span", { class: "mark " + status, "aria-hidden": "t
 
 function headline(r, count) {
   const bits = [];
-  if (count.non_compliant) bits.push(plural(count.non_compliant, "clause violates", "clauses violate") + " the law");
-  if (count.needs_review) bits.push(plural(count.needs_review, "clause is risky", "clauses are risky"));
+  const word = r.parts.every((p) => p.is_clause || !["non_compliant", "needs_review"].includes(p.status)) ? "clause" : "part";
+  if (count.non_compliant) bits.push(plural(count.non_compliant, word + " violates", word + "s violate") + " the law");
+  if (count.needs_review) bits.push(plural(count.needs_review, word + " is risky", word + "s are risky"));
   if (r.missing.length) bits.push(plural(r.missing.length, "term") + " may be missing");
   if (!bits.length) return "No problem was flagged, but this is not a pass";
   return bits.length > 1 ? bits.slice(0, -1).join(", ") + " and " + bits.at(-1) : bits[0];
@@ -162,21 +163,34 @@ function more(f, skipReason) {
       /^https?:/.test(s.url) ? el("a", { href: s.url, target: "_blank", rel: "noreferrer noopener" }, s.name) : s.name])));
 }
 
+function change(name, f) {
+  return f.suggestion ? el("p", { class: "change" }, el("b", {}, name), f.suggestion) : null;
+}
+
+/* "Not yet reviewed" stays on every finding until a lawyer approves its rule. */
+function status(text, f) {
+  const [rule, review] = f.rule.split(". ");
+  return el("p", { class: "status" }, review === "Approved" ? null : el("span", { class: "tag" }, review),
+    f.found_by === "meaning" ? el("span", { class: "tag" }, "Found by the everyday-wording reader, not confirmed by a rule") : null,
+    [text, f.found_by === "meaning" ? "" : `Rule ${rule}.`].filter(Boolean).join(" "));
+}
+
 function finding(f, part) {
   const settled = f.verdict === "no_issue_found";
   return el("div", { class: "finding" },
-    el("h3", {}, f.finding),
+    el("h3", {}, (settled ? LABEL.no_issue_found + ": " : "") + f.finding),
+    f.quote ? el("blockquote", { class: "sheet wording" },
+      f.where === part ? "" : el("b", {}, f.where + "\n"), f.quote) : null,
     el("p", { class: "law" }, f.law),
     el("p", { class: "reason" }, settled ? "Tested for: " + f.looks_for : f.reason),
     f.only_if ? el("p", { class: "only" }, el("b", {}, "Only if: "), f.only_if) : null,
-    el("p", { class: "status" }, (settled ? "" : `Severity: ${f.severity}. `) + "Rule " + f.rule.split(". Source checked")[0] + "."),
-    f.quote ? el("blockquote", { class: "sheet wording" },
-      f.where === part ? "" : el("b", {}, f.where + "\n"), f.quote) : null,
+    settled ? null : change("What to change", f),
+    status(settled ? "" : `Severity: ${f.severity}.`, f),
     more(f, settled));
 }
 
-function group(status, title, about, entries) {
-  return entries.length ? el("section", { class: "group" },
+function group(status, title, about, entries, id) {
+  return entries.length ? el("section", { class: "group", ...(id && { id }) },
     el("h2", {}, status ? mark(status) : null, title), el("p", { class: "about" }, about), entries) : null;
 }
 
@@ -192,23 +206,22 @@ function opening(part) {
 }
 
 function showResult(r) {
-  const clauses = r.parts.filter((p) => p.is_clause);
-  const tally = (list) => Object.fromEntries(Object.keys(LABEL).map((s) => [s, list.filter((p) => p.status === s).length]));
-  const unread = tally(clauses).not_covered;
+  const count = Object.fromEntries(Object.keys(LABEL).map((s) => [s, r.parts.filter((p) => p.status === s).length]));
 
   const download = el("button", { type: "button", class: "main" }, "Download the Word report");
   download.addEventListener("click", () => save(r));
-  const change = el("button", { type: "button", class: "plain" }, "Change the answers");
-  change.addEventListener("click", back);
+  const edit = el("button", { type: "button", class: "plain" }, "Change the answers");
+  edit.addEventListener("click", back);
   const again = el("button", { type: "button", class: "plain" }, "Check another contract");
   again.addEventListener("click", () => { reset(); back(); });
 
-  const title = el("h1", { tabindex: "-1" }, headline(r, tally(r.parts)));
+  const title = el("h1", { tabindex: "-1" }, headline(r, count));
   const missing = r.missing.map((f) => el("article", { class: "entry needs_review" }, finding(f)));
   const manual = r.manual.map((f) => el("article", { class: "entry" }, el("div", { class: "finding" },
     el("h3", {}, "Look for this problem: " + f.looks_for), el("p", { class: "law" }, f.law), el("p", { class: "reason" }, f.reason),
+    change("What to do", f),
     f.rates ? el("details", {}, el("summary", {}, "State rate"), el("p", {}, f.rates)) : null,
-    el("p", { class: "status" }, `Not tested. Severity: ${f.severity}. Rule ` + f.rule.split(". Source checked")[0] + "."), more(f))));
+    status(`Not tested. Severity: ${f.severity}.`, f), more(f))));
   const notChecked = r.parts.map((p, i) => p.status === "not_covered"
     ? el("details", { class: "row", id: "part-" + i }, el("summary", {}, opening(p)), el("blockquote", { class: "sheet wording" }, p.text)) : null).filter(Boolean);
 
@@ -223,17 +236,17 @@ function showResult(r) {
   $("result").replaceChildren(
     title,
     el("p", { class: "file" }, `${r.title === r.source ? "" : r.title + ". "}File: ${r.source}. Law tested as on ${r.as_of}.`),
-    unread ? el("p", { class: "unchecked-line" }, mark("not_covered"),
-      el("span", {}, `${unread} of ${plural(clauses.length, "clause")} ${unread === 1 ? "was" : "were"} not checked. No rule looked at ${unread === 1 ? "it" : "them"}, so read ${unread === 1 ? "it" : "them"} yourself.`)) : "",
+    summary(r, count),
     r.reviewed < r.rule_count ? el("p", { class: "draft" }, el("b", {}, "Not yet reviewed. "),
-      `The rules are drafts. A lawyer has approved ${r.reviewed} of the ${r.rule_count}. They look for set wording, so they can miss a problem. Ask a lawyer to check this result.`) : "",
+      `The rules and suggestions are drafts. A lawyer has approved ${r.reviewed} of the ${r.rule_count} rules. They can miss a problem or raise a false one. Ask a lawyer before you rely on this result.`) : "",
     r.reading_notes.length ? el("div", { class: "reading" }, el("b", {}, "Check these against the original file"),
       el("ul", {}, r.reading_notes.map((n) => el("li", {}, n)))) : "",
-    el("div", { class: "actions" }, download, change, again),
+    r.meaning_reader && r.meaning_reader.note ? el("p", { class: "file" }, r.meaning_reader.note) : "",
+    el("div", { class: "actions" }, download, edit, again),
     el("div", { class: "columns" }, map, el("div", {}, [
       flagged(r, "non_compliant"),
       flagged(r, "needs_review"),
-      group("needs_review", "Terms that may be missing", "The rules expect these terms, and no part of the contract that could be read has the wording they look for.", missing),
+      group("needs_review", "Terms that may be missing", "The rules expect these terms, and no part of the contract that could be read has the wording they look for.", missing, "missing"),
       group("", "Check by hand", "These rules apply, but the wording alone cannot settle them. They were not tested.", manual),
       group("not_covered", LABEL.not_covered, ABOUT.not_covered, notChecked),
       flagged(r, "no_issue_found"),
@@ -243,6 +256,27 @@ function showResult(r) {
   $("result").hidden = false;
   window.scrollTo(0, 0);
   title.focus();
+}
+
+/* How many parts got each result, and what to fix first. */
+function summary(r, count) {
+  const short = {
+    non_compliant: "A rule says the wording breaks the law.",
+    needs_review: "There may be a problem. Check it.",
+    no_issue_found: "Only some points were tested, so a problem can remain.",
+    not_covered: "No rule looked at it. This is not a pass, so read it yourself.",
+  };
+  const rank = (f) => ["Critical", "High", "Medium", "Low"].findIndex((s) => f.severity.startsWith(s));
+  const flagged = ["non_compliant", "needs_review"].flatMap((s) => r.parts.flatMap((p, i) =>
+    p.findings.filter((f) => f.verdict === s).map((f) => ({ f, name: p.name, link: "#part-" + i })))
+    .sort((a, b) => rank(a.f) - rank(b.f)));
+  const first = [...flagged, ...r.missing.map((f) => ({ f, name: "Missing term", link: "#missing" }))]
+    .filter((x, i, all) => all.findIndex((y) => (y.f.suggestion || y.f.finding) === (x.f.suggestion || x.f.finding)) === i).slice(0, 5);
+  return el("section", { class: "summary", "aria-label": "Summary" },
+    el("div", {}, el("h2", {}, `The ${r.parts.length} parts of this contract`),
+      el("dl", {}, Object.keys(LABEL).map((s) => el("div", {}, mark(s), el("dt", {}, `${LABEL[s]}: ${count[s]}`), el("dd", {}, short[s]))))),
+    first.length ? el("div", {}, el("h2", {}, "Fix these first"), el("ol", {}, first.map(({ f, name, link }) =>
+      el("li", {}, el("a", { href: link }, name), ": " + (f.suggestion || f.finding))))) : null);
 }
 
 function answersUsed(r) {

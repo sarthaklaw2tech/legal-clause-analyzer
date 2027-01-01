@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 from contract_reader import Contract, ContractReadError, read_contract
 from contract_reader.model import MAIN
-from rulebook import check_clause, check_whole_contract, load_rules
+from rulebook import check_clause, check_whole_contract, load_rules, load_suggestions
 
 
 @dataclass
@@ -53,6 +53,7 @@ def build_report(source, facts=None, as_of=None) -> Report:
     as_of = as_of or datetime.date.today()
     rules = load_rules()
     by_id = {r["id"]: r for r in rules}
+    suggestions = load_suggestions()
 
     pairs = _parts(contract)
     if not contract.clauses:
@@ -64,12 +65,14 @@ def build_report(source, facts=None, as_of=None) -> Report:
             rule = by_id[finding["rule_id"]]
             finding["where"], finding["quote"] = _locate(contract, part, clause, finding, rule, facts, as_of)
             finding["applies"], finding["looks_for"] = rule["applies"], rule["looks_for"]
+            finding["suggestion"] = suggestions.get(finding["rule_id"], "")
             part.findings.append(finding)
 
     whole = check_whole_contract([part.text for part, _ in pairs], facts, as_of)
     for finding in whole["missing"] + whole["manual"]:
         finding["applies"] = by_id[finding["rule_id"]]["applies"]
         finding["looks_for"] = by_id[finding["rule_id"]]["looks_for"]
+        finding["suggestion"] = suggestions.get(finding["rule_id"], "")
         finding["evidence"] = [_whole_words(e, pairs) for e in finding["evidence"]]
     notes = list(contract.warnings)
     notes += [f"{_name(c)}: {g}" for c in contract.clauses for g in c.guesses]

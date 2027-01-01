@@ -227,3 +227,11 @@ def test_unless_clause_reads_the_whole_clause():
     assign = "The Designer assigns all copyright in the designs to the Client."
     assert "CPY-02" in ids(assign)
     assert "CPY-02" not in ids(assign + " This applies throughout the world.")
+
+
+def test_every_rule_that_can_flag_has_a_suggestion():
+    from rulebook import load_rules, load_suggestions
+    suggestions = load_suggestions()
+    can_flag = {r["id"] for r in load_rules() if any(c.get("verdict") != "no_issue_found" for c in r["checks"])}
+    assert not can_flag - suggestions.keys(), "Add these to rulebook/suggestions.json"
+    assert all(text.strip().endswith(".") for text in suggestions.values())

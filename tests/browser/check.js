@@ -91,7 +91,7 @@ async function main() {
     expect(!unchecked || await page.getByText("This is not a pass").count() > 0, "unchecked parts are not shown as a pass");
     for (const entry of await page.locator(".entry.non_compliant, .entry.needs_review").all()) {
       const text = await entry.innerText();
-      if (!/What to change/.test(text) || !/Act|Code|Rules|Directions|section/i.test(text)) expect(false, "law and suggestion in: " + text.slice(0, 120));
+      if (!/What to change/.test(text) || !/act|code|rules|directions|circular|scheme|schedules|section/i.test(text)) expect(false, "law and suggestion in: " + text.slice(0, 120));
     }
     const [download] = await Promise.all([page.waitForEvent("download"), page.click("text=Download the Word report")]);
     expect(fs.statSync(await download.path()).size > 10000, "Word report downloads as " + download.suggestedFilename());

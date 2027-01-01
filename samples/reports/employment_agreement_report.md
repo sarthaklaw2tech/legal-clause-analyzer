@@ -2,7 +2,7 @@
 
 File: sample\_employment\_agreement.docx. Law tested as on 1 January 2027.
 
-> **NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved 0 of the 165. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
+> **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 165 rules. This is a first screen for a lawyer to check. It is not legal advice. The rules look for set wording, so they miss problems that are written in an unusual way.**
 
 ## 1. Summary
 
@@ -123,6 +123,7 @@ These were given by the person who ran the report. They were not checked against
 | **Law** | Indian Contract Act, 1872, section 27 |
 | **Finding** | The restriction on competing after the contract ends is void. |
 | **Reason** | Section 27 makes every agreement that restrains a person from a lawful profession, trade or business void to that extent. A short period or small area does not save it. The only exception in the section is the sale of goodwill. |
+| **What to change** | Remove the ban on working after the job ends. Protect the business with confidentiality terms instead. |
 | **Applies to** | Employment contracts |
 | **Where** | Clause 6. Restrictive Covenants |
 | **Wording** | Restrictive Covenants For 12 months after leaving, the Employee shall not:<br>a) work for a competitor of the Company in India;<br>b) solicit the Company’s clients; or<br>c) solicit the Company’s employees. |
@@ -136,6 +137,7 @@ These were given by the person who ran the report. They were not checked against
 | **Law** | Indian Contract Act, 1872, section 27 |
 | **Finding** | A ban on approaching clients or staff continues after the contract ends. |
 | **Reason** | Courts often refuse to enforce a ban on approaching any client, as a restraint of trade under section 27. Bans tied to confidential information, and no-hire terms between two businesses, have been upheld. Narrow the clause to those. |
+| **What to change** | Keep the restriction to the period of the contract. If it must continue, limit it to active solicitation for a short time and get legal advice. |
 | **Applies to** | All agreements |
 | **Where** | Clause 6. Restrictive Covenants |
 | **Wording** | Restrictive Covenants For 12 months after leaving, the Employee shall not:<br>a) work for a competitor of the Company in India;<br>b) solicit the Company’s clients; or<br>c) solicit the Company’s employees. |
@@ -170,6 +172,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Occupational Safety, Health and Working Conditions Code, 2020, section 6(1)(f) |
 | **Reason** | The employer must give every employee an appointment letter |
+| **What to change** | Give the employee an appointment letter, and mention it in the agreement. |
 | **Applies to** | Every appointment in a covered establishment |
 | **Rule** | EMP-01. Not yet reviewed. Source checked: Official |
 | **Source** | Safety and Working Conditions Code s.6(1)(f): https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf |
@@ -181,6 +184,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Indian Stamp Act, 1899, sections 17, 33, 35 |
 | **Reason** | Must be stamped before or at signing. Until duty and penalty are paid, it cannot be used in evidence. Penalty can be ten times the shortfall under the central Act. |
+| **What to change** | Pay the stamp duty before or at signing, and mention the e-stamp certificate or stamp paper in the document. |
 | **Applies to** | Any document chargeable with duty |
 | **Rule** | STA-01. Not yet reviewed. Source checked: Official |
 | **Source** | Stamp Act s.17, s.33, s.35: https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf |
@@ -192,6 +196,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Result** | Needs review. Severity: High |
 | **Law** | Companies Act, 2013, section 21 |
 | **Reason** | Authority to sign is not shown. Ask for the Board authorisation. |
+| **What to change** | Mention the Board resolution or other authority that lets the person sign for the company, and attach a copy. |
 | **Applies to** | A party is an Indian company |
 | **Words that led here** | Private Limited |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
@@ -210,6 +215,7 @@ These rules apply, but the wording alone cannot settle them. They were not teste
 | **Law** | State stamp schedules |
 | **Problem to look for** | The amount is lower than the table gives |
 | **Why it matters** | The agreement may be under-stamped. Confirm the rate on the State portal |
+| **What to do** | Compare the duty paid with the current rate on the State's stamp duty portal, and pay any shortfall before signing. |
 | **Applies to** | The duty paid is stated or visible |
 | **State rate** | Karnataka, for a first check only.<br>Rs 500 (Art. 5(j))<br>How checked: 2023 Bill text; lease rates Secondary |
 | **Notes** | UNCONFIRMED: the source was a copy or a commentary, in whole or in part. |
@@ -224,6 +230,7 @@ These rules apply, but the wording alone cannot settle them. They were not teste
 | **Law** | Code on Wages, 2019, section 2(y) |
 | **Problem to look for** | Listed exclusions are more than half of total pay |
 | **Why it matters** | The excess counts as wages, which can raise dues based on wages |
+| **What to do** | Compare the excluded allowances with total pay. If they are more than half, count the excess as wages when working out dues. |
 | **Applies to** | Pay is split into basic pay and allowances |
 | **Rule** | EMP-02. Not yet reviewed. Source checked: Official |
 | **Source** | Code on Wages s.2(y): https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf |

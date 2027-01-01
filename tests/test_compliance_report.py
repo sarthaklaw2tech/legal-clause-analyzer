@@ -164,7 +164,7 @@ def test_parse(fact, text, value):
 def test_one_command_writes_the_report(tmp_path):
     run = subprocess.run([sys.executable, "-m", "compliance_report", str(SAMPLES / "sample_services_agreement.docx"),
                           "--agreement-type", "services", "--state", "Delhi", "-o", str(tmp_path / "out.docx")],
-                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL)
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", input="")
     assert run.returncode == 0, run.stderr
     assert "Facts still missing: Supplier's size (MSMED Act)" in run.stdout
     assert (tmp_path / "out.docx").exists()

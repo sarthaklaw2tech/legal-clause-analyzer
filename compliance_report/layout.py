@@ -40,8 +40,8 @@ def layout(report):
     blocks.append(("para", f"File: {report.source}. Law tested as on {report.as_of.day} {report.as_of:%B %Y}."))
     notice = "This is a first screen for a lawyer to check. It is not legal advice."
     if report.reviewed < report.rule_count:
-        notice = (f"NOT YET REVIEWED: the rules behind this report are drafts. A lawyer has approved {report.reviewed} "
-                  f"of the {report.rule_count}. " + notice)
+        notice = (f"NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved {report.reviewed} "
+                  f"of the {report.rule_count} rules. " + notice)
     blocks.append(("notice", notice + " The rules look for set wording, so they miss problems that are "
                                       "written in an unusual way."))
     blocks += _summary(report) + _facts(report) + _clauses(report) + _missing(report) + _manual(report)
@@ -95,13 +95,17 @@ def _clauses(report):
                 ("Law", law(f)),
                 ("Finding", f["finding"]),
                 *([("Tested for", f["looks_for"]), ("Why it matters", f["reason"])] if settled
-                  else [("Reason", f["reason"])]),
+                  else [("Reason", f["reason"]), *_change(f)]),
                 ("Applies to", f["applies"]),
                 *_depends(f),
                 ("Where", f["where"]),
                 ("Wording", f["quote"]),
                 *_common(f)]))
     return blocks
+
+
+def _change(f):
+    return [("What to change", f["suggestion"])] if f.get("suggestion") else []
 
 
 def _depends(f):
@@ -126,7 +130,7 @@ def _missing(report):
     for f in report.missing:
         blocks += [("subheading", f["finding"]),
                    ("fields", [("Result", f"Needs review. Severity: {f['severity']}"), ("Law", law(f)),
-                               ("Reason", f["reason"]), ("Applies to", f["applies"]),
+                               ("Reason", f["reason"]), *_change(f), ("Applies to", f["applies"]),
                                *([("Words that led here", ", ".join(f["evidence"]))] if f["evidence"] else []),
                                *_common(f)])]
     return blocks
@@ -139,7 +143,8 @@ def _manual(report):
         return blocks[:1] + [("para", "None of the rules that ran needs a check by hand.")]
     for f in report.manual:
         fields = [("Result", f"Not tested. Severity: {f['severity']}"), ("Law", law(f)),
-                  ("Problem to look for", f["looks_for"]), ("Why it matters", f["reason"]), ("Applies to", f["applies"])]
+                  ("Problem to look for", f["looks_for"]), ("Why it matters", f["reason"]),
+                  *([("What to do", f["suggestion"])] if f.get("suggestion") else []), ("Applies to", f["applies"])]
         if f.get("rates"):
             fields.append(("State rate", _rates(report.facts, f["rates"])))
         blocks += [("subheading", f"{law(f)}: {f['applies']}"), ("fields", fields + _common(f))]

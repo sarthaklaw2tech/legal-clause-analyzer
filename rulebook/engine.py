@@ -15,6 +15,7 @@ from pathlib import Path
 
 RULES_DIR = Path(__file__).with_name("rules")
 STAMP_RATES_PATH = Path(__file__).with_name("stamp_rates.json")
+SUGGESTIONS_PATH = Path(__file__).with_name("suggestions.json")
 
 AREAS = {"validity", "money_tax", "data_ip", "liability_competition", "disputes",
          "stamp_duty", "employment", "services", "lease", "loan"}
@@ -185,6 +186,11 @@ def load_rules(path=RULES_DIR):
     if not rules:
         raise ValueError(f"No rules found in {path}")
     return validate_rules(rules)
+
+
+def load_suggestions(path=SUGGESTIONS_PATH):
+    """What to change in the contract, in plain words, for each rule id. These are drafts, like the rules."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def _limit_hits(found, limit, above, within):
