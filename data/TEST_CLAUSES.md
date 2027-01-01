@@ -28,6 +28,36 @@ change a rule just to pass one of them.
 python scripts/measure_agreement_types.py
 ```
 
+## Clauses the rule writers did not see
+
+`unseen_clauses.csv` (160) and `unseen_clauses_fresh.csv` (80) hold made-up
+clauses that were kept away from the people and tools writing the rules until
+they were scored. Labels are `non_compliant`, `needs_review` or `compliant`, and
+all are drafts. Clauses on personal data are labelled as if the main duties of
+the DPDP Act, 2023 already applied.
+
+```
+python scripts/measure_unseen.py --reader                                     # both sets, as the page works
+python scripts/measure_unseen.py                                              # both sets, rules alone
+python scripts/measure_unseen.py --test-set data/unseen_clauses_fresh.csv     # one set
+```
+
+| First set (160 clauses) | 64 violations flagged | of these, called non-compliant | 32 risky flagged | Lawful clauses called non-compliant / sent for review, of 64 |
+|---|---|---|---|---|
+| Before the rules were widened (e6b6bac) | 21 | 17 | 13 | 0 / 1 |
+| Rules widened (41899b8) | 36 | 31 | 16 | 1 / 5 |
+| Wrong flags fixed (aed336b) | 36 | 31 | 16 | 0 / 1 |
+| With the everyday-wording reader (8316051) | 50 | 31 | 18 | 0 / 2 |
+
+| Fresh set (80 clauses), version 8316051 | 24 violations flagged | of these, called non-compliant | 8 risky flagged | Lawful clauses called non-compliant / sent for review, of 48 |
+|---|---|---|---|---|
+| Rules alone | 12 | 8 | 3 | 0 / 1 |
+| With the everyday-wording reader | 17 | 8 | 4 | 0 / 2 |
+
+Now that they are published, these clauses are no longer unseen. A later version
+of the rules needs new clauses for a fair score. Please do not edit the files: a
+test checks that they have not changed. Record corrected labels in a new file.
+
 ## Review a label
 
 Set `review_status` to `approved`, or correct the row and then approve it. Use
