@@ -51,7 +51,7 @@ def layout(report):
     notice = "This is a first screen for a lawyer to check. It is not legal advice."
     if report.reviewed < report.rule_count:
         notice = (f"NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved {report.reviewed} "
-                  f"of the {report.rule_count} rules. " + notice)
+                  f"of the {report.rule_count} rules. In tests, only about half of the findings on real documents were fair. " + notice)
     blocks.append(("notice", notice + " It can miss problems, above all those written in an unusual way."))
     blocks.append(("para", report.meaning_reader["note"]))
     blocks += _summary(report) + _facts(report) + _clauses(report) + _missing(report) + _manual(report)

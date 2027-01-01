@@ -257,7 +257,7 @@ function showResult(r) {
     el("p", { class: "file" }, `${r.title === r.source ? "" : r.title + ". "}File: ${r.source}. Law tested as on ${r.as_of}.`),
     summary(r, count),
     r.reviewed < r.rule_count ? el("p", { class: "draft" }, el("b", {}, "Not yet reviewed. "),
-      `The rules and suggestions are drafts. A lawyer has approved ${r.reviewed} of the ${r.rule_count} rules. They can miss a problem or raise a false one. Ask a lawyer before you rely on this result.`) : "",
+      `The rules and suggestions are drafts. A lawyer has approved ${r.reviewed} of the ${r.rule_count} rules. In tests, only about half of the findings on real documents were fair, and the checker missed some problems. Ask a lawyer before you rely on this result.`) : "",
     r.reading_notes.length ? el("div", { class: "reading" }, el("b", {}, "Check these against the original file"),
       el("ul", {}, r.reading_notes.map((n) => el("li", {}, n)))) : "",
     r.meaning_reader && r.meaning_reader.note ? el("p", { class: "file" }, r.meaning_reader.note) : "",
