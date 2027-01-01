@@ -32,7 +32,11 @@
         ],
         "none_of": [
           "\\bshall be (?:finally )?(?:referred|settled|resolved|submitted)",
-          "\\b(?:either|any) (?:party|side|of the parties)\\b.{0,60}\\b(?:may|can)\\b"
+          "\\b(?:either|any) (?:party|side|of the parties)\\b.{0,60}\\b(?:may|can)\\b",
+          "\\bjudgment upon\\b|\\bif (?:the )?(?:both )?parties (?:cannot|do not|both|are unable to)?\\b.{0,20}\\bagree\\b.{0,60}\\b(?:arbitrators?|location|panel|seat|venue)\\b|\\bif both parties agree\\b|\\bas the case may be\\b|\\bappeal procedure\\b|\\barbitration may be\\b",
+          "\\band may be entered\\b|\\bdetermination of the arbitral\\b",
+          "\\bhearing brief\\b|\\bpost-hearing\\b|\\bmay be used in a court\\b|\\bto (?:the )?arbitrator",
+          "\\boptional appellate\\b|\\bappealed pursuant\\b"
         ],
         "finding": "Arbitration is optional, not binding."
       },
@@ -56,7 +60,11 @@
           "\\bif (?:they|both|the parties|both parties)\\b.{0,20}\\b(?:desire|wish|agree|choose|want|like|decide)\\b|\\b(?:may|can|could)\\b.{0,20}\\b(?:be tried|consider\\w*|try|opt|explore\\w*|be used|be considered)\\b|\\bthe parties (?:may|can|could)\\b.{0,60}\\barbitrat|\\boptional\\b|\\barbitration\\b.{0,15}\\b(?:can|may) be\\b"
         ],
         "none_of": [
-          "\\b(?:shall (?:be )?(?:finally )?(?:refer\\w*|settle\\w*|resolv\\w*|submit\\w*)|either party|any party|seat|venue|held|extend\\w*|number of|appoint\\w*|language|arbitrator may)\\b"
+          "\\b(?:shall (?:be )?(?:finally )?(?:refer\\w*|settle\\w*|resolv\\w*|submit\\w*)|either party|any party|seat|venue|held|extend\\w*|number of|appoint\\w*|language|arbitrator may)\\b",
+          "\\bjudgment upon\\b|\\bif (?:the )?(?:both )?parties (?:cannot|do not|both|are unable to)?\\b.{0,20}\\bagree\\b.{0,60}\\b(?:arbitrators?|location|panel|seat|venue)\\b|\\bif both parties agree\\b|\\bas the case may be\\b|\\bappeal procedure\\b|\\barbitration may be\\b",
+          "\\band may be entered\\b|\\bdetermination of the arbitral\\b",
+          "\\bhearing brief\\b|\\bpost-hearing\\b|\\bmay be used in a court\\b|\\bto (?:the )?arbitrator",
+          "\\boptional appellate\\b|\\bappealed pursuant\\b"
         ],
         "finding": "Arbitration is optional, not binding."
       },
@@ -68,7 +76,11 @@
           "\\b(?:try|consider|explore|think about|look at|attempt|discuss)\\b|\\bif (?:both|they|the parties)\\b.{0,15}\\b(?:find|feel|think|agree|want|wish|like|consider|choose)\\b"
         ],
         "none_of": [
-          "\\b(?:shall be (?:referred|resolved|settled|decided)|seat|mediation|fails?|conciliation|number of|appoint\\w*|failing|unable)\\b"
+          "\\b(?:shall be (?:referred|resolved|settled|decided)|seat|mediation|fails?|conciliation|number of|appoint\\w*|failing|unable)\\b",
+          "\\bjudgment upon\\b|\\bif (?:the )?(?:both )?parties (?:cannot|do not|both|are unable to)?\\b.{0,20}\\bagree\\b.{0,60}\\b(?:arbitrators?|location|panel|seat|venue)\\b|\\bif both parties agree\\b|\\bas the case may be\\b|\\bappeal procedure\\b|\\barbitration may be\\b",
+          "\\band may be entered\\b|\\bdetermination of the arbitral\\b",
+          "\\bhearing brief\\b|\\bpost-hearing\\b|\\bmay be used in a court\\b|\\bto (?:the )?arbitrator",
+          "\\boptional appellate\\b|\\bappealed pursuant\\b"
         ],
         "finding": "The clause does not bind the parties to arbitrate."
       }
@@ -106,7 +118,10 @@
           "\\b(?:appointed|nominated|named|selected|chosen)\\b.{0,20}\\bby (?:the )?(?:\\w+'s )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|managing director|chairman|director|owner|first party|second party|franchisor|authority)\\b.{0,40}\\b(?:shall|may|will|has the right to|is entitled to)\\b.{0,30}\\b(?:appoint|nominate|select|choose)|\\b(?:managing director|director|chairman|officer|nominee)\\b.{0,60}\\b(?:shall|will)\\b.{0,20}\\b(?:act as|be) (?:the )?(?:sole )?arbitrator"
         ],
         "none_of": [
-          "\\bmutual|\\bjoint|\\bboth parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint"
+          "\\bmutual|\\bjoint|\\bboth parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -131,7 +146,10 @@
           "\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|seller|vendor|agency|managing director|chairman|director|owner|first party|second party|franchisor|authority|firm|management)(?:'s)?(?: (?:managing director|chairman|director|ceo|head|board))?\\b.{0,30}\\b(?:shall|may|will|can|alone|has the right to|is entitled to)\\b.{0,40}\\b(?:name|nominate|appoint|pick|choose|select|decide)\\b"
         ],
         "none_of": [
-          "\\bmutual|\\bjoint|\\bboth (?:the )?parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint|\\btogether\\b"
+          "\\bmutual|\\bjoint|\\bboth (?:the )?parties\\b|\\beach (?:party|side)\\b|\\bconsent of (?:both|the other)|\\bhigh court\\b|\\bother party\\b.{0,20}\\bappoint|\\btogether\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -155,7 +173,10 @@
           "\\b(?:nominat\\w*|designat\\w*|appoint\\w*|chosen|picked|select\\w*|named|decided)\\b.{0,15}\\bby\\b.{0,15}\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b(?:'s (?:\\w+ ){1,3})?.{0,20}\\b(?:shall|will|may|can|alone|to)\\b.{0,15}\\b(?:nominate|designate|appoint|choose|pick|select|name)\\b.{0,60}\\b(?:arbitrat\\w*|person|tribunal)\\b|\\b(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)\\b.{0,60}\\b(?:shall|will|to) (?:act as|be|sit as) (?:the |an )?(?:sole |only )?arbitrator\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|each (?:party|side)|consent of (?:both|the other)|high court|supreme court|institution|centre|council|other party|together|court|by the parties|agreed)\\b"
+          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|each (?:party|side)|consent of (?:both|the other)|high court|supreme court|institution|centre|council|other party|together|court|by the parties|agreed)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -167,7 +188,10 @@
           "\\b(?:arbitration|arbitrator)\\b.{0,15}\\b(?:of|by|shall be|will be|is)\\b.{0,6}\\b(?:the )?(?:\\w+ )?(?:chairman|managing director|director|ceo|general manager|chief \\w+|secretary|president|head|officer|engineer|commissioner|legal head|manager)\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|high court|supreme court|institution|centre|council|independent|together|arbitrator association)\\b"
+          "\\b(?:mutual\\w*|joint\\w*|both (?:the )?(?:parties|sides)|high court|supreme court|institution|centre|council|independent|together|arbitrator association)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -178,7 +202,10 @@
           "\\b(?:our|the company's|the bank's|the lender's|the client's|the employer's|the landlord's|the owner's)\\b.{0,15}\\b(?:lawyer|advocate|accountant|manager|director|solicitor|counsel|partner|nominee|officer|consultant|auditor|brother|friend)\\b.{0,15}\\b(?:will|shall|is|to|acts?)\\b.{0,15}\\barbitrat\\w*"
         ],
         "none_of": [
-          "\\b(?:not|never)\\b"
+          "\\b(?:not|never)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -190,7 +217,10 @@
           "\\barbitrat\\w*"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|joint\\w*|both|each|high court|institution|centre|together|agree\\w*|consent|other party)\\b"
+          "\\b(?:mutual\\w*|joint\\w*|both|each|high court|institution|centre|together|agree\\w*|consent|other party)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -202,7 +232,10 @@
           "\\b(?:shall|will|must|may) be (?:an? |the )?(?:\\w+ )?(?:employee|officer|director|partner|manager|adviser|consultant|lawyer|nominee|staff member|representative) of (?:the )?(?:client|company|employer|lender|bank|lessor|landlord|owner|buyer|seller|franchisor|principal|vendor|supplier)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|neither|former)\\b"
+          "\\b(?:not|never|neither|former)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -214,7 +247,10 @@
           "\\b(?:nominat\\w*|appoint\\w*|select\\w*|chosen|choos\\w*|nam(?:e|ed|es)|pick\\w*|designat\\w*)\\b.{0,25}\\bby\\b.{0,15}\\b(?:(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director)(?: for the time being)? (?:of|at) (?:the )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)'s (?:\\w+ )?(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director))\\b|\\b(?:(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director)(?: for the time being)? (?:of|at) (?:the )?(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)'s (?:\\w+ )?(?:chief [\\w ]{3,20}|c\\.?e\\.?o\\.?|c\\.?f\\.?o\\.?|md|president|secretary|head|board(?: of directors)?|general counsel|general manager|executive director|principal officer|founder|promoter|proprietor|managing partner|manager|director))\\b.{0,15}\\b(?:shall|will|may|can|must|has the right to)\\b.{0,15}\\b(?:nominat\\w*|appoint\\w*|select\\w*|chosen|choos\\w*|nam(?:e|ed|es)|pick\\w*|designat\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:mutual\\w*|joint\\w*|both|each (?:party|side)|consent of|high court|supreme court|institution\\w*|centre|council|neither|never|not|association|chamber|independent)\\b"
+          "\\b(?:mutual\\w*|joint\\w*|both|each (?:party|side)|consent of|high court|supreme court|institution\\w*|centre|council|neither|never|not|association|chamber|independent)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "One side appoints the arbitrator, or its own officer is the arbitrator."
       },
@@ -226,7 +262,10 @@
           "\\b(?:brother|sister|son|daughter|father|mother|wife|husband|spouse|uncle|aunt|nephew|niece|cousin|parent|relative|kinsman|family member|(?:father|mother|brother|sister|son|daughter)-in-law)(?:-in-law)? (?:of|to) (?:the |one of the |one )?(?:\\w+ ){0,5}?(?:(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|party|parties|partners?|directors?|promoters?|mr|mrs|ms)\\b|\\b(?:(?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|developer|principal|service provider|first party|second party|borrower|tenant|lessee|distributor|manufacturer|firm)|director|partner|promoter|proprietor|owner)'s (?:\\w+ )?(?:brother|sister|son|daughter|father|mother|wife|husband|spouse|uncle|aunt|nephew|niece|cousin|parent|relative|kinsman|family member|(?:father|mother|brother|sister|son|daughter)-in-law)\\b"
         ],
         "none_of": [
-          "\\b(?:no|not|never|neither|nor|disclos\\w*|disqualif\\w*|ineligib\\w*|challeng\\w*|unless|who is not)\\b"
+          "\\b(?:no|not|never|neither|nor|disclos\\w*|disqualif\\w*|ineligib\\w*|challeng\\w*|unless|who is not)\\b",
+          "\\bsecretary to (?:the )?government\\b|\\bby the (?:first )?two\\b|\\b(?:president|chairman) of (?:the )?(?:\\w+ ){0,3}(?:court|council|chamber|commission|institute|association|centre|center)\\b|\\bfirst two arbitrators\\b",
+          "\\bby agreement of\\b|\\bparty-appointed\\b",
+          "\\bassociation's\\b|\\brequested to appoint\\b"
         ],
         "finding": "The arbitrator is a close relative of one side.",
         "reason": "A person with a close family tie to a party, or to someone who controls it, cannot act as arbitrator (section 12(5) and the Seventh Schedule). The parties can waive this only in writing, after the dispute has arisen."
@@ -271,7 +310,10 @@
           "\\barbitrat",
           "\\bpanel\\b.{0,100}\\b(?:prepared|maintained|drawn|kept|provided|proposed|of)\\b.{0,40}\\b(?:by|the)\\b"
         ],
-        "finding": "The arbitrator must come from a panel one side prepared."
+        "finding": "The arbitrator must come from a panel one side prepared.",
+        "none_of": [
+          "\\bpanel (?:will|shall|may|has)\\b|\\bpanel,? with costs\\b|\\bpanel of (?:three|3|one)\\b"
+        ]
       },
       {
         "type": "clause",
@@ -282,7 +324,8 @@
           "\\b(?:our|maintained|prepared|drawn|provided|kept|made|given|supplied|its|by the (?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us)|of the (?:company|employer|lender|bank|lessor|licensor|landlord|client|customer|contractor|supplier|buyer|purchaser|seller|vendor|agency|owner|franchisor|authority|firm|management|department|corporation|institute|society|board|developer|government|university|trust|principal|(?:managing |general |executive )?director|chairman|ceo|(?:chief|superintending|executive) engineer|general manager|manager|secretary|president|commissioner|we|us))\\b"
         ],
         "none_of": [
-          "\\b(?:institution|centre|council|high court|court|mutual\\w*|both)\\b"
+          "\\b(?:institution|centre|council|high court|court|mutual\\w*|both)\\b",
+          "\\bpanel (?:will|shall|may|has)\\b|\\bpanel,? with costs\\b|\\bpanel of (?:three|3|one)\\b"
         ],
         "finding": "The arbitrator must come from a panel one side prepared."
       }
@@ -316,7 +359,9 @@
           "\\barbitra"
         ],
         "none_of": [
-          "\\bthird\\b|\\bpresiding\\b|\\bumpire\\b|\\bthree\\b"
+          "\\bthird\\b|\\bpresiding\\b|\\bumpire\\b|\\bthree\\b",
+          "\\bfirst two\\b|\\bchief arbitrator\\b|\\btwo arbitrators (?:are|so|thus)\\b",
+          "\\bthird arbitrator\\b|\\bso appointed\\b"
         ],
         "finding": "The number of arbitrators is even."
       },
@@ -327,7 +372,9 @@
           "\\b(?:two|four|six|2|4|6)(?: \\(\\d+\\))? arbitrators\\b"
         ],
         "none_of": [
-          "\\b(?:third|presiding|umpire|three|third|another|odd|so appointed|appointed arbitrators)\\b"
+          "\\b(?:third|presiding|umpire|three|third|another|odd|so appointed|appointed arbitrators)\\b",
+          "\\bfirst two\\b|\\bchief arbitrator\\b|\\btwo arbitrators (?:are|so|thus)\\b",
+          "\\bthird arbitrator\\b|\\bso appointed\\b"
         ],
         "finding": "The number of arbitrators is even."
       },
@@ -339,7 +386,9 @@
           "\\b(?:these two|the two|both)\\b.{0,15}\\b(?:decide|hear|give|make)\\b"
         ],
         "none_of": [
-          "\\b(?:third|umpire|presiding)\\b"
+          "\\b(?:third|umpire|presiding)\\b",
+          "\\bfirst two\\b|\\bchief arbitrator\\b|\\btwo arbitrators (?:are|so|thus)\\b",
+          "\\bthird arbitrator\\b|\\bso appointed\\b"
         ],
         "finding": "The number of arbitrators is even."
       },
@@ -351,7 +400,9 @@
           "\\b(?:two|four|six|2|4|6|even number of) (?:members?|persons?|arbitrators?|people|nominees)\\b"
         ],
         "none_of": [
-          "\\b(?:third|umpire|presiding|one or|three|two arbitrators (?:so )?(?:appointed|shall|will) (?:appoint|choose|select))\\b"
+          "\\b(?:third|umpire|presiding|one or|three|two arbitrators (?:so )?(?:appointed|shall|will) (?:appoint|choose|select))\\b",
+          "\\bfirst two\\b|\\bchief arbitrator\\b|\\btwo arbitrators (?:are|so|thus)\\b",
+          "\\bthird arbitrator\\b|\\bso appointed\\b"
         ],
         "finding": "The number of arbitrators is even."
       }
@@ -572,7 +623,10 @@
           "\\barbitrat",
           "\\bno interest\\b|\\bnot award\\b.{0,30}\\binterest\\b"
         ],
-        "finding": "Interest on the claim is barred."
+        "finding": "Interest on the claim is barred.",
+        "none_of": [
+          "\\bemd\\b|\\bearnest\\b|\\bdeposit\\b|\\bbid(?:ders?)?\\b|\\bperformance\\b"
+        ]
       },
       {
         "type": "clause",
@@ -582,7 +636,8 @@
           "\\b(?:arbitra\\w*|tribunal|award\\w*|claims?)\\b"
         ],
         "none_of": [
-          "\\b(?:conflict|interested|without prejudice|unless|except|penal|personal interest|financial interest|best interest)\\b|\\binterest in\\b"
+          "\\b(?:conflict|interested|without prejudice|unless|except|penal|personal interest|financial interest|best interest)\\b|\\binterest in\\b",
+          "\\bemd\\b|\\bearnest\\b|\\bdeposit\\b|\\bbid(?:ders?)?\\b|\\bperformance\\b"
         ],
         "finding": "Interest on the claim is barred."
       },
@@ -594,7 +649,8 @@
           "\\b(?:cannot|not|never|no)\\b.{0,25}\\b(?:add|grant|give|award|allow|order)\\b.{0,15}\\binterest\\b"
         ],
         "none_of": [
-          "\\b(?:unless|except|conflict)\\b"
+          "\\b(?:unless|except|conflict)\\b",
+          "\\bemd\\b|\\bearnest\\b|\\bdeposit\\b|\\bbid(?:ders?)?\\b|\\bperformance\\b"
         ],
         "finding": "Interest on the claim is barred."
       }
@@ -803,7 +859,13 @@
         ],
         "none_of": [
           "\\bguarantee\\b|\\bmediat|\\bnegotiat|\\barbitrat",
-          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b"
+          "\\bnot barred\\b|\\bclaim form\\b|\\blater claim\\b",
+          "\\bpetition|\\bnot (?:be )?(?:dismissed|withdrawn|discharged|stayed)|\\b(?:right|entitled) to (?:intervene|defend)|\\badvise the other|\\bindictment|\\bdenied claim|\\bsuch review\\b|\\binfring|\\bnotify\\b.{0,40}\\bdesire\\b|\\bmeet\\b.{0,40}\\bresolve\\b|\\bdisagreement is not resolved|\\blevy\\b|\\bshall be responsible for defending\\b|\\bregular (?:service|employment|appointment)|\\bclaim\\b.{0,30}\\b(?:absorption|regulari[sz]ation|permanen\\w*|employment)\\b",
+          "\\bwithin no more than \\d+ hours\\b",
+          "\\b(?:remove|discharge|dismissal of) (?:such|any such)\\b|\\blien\\b|\\bdrawings\\b|\\bwhich any releasor\\b",
+          "\\bdecision shall be rendered\\b",
+          "\\bagrees not to raise any objection\\b|\\bseeking such an appointment\\b|\\bcommenced against it\\b",
+          "\\bmay initiate arbitration\\b"
         ],
         "duration": {
           "before": "\\b(?:within|after|beyond|more than|later than|expiry of)(?: a)?(?: period of)?",
@@ -841,7 +903,12 @@
         ],
         "finding": "The limitation period is waived or ignored.",
         "none_of": [
-          "\\bwithin\\b.{0,30}\\b(?:limitation|time allowed)\\b|\\bprescribed (?:by|under)\\b.{0,15}\\blaw\\b"
+          "\\bwithin\\b.{0,30}\\b(?:limitation|time allowed)\\b|\\bprescribed (?:by|under)\\b.{0,15}\\blaw\\b",
+          "\\bpetition|\\bnot (?:be )?(?:dismissed|withdrawn|discharged|stayed)|\\b(?:right|entitled) to (?:intervene|defend)|\\badvise the other|\\bindictment|\\bdenied claim|\\bsuch review\\b|\\binfring|\\bnotify\\b.{0,40}\\bdesire\\b|\\bmeet\\b.{0,40}\\bresolve\\b|\\bdisagreement is not resolved|\\blevy\\b|\\bshall be responsible for defending\\b|\\bregular (?:service|employment|appointment)|\\bclaim\\b.{0,30}\\b(?:absorption|regulari[sz]ation|permanen\\w*|employment)\\b",
+          "\\b(?:remove|discharge|dismissal of) (?:such|any such)\\b|\\blien\\b|\\bdrawings\\b|\\bwhich any releasor\\b",
+          "\\bnotified promptly\\b|\\bopportunity to defend\\b",
+          "\\bagrees not to raise any objection\\b|\\bseeking such an appointment\\b|\\bcommenced against it\\b",
+          "\\bmake no claim to\\b"
         ]
       },
       {
@@ -852,7 +919,12 @@
           "\\b(?:even (?:after|if)\\b.{0,25}\\b(?:[4-9]|[1-9]\\d|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|many)\\b.{0,5}\\byears|no matter how (?:late|long|much time|many years)|however (?:late|long|old)|without any limit of time|(?:law|act|period|bar|defence|plea) of limitation\\b.{0,30}\\b(?:not|waived?|never)|(?:waives?|not (?:raise|plead|take))\\b.{0,40}\\blimitation\\b)"
         ],
         "none_of": [
-          "\\b(?:confiden\\w*|liabilit\\w*|warranty)\\b"
+          "\\b(?:confiden\\w*|liabilit\\w*|warranty)\\b",
+          "\\bpetition|\\bnot (?:be )?(?:dismissed|withdrawn|discharged|stayed)|\\b(?:right|entitled) to (?:intervene|defend)|\\badvise the other|\\bindictment|\\bdenied claim|\\bsuch review\\b|\\binfring|\\bnotify\\b.{0,40}\\bdesire\\b|\\bmeet\\b.{0,40}\\bresolve\\b|\\bdisagreement is not resolved|\\blevy\\b|\\bshall be responsible for defending\\b|\\bregular (?:service|employment|appointment)|\\bclaim\\b.{0,30}\\b(?:absorption|regulari[sz]ation|permanen\\w*|employment)\\b",
+          "\\b(?:remove|discharge|dismissal of) (?:such|any such)\\b|\\blien\\b|\\bdrawings\\b|\\bwhich any releasor\\b",
+          "\\bnotified promptly\\b|\\bopportunity to defend\\b",
+          "\\bagrees not to raise any objection\\b|\\bseeking such an appointment\\b|\\bcommenced against it\\b",
+          "\\bmake no claim to\\b"
         ],
         "finding": "The limitation period is waived or ignored."
       }
@@ -1047,7 +1119,8 @@
         ],
         "none_of": [
           "\\binterim\\b|\\binjunct|\\bset aside|\\bsection (?:9|11|34|37)|\\benforce|\\bsupervis|\\bsubject to (?:the )?arbitrat|\\bseat\\b|\\baward\\b|\\bappoint",
-          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b"
+          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b",
+          "\\b(?:held|order|orders|judgment|decree)\\b.{0,70}\\bcourt or arbitrat|\\bcompetent court or arbitrat|\\bhas been instituted\\b"
         ],
         "finding": "The same disputes can go to arbitration or to a court.",
         "reason": "A clause that offers both can be read as no binding agreement to arbitrate (Wellington Associates v. Kirit Mehta, 2000). Choose one. If it is arbitration, leave the courts only interim relief and supervision."
@@ -1061,7 +1134,8 @@
         ],
         "none_of": [
           "\\b(?:award|interim|appoint\\w*|pending|proceedings (?:or|against)|no (?:suit|arbitration|litigation)|insolven\\w*|threatened|order of|costs?|tribunal or court|in aid|litigation or arbitration|neither|not|notice)\\b",
-          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b"
+          "\\b(?:jointly|together|both parties|mutual\\w*)\\b.{0,80}\\b(?:fail\\w*|cannot|can not|do(?:es)? not|unable)\\b",
+          "\\b(?:held|order|orders|judgment|decree)\\b.{0,70}\\bcourt or arbitrat|\\bcompetent court or arbitrat|\\bhas been instituted\\b"
         ],
         "finding": "The same disputes can go to arbitration or to a court."
       }
@@ -1100,7 +1174,8 @@
           "\\b(?:court|ground|whatsoever|any|section 34)\\b"
         ],
         "none_of": [
-          "\\bexcept\\b|\\bunless\\b|\\bsave\\b|\\bother than\\b|\\bin accordance with\\b|\\bsubject to\\b|\\bas (?:provided|permitted)"
+          "\\bexcept\\b|\\bunless\\b|\\bsave\\b|\\bother than\\b|\\bin accordance with\\b|\\bsubject to\\b|\\bas (?:provided|permitted)",
+          "\\bobjection to (?:the )?(?:jurisdiction|venue)|\\b(?:punitive|consequential|exemplary)\\b"
         ],
         "finding": "The award cannot be challenged in court at all.",
         "reason": "An award is final and binding subject to Part I of the Act (section 35), and that Part lets a court set an award aside on limited grounds (section 34)."
@@ -1155,7 +1230,8 @@
           "\\b(?:no|not|never|nobody|cannot|waives?|gives? up|relinquish\\w*|nor)\\b.{0,60}\\b(?:challeng\\w*|set\\w* aside|go(?:es)? to court|question\\w*|contest\\w*|object\\w*)\\b"
         ],
         "none_of": [
-          "\\b(?:subject to|except|unless|section 34|save|other than|within|does not|interest|extent)\\b"
+          "\\b(?:subject to|except|unless|section 34|save|other than|within|does not|interest|extent)\\b",
+          "\\bobjection to (?:the )?(?:jurisdiction|venue)|\\b(?:punitive|consequential|exemplary)\\b"
         ],
         "finding": "The award cannot be challenged in court at all."
       },
@@ -1167,7 +1243,8 @@
           "\\b(?:no|neither|not|never|cannot|nobody)\\b.{0,30}\\b(?:apply|ask|move|seek|file|petition|approach)\\b.{0,25}\\b(?:set(?:ting)? aside|cancel\\w*|overturn\\w*|appeal|challeng\\w*|against)\\b"
         ],
         "none_of": [
-          "\\b(?:unless|except|section 34|beyond)\\b"
+          "\\b(?:unless|except|section 34|beyond)\\b",
+          "\\bobjection to (?:the )?(?:jurisdiction|venue)|\\b(?:punitive|consequential|exemplary)\\b"
         ],
         "finding": "The parties give up the right to challenge the award."
       },
@@ -1180,7 +1257,8 @@
           "\\b(?:every|all|any|each)\\b.{0,12}\\b(?:remed\\w*|rights?|challenge|objections?|recourse|appeal)\\b"
         ],
         "none_of": [
-          "\\b(?:subject to|except|unless|interest|does not)\\b"
+          "\\b(?:subject to|except|unless|interest|does not)\\b",
+          "\\bobjection to (?:the )?(?:jurisdiction|venue)|\\b(?:punitive|consequential|exemplary)\\b"
         ],
         "finding": "The award cannot be challenged in court at all."
       }

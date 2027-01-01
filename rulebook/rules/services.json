@@ -242,7 +242,10 @@
         "none_of": [
           "\\b(?:pay|paid|invoices?|bills?|leave|resign\\w*|policy)\\b",
           "\\bhereby accepts?\\b|\\baccepts? the (?:\\w+ )?(?:right|licen[cs]e|appointment|engagement)",
-          "\\b(?:pay|payment|remit)\\b.{0,40}\\bacceptance\\b"
+          "\\b(?:pay|payment|remit)\\b.{0,40}\\bacceptance\\b",
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
         ],
         "duration": {
           "before": "\\b(?:has|have|gets?|within|in|after|up to|period of)(?: a)?(?: period of)?(?: up to)?",
@@ -276,7 +279,10 @@
           "<<at_will>>|\\bwhenever\\b|\\bany ?time\\b|\\bfor any reason\\b|\\bwithout (?:giving )?(?:any )?reasons?\\b"
         ],
         "none_of": [
-          "\\b(?:not|never|cannot|defect\\w*|if it does not|written reasons|within)\\b"
+          "\\b(?:not|never|cannot|defect\\w*|if it does not|written reasons|within)\\b",
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
         ],
         "finding": "The client can reject work without a standard or time limit."
       },
@@ -290,7 +296,10 @@
           "\\b(?:client|customer|buyer|company|owner)\\b"
         ],
         "none_of": [
-          "\\b(?:criteria|specifications? in|written reasons|terminat\\w*|within \\w+ days)\\b"
+          "\\b(?:criteria|specifications? in|written reasons|terminat\\w*|within \\w+ days)\\b",
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
         ],
         "finding": "The client can reject work without a standard or time limit."
       },
@@ -302,7 +311,10 @@
           "\\b(?:do(?:es)? not like|not (?:happy|pleased|satisfied)|unhappy|dislikes?|discretion|(?:not|need not|without)\\b.{0,15}\\b(?:stat\\w*|say\\w*|giv\\w*|explain\\w*)\\b.{0,12}\\b(?:why|reasons?))\\b"
         ],
         "none_of": [
-          "\\b(?:specification|within \\w+ days|criteria)\\b"
+          "\\b(?:specification|within \\w+ days|criteria)\\b",
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
         ],
         "finding": "The client can reject work without a standard or time limit."
       },
@@ -313,7 +325,12 @@
           "\\b(?:final say|last word|sole judge|only judge|decides alone|alone (?:shall |will )?decides?)\\b",
           "\\b(?:work|deliverables?|services?|quality|output|results?|designs?|goods)\\b"
         ],
-        "finding": "The client can reject work without a standard or time limit."
+        "finding": "The client can reject work without a standard or time limit.",
+        "none_of": [
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
+        ]
       },
       {
         "type": "clause",
@@ -324,7 +341,10 @@
           "\\b(?:any (?:later )?(?:date|time|stage|point)|only when|only if|until|refund|fee back|money back|later)\\b"
         ],
         "none_of": [
-          "\\b(?:specification|criteria|within \\w+ days|agreed standard|consumer|guarantee period)\\b"
+          "\\b(?:specification|criteria|within \\w+ days|agreed standard|consumer|guarantee period)\\b",
+          "\\bpublicity\\b|\\bfiscal year\\b|\\bexecutives\\b|\\bshare capital\\b|\\bdisagreement\\b|\\bdeemed to be accepted\\b",
+          "\\bwarrant\\w*|\\binsurance\\b|\\btest the\\b|\\bdefects\\b|\\bstorage\\b|\\bfor as long as\\b|\\bindustry standards\\b|\\bnot market\\b|\\bfor cause\\b",
+          "\\bcalendar quarter\\b|\\bapparent defect\\b|\\bconstruction\\b|\\beither accept\\b"
         ],
         "finding": "The client can reject work without a standard or time limit."
       }

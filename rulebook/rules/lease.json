@@ -303,7 +303,8 @@
           "\\bat once\\b|\\bimmediately\\b|\\bforthwith\\b|\\bwithout\\b.{0,30}\\b(?:notice|chance|time|opportunity)\\b|\\bwith immediate effect\\b"
         ],
         "none_of": [
-          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b"
+          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b",
+          "\\b(?:lessee|tenant|licen[cs]ee) (?:shall |will )?(?:have|has|be entitled|is entitled|may)\\b.{0,30}\\b(?:right|option|entitled|liberty|terminate)\\b|\\bnot attributable to\\b"
         ],
         "finding": "The lease can end for a breach with no time to put it right.",
         "reason": "For a breach other than unpaid rent or subletting, the landlord must give written notice and a reasonable time to fix it, if it can be fixed (section 114A).",
@@ -318,7 +319,8 @@
           "\\b(?:instant\\w*|(?:same|that) (?:same )?day|at once|forthwith|immediate(?:ly)?|automatic\\w*|ipso facto|there and then|without\\b.{0,30}\\b(?:notice|chance|time|opportunity))\\b"
         ],
         "none_of": [
-          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b"
+          "\\brent\\b|\\bsub-? ?let|\\barrears\\b|\\bunpaid\\b|\\bpayment\\b",
+          "\\b(?:lessee|tenant|licen[cs]ee) (?:shall |will )?(?:have|has|be entitled|is entitled|may)\\b.{0,30}\\b(?:right|option|entitled|liberty|terminate)\\b|\\bnot attributable to\\b"
         ],
         "finding": "The lease can end for a breach with no time to put it right.",
         "reason": "For a breach other than unpaid rent or subletting, the landlord must give written notice and a reasonable time to fix it, if it can be fixed (section 114A).",
@@ -909,7 +911,9 @@
         "none_of": [
           "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b",
           "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
-          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court.",
         "reason": "A person put out of immovable property without consent, except in due course of law, can sue to get it back (section 6). The Supreme Court has held that an owner must use the legal process even against a person who has no right to stay."
@@ -925,7 +929,9 @@
           "\\b(?:shall|will|must|may|can) not\\b.{0,60}\\b(?:cut|disconnect|switch|stop|withhold|lock|evict|forcib|remove|dispossess)|\\bneither\\b",
           "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
           "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
-          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b"
+          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may cut off water, power or other essential supply.",
         "reason": "Courts have called electricity and water basic needs that cannot be cut to force a tenant out. Several States, including Tamil Nadu and Maharashtra, ban it by law."
@@ -940,7 +946,9 @@
         "none_of": [
           "\\b(?:due process|through (?:the )?courts?|by order|decree|order of|lawful|not (?:be )?(?:evict\\w*|remov\\w*|throw|change|lock|dispossess\\w*)|shall not|(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)|its (?:furniture|own)|repair\\w*)\\b",
           "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
-          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court."
       },
@@ -956,7 +964,9 @@
           "\\b(?:shall not|not (?:be )?(?:cut|disconnect\\w*|stop\\w*|suspend\\w*)|repairs?|maintenance|supplier|insolven\\w*|no right)\\b",
           "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
           "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
-          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b"
+          "\\bbefore (?:turning|switching|cutting|shutting)\\b|\\bfor repairs?\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may cut off water, power or other essential supply."
       },
@@ -970,7 +980,9 @@
         "none_of": [
           "\\b(?:court|not|no|never)\\b",
           "\\b(?:tenant|lessee|licen[cs]ee|occupant) (?:shall|may|must|will|agrees to) (?:remove|clear)\\b",
-          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b"
+          "\\b(?:tenant|lessee|licen[cs]ee) (?:shall|may|must|will|can) change\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court."
       },
@@ -983,7 +995,9 @@
           "\\bwithout\\b.{0,35}\\b(?:recourse|court|law|legal|judicial|suit|process|order|decree)\\b|\\b(?:with|by) (?:force|its own)\\b"
         ],
         "none_of": [
-          "\\b(?:shall not|may not|not (?:re-?enter|evict|eject|remove|take))\\b"
+          "\\b(?:shall not|may not|not (?:re-?enter|evict|eject|remove|take))\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court."
       },
@@ -995,7 +1009,9 @@
           "\\b(?:seiz\\w*|confiscat\\w*|impound\\w*|attach|auction\\w*|sell off|hold back)\\b.{0,25}\\b(?:furniture|goods|belongings|things|articles|stock|property|possessions|vehicle|luggage)\\b|\\b(?:tenant|lessee|licen[cs]ee|occupant)\\b.{0,15}\\bremoved\\b.{0,20}\\b(?:own men|guards?|force|bouncers|police|himself|security)\\b"
         ],
         "none_of": [
-          "\\b(?:shall not|may not|not (?:be )?(?:seiz\\w*|remov\\w*)|court|insur\\w*|government|authority)\\b"
+          "\\b(?:shall not|may not|not (?:be )?(?:seiz\\w*|remov\\w*)|court|insur\\w*|government|authority)\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court."
       },
@@ -1007,7 +1023,9 @@
           "\\b(?:rent|pay|late|default\\w*|dues|breach|tenant|lessee)\\b"
         ],
         "none_of": [
-          "\\b(?:not|never)\\b.{0,8}\\b(?:lock|seal)\\b|\\bcourt\\b"
+          "\\b(?:not|never)\\b.{0,8}\\b(?:lock|seal)\\b|\\bcourt\\b",
+          "\\bremove (?:itself|himself|herself|themselves)\\b|\\b(?:lessee|tenant|licen[cs]ee) (?:shall|will|must|agrees?(?: to)?|may|covenants?)\\b[^;]{0,60}\\b(?:remove|vacate|hand over|quit)\\b(?![^;]{0,200}\\b(?:lessor|landlord|owner|licensor) (?:shall |may |can |will |is )?(?:be )?(?:entitled|at liberty|have the right|has the right|break|enter|remove|throw|cut|disconnect|lock|re-?enter|evict))|\\bin pursuance of this agreement\\b|\\bbrought in or upon\\b.{0,40}\\bby the (?:lessee|tenant|licen[cs]ee)",
+          "\\b(?:no objection to|shall not object to|permit|allow)\\b.{0,30}\\b(?:lessee|tenant|licen[cs]ee)\\b.{0,15}\\b(?:remov|tak)\\w*"
         ],
         "finding": "The landlord may remove the tenant without going to court."
       }

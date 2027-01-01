@@ -230,7 +230,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **Reason** | Authority to sign is not shown. Ask for the Board authorisation. |
 | **What to change** | Mention the Board resolution or other authority that lets the person sign for the company, and attach a copy. |
 | **Applies to** | A party is an Indian company |
-| **Words that led here** | Private Limited |
+| **Words that led here** | Companies Act |
 | **Rule** | COM-01. Not yet reviewed. Source checked: Official |
 | **Source** | Companies Act, 2013 (NCLAT copy): https://nclat.nic.in/sites/default/files/2022-04/the-companies-act-2013.pdf |
 
