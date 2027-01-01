@@ -8,7 +8,7 @@ import pdfplumber
 from pdfminer.pdfdocument import PDFPasswordIncorrect
 
 from .errors import ContractReadError, ScannedPdfError
-from .model import Line
+from .model import Line, bold_end
 
 # Guess: a page that is mostly picture and has fewer letters than this is a scan.
 # It leaves room for a scanner app's stamp such as "Scanned with CamScanner".
@@ -31,9 +31,11 @@ def pdf_lines(path):
 
     with pdf:
         pages, scans, picture_with_text, empty = [], [], [], []
+        all_gaps = []
         try:
             for n, page in enumerate(pdf.pages, 1):
-                lines = _page_lines(page, n)
+                lines, gaps = _page_lines(page, n)
+                all_gaps.append(gaps)
                 letters = sum(ch.isalnum() for line in lines for ch in line.text)
                 big_picture = _image_share(page) >= SCAN_IMAGE_SHARE
                 if big_picture and letters < SCAN_MAX_CHARS:
@@ -56,6 +58,7 @@ def pdf_lines(path):
             f"{path.name} has no text to read. It may be a scan or a drawing of the pages. "
             "Run it through OCR (text recognition) first, or use the original Word file.")
 
+    _mark_paragraphs(pages, all_gaps)
     warnings = []
     if scans:
         warnings.append(f"Page {_join(scans)} is a scanned picture. Anything written there is "
@@ -92,34 +95,33 @@ def _page_lines(page, number):
     if sum(n - 1 for n in places.values()) > 5:
         page = page.dedupe_chars()
     raw = page.extract_text_lines(return_chars=True)
-    gaps = [b["top"] - a["top"] for a, b in zip(raw, raw[1:])]
-    # A low quarter, not the middle: on a page of one-line clauses most gaps are paragraph gaps.
-    close = sorted(g for g in gaps if g > 3)
-    usual = close[len(close) // 4] if close else 0
-    out = []
-    for i, r in enumerate(raw):
+    out, gaps, last = [], [], None  # gaps[i] is the distance from line i - 1 to line i
+    for r in raw:
         text = " ".join(r["text"].split())
         if not text:
             continue
-        bold = 0
-        for ch in r["chars"]:
-            if ch["text"].isspace():
-                continue
-            if not re.search(r"bold|black|heavy|demi", ch["fontname"], re.I):
-                break
-            bold += 1
-        out.append(Line(text, page=number, bold_chars=_with_spaces(text, bold),
-                        new_paragraph=i > 0 and gaps[i - 1] > usual * 1.25))
-    return out
+        flags = iter([bool(re.search(r"bold|black|heavy|demi", ch["fontname"], re.I))
+                      for ch in r["chars"] for letter in ch["text"] if not letter.isspace()])
+        bold = [False if ch.isspace() else next(flags, False) for ch in text]
+        out.append(Line(text, page=number, bold_chars=bold_end(text, bold)))
+        gaps.append(0 if last is None else r["top"] - last)
+        last = r["top"]
+    return out, gaps
 
 
-def _with_spaces(text, count):
-    """Position in text just after its first `count` non-space characters."""
-    for i, ch in enumerate(text):
-        if count == 0:
-            return i
-        count -= not ch.isspace()
-    return len(text) if count == 0 else 0
+def _mark_paragraphs(pages, all_gaps):
+    """A gap clearly wider than the usual line spacing starts a paragraph."""
+    def usual(gaps):
+        # A low quarter, not the middle: with one-line clauses most gaps are paragraph gaps.
+        close = sorted(g for g in gaps if g > 3)
+        return close[len(close) // 4] if close else float("inf")
+
+    whole = usual([g for gaps in all_gaps for g in gaps])
+    for lines, gaps in zip(pages, all_gaps):
+        # A page of only one-line paragraphs looks evenly spaced, so compare with the whole file too.
+        spacing = min(whole, usual(gaps))
+        for line, gap in zip(lines, gaps):
+            line.new_paragraph = gap > spacing * 1.25
 
 
 def _strip_headers_and_footers(pages):

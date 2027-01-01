@@ -139,7 +139,7 @@ class _Splitter:
         if self.in_closing:
             self.closing.append(text)
             return True
-        if starts and _CLOSING.match(text) and (self.contract.clauses or i >= 2):
+        if (starts or text.startswith("IN WITNESS")) and _CLOSING.match(text) and (self.contract.clauses or i >= 2):
             self._flush_group()
             self.in_closing, self.stack, self.current = True, [], None
             self.closing.append(text)
@@ -420,7 +420,10 @@ class _Splitter:
     def _append(self, text, line):
         self.open_heading = False
         if self.current is None:
-            self.preamble.append(text)
+            if self.preamble and line is not None and not line.new_paragraph:
+                self.preamble[-1] += " " + text
+            else:
+                self.preamble.append(text)
         elif not self.current.text:
             self.current.text = text
         elif line is not None and not line.new_paragraph:

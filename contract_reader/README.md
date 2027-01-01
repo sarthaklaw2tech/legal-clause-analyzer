@@ -49,7 +49,7 @@ A number starts a clause only if it is the next one expected, so "under clause 7
 
 ## Samples and tests
 
-Everything in `samples/` is made up. Do not add real contracts, because this repository is public.
+There are five samples: services and employment agreements (Word), and a leave and licence agreement, lease deed and loan agreement (PDF). Everything in `samples/` is made up. Do not add real contracts, because this repository is public.
 
 ```
 pip install pytest reportlab

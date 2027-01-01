@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 
 # Values of Clause.part
@@ -16,9 +17,30 @@ class Line:
     text: str
     page: int | None = None
     auto_label: str = ""        # number that Word generates, not present in the text
-    bold_chars: int = 0         # how many leading characters are bold
+    bold_chars: int = 0         # where the bold at the start ends; a plain number before it is skipped
     heading_style: bool = False
     new_paragraph: bool = True  # False when this may be a wrapped line
+
+
+_PLAIN_NUMBER = re.compile(r"(?:clause |article |section )?\(?\w{1,5}(?:\.\d{1,2})*(?:[.)]+|(?<=\d))\s+", re.I)
+
+
+def bold_end(text: str, bold: list[bool]) -> int:
+    """Where the bold lead of a line ends, as in '5.2 **Governing law.** This ...'. 0 if there is none."""
+    start = 0
+    if bold and not bold[0]:
+        m = _PLAIN_NUMBER.match(text)
+        if not m:
+            return 0
+        start = m.end()
+    end = start
+    for i in range(start, len(text)):
+        if text[i].isspace():
+            continue
+        if not bold[i]:
+            break
+        end = i + 1
+    return end if end > start else 0
 
 
 @dataclass

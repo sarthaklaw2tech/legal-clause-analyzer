@@ -18,8 +18,9 @@ from contract_reader import ContractReadError, ScannedPdfError, read_contract  #
 from contract_reader.model import Line  # noqa: E402
 from contract_reader.splitter import split_lines  # noqa: E402
 
-PDF = ROOT / "samples" / "sample_leave_and_licence.pdf"
-DOCX = ROOT / "samples" / "sample_services_agreement.docx"
+SAMPLES = ROOT / "samples"
+PDF = SAMPLES / "sample_leave_and_licence.pdf"
+DOCX = SAMPLES / "sample_services_agreement.docx"
 
 
 def rows(contract, part="main"):
@@ -102,12 +103,54 @@ def test_sample_docx():
     assert c.warnings == []
 
 
-def test_sample_pdf_loses_no_words():
+def test_sample_employment_agreement():
+    c = read_contract(SAMPLES / "sample_employment_agreement.docx")
+    assert [(n, h) for n, h, _ in rows(c)] == [
+        ("1", "Appointment and Probation"), ("1.1", ""), ("1.2", ""), ("2", "Place and Hours of Work"),
+        ("3", "Remuneration"), ("3.1", ""), ("3.2", ""), ("4", "Leave"),
+        ("5", "Confidentiality and Inventions"), ("5.1", ""), ("5.2", ""),
+        ("6", "Restrictive Covenants"), ("6(a)", ""), ("6(b)", ""), ("6(c)", ""),
+        ("7", "Termination"), ("7.1", ""), ("7.2", ""), ("7.2(i)", ""), ("7.2(ii)", ""), ("7.2(iii)", ""),
+        ("7.3", ""), ("8", "Governing Law")]
+    assert c.clauses[5].text.endswith("and\nprofessional tax.")  # bullets stay in clause 3.1
+    annexure = c.clauses[-1]
+    assert annexure.part == "ANNEXURE 1 – SALARY" and "Basic salary | 40,000" in annexure.text
+    assert c.warnings == []
+
+
+def test_sample_lease_deed():
+    c = read_contract(SAMPLES / "sample_lease_deed.pdf")
+    assert [x.text[:12] for x in c.clauses if x.part == "recitals"] == ["WHEREAS the ", "AND WHEREAS "]
+    assert numbers(c) == ["1", "2", "3", "4", "4(i)", "4(ii)", "4(iii)", "4(iv)", "5", "5(i)", "5(ii)", "6", "7", "8"]
+    assert c.clauses[5].heading == "THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS"
+    assert numbers(c, "SCHEDULE OF PROPERTY") == [""]
+    assert c.clauses[-1].text.endswith("West: Open land")
+    assert c.closing.startswith("IN WITNESS WHEREOF") and c.closing.endswith("LESSEE")  # witnesses 1 and 2 are not clauses
+    assert "\n" not in c.preamble.split("NOW THIS DEED")[0].strip()
+    assert c.warnings == []
+
+
+def test_sample_loan_agreement():
+    c = read_contract(SAMPLES / "sample_loan_agreement.pdf")
+    assert [(n, h) for n, h, _ in rows(c) if "(" not in n] == [
+        ("ARTICLE 1", "DEFINITIONS AND INTERPRETATION"), ("1.1", "Definitions"), ("1.2", "Interpretation"),
+        ("ARTICLE 2", "THE LOAN"), ("2.1", "Amount"), ("2.2", "Purpose"), ("2.3", "Conditions"),
+        ("ARTICLE 3", "INTEREST AND REPAYMENT"), ("3.1", "Interest"), ("3.2", "Repayment"), ("3.3", "Default Interest"),
+        ("ARTICLE 4", "EVENTS OF DEFAULT"), ("4.1", ""), ("4.2", ""),
+        ("ARTICLE 5", "MISCELLANEOUS"), ("5.1", "Notices"), ("5.2", "Governing law")]
+    assert [n for n in numbers(c) if "(" in n] == [f"2.3({x})" for x in "abc"] + [f"4.1({x})" for x in "abcdefghij"]
+    assert "2 31 May 2027 25,00,000" in next(x.text for x in c.clauses if x.number == "3.2")
+    assert c.warnings == []
+
+
+@pytest.mark.parametrize("name", ["leave_and_licence", "lease_deed", "loan_agreement"])
+def test_sample_pdf_loses_no_words(name):
     """Every word of the PDF ends up in the result or in the list of removed lines."""
     import pdfplumber
-    with pdfplumber.open(PDF) as pdf:
+    path = SAMPLES / f"sample_{name}.pdf"
+    with pdfplumber.open(path) as pdf:
         before = "\n".join(p.extract_text() for p in pdf.pages)
-    c = read_contract(PDF)
+    c = read_contract(path)
     after = [c.title, c.preamble, c.closing] + [r.split(": ", 1)[1] for r in c.removed]
     after += [f"{x.label} {x.heading} {x.text}" for x in c.clauses]
     assert words("\n".join(after)) == words(before)

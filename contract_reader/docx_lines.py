@@ -14,7 +14,7 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 from .errors import ContractReadError
-from .model import Line
+from .model import Line, bold_end
 from .numbers import to_letters, to_roman
 
 ONLY_LABEL = re.compile(r"^\(?[0-9A-Za-z]{1,4}(?:\.[0-9]+)*[.)]?$")
@@ -99,19 +99,18 @@ def _paragraph_lines(paragraph, numbering):
     lines, start = [], 0
     for end in [i for i, (ch, _) in enumerate(chars) if ch == "\n"] + [len(chars)]:
         piece, start = chars[start:end], end + 1
-        text, bold, still_bold = "", 0, True
+        text, bold = "", []
         for ch, is_bold in piece:
             if ch.isspace():
                 if text and not text.endswith(" "):
                     text += " "
+                    bold.append(is_bold)
                 continue
             text += ch
-            still_bold = still_bold and is_bold
-            if still_bold:
-                bold = len(text)
+            bold.append(is_bold)
         text = text.strip()
         if text or label:
-            lines.append(Line(text, auto_label=label, bold_chars=bold,
+            lines.append(Line(text, auto_label=label, bold_chars=bold_end(text, bold),
                               heading_style=name.startswith("heading")))
             label = ""
     # An empty automatically numbered paragraph shows only its number in Word.
