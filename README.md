@@ -60,7 +60,10 @@ them yet.** Every finding says "not yet reviewed".
 On 54 invented test clauses, the rulebook gives the right answer for 24 (44%).
 It catches 11 of the 30 problem clauses, each with the right Act and section,
 and raises no false alarms on the 24 acceptable ones. It gave no answer on 26.
-The first run, before the wording patterns were widened, scored 21.
+
+The first run scored 21 of 54 and caught 9 of the 30. The wording patterns were
+then widened using other examples. About seven of the test clauses had been
+seen by then, so the first run is the fairer measure.
 
 The test labels have not had legal review either. The rules look for set
 wording, so a problem written in an unusual way can be missed.
