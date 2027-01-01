@@ -56,7 +56,7 @@ REQUIRED = {"id", "area", "act", "section", "citation", "sources", "source_check
 OPTIONAL = {"applies_when", "never_when", "assumptions", "in_force_from", "in_force_until"}
 MATCH_KEYS = {"all_of", "none_of", "duration", "percent"}
 CHECK_KEYS = {
-    "clause": MATCH_KEYS | {"type", "verdict", "finding", "reason", "section", "unless_clause"},
+    "clause": MATCH_KEYS | {"type", "verdict", "finding", "reason", "section", "within", "unless_clause"},
     "missing": {"type", "when", "absent", "finding"},
     "manual": {"type", "when"},
 }
@@ -71,6 +71,7 @@ _NUMBER = (r"(?:(?P<digits>\d+)(?:st|nd|rd|th)?(?:\s*\([a-z\s-]+\))?|(?P<words>"
            r"(?:[\s-]+(?:and\s+)?" + _NUMBER_WORD + r")*)(?:\s*\(\s*\d+\s*\))?)")
 # Words further apart than this, in characters, are not about the same point. A problem is
 # then not raised. Real contracts have sentences of 1,000 characters and more.
+# A check can set its own limit with the key `within`.
 FAR_APART = 200
 # Months are counted as 30 days and years as 365.
 _UNIT_DAYS = {"hour": 1 / 24, "day": 1, "week": 7, "fortnight": 14, "month": 30, "year": 365}
@@ -196,6 +197,8 @@ def validate_rules(rules):
                     bad(f"unknown verdict {check.get('verdict')!r}")
                 _check_match(check, bad)
                 _check_patterns(check.get("unless_clause", []), bad)
+                if not isinstance(check.get("within", 1), int) or check.get("within", 1) < 1:
+                    bad("within must be a number of characters")
             elif "when" in check:
                 _check_match(check["when"], bad)
             if check["type"] == "missing":
@@ -251,8 +254,8 @@ def _matched_text(match, text):
     hits = [list(itertools.islice(_compiled(p).finditer(text), 30)) for p in match.get("all_of", [])]
     if not all(hits):
         return None
-    nearest = _nearest(hits)
-    if match.get("verdict") != "no_issue_found" and nearest and _width(nearest) > FAR_APART:
+    nearest, far_apart = _nearest(hits), match.get("within", FAR_APART)
+    if match.get("verdict") != "no_issue_found" and nearest and _width(nearest) > far_apart:
         return None
     evidence = [h.group(0).strip() for h in nearest]
     if "duration" in match:
@@ -269,7 +272,7 @@ def _matched_text(match, text):
     if nearest and match.get("verdict") != "no_issue_found" and match.keys() & {"duration", "percent"}:
         start, end = min(h.start() for h in nearest), max(h.end() for h in nearest)
         evidence = [words for words in evidence if any(
-            max(end, m.end()) - min(start, m.start()) <= FAR_APART + len(words)
+            max(end, m.end()) - min(start, m.start()) <= far_apart + len(words)
             for m in re.finditer(re.escape(words), text))]
     return evidence or None
 
