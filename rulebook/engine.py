@@ -11,7 +11,11 @@ It is a first screen for a lawyer to review, not legal advice.
 import datetime
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
+
+# Python keeps only 512 compiled patterns. The rules have more, so keep them all here.
+_compiled = lru_cache(maxsize=None)(re.compile)
 
 RULES_DIR = Path(__file__).with_name("rules")
 STAMP_RATES_PATH = Path(__file__).with_name("stamp_rates.json")
@@ -82,14 +86,14 @@ def _words_to_int(words):
 
 def _durations(text, before):
     """Days for every duration in text that directly follows the `before` pattern."""
-    for m in re.finditer("(?:" + before + r")\s*" + _DURATION, text):
+    for m in _compiled("(?:" + before + r")\s*" + _DURATION).finditer(text):
         number = int(m["digits"]) if m["digits"] else _words_to_int(m["words"])
         yield number * _UNIT_DAYS[m["unit"]], m.group(0)
 
 
 def _percentages(text, before):
     """Yearly rate for every percentage in text that directly follows `before`."""
-    for m in re.finditer("(?:" + before + ")", text):
+    for m in _compiled("(?:" + before + ")").finditer(text):
         p = _PERCENT.match(text[m.end():].lstrip())
         if p:
             monthly = re.match(r"\s*(?:per|a|each|every|/)\s*month", p[2])
@@ -125,7 +129,7 @@ def _check_match(match, bad):
 def _check_patterns(patterns, bad):
     for pattern in patterns:
         try:
-            re.compile(pattern)
+            _compiled(pattern)
         except re.error as error:
             bad(f"bad pattern {pattern!r}: {error}")
 
@@ -196,9 +200,9 @@ def _limit_hits(found, limit, above, within):
 
 def _matched_text(match, text):
     """The words that triggered the rule, or None if it does not match."""
-    if any(re.search(p, text) for p in match.get("none_of", [])):
+    if any(_compiled(p).search(text) for p in match.get("none_of", [])):
         return None
-    hits = [re.search(p, text) for p in match.get("all_of", [])]
+    hits = [_compiled(p).search(text) for p in match.get("all_of", [])]
     if not all(hits):
         return None
     evidence = [h.group(0).strip() for h in hits]
@@ -296,7 +300,7 @@ def check_clause(text, facts=None, rules=None, as_of=None):
             # Too weak to raise when the rule may not even apply to this contract.
             if unknown and (verdict == "needs_review" or not rule["confirmed"] or len(unknown) > 1):
                 continue
-            if any(re.search(p, whole) for p in check.get("unless_clause", [])):
+            if any(_compiled(p).search(whole) for p in check.get("unless_clause", [])):
                 continue
             evidence = _first_match(check, sentences)
             if evidence is None:
@@ -355,7 +359,7 @@ def check_whole_contract(clauses, facts=None, as_of=None):
                     finding["rates"] = _stamp_rates(facts)
                 finding["finding"] = "Not tested. Check for this: " + finding["finding"]
                 manual.append(finding)
-            elif not any(re.search(check["absent"], t) for t in texts):
+            elif not any(_compiled(check["absent"]).search(t) for t in texts):
                 missing.append(finding)
                 break
     return {"missing": missing, "manual": manual, "facts_needed": facts_needed}
