@@ -2,7 +2,7 @@
 
 **Checks contracts and agreements against Indian law.**
 
-[![Tests](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml)
+[![Tests](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml)
 
 Upload a contract and see which clauses likely violate Indian law, which are risky
 and which terms may be missing. Each finding shows the clause, the Act and section,
@@ -129,11 +129,19 @@ python -m pytest
 This repository is public, so do not add real client contracts or their reports to it.
 
 ## Why I Built This
-As a law graduate transitioning into Data Science and AI, I wanted to combine real
-legal domain knowledge with NLP and data analysis, and to work with actual statutory
-text instead of toy datasets. It shows how legal expertise can inform rules that a pure
-engineer wouldn't know to build.
+A contract can look fine and still hold a clause that the law does not allow, or
+leave out a term that it should have. Those rules are spread over many Acts, so this is
+hard to see by reading the contract alone.
 
-The project began as a notebook with keyword risk scores.
-[docs/version-2.md](docs/version-2.md) says what was wrong with them and why they
-were replaced.
+I wanted to make that check easy. Anyone should be able to upload a contract or
+agreement and see three things: which clauses may violate the law, which are risky,
+and what has not been complied with. Each answer should name the Act and section, so
+that the reader can check it and take it to a lawyer.
+
+I am a law graduate moving into Data Science and AI, and this project brings the two
+together. It works with actual Indian statutes instead of a toy dataset. It is also
+open about what it cannot do, because a wrong answer about the law can do harm.
+
+It began as a notebook that gave clauses a risk score by keyword.
+[docs/version-2.md](docs/version-2.md) says what was wrong with those scores and why
+legal rules replaced them.
