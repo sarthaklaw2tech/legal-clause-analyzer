@@ -26,5 +26,13 @@ These are downloaded when the tool is installed. None of them is copied here.
 | pypdfium2 | BSD 3-Clause and Apache 2.0 |
 | lxml, cryptography | BSD 3-Clause (cryptography also offers Apache 2.0) |
 | Pillow | MIT-CMU |
+| anthropic, for the online AI only | MIT |
 | pytest, reportlab (tests only) | MIT, BSD |
 | pandas, matplotlib, PyPDF2 (old notebook only) | BSD, Matplotlib licence, BSD |
+
+The user can also install these for the free AI. They are not part of this project.
+
+| Program | Licence |
+|---|---|
+| [Ollama](https://github.com/ollama/ollama) | MIT |
+| Gemma 4 E4B, a model by Google | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |

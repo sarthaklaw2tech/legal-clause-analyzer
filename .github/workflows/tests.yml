@@ -72,6 +72,11 @@ jobs:
         run: nohup python3 start.py > /dev/null 2>&1 &
       - name: Check the sample contracts in the browser
         run: node tests/browser/check.js ${{ matrix.browser }}
+      - name: Go through the steps of the AI, with a pretend AI
+        if: runner.os == 'Linux'
+        run: |
+          nohup .venv/bin/python tests/browser/page_with_fake_ai.py 8751 > /dev/null 2>&1 &
+          node tests/browser/check_ai.js ${{ matrix.browser }}
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4

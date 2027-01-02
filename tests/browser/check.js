@@ -18,6 +18,9 @@ const CONTRACTS = {
   "sample_employment_agreement.docx": { agreement_type: "Employment", state: "Karnataka", worker: "No", ...NO },
   "sample_services_agreement.docx": { agreement_type: "Services", state: "Karnataka", supplier_size: "Small", public_sector_buyer: "No", ...NO },
   "sample_lease_deed.pdf": { agreement_type: "Lease", state: "Delhi", ...NO },
+  "sample_nda.docx": { agreement_type: "Confidentiality (NDA)", state: "Karnataka", foreign_party: "No" },
+  "sample_shareholders_agreement.docx": { agreement_type: "Shareholders or investment", state: "Maharashtra", foreign_party: "No" },
+  "sample_software_agreement.docx": { agreement_type: "Software or technology", state: "Telangana", supplier_size: "Small", public_sector_buyer: "No", ...NO },
   "sample_loan_agreement.pdf": { agreement_type: "Loan", state: "Maharashtra", rbi_regulated_lender: "Yes", individual_borrower: "No", ...NO },
 };
 const problems = [];
@@ -91,6 +94,7 @@ async function main() {
     expect(await page.getByText("The everyday-wording reader is " + READER).count() > 0, "the everyday-wording reader is " + READER);
     const unchecked = await page.locator(".map a.not_covered").count();
     expect(!unchecked || await page.getByText("This is not a pass").count() > 0, "unchecked parts are not shown as a pass");
+    expect(await page.locator("#parts .laws").count() > 5, "the laws for each clause are shown");
     for (const entry of await page.locator(".entry.non_compliant, .entry.needs_review").all()) {
       const text = await entry.innerText();
       if (!/What to change/.test(text) || !/act|code|rules|directions|circular|scheme|schedules|section/i.test(text)) expect(false, "law and suggestion in: " + text.slice(0, 120));

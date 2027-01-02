@@ -14,8 +14,8 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | --- | --- | --- | --- |
 | Likely violation, check with a lawyer | 1 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 1 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 2 | 2 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 1 | 0 | A rule or the AI looked at it and found no problem. A problem can remain. |
+| Not checked | 2 | 2 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 4. Points to check by hand: 4. Other parts are the opening, recitals, schedules and signatures.
 
@@ -44,7 +44,17 @@ These were given by the person who ran the report. They were not checked against
 | ARTICLE 5. MISCELLANEOUS | No issue found | Choosing courts for disputes is allowed. (Indian Contract Act, 1872, section 28) |
 | Signatures | Not checked | - |
 
+### ARTICLE 1. DEFINITIONS AND INTERPRETATION: Not checked
+
+Laws that matter here: Indian Contract Act, 1872, section 29 (Uncertain terms); Income-tax Act, 2025, section 37(2)(g) (Late payment to a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Limitation Act, 1963, Articles 18, 19, 52, 54, 55, 113 (Three-year periods).
+
+### ARTICLE 2. THE LOAN: Not checked
+
+Laws that matter here: Companies Act, 2013, section 180 (Sale of business and borrowing limits); Companies Act, 2013, section 73-76 (Deposits); Companies Act, 2013, section 179 (Powers of the Board); Companies Act, 2013, sections 5, 6, 10, 14 (Articles of association).
+
 ### ARTICLE 3. INTEREST AND REPAYMENT: Likely violation, check with a lawyer
+
+Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Indian Contract Act, 1872, sections 70, 72 (Benefits kept without right); Income-tax Act, 2025, section 37(2)(g) (Late payment to a small supplier).
 
 | | |
 |---|---|
@@ -76,6 +86,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### ARTICLE 4. EVENTS OF DEFAULT: Needs review
 
+Laws that matter here: Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (Starting insolvency); Insolvency and Bankruptcy Code, 2016, section 14 (Freeze on claims during insolvency); Companies Act, 2013, section 180 (Sale of business and borrowing limits); Indian Contract Act, 1872, section 55 (Time as the essence).
+
 | | |
 |---|---|
 | **Result** | Needs review. Severity: High |
@@ -105,6 +117,8 @@ These were given by the person who ran the report. They were not checked against
 | **Source** | RBI (NBFC - Responsible Business Conduct) Directions, 2025: https://website.rbi.org.in/documents/d/rbi/non-banking-financial-companies-responsible-business-conduct-1 |
 
 ### ARTICLE 5. MISCELLANEOUS: No issue found
+
+Laws that matter here: Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case); Information Technology Act, 2000, section 11-13 (Sending and receiving electronic records); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
 
 | | |
 |---|---|

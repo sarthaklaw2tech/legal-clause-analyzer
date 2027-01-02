@@ -5,25 +5,31 @@
 [![Tests](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Upload a contract and see which clauses likely violate Indian law, which are risky
-and which terms may be missing. Each finding shows the clause, the Act and section,
-the reason and what to change. Everything runs on your own computer, so the
-contract stays private.
+Upload a contract. Every clause is set next to the laws that matter for it, and you see
+which clauses likely violate the law, which are risky and which terms may be missing.
+Each finding shows the clause, the Act and section, the reason and what to change.
+It runs on your own computer. The contract leaves it only if you choose the online AI and confirm.
 
 **Built by Sarthak Sharma** | Lawyer → Data Science & AI
 
-![The result page for a made-up employment agreement](docs/result.png)
+![The result page for a made-up shareholders' agreement](docs/result.png)
 
 ## What It Does
 - **Reads real files.** It splits PDF and Word contracts into numbered clauses,
   schedules and signatures, and says so when a file is a scan.
-- **Checks 180 rules** from more than 30 Acts, Codes and RBI directions, in five areas: validity, money and tax,
+- **Answers for every clause, with the AI you choose.** Each clause is read next to the
+  matching laws from a library of 192 entries on 32 laws: Companies, Contract, DPDP, IT,
+  Copyright, Patents, Trade Marks, Competition, Limitation, Arbitration and more. Use a
+  **free AI on your own computer**, or **Claude online with your own key**.
+- **Does not let the AI invent law.** It may only point to an entry in the library, and it
+  must quote the clause. An answer that fails either check is not shown as a finding.
+- **Checks 180 fixed rules** from more than 30 Acts, Codes and RBI directions, in five areas: validity, money and tax,
   data and IP, liability and competition, and disputes. They cover employment,
   services, lease and loan agreements first, and stamp duty in ten States.
 - **Understands everyday wording.** A small language model, trained for this project,
   finds problems that are not written in legal language. It works offline.
 - **Explains itself.** Every finding quotes the clause and links to its source. A
-  clause that no rule looked at says "Not checked", never "OK".
+  clause that nothing looked at says "Not checked", never "OK".
 - **Writes a Word report** to hand to a lawyer.
 
 **This is a first screen for a lawyer, not legal advice.** The rules are drafts that
@@ -41,8 +47,15 @@ See [Accuracy](#accuracy).
      Settings > Privacy & Security and choose Open Anyway. Or open Terminal, type
      `python3` and a space, drag `start.py` into the window, and press Enter.
    - **Linux:** run `python3 start.py` in the folder.
-4. The page opens in your browser. Select **Employment**, **Services**, **Lease** or
-   **Loan** to see the result for a made-up contract, or choose your own file.
+4. The page opens in your browser. Choose your own file, or select one of the seven
+   made-up contracts, such as **Shareholders or investment**.
+5. Choose who reads the clauses:
+
+| Choice | Cost | Where the contract goes | What you need |
+|---|---|---|---|
+| Fixed rules only | Free | Stays on your computer | Nothing more. Many clauses will say "Not checked" |
+| Rules and a free AI | Free | Stays on your computer | [Ollama](https://ollama.com/download), a model of 6 to 10 GB that the page downloads for you, and about 8 GB of free memory |
+| Rules and Claude online | Charged to your key, roughly US$0.50 for 15 clauses | To Anthropic, after you confirm | An [Anthropic API key](https://platform.claude.com/) and Python 3.10 or later |
 
 The first start needs the internet and can take a few minutes. After that it works
 offline. Close the small window to stop.
@@ -50,11 +63,15 @@ offline. Close the small window to stop.
 **Only want to look?** Read a sample report:
 [employment](samples/reports/employment_agreement_report.md),
 [services](samples/reports/services_agreement_report.md),
-[lease](samples/reports/lease_deed_report.md) or
-[loan](samples/reports/loan_agreement_report.md).
+[lease](samples/reports/lease_deed_report.md),
+[loan](samples/reports/loan_agreement_report.md),
+[confidentiality](samples/reports/nda_report.md),
+[shareholders](samples/reports/shareholders_agreement_report.md) or
+[software](samples/reports/software_agreement_report.md). These were made with the fixed rules only.
 
 **Privacy:** other computers cannot open the page. The contract is kept in memory
-while it is checked, and is not saved, logged or sent anywhere.
+while it is checked, and is not saved or logged. It is sent to Anthropic only if you
+choose the online AI, type your key and press "Send the contract and read it".
 
 ## How It Works
 ```mermaid
@@ -65,11 +82,14 @@ flowchart LR
     F[Answers about the contract<br>State, parties, type] --> C
     C --> E[compliance_report<br>web page and Word report]
     D --> E
+    B --> G[law_library<br>laws that matter for the clause]
+    G --> H[clause_review<br>AI on this computer or online]
+    H -->|law and quote are checked| E
 ```
 
 - **The rules are data, not code.** Each one is a JSON entry with its Act, section,
   sources, conditions and the wording it looks for, so a lawyer can review it.
-- **The model only asks for a review.** It can never call a clause unlawful by itself.
+- **The everyday-wording model only asks for a review.** It can never call a clause unlawful by itself.
 - **The page needs no web framework.** It uses Python's own server, answers only on
   this computer, and refuses requests from other websites.
 
@@ -107,7 +127,7 @@ Python, numpy, pdfplumber, python-docx, plain JavaScript and pytest. The model i
 trained from BAAI/bge-small-en-v1.5 (MIT licence). GitHub Actions runs the tests on
 Windows, Mac and Linux, and uses the page in Edge, Safari's engine and Firefox.
 
-The code, rules and tests were written with an AI assistant, Claude.
+The code, rules, law summaries and tests were written with an AI assistant, Claude.
 
 ## Project Structure
 | Folder | What it holds |
@@ -115,6 +135,8 @@ The code, rules and tests were written with an AI assistant, Claude.
 | `contract_reader/` | Reads PDF and Word contracts ([details](contract_reader/README.md)) |
 | `rulebook/` | The rules, suggestions, stamp rates and the code that applies them |
 | `meaning_reader/` | The model and the examples it learned from ([details](meaning_reader/README.md)) |
+| `law_library/` | What 32 laws say, in plain words, and how a clause is matched to them |
+| `clause_review/` | The AI that reads each clause, on this computer or online |
 | `compliance_report/` | The upload page and the report |
 | `samples/` | Made-up contracts and their reports |
 | `scripts/`, `data/` | Accuracy measurements and the test clauses |

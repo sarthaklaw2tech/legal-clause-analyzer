@@ -1,0 +1,2212 @@
+[
+ {
+  "act": "Indian Contract Act, 1872",
+  "code": "ICA",
+  "url": "https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+  "provisions": [
+   {
+    "id": "ICA-10",
+    "section": "10, 11",
+    "title": "What makes a contract valid",
+    "topics": [
+     "formation",
+     "changes",
+     "parties"
+    ],
+    "says": "A contract needs free consent, competent parties (18 or older, of sound mind, not barred by law), lawful consideration and a lawful object. An agreement with a minor is void."
+   },
+   {
+    "id": "ICA-13-19A",
+    "section": "13-19A",
+    "title": "Free consent",
+    "topics": [
+     "formation",
+     "loan",
+     "warranty"
+    ],
+    "says": "Consent obtained by coercion, undue influence, fraud or misrepresentation makes the contract voidable by the party misled. Merely using pressure of business is not coercion."
+   },
+   {
+    "id": "ICA-20",
+    "section": "20",
+    "title": "Mistake of fact by both parties",
+    "topics": [
+     "formation"
+    ],
+    "says": "If both parties are mistaken about an essential fact, the agreement is void. A wrong opinion on value is not such a mistake."
+   },
+   {
+    "id": "ICA-23",
+    "section": "23",
+    "title": "Unlawful object or consideration",
+    "topics": [
+     "unlawful",
+     "confidentiality",
+     "indemnity",
+     "liability",
+     "formation"
+    ],
+    "says": "A term is void if the law forbids it, if it would defeat a law, if it is fraudulent, if it harms a person or property, or if it is immoral or against public policy. A contract cannot excuse fraud or stop a person from reporting an offence or obeying a court, regulator or law."
+   },
+   {
+    "id": "ICA-24",
+    "section": "24",
+    "title": "Partly unlawful agreement",
+    "topics": [
+     "unlawful",
+     "severability"
+    ],
+    "says": "If part of a single consideration or object is unlawful and cannot be separated, the whole agreement is void. Lawful terms that can be separated survive (section 57)."
+   },
+   {
+    "id": "ICA-25",
+    "section": "25",
+    "title": "No consideration",
+    "topics": [
+     "price",
+     "formation"
+    ],
+    "says": "A promise without consideration is void, except a written and registered promise out of natural love between near relatives, a promise to pay for past voluntary help, or a signed promise to pay a time-barred debt."
+   },
+   {
+    "id": "ICA-27",
+    "section": "27",
+    "title": "Restraint of trade",
+    "topics": [
+     "noncompete",
+     "exclusivity",
+     "employment"
+    ],
+    "says": "An agreement that stops anyone from carrying on a lawful profession, trade or business is void to that extent. After a contract or job ends, a non-compete is void even if it is short, local or paid for. The only exception is for a person who sells the goodwill of a business, who may agree to reasonable local limits. Limits that run only during the contract are generally allowed. Narrow duties of confidence and non-solicitation are usually treated differently from a non-compete."
+   },
+   {
+    "id": "ICA-28",
+    "section": "28",
+    "title": "No going to court, and shortened claim periods",
+    "topics": [
+     "time_limits",
+     "courts",
+     "arbitration",
+     "liability"
+    ],
+    "says": "A term is void if it absolutely stops a party from enforcing rights through ordinary legal proceedings, limits the time to do so, or extinguishes rights after a set period. Agreeing to arbitrate is allowed. Choosing one of several courts that already have jurisdiction is allowed."
+   },
+   {
+    "id": "ICA-29",
+    "section": "29",
+    "title": "Uncertain terms",
+    "topics": [
+     "definitions",
+     "price",
+     "formation"
+    ],
+    "says": "An agreement whose meaning is not certain, and cannot be made certain, is void. Price, quantity and scope must be fixed or have a way to be fixed."
+   },
+   {
+    "id": "ICA-31-36",
+    "section": "31-36",
+    "title": "Conditions",
+    "topics": [
+     "conditions",
+     "formation"
+    ],
+    "says": "A contract that depends on an uncertain event cannot be enforced until the event happens, and becomes void if the event becomes impossible. An agreement that depends on an impossible event is void."
+   },
+   {
+    "id": "ICA-37",
+    "section": "37, 38",
+    "title": "Duty to perform",
+    "topics": [
+     "scope",
+     "warranty"
+    ],
+    "says": "Each party must perform its promise or offer to, unless the law excuses it. An offer to perform must be unconditional and made at a proper time and place."
+   },
+   {
+    "id": "ICA-39",
+    "section": "39",
+    "title": "Refusal to perform",
+    "topics": [
+     "termination"
+    ],
+    "says": "If a party refuses to perform, or disables itself from performing, its promise in full, the other may end the contract unless it has shown by words or conduct that it agrees to continue."
+   },
+   {
+    "id": "ICA-40",
+    "section": "40, 41",
+    "title": "Who must perform",
+    "topics": [
+     "assignment",
+     "scope"
+    ],
+    "says": "A promise that depends on personal skill must be performed by the promisor in person. Other promises may be performed through a representative."
+   },
+   {
+    "id": "ICA-46-50",
+    "section": "46-50",
+    "title": "Time and place of performance",
+    "topics": [
+     "scope",
+     "delivery"
+    ],
+    "says": "If no time is set, performance is due within a reasonable time. If the contract sets time, place or manner, performance must follow it."
+   },
+   {
+    "id": "ICA-55",
+    "section": "55",
+    "title": "Time as the essence",
+    "topics": [
+     "delivery",
+     "termination",
+     "damages"
+    ],
+    "says": "If time is essential and a party is late, the other may end the contract. If it accepts late performance, it can claim compensation only if it gives notice at that time. If time is not essential, the remedy for delay is compensation."
+   },
+   {
+    "id": "ICA-56",
+    "section": "56",
+    "title": "Impossible performance",
+    "topics": [
+     "force_majeure"
+    ],
+    "says": "A contract becomes void when performance becomes impossible or unlawful through an event the promisor could not prevent. A force majeure clause is applied as written (section 32). Higher cost or difficulty alone is not impossibility."
+   },
+   {
+    "id": "ICA-62",
+    "section": "62",
+    "title": "Changes to a contract",
+    "topics": [
+     "changes"
+    ],
+    "says": "The parties may replace, change or cancel a contract by agreement. One party alone cannot change it without a right that the other accepted."
+   },
+   {
+    "id": "ICA-63",
+    "section": "63",
+    "title": "Waiver and extension",
+    "topics": [
+     "changes",
+     "waiver"
+    ],
+    "says": "A party may give up performance owed to it in whole or part, accept less, or extend time."
+   },
+   {
+    "id": "ICA-64",
+    "section": "64, 65",
+    "title": "Giving back benefits",
+    "topics": [
+     "termination",
+     "refund"
+    ],
+    "says": "When a contract is found void or is rescinded, a person who received a benefit must give it back or pay compensation. Keeping all advance money whatever happens can conflict with this."
+   },
+   {
+    "id": "ICA-70",
+    "section": "70, 72",
+    "title": "Benefits kept without right",
+    "topics": [
+     "refund",
+     "price"
+    ],
+    "says": "A person who enjoys a lawful benefit not meant to be free must pay for it. Money paid by mistake or coercion must be repaid."
+   },
+   {
+    "id": "ICA-73",
+    "section": "73",
+    "title": "Compensation for breach",
+    "topics": [
+     "damages",
+     "liability",
+     "warranty"
+    ],
+    "says": "A party who suffers from a breach may claim loss that naturally arose or that both sides knew was likely. Remote and indirect loss is not payable. Parties may generally limit damages, but a limit that covers fraud or wilful wrong is open to challenge."
+   },
+   {
+    "id": "ICA-74",
+    "section": "74",
+    "title": "Fixed sums and penalties",
+    "topics": [
+     "damages",
+     "late_payment",
+     "employment"
+    ],
+    "says": "Where a contract names a sum for breach or a penalty, a court gives only reasonable compensation up to that sum, whatever the contract calls it. Payment \"whether or not loss is suffered\" is not assured where loss can be proved. Forfeiting a large deposit is tested in the same way."
+   },
+   {
+    "id": "ICA-124",
+    "section": "124, 125",
+    "title": "Indemnity",
+    "topics": [
+     "indemnity"
+    ],
+    "says": "An indemnity is a promise to save another from loss caused by the promisor or any other person. The holder can recover damages, costs and sums paid in a suit that the indemnity covers, if the holder acted prudently. An indemnity for a person's own fraud or crime is open to challenge under section 23."
+   },
+   {
+    "id": "ICA-126-129",
+    "section": "126-129",
+    "title": "Guarantee",
+    "topics": [
+     "guarantee"
+    ],
+    "says": "A guarantee may be oral or written. The guarantor is liable to the same extent as the main debtor unless the contract says otherwise. A continuing guarantee may be ended for future transactions by notice."
+   },
+   {
+    "id": "ICA-133-139",
+    "section": "133-139, 141",
+    "title": "When a guarantor is released",
+    "topics": [
+     "guarantee",
+     "changes"
+    ],
+    "says": "A guarantor is released by a change made without consent (for later transactions), by release of the main debtor, by certain promises not to sue, or to the extent that security is lost. Commercial guarantees often waive these rights."
+   },
+   {
+    "id": "ICA-142-144",
+    "section": "142-144",
+    "title": "Guarantee obtained wrongly",
+    "topics": [
+     "guarantee"
+    ],
+    "says": "A guarantee obtained by misrepresentation or by silence about a material fact is invalid."
+   },
+   {
+    "id": "ICA-148-152",
+    "section": "148-152",
+    "title": "Goods held by another",
+    "topics": [
+     "goods",
+     "custody"
+    ],
+    "says": "A person holding another's goods must take the care a person of ordinary prudence would take of their own, unless a special contract says otherwise, and must return them when the purpose ends."
+   },
+   {
+    "id": "ICA-171",
+    "section": "171, 173-176",
+    "title": "Pledge and lien",
+    "topics": [
+     "security",
+     "loan"
+    ],
+    "says": "A pledgee may keep pledged goods until the debt is paid and may sell them after default only on reasonable notice to the pledgor. That notice cannot be waived in advance."
+   },
+   {
+    "id": "ICA-182-189",
+    "section": "182-189",
+    "title": "Authority of an agent",
+    "topics": [
+     "agency"
+    ],
+    "says": "An agent can bind the principal only within the authority given, which may be express or implied. No consideration is needed to create an agency."
+   },
+   {
+    "id": "ICA-201-206",
+    "section": "201-206",
+    "title": "Ending an agency",
+    "topics": [
+     "agency",
+     "termination"
+    ],
+    "says": "A principal may revoke an agent's authority before it is used. Ending a fixed-term agency early without sufficient cause requires compensation, and reasonable notice must be given. Authority coupled with the agent's own interest in the property cannot be revoked to harm that interest."
+   },
+   {
+    "id": "ICA-211-218",
+    "section": "211-218",
+    "title": "Duties of an agent",
+    "topics": [
+     "agency"
+    ],
+    "says": "An agent must follow directions, use skill and diligence, give accounts on demand, and not deal on its own account without the principal's informed consent. The principal may claim a secret profit."
+   },
+   {
+    "id": "ICA-222-226",
+    "section": "222-226",
+    "title": "Duties of a principal",
+    "topics": [
+     "agency",
+     "indemnity"
+    ],
+    "says": "A principal must indemnify an agent for lawful acts within authority. A promise to indemnify an agent for a criminal act is not enforceable. Contracts made through an agent bind the principal."
+   }
+  ]
+ },
+ {
+  "act": "Specific Relief Act, 1963",
+  "code": "SRA",
+  "url": "https://session.delhi.gov.in/session/specific-relief-act",
+  "provisions": [
+   {
+    "id": "SRA-6",
+    "section": "6",
+    "title": "Recovering possession",
+    "topics": [
+     "property",
+     "lease"
+    ],
+    "says": "A person put out of immovable property without consent and without due course of law may sue within six months to recover possession, whatever title the other claims."
+   },
+   {
+    "id": "SRA-10",
+    "section": "10, 14, 20",
+    "title": "Ordering performance",
+    "topics": [
+     "termination",
+     "remedies"
+    ],
+    "says": "A court must generally order performance of a contract, except where substituted performance was obtained, the duty is a continuing one the court cannot supervise, it depends on personal qualifications, or the contract can by its nature be ended. A party may also get performance from a third party after 30 days' written notice and recover the cost."
+   },
+   {
+    "id": "SRA-36-42",
+    "section": "36-42",
+    "title": "Injunctions",
+    "topics": [
+     "remedies",
+     "confidentiality"
+    ],
+    "says": "A court decides whether to grant an injunction. A contract can say that damages may be inadequate, but cannot force the court to grant one. A court may enforce a valid negative promise."
+   }
+  ]
+ },
+ {
+  "act": "Sale of Goods Act, 1930",
+  "code": "SGA",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "SGA-9",
+    "section": "9, 10",
+    "title": "Price of goods",
+    "topics": [
+     "price",
+     "goods"
+    ],
+    "says": "The price may be fixed in the contract, left to an agreed method, or settled by past dealing. If it is not fixed, a reasonable price is due. If a third party who must value the goods does not do so, the agreement is avoided."
+   },
+   {
+    "id": "SGA-12-17",
+    "section": "12-17",
+    "title": "Quality, title and description",
+    "topics": [
+     "warranty",
+     "goods"
+    ],
+    "says": "A sale carries implied terms that the seller may sell, that goods match their description or sample, and in many cases that they are fit for a known purpose and of merchantable quality. Breach of a condition allows rejection, and breach of a warranty allows damages only."
+   },
+   {
+    "id": "SGA-18-26",
+    "section": "18-26",
+    "title": "When ownership and risk pass",
+    "topics": [
+     "goods",
+     "delivery"
+    ],
+    "says": "Ownership passes when the parties intend it to, and risk passes with ownership unless agreed otherwise. A seller may reserve ownership until conditions such as payment are met."
+   },
+   {
+    "id": "SGA-41-43",
+    "section": "41-43",
+    "title": "Inspection and rejection",
+    "topics": [
+     "goods",
+     "delivery"
+    ],
+    "says": "A buyer is not taken to accept goods until it has had a reasonable chance to examine them. A buyer who rightly rejects goods need not return them."
+   },
+   {
+    "id": "SGA-45-54",
+    "section": "45-54",
+    "title": "Unpaid seller",
+    "topics": [
+     "goods",
+     "late_payment"
+    ],
+    "says": "An unpaid seller has a lien, may stop goods in transit, and may resell after notice. Perishable goods may be resold without notice."
+   },
+   {
+    "id": "SGA-62",
+    "section": "62",
+    "title": "Excluding implied terms",
+    "topics": [
+     "goods",
+     "warranty",
+     "liability"
+    ],
+    "says": "Implied rights, duties and liabilities can be removed or changed by express agreement, by past dealing or by binding trade custom."
+   }
+  ]
+ },
+ {
+  "act": "Companies Act, 2013",
+  "code": "CA",
+  "url": "https://nclat.nic.in/sites/default/files/2022-04/the-companies-act-2013.pdf",
+  "provisions": [
+   {
+    "id": "CA-2(68)",
+    "section": "2(68), 58",
+    "title": "Limits on transferring shares",
+    "topics": [
+     "share_transfer"
+    ],
+    "says": "A private company must restrict the transfer of its shares in its articles. Shares of a public company are freely transferable, but an agreement between shareholders about transfers can be enforced as a contract. Courts have held that a restriction which is not in the articles may not bind the company."
+   },
+   {
+    "id": "CA-5",
+    "section": "5, 6, 10, 14",
+    "title": "Articles of association",
+    "topics": [
+     "company_power",
+     "share_transfer",
+     "shareholder_rights",
+     "board"
+    ],
+    "says": "The memorandum and articles bind the company and its members. The Act overrides the articles and any agreement that conflicts with it. Articles change only by special resolution. A shareholders' agreement may require an investor's consent to listed decisions. It should be written into the articles if it is to bind the company."
+   },
+   {
+    "id": "CA-21",
+    "section": "21",
+    "title": "Who may sign for a company",
+    "topics": [
+     "parties",
+     "signature",
+     "company_power"
+    ],
+    "says": "A contract may be signed for a company by key managerial personnel or by an officer or employee whom the Board has authorised."
+   },
+   {
+    "id": "CA-42",
+    "section": "42",
+    "title": "Private placement of shares",
+    "topics": [
+     "share_issue"
+    ],
+    "says": "Shares may be offered privately only to identified persons, up to 200 in a financial year for each kind of security, with a special resolution and an offer letter. The company must allot within 60 days of receiving the money or repay it within the next 15 days, with 12 per cent interest after that. Until allotment the money must stay in a separate bank account. It cannot be used until the allotment return is filed."
+   },
+   {
+    "id": "CA-43",
+    "section": "43, 47",
+    "title": "Classes and votes of shares",
+    "topics": [
+     "shareholder_rights",
+     "share_issue"
+    ],
+    "says": "Equity shares may carry equal votes or differential rights under the rules. Preference shareholders vote only on matters that affect them, or on all matters after two years of unpaid dividend. A private company may vary this in its articles."
+   },
+   {
+    "id": "CA-53",
+    "section": "53, 54",
+    "title": "Issue below face value and sweat equity",
+    "topics": [
+     "share_issue"
+    ],
+    "says": "Shares may not be issued below face value, except sweat equity and some conversions of debt. Sweat equity needs a special resolution stating number, price, consideration and recipients."
+   },
+   {
+    "id": "CA-55",
+    "section": "55",
+    "title": "Preference shares",
+    "topics": [
+     "share_issue",
+     "buyback"
+    ],
+    "says": "Preference shares must be redeemable within 20 years (longer for some infrastructure projects), and only when fully paid, out of profits or a fresh issue of shares."
+   },
+   {
+    "id": "CA-56",
+    "section": "56",
+    "title": "Registering a transfer",
+    "topics": [
+     "share_transfer"
+    ],
+    "says": "A company registers a transfer of physical shares only on a stamped and signed transfer form, given to it within 60 days of signing. Many private companies must now hold and transfer shares in demat form."
+   },
+   {
+    "id": "CA-62",
+    "section": "62",
+    "title": "Further issue of shares",
+    "topics": [
+     "share_issue"
+    ],
+    "says": "New shares must first be offered to existing equity holders in proportion, or be issued to employees under a scheme or to others, by special resolution and, for others, at a price set by a registered valuer. Investor anti-dilution and option rights must work within this."
+   },
+   {
+    "id": "CA-66",
+    "section": "66",
+    "title": "Reducing share capital",
+    "topics": [
+     "buyback",
+     "share_issue"
+    ],
+    "says": "A company may reduce share capital only by special resolution and with the Tribunal's approval. A buy-back under section 68 is separate."
+   },
+   {
+    "id": "CA-67",
+    "section": "67",
+    "title": "Company funding the purchase of its own shares",
+    "topics": [
+     "buyback",
+     "company_loans"
+    ],
+    "says": "A public company may not give a loan, guarantee, security or other help to anyone to buy its own shares or its holding company's shares, with narrow exceptions. No company with share capital may buy its own shares except as the Act allows."
+   },
+   {
+    "id": "CA-68",
+    "section": "68, 70",
+    "title": "Buy-back of shares",
+    "topics": [
+     "buyback"
+    ],
+    "says": "A company may buy back its own shares only out of free reserves, the securities premium account or the proceeds of another kind of issue. Its articles must allow it. It needs a special resolution, or a Board resolution up to 10 per cent. The total may not exceed 25 per cent of paid-up capital and free reserves. Debt after buy-back may not exceed twice capital and free reserves. A company in default on certain debts cannot buy back. An assured exit by the company outside these limits is unlawful."
+   },
+   {
+    "id": "CA-73-76",
+    "section": "73-76",
+    "title": "Deposits",
+    "topics": [
+     "loan",
+     "company_loans",
+     "price"
+    ],
+    "says": "A company may not take deposits from the public, and may take them from members only on conditions. Some advances that are not used for the supply within 365 days, and some loans from non-directors, can count as deposits."
+   },
+   {
+    "id": "CA-77",
+    "section": "77, 78",
+    "title": "Registering a charge",
+    "topics": [
+     "security",
+     "loan"
+    ],
+    "says": "A company must register a charge on its property with the Registrar within 30 days. Later filing is possible for a limited time with extra fees. An unregistered charge is not taken into account by a liquidator or other creditor."
+   },
+   {
+    "id": "CA-88-90",
+    "section": "88-90",
+    "title": "Register of members and real owners",
+    "topics": [
+     "shareholder_rights",
+     "share_transfer"
+    ],
+    "says": "A person who holds shares for another must declare it. A person who holds a significant beneficial interest must declare it to the company."
+   },
+   {
+    "id": "CA-96",
+    "section": "96, 100-103",
+    "title": "General meetings",
+    "topics": [
+     "shareholder_rights"
+    ],
+    "says": "A company must hold an annual general meeting, with not more than 15 months between two. Notice is 21 clear days unless the required share of members agrees to less. A private company may vary parts of sections 101 to 107 and 109 in its articles."
+   },
+   {
+    "id": "CA-114",
+    "section": "114, 117",
+    "title": "Resolutions",
+    "topics": [
+     "shareholder_rights",
+     "company_power"
+    ],
+    "says": "A special resolution needs votes in favour of at least three times the votes against. A contract may lawfully require a shareholder's consent as well, but cannot remove an approval that the Act requires."
+   },
+   {
+    "id": "CA-123",
+    "section": "123",
+    "title": "Dividends",
+    "topics": [
+     "dividend"
+    ],
+    "says": "Dividend may be paid only out of profits after depreciation, or from free reserves under the rules. Interim dividend is declared by the Board. A promise of a fixed dividend whatever the profits are conflicts with this."
+   },
+   {
+    "id": "CA-128-129",
+    "section": "128-129, 136, 137",
+    "title": "Accounts",
+    "topics": [
+     "accounts",
+     "shareholder_rights"
+    ],
+    "says": "A company must keep proper books for at least eight years, prepare true and fair statements, and send audited statements to members at least 21 days before the general meeting, or at shorter notice if members agree. Directors may inspect the books."
+   },
+   {
+    "id": "CA-135",
+    "section": "135",
+    "title": "Corporate social responsibility",
+    "topics": [
+     "accounts",
+     "compliance"
+    ],
+    "says": "A company above the limits of net worth, turnover or profit must spend at least 2 per cent of average net profit on listed activities."
+   },
+   {
+    "id": "CA-139-148",
+    "section": "139-148",
+    "title": "Auditors",
+    "topics": [
+     "accounts",
+     "audit"
+    ],
+    "says": "Members appoint the auditor. A contract cannot limit the auditor's access to books or duty to report fraud. Certain services may not be bought from the statutory auditor."
+   },
+   {
+    "id": "CA-149-152",
+    "section": "149-152, 161",
+    "title": "Appointing directors",
+    "topics": [
+     "board"
+    ],
+    "says": "A private company needs two directors, a public company three, and every company one director who stays in India for at least 182 days in the financial year. Directors are appointed by members. If the articles allow, the Board may appoint a nominee under an agreement."
+   },
+   {
+    "id": "CA-164",
+    "section": "164, 167",
+    "title": "Who cannot be a director",
+    "topics": [
+     "board"
+    ],
+    "says": "A person is disqualified for reasons such as insolvency, certain convictions or repeated filing default by the company. A seat falls vacant for reasons such as missing all Board meetings for 12 months."
+   },
+   {
+    "id": "CA-166",
+    "section": "166",
+    "title": "Duties of directors",
+    "topics": [
+     "director_protection",
+     "board"
+    ],
+    "says": "A director must act in good faith for the company's benefit and the interests of members, employees, community and environment, use independent judgement, and avoid conflicts and undue gain. A nominee director owes these duties to the company, not only to the nominator. A contract cannot remove them."
+   },
+   {
+    "id": "CA-168",
+    "section": "168, 169",
+    "title": "Resignation and removal of directors",
+    "topics": [
+     "board"
+    ],
+    "says": "A director may resign by notice. Members may remove a director by ordinary resolution after special notice and a chance to be heard. A contract cannot take away the members' power, though it may give a party the right to nominate a replacement."
+   },
+   {
+    "id": "CA-173",
+    "section": "173",
+    "title": "Board meetings",
+    "topics": [
+     "board"
+    ],
+    "says": "The Board must meet at least four times a year with no more than 120 days between two meetings. A small company, a one person company, a dormant company and a private start-up need one meeting in each half of the calendar year, at least 90 days apart. Seven days' notice is the rule."
+   },
+   {
+    "id": "CA-174",
+    "section": "174",
+    "title": "Quorum of the Board",
+    "topics": [
+     "board"
+    ],
+    "says": "The quorum is one third of the directors or two, whichever is higher. Articles or a shareholders' agreement may add to this, for example that an investor's nominee must be present. Interested directors do not count, with an exception for private companies after disclosure."
+   },
+   {
+    "id": "CA-179",
+    "section": "179",
+    "title": "Powers of the Board",
+    "topics": [
+     "board",
+     "company_power"
+    ],
+    "says": "Powers such as issuing shares, borrowing, investing, giving loans and approving accounts must be used at a Board meeting by resolution."
+   },
+   {
+    "id": "CA-180",
+    "section": "180",
+    "title": "Sale of business and borrowing limits",
+    "topics": [
+     "company_power",
+     "loan",
+     "shareholder_rights"
+    ],
+    "says": "Members must approve by special resolution the sale of the whole or main part of an undertaking and borrowing above capital, free reserves and securities premium. Private companies that are up to date with filings are exempt."
+   },
+   {
+    "id": "CA-184",
+    "section": "184",
+    "title": "Directors must disclose their interest",
+    "topics": [
+     "related_party",
+     "board"
+    ],
+    "says": "A director must disclose any interest in a contract to the Board, and must not take part in that discussion. A contract made without this is voidable by the company. A private company director may take part after disclosure."
+   },
+   {
+    "id": "CA-185",
+    "section": "185",
+    "title": "Loans to directors",
+    "topics": [
+     "company_loans",
+     "related_party"
+    ],
+    "says": "A company may not lend to, or give security or a guarantee for, its directors, directors of its holding company, or their partners, relatives or firms. Loans to some bodies in which a director is interested need a special resolution and must be used for main business. There are exceptions, such as a managing or whole-time director under a service term open to all employees or an approved scheme. Check whether a notified exemption for private companies applies."
+   },
+   {
+    "id": "CA-186",
+    "section": "186",
+    "title": "Loans and investments by a company",
+    "topics": [
+     "company_loans",
+     "guarantee"
+    ],
+    "says": "Loans, guarantees and share purchases above 60 per cent of capital, free reserves and securities premium, or 100 per cent of free reserves and securities premium, whichever is more, need a special resolution. All need a unanimous Board resolution. Interest may not be below the yield on government securities of similar term."
+   },
+   {
+    "id": "CA-188",
+    "section": "188",
+    "title": "Related party transactions",
+    "topics": [
+     "related_party"
+    ],
+    "says": "Contracts with related parties for goods, services, property, agency or office of profit need Board approval, and above set limits the members' approval. Contracts in the ordinary course of business at arm's length are exempt. A contract without approval is voidable, and the director may have to make good the loss."
+   },
+   {
+    "id": "CA-192",
+    "section": "192",
+    "title": "Exchange of assets with directors",
+    "topics": [
+     "related_party"
+    ],
+    "says": "A company needs members' approval before it buys from, or sells to, a director for something other than cash."
+   },
+   {
+    "id": "CA-196-203",
+    "section": "196-203",
+    "title": "Managing directors and key managers",
+    "topics": [
+     "director_pay",
+     "employment",
+     "board"
+    ],
+    "says": "A managing director may be appointed for up to five years at a time. In a public company, pay is limited by profits and Schedule V. A whole-time key manager may not hold office in more than one company except its subsidiary."
+   },
+   {
+    "id": "CA-230-234",
+    "section": "230-234",
+    "title": "Mergers and schemes",
+    "topics": [
+     "merger"
+    ],
+    "says": "A merger, demerger or compromise with creditors needs approval by the required majorities and the Tribunal, or the quicker route in section 233 for some companies. A contract alone cannot merge companies."
+   },
+   {
+    "id": "CA-241-245",
+    "section": "241-245",
+    "title": "Oppression, mismanagement and class actions",
+    "topics": [
+     "minority_rights",
+     "arbitration"
+    ],
+    "says": "Members who hold at least a tenth of the shares, or are a tenth or 100 of the members, may apply to the National Company Law Tribunal about oppression or mismanagement. The Tribunal may allow fewer to apply. An advance waiver of this statutory right is open to challenge as against public policy."
+   },
+   {
+    "id": "CA-430",
+    "section": "430",
+    "title": "No civil court in company matters",
+    "topics": [
+     "courts",
+     "minority_rights"
+    ],
+    "says": "A civil court may not hear a matter that the National Company Law Tribunal is given power to decide. Parties cannot choose a civil court or a private process to take that power away."
+   },
+   {
+    "id": "CA-447",
+    "section": "447",
+    "title": "Fraud",
+    "topics": [
+     "director_protection",
+     "unlawful"
+    ],
+    "says": "Fraud in relation to a company is an offence, with prison and a fine for larger sums. A contract cannot excuse it."
+   },
+   {
+    "id": "CA-463",
+    "section": "463, 197(13)",
+    "title": "Protection of officers",
+    "topics": [
+     "director_protection"
+    ],
+    "says": "A court may relieve an officer who acted honestly and reasonably. A company may buy insurance for its directors, and if the director is found guilty the premium counts as pay. An indemnity for fraud, wilful default or bad faith is open to challenge under section 23 of the Contract Act."
+   }
+  ]
+ },
+ {
+  "act": "Limited Liability Partnership Act, 2008",
+  "code": "LLP",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "LLP-23",
+    "section": "23, 25-28, 42",
+    "title": "Partners of an LLP",
+    "topics": [
+     "partnership",
+     "assignment"
+    ],
+    "says": "The LLP agreement governs the partners, and changes must be filed. An LLP is liable for its debts, but a partner is liable for the partner's own wrongful act. A partner may transfer the right to profits, but that alone does not make the buyer a partner."
+   }
+  ]
+ },
+ {
+  "act": "Indian Partnership Act, 1932",
+  "code": "PA",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "PA-11",
+    "section": "11, 36, 54, 55",
+    "title": "Limits on a partner's business",
+    "topics": [
+     "partnership",
+     "noncompete"
+    ],
+    "says": "Partners may agree not to carry on other business while they are partners. A partner who leaves may agree to reasonable limits on a similar business within a set time or area."
+   },
+   {
+    "id": "PA-18",
+    "section": "18, 25, 30",
+    "title": "Liability of partners",
+    "topics": [
+     "partnership"
+    ],
+    "says": "Each partner is an agent of the firm and is liable jointly and severally for its acts. A minor cannot be a partner but may share the benefits."
+   },
+   {
+    "id": "PA-69",
+    "section": "69",
+    "title": "Unregistered firms",
+    "topics": [
+     "partnership",
+     "courts"
+    ],
+    "says": "An unregistered firm cannot sue an outsider on a contract, with some exceptions."
+   }
+  ]
+ },
+ {
+  "act": "Digital Personal Data Protection Act, 2023",
+  "code": "DPDP",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+  "in_force_from": "2027-05-13",
+  "provisions": [
+   {
+    "id": "DPDP-4-6",
+    "section": "4-6",
+    "title": "Grounds, notice and consent",
+    "topics": [
+     "personal_data"
+    ],
+    "says": "Personal data may be processed only for a lawful purpose, with consent or for a legitimate use listed in section 7. Before asking for consent, a clear notice must give the data, the purpose, how to use the person's rights and how to complain. Consent must be free, specific, informed, unconditional and given by a clear act, and covers only the data needed for the stated purpose. It can be withdrawn as easily as it was given. A term that breaches the Act, such as a waiver of the right to complain, is invalid."
+   },
+   {
+    "id": "DPDP-7",
+    "section": "7",
+    "title": "Use without consent",
+    "topics": [
+     "personal_data",
+     "employment"
+    ],
+    "says": "Consent is not needed for listed uses only, such as data a person gives voluntarily for a stated purpose without objecting, legal duties, court orders, medical emergencies, and some employment purposes such as preventing loss. Marketing is not on the list."
+   },
+   {
+    "id": "DPDP-8(1)",
+    "section": "8(1), 8(2)",
+    "title": "Responsibility for processors",
+    "topics": [
+     "personal_data"
+    ],
+    "says": "The organisation that decides why and how data is used (the data fiduciary) is responsible whatever the contract says, also for its processor. It may use a processor only under a valid contract."
+   },
+   {
+    "id": "DPDP-8(3)-8(5)",
+    "section": "8(3)-8(5)",
+    "title": "Accuracy and security",
+    "topics": [
+     "personal_data",
+     "security"
+    ],
+    "says": "Data used to make a decision or passed on must be accurate and complete. The fiduciary must take reasonable security safeguards, also for data its processor holds. The rules list measures such as encryption, access control, logs kept for a year and matching terms in the processor contract. The penalty can reach Rs 250 crore."
+   },
+   {
+    "id": "DPDP-8(6)",
+    "section": "8(6)",
+    "title": "Telling people about a data breach",
+    "topics": [
+     "personal_data",
+     "security"
+    ],
+    "says": "The fiduciary must tell the Data Protection Board and each affected person about a personal data breach without delay, with details to the Board within 72 hours. A contract that keeps a breach secret conflicts with this."
+   },
+   {
+    "id": "DPDP-8(7)",
+    "section": "8(7), 8(8)",
+    "title": "Erasing data",
+    "topics": [
+     "personal_data",
+     "termination"
+    ],
+    "says": "Data must be erased when consent is withdrawn or the purpose is over, unless a law requires it to be kept, and the processor must be made to erase it."
+   },
+   {
+    "id": "DPDP-9",
+    "section": "9",
+    "title": "Children's data",
+    "topics": [
+     "personal_data",
+     "children"
+    ],
+    "says": "For a person under 18, or a person with a disability who has a guardian, verifiable consent of the parent or guardian is needed. Tracking, behavioural monitoring and targeted advertising aimed at children are barred, with limited exemptions. The penalty can reach Rs 200 crore."
+   },
+   {
+    "id": "DPDP-10",
+    "section": "10",
+    "title": "Significant data fiduciaries",
+    "topics": [
+     "personal_data",
+     "audit"
+    ],
+    "says": "An organisation notified as significant must appoint a data protection officer in India and an independent auditor, and carry out impact assessments."
+   },
+   {
+    "id": "DPDP-11-14",
+    "section": "11-14",
+    "title": "Rights of the person",
+    "topics": [
+     "personal_data"
+    ],
+    "says": "A person may ask for a summary of their data and who received it, correction, erasure, redress of complaints, and may nominate someone to act after death. A contract between businesses should say who answers these requests."
+   },
+   {
+    "id": "DPDP-16",
+    "section": "16",
+    "title": "Sending data abroad",
+    "topics": [
+     "personal_data",
+     "foreign"
+    ],
+    "says": "Data may go outside India unless the Government restricts that country. Stricter sector laws, such as RBI payment data rules, still apply."
+   },
+   {
+    "id": "DPDP-17(1)",
+    "section": "17(1), 17(2)",
+    "title": "Exemptions",
+    "topics": [
+     "personal_data",
+     "merger"
+    ],
+    "says": "Parts of the Act do not apply in cases such as enforcing a legal claim, court work, preventing offences, processing in India under a foreign contract about persons abroad, and approved mergers."
+   }
+  ]
+ },
+ {
+  "act": "Information Technology Act, 2000",
+  "code": "ITA",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/15386/1/it_amendment_act2008.pdf",
+  "provisions": [
+   {
+    "id": "ITA-1(4)",
+    "section": "1(4), First Schedule",
+    "title": "What cannot be signed electronically",
+    "topics": [
+     "signature"
+    ],
+    "says": "The Act does not cover some documents, such as most negotiable instruments, powers of attorney, trusts and wills."
+   },
+   {
+    "id": "ITA-3",
+    "section": "3, 3A, 5",
+    "title": "Electronic signatures",
+    "topics": [
+     "signature"
+    ],
+    "says": "A digital signature or an electronic signature listed in the Second Schedule, such as Aadhaar eSign, has the force of a signature where the law requires one. Stamp duty still applies."
+   },
+   {
+    "id": "ITA-10A",
+    "section": "10A",
+    "title": "Electronic contracts",
+    "topics": [
+     "signature",
+     "formation"
+    ],
+    "says": "A contract is not unenforceable only because it was made by electronic means."
+   },
+   {
+    "id": "ITA-11-13",
+    "section": "11-13",
+    "title": "Sending and receiving electronic records",
+    "topics": [
+     "notices",
+     "signature"
+    ],
+    "says": "Unless agreed otherwise, a message is received when it enters the system the recipient named, or when the recipient retrieves it if sent elsewhere. Parties may agree on acknowledgement and on the place of receipt."
+   },
+   {
+    "id": "ITA-43",
+    "section": "43, 66",
+    "title": "Unauthorised access and damage",
+    "topics": [
+     "security",
+     "software_use"
+    ],
+    "says": "A person who without permission accesses, copies data from, disrupts or introduces a virus into a computer must pay compensation, and if done dishonestly commits an offence. A contract should give clear permission for testing, monitoring and remote access."
+   },
+   {
+    "id": "ITA-43A",
+    "section": "43A",
+    "title": "Careless handling of sensitive data",
+    "topics": [
+     "personal_data",
+     "security"
+    ],
+    "says": "A company that is negligent in protecting sensitive personal data, and so causes wrongful loss or gain, must pay compensation. The 2011 Rules require a privacy policy, consent and reasonable security. This section ends when the main duties of the DPDP Act start on 13 May 2027."
+   },
+   {
+    "id": "ITA-67C",
+    "section": "67C, 69",
+    "title": "Keeping and giving data to the Government",
+    "topics": [
+     "security",
+     "online_platform",
+     "confidentiality"
+    ],
+    "says": "Intermediaries must keep the information the Government prescribes. An authorised agency may order interception, monitoring or decryption, and help must be given. A confidentiality clause must allow this."
+   },
+   {
+    "id": "ITA-70B",
+    "section": "70B",
+    "title": "Reporting cyber incidents to CERT-In",
+    "topics": [
+     "security"
+    ],
+    "says": "CERT-In may call for information and give directions. Its directions of 28 April 2022 require service providers, intermediaries, data centres, companies and government bodies to report listed cyber incidents within 6 hours of noticing them, and to keep system logs for 180 days. A duty to hide an incident conflicts with this."
+   },
+   {
+    "id": "ITA-72A",
+    "section": "72A",
+    "title": "Disclosure in breach of contract",
+    "topics": [
+     "personal_data",
+     "confidentiality"
+    ],
+    "says": "A service provider who discloses personal information without consent or in breach of a lawful contract, intending or knowing it is likely to cause wrongful loss or gain, commits an offence."
+   },
+   {
+    "id": "ITA-79",
+    "section": "79, 2021 Rules",
+    "title": "Platforms and content of users",
+    "topics": [
+     "online_platform"
+    ],
+    "says": "An online intermediary is not liable for users' content if it does not start or change it, takes due care, publishes its rules, has a grievance officer, and removes unlawful content on a court order or Government notice within the set time."
+   }
+  ]
+ },
+ {
+  "act": "Copyright Act, 1957",
+  "code": "CPY",
+  "url": "https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html",
+  "provisions": [
+   {
+    "id": "CPY-13",
+    "section": "13, 14",
+    "title": "What copyright covers",
+    "topics": [
+     "ip_ownership",
+     "copyright"
+    ],
+    "says": "Copyright covers original literary, dramatic, musical and artistic works, films and sound recordings. Software, documents and databases are literary works. Ideas and methods are not protected."
+   },
+   {
+    "id": "CPY-17",
+    "section": "17",
+    "title": "First owner",
+    "topics": [
+     "ip_ownership",
+     "copyright",
+     "employment"
+    ],
+    "says": "The author is the first owner. An employer owns work made in the course of a contract of service, unless agreed otherwise. A company that hires a contractor does not own the work without a written assignment, apart from cases such as commissioned photographs, portraits and films."
+   },
+   {
+    "id": "CPY-18",
+    "section": "18",
+    "title": "Assigning future work",
+    "topics": [
+     "ip_ownership",
+     "copyright"
+    ],
+    "says": "Copyright in future work can be assigned, but takes effect only when the work comes into being. An assignment does not reach a medium that was not in use when it was made, unless it says so."
+   },
+   {
+    "id": "CPY-19",
+    "section": "19",
+    "title": "Form of an assignment",
+    "topics": [
+     "ip_ownership",
+     "copyright"
+    ],
+    "says": "An assignment of copyright is valid only if it is in writing and signed by the assignor or an authorised agent. It must identify the work, rights, term, territory and any royalty. If silent, the term is five years and the territory is India. Unless agreed otherwise, rights not used within one year lapse."
+   },
+   {
+    "id": "CPY-19A",
+    "section": "19A",
+    "title": "Disputes about an assignment",
+    "topics": [
+     "copyright",
+     "arbitration"
+    ],
+    "says": "The commercial court may revoke an assignment if the assignee does not use the rights without good reason, or if its terms are harsh to an author who is the assignor."
+   },
+   {
+    "id": "CPY-30",
+    "section": "30, 30A",
+    "title": "Licences",
+    "topics": [
+     "licence",
+     "copyright"
+    ],
+    "says": "A copyright licence must be in writing by the owner or an authorised agent. The rules on assignment about work, rights, term, territory and royalty also apply to licences."
+   },
+   {
+    "id": "CPY-51-52",
+    "section": "51-52",
+    "title": "Infringement and permitted use of software",
+    "topics": [
+     "software_use",
+     "licence",
+     "copyright"
+    ],
+    "says": "Using a work without a licence infringes it. A lawful user of a program may make a backup copy, and may do what is needed for compatibility with other programs, to study how it works, or for personal non-commercial use. A licence that bans all of these is open to question."
+   },
+   {
+    "id": "CPY-57",
+    "section": "57",
+    "title": "Moral rights",
+    "topics": [
+     "ip_ownership",
+     "copyright"
+    ],
+    "says": "An author may claim authorship and object to changes that harm the author's honour, even after assignment. It is not settled whether a full waiver is valid. Consent to specific uses is safer."
+   },
+   {
+    "id": "CPY-65A",
+    "section": "65A, 65B",
+    "title": "Technical protection",
+    "topics": [
+     "software_use",
+     "copyright"
+    ],
+    "says": "Breaking a technical lock with the intent to infringe, or removing rights information, is an offence, with exceptions."
+   }
+  ]
+ },
+ {
+  "act": "Patents Act, 1970",
+  "code": "PAT",
+  "url": "https://ipindia.gov.in/writereaddata/Portal/ev/sections/ps69.html",
+  "provisions": [
+   {
+    "id": "PAT-3",
+    "section": "3, 6, 7",
+    "title": "What can be patented and who applies",
+    "topics": [
+     "patent",
+     "ip_ownership"
+    ],
+    "says": "A mathematical or business method, an algorithm and a computer program by itself cannot be patented. The inventor or the inventor's assignee applies. There is no automatic employer ownership in the Act, so an employee or contractor should assign inventions in writing."
+   },
+   {
+    "id": "PAT-39",
+    "section": "39",
+    "title": "Filing abroad first",
+    "topics": [
+     "patent",
+     "foreign"
+    ],
+    "says": "A person resident in India may not apply for a patent abroad without written permission, unless an application was made in India at least six weeks earlier and no secrecy direction applies."
+   },
+   {
+    "id": "PAT-48",
+    "section": "48, 50",
+    "title": "Rights of a patentee and co-owners",
+    "topics": [
+     "patent",
+     "ip_ownership"
+    ],
+    "says": "A patentee may stop others from making, using or selling the invention. Co-owners hold equal shares and each may use it, but none may license or assign a share without the others' consent, unless agreed otherwise."
+   },
+   {
+    "id": "PAT-68",
+    "section": "68, 69",
+    "title": "Assignment and licence of a patent",
+    "topics": [
+     "patent",
+     "licence",
+     "ip_ownership"
+    ],
+    "says": "An assignment, mortgage or licence of a patent is valid only if it is in writing with all its terms and is signed. It should be registered, as an unregistered document is generally not accepted as proof of title."
+   },
+   {
+    "id": "PAT-84",
+    "section": "84, 146",
+    "title": "Working the patent",
+    "topics": [
+     "patent",
+     "licence"
+    ],
+    "says": "A patentee and licensee must give information about working of the patent in India. A compulsory licence may be sought three years after grant if public needs are not met."
+   },
+   {
+    "id": "PAT-140",
+    "section": "140",
+    "title": "Banned terms in a patent licence",
+    "topics": [
+     "patent",
+     "licence",
+     "exclusivity",
+     "ip_ownership"
+    ],
+    "says": "In a contract to sell or license a patented product or process, it is unlawful to make the buyer or licensee buy other goods from the owner, to stop it from using others' goods or processes, to require exclusive grant-back of improvements, to prevent challenges to the patent's validity, or to force package licensing. Such a condition is void."
+   },
+   {
+    "id": "PAT-141",
+    "section": "141",
+    "title": "Licence after the patent ends",
+    "topics": [
+     "patent",
+     "licence",
+     "termination"
+    ],
+    "says": "When all the patents covered by a contract end, either party may end that part of the contract with three months' written notice, whatever the contract says."
+   }
+  ]
+ },
+ {
+  "act": "Trade Marks Act, 1999",
+  "code": "TM",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/1993/1/a199947.pdf",
+  "provisions": [
+   {
+    "id": "TM-27-30",
+    "section": "27-30",
+    "title": "Rights in a mark",
+    "topics": [
+     "trademark"
+    ],
+    "says": "The registered owner may stop use of an identical or confusingly similar mark. An unregistered mark is protected by passing off. Honest use to describe goods or their purpose is allowed."
+   },
+   {
+    "id": "TM-37-45",
+    "section": "37-45",
+    "title": "Assigning a mark",
+    "topics": [
+     "trademark",
+     "ip_ownership"
+    ],
+    "says": "A mark may be assigned with or without goodwill. An assignment without goodwill takes effect only if the assignee applies to the Registrar within six months (or up to three more) and advertises it. Assignments that would leave confusing marks with different owners are barred. The assignee should apply to be recorded."
+   },
+   {
+    "id": "TM-48-53",
+    "section": "48-53",
+    "title": "Letting others use a mark",
+    "topics": [
+     "trademark",
+     "licence"
+    ],
+    "says": "A licensee may use a mark with the owner's consent and under its quality control. A registered user needs a written agreement showing the relationship and the control. A licence with no quality control puts the mark at risk."
+   }
+  ]
+ },
+ {
+  "act": "Designs Act, 2000",
+  "code": "DES",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "DES-30",
+    "section": "30, 42",
+    "title": "Designs",
+    "topics": [
+     "ip_ownership",
+     "licence",
+     "design"
+    ],
+    "says": "An assignment or licence of a registered design must be in writing with all its terms, and be filed for registration within six months (up to six more). Conditions that tie in other goods or ban competing ones are void."
+   }
+  ]
+ },
+ {
+  "act": "Limitation Act, 1963",
+  "code": "LIM",
+  "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Limitation%20Act,%202019.pdf",
+  "provisions": [
+   {
+    "id": "LIM-3",
+    "section": "3",
+    "title": "Late claims are dismissed",
+    "topics": [
+     "time_limits",
+     "loan"
+    ],
+    "says": "A court must dismiss a suit, appeal or application made after the legal period, even if nobody raises it. Parties cannot extend the legal period in advance by contract, and under section 28 of the Contract Act cannot shorten it."
+   },
+   {
+    "id": "LIM-18",
+    "section": "18, 19",
+    "title": "Starting the period again",
+    "topics": [
+     "time_limits",
+     "loan",
+     "late_payment"
+    ],
+    "says": "A signed written acknowledgement made before the period ends starts a new period, and so does a part payment recorded in writing. A promise made after the period needs section 25(3) of the Contract Act."
+   },
+   {
+    "id": "LIM-Art18",
+    "section": "Articles 18, 19, 52, 54, 55, 113",
+    "title": "Three-year periods",
+    "topics": [
+     "time_limits",
+     "late_payment",
+     "loan",
+     "damages"
+    ],
+    "says": "The usual period is three years for the price of work, money lent, unpaid rent, performance of a contract, compensation for breach, and claims with no other period. A contract that gives a party less time to sue is void to that extent."
+   },
+   {
+    "id": "LIM-Art61-67",
+    "section": "Articles 61-67",
+    "title": "Twelve-year and thirty-year periods",
+    "topics": [
+     "time_limits",
+     "property",
+     "loan"
+    ],
+    "says": "Money secured by a mortgage, and recovery of possession based on title or from a tenant, have 12 years. Redeeming a mortgage has 30 years."
+   },
+   {
+    "id": "LIM-Art137",
+    "section": "Article 137",
+    "title": "Applications",
+    "topics": [
+     "time_limits",
+     "arbitration"
+    ],
+    "says": "An application with no other period has three years, including an application to appoint an arbitrator."
+   }
+  ]
+ },
+ {
+  "act": "Arbitration and Conciliation Act, 1996",
+  "code": "ARB",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf",
+  "provisions": [
+   {
+    "id": "ARB-7",
+    "section": "7",
+    "title": "Arbitration agreement",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "An arbitration agreement must be in writing, in a contract, letters or electronic messages, and must show a clear and binding choice of arbitration. \"May be referred\" can be read as no agreement."
+   },
+   {
+    "id": "ARB-9",
+    "section": "9, 17",
+    "title": "Urgent orders",
+    "topics": [
+     "arbitration",
+     "remedies"
+    ],
+    "says": "A party may ask a court for interim protection before or during arbitration, and the arbitrators for it during arbitration. Arbitration must then start within 90 days of the court's order."
+   },
+   {
+    "id": "ARB-10",
+    "section": "10",
+    "title": "Number of arbitrators",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "The parties may choose the number, but it must not be even. If they do not, there is one."
+   },
+   {
+    "id": "ARB-11",
+    "section": "11, 12(5), Seventh Schedule",
+    "title": "Neutral arbitrators",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "A party, its employee, adviser or anyone with a listed relationship cannot be arbitrator, unless both sides waive this in writing after the dispute arises. A person who cannot be arbitrator cannot appoint one alone. The Supreme Court has held that one-sided appointment of a sole arbitrator is invalid. If parties cannot agree, the court or a named institution appoints."
+   },
+   {
+    "id": "ARB-18",
+    "section": "18",
+    "title": "Equal treatment",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "Both parties must be treated equally and have a full chance to present their case. A right to arbitrate or to choose arbitrators that only one side has is open to challenge."
+   },
+   {
+    "id": "ARB-20",
+    "section": "20",
+    "title": "Seat and venue",
+    "topics": [
+     "arbitration",
+     "courts"
+    ],
+    "says": "The parties may choose the seat, which decides the supervising courts. A venue for hearings is not always the seat, so the clause should say \"seat\"."
+   },
+   {
+    "id": "ARB-28",
+    "section": "28",
+    "title": "Law the arbitrators apply",
+    "topics": [
+     "governing_law",
+     "arbitration"
+    ],
+    "says": "Where the seat is in India and the arbitration is not international, the arbitrators must apply Indian substantive law."
+   },
+   {
+    "id": "ARB-29A",
+    "section": "29A",
+    "title": "Time for the award",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "In a domestic arbitration the award is due within 12 months after pleadings are complete. The parties may extend by up to six months, and after that only the court may."
+   },
+   {
+    "id": "ARB-31(7)",
+    "section": "31(7), 31(8), 31A",
+    "title": "Interest and costs",
+    "topics": [
+     "arbitration"
+    ],
+    "says": "Before the award, interest follows the contract. After it, interest runs at the rate in the award, or 2 per cent above the current rate. An agreement that one party pays all or part of the costs whatever happens is valid only if made after the dispute arises."
+   },
+   {
+    "id": "ARB-34",
+    "section": "34, 35",
+    "title": "Challenging an award",
+    "topics": [
+     "arbitration",
+     "courts"
+    ],
+    "says": "An award is final, but a court may set it aside on limited grounds within three months (and 30 days more for good reason). This right cannot be given up by contract."
+   },
+   {
+    "id": "ARB-43",
+    "section": "43",
+    "title": "Time limits in arbitration",
+    "topics": [
+     "arbitration",
+     "time_limits"
+    ],
+    "says": "The Limitation Act applies to arbitration. If the contract bars a claim unless a step is taken in a fixed time, a court may extend the time for undue hardship."
+   },
+   {
+    "id": "ARB-44-49",
+    "section": "44-49",
+    "title": "Foreign awards",
+    "topics": [
+     "arbitration",
+     "foreign"
+    ],
+    "says": "A commercial award made in a notified New York Convention country can be enforced in India, subject to limited defences."
+   }
+  ]
+ },
+ {
+  "act": "Commercial Courts Act, 2015",
+  "code": "CCA",
+  "url": "https://cdnbbsr.s3waas.gov.in/s32e45f93088c7db59767efef516b306aa/uploads/2025/04/202504091204980039.pdf",
+  "provisions": [
+   {
+    "id": "CCA-2(1)(c)",
+    "section": "2(1)(c), 2(1)(i), 12",
+    "title": "Commercial disputes",
+    "topics": [
+     "courts"
+    ],
+    "says": "Commercial disputes of Rs 3 lakh or more go to commercial courts. They include disputes on supply, services, licences, shareholders' agreements, intellectual property and business premises."
+   },
+   {
+    "id": "CCA-12A",
+    "section": "12A",
+    "title": "Mediation before suing",
+    "topics": [
+     "courts",
+     "mediation"
+    ],
+    "says": "A commercial suit that does not seek urgent interim relief must be preceded by mediation. The parties may also set a shorter talks step in the contract."
+   }
+  ]
+ },
+ {
+  "act": "Code of Civil Procedure, 1908",
+  "code": "CPC",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "CPC-15-20",
+    "section": "15-20",
+    "title": "Which court may hear a case",
+    "topics": [
+     "courts"
+    ],
+    "says": "A suit is filed where the defendant lives or works, or where the cause of action arose. A suit about land is filed where the land is. Parties may agree that only one of those courts has jurisdiction, and such an exclusive choice is valid. They cannot give power to an Indian court that has none."
+   }
+  ]
+ },
+ {
+  "act": "Competition Act, 2002",
+  "code": "COMP",
+  "url": "https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf",
+  "provisions": [
+   {
+    "id": "COMP-3(1)-3(3)",
+    "section": "3(1)-3(3)",
+    "title": "Agreements between competitors",
+    "topics": [
+     "competition",
+     "exclusivity",
+     "price_control"
+    ],
+    "says": "Agreements between competitors that fix prices, limit supply, share markets or customers, or rig bids are presumed to harm competition and are void. Joint ventures that raise efficiency are an exception."
+   },
+   {
+    "id": "COMP-3(4)",
+    "section": "3(4)",
+    "title": "Agreements along the supply chain",
+    "topics": [
+     "exclusivity",
+     "price_control",
+     "competition",
+     "goods"
+    ],
+    "says": "Tie-in, exclusive dealing, exclusive distribution, refusal to deal and a minimum resale price are unlawful if they cause or are likely to cause an appreciable adverse effect on competition in India. Market share and the length of the restriction matter. Suggesting a maximum price is usually safe."
+   },
+   {
+    "id": "COMP-3(5)",
+    "section": "3(5)",
+    "title": "Protecting intellectual property",
+    "topics": [
+     "licence",
+     "exclusivity",
+     "competition"
+    ],
+    "says": "Reasonable conditions needed to protect registered or statutory IP rights are allowed. Conditions that go further are not exempt."
+   },
+   {
+    "id": "COMP-4",
+    "section": "4",
+    "title": "Abuse of a dominant position",
+    "topics": [
+     "competition",
+     "exclusivity",
+     "price_control"
+    ],
+    "says": "A dominant business may not impose unfair or discriminatory terms or prices, deny market access, or make a contract depend on unrelated duties. Terms from a dominant party that are one-sided need a closer look."
+   },
+   {
+    "id": "COMP-5",
+    "section": "5, 6",
+    "title": "Large mergers and acquisitions",
+    "topics": [
+     "merger",
+     "share_issue"
+    ],
+    "says": "An acquisition or merger above the asset, turnover or deal value limits (Rs 2,000 crore deal value with substantial business in India) must be notified to the Competition Commission and may not close before approval, unless exempt."
+   }
+  ]
+ },
+ {
+  "act": "Consumer Protection Act, 2019",
+  "code": "CPA",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf",
+  "provisions": [
+   {
+    "id": "CPA-2(7)",
+    "section": "2(7)",
+    "title": "Who is a consumer",
+    "topics": [
+     "consumer"
+    ],
+    "says": "A person who buys goods or services for a commercial purpose or resale is not a consumer. A person who buys goods for own use to earn a living by self-employment is."
+   },
+   {
+    "id": "CPA-2(46)",
+    "section": "2(46), 49, 59",
+    "title": "Unfair contract terms",
+    "topics": [
+     "consumer",
+     "liability",
+     "damages"
+    ],
+    "says": "A consumer contract term is unfair if it causes a significant imbalance, such as excessive deposits, penalties out of proportion to the loss, refusing early repayment, one-sided termination without reasonable cause, assignment that harms the consumer without consent, or unreasonable charges. A State or National Commission may declare it void."
+   },
+   {
+    "id": "CPA-2(47)",
+    "section": "2(47)",
+    "title": "Unfair trade practices",
+    "topics": [
+     "consumer",
+     "refund"
+    ],
+    "says": "False claims, not giving a bill, refusing to take back defective goods or refund within the stated period (or 30 days), and disclosing personal information given in confidence, except as law allows, are unfair trade practices."
+   },
+   {
+    "id": "CPA-34",
+    "section": "34, 47, 58, 100",
+    "title": "Where a consumer may complain",
+    "topics": [
+     "consumer",
+     "courts",
+     "arbitration"
+    ],
+    "says": "A consumer may complain to a Consumer Commission where the consumer lives or works. The remedy is in addition to others. An arbitration or exclusive court clause does not stop a consumer from going to the Commission."
+   },
+   {
+    "id": "CPA-69",
+    "section": "69",
+    "title": "Time for a consumer complaint",
+    "topics": [
+     "consumer",
+     "time_limits"
+    ],
+    "says": "A complaint must be filed within two years of the cause, and later if there is sufficient reason."
+   },
+   {
+    "id": "CPA-82-87",
+    "section": "82-87",
+    "title": "Product liability",
+    "topics": [
+     "consumer",
+     "warranty",
+     "goods"
+    ],
+    "says": "A maker, seller or service provider is liable for harm caused by a defective product or deficient service. Contract terms with the consumer do not remove this."
+   },
+   {
+    "id": "CPA-94",
+    "section": "94, E-Commerce Rules 2020",
+    "title": "Online sales",
+    "topics": [
+     "consumer",
+     "online_platform",
+     "refund"
+    ],
+    "says": "An online seller or marketplace must show seller details, price, refund and return terms and a grievance officer, must not manipulate prices, and must not charge for cancellation unless it bears similar charges itself."
+   }
+  ]
+ },
+ {
+  "act": "Insolvency and Bankruptcy Code, 2016",
+  "code": "IBC",
+  "url": "https://www.ibbi.gov.in/uploads/legalframwork/6a638b7d5cb6127680a4e0aeb470a3c5.pdf",
+  "provisions": [
+   {
+    "id": "IBC-4",
+    "section": "4, 7-9",
+    "title": "Starting insolvency",
+    "topics": [
+     "insolvency",
+     "late_payment",
+     "loan"
+    ],
+    "says": "A financial creditor or an unpaid supplier may ask the National Company Law Tribunal to start the process for a default of Rs 1 crore or more. A supplier must first send a demand notice and wait 10 days, and a real dispute that existed earlier blocks the claim. A contract cannot give up this right in general terms."
+   },
+   {
+    "id": "IBC-14",
+    "section": "14",
+    "title": "Freeze on claims during insolvency",
+    "topics": [
+     "insolvency",
+     "termination"
+    ],
+    "says": "Once a company enters insolvency, suits, recovery, enforcing security and taking back property it holds are frozen. Licences and similar Government rights may not be ended for insolvency alone. Critical or essential supplies may not be stopped if current dues are paid. The Tribunal can stop a contract being ended only because of insolvency where the contract is central to keeping the company going. Guarantors are not protected."
+   },
+   {
+    "id": "IBC-31",
+    "section": "31, 53",
+    "title": "Effect of a resolution plan",
+    "topics": [
+     "insolvency"
+    ],
+    "says": "An approved plan binds all creditors, and claims not in it end. In liquidation, payment follows the order in section 53, whatever a contract says."
+   },
+   {
+    "id": "IBC-43-51",
+    "section": "43-51, 66",
+    "title": "Undoing unfair deals",
+    "topics": [
+     "insolvency",
+     "related_party",
+     "security"
+    ],
+    "says": "Transactions that prefer one creditor, are at an undervalue, charge extortionate credit or defraud creditors can be reversed if made within the look-back period, which is longer for related parties."
+   }
+  ]
+ },
+ {
+  "act": "MSMED Act, 2006",
+  "code": "MSME",
+  "url": "https://dcmsme.gov.in/old/MSMED2006.pdf",
+  "provisions": [
+   {
+    "id": "MSME-2(b)",
+    "section": "2(b), 15",
+    "title": "Paying a small supplier",
+    "topics": [
+     "late_payment",
+     "price"
+    ],
+    "says": "A buyer must pay a micro or small supplier by the agreed date, and never later than 45 days after it accepts the goods or services. If no date is agreed, payment is due within 15 days. A longer period in the contract has no effect.",
+    "applies_when": {
+     "supplier_size": [
+      "micro",
+      "small"
+     ]
+    }
+   },
+   {
+    "id": "MSME-16",
+    "section": "16, 17",
+    "title": "Interest on late payment",
+    "topics": [
+     "late_payment",
+     "price"
+    ],
+    "says": "A late buyer owes a micro or small supplier compound interest with monthly rests at three times the Bank Rate, whatever the contract says. A term that no interest is payable has no effect.",
+    "applies_when": {
+     "supplier_size": [
+      "micro",
+      "small"
+     ]
+    }
+   },
+   {
+    "id": "MSME-18",
+    "section": "18, 24",
+    "title": "Where a small supplier may claim",
+    "topics": [
+     "late_payment",
+     "arbitration",
+     "courts"
+    ],
+    "says": "A micro or small supplier may refer a payment dispute to the Facilitation Council, which conciliates and then arbitrates. This overrides an arbitration or court clause in the contract.",
+    "applies_when": {
+     "supplier_size": [
+      "micro",
+      "small"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Central Goods and Services Tax Act, 2017",
+  "code": "GST",
+  "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf",
+  "provisions": [
+   {
+    "id": "GST-9",
+    "section": "9, 15, 31",
+    "title": "Charging GST",
+    "topics": [
+     "tax",
+     "price"
+    ],
+    "says": "GST is charged on the value of a taxable supply. The supplier must be registered if it is above the limit, charge the right tax and give a tax invoice in time. The contract should say whether the price includes GST and who pays it, including under reverse charge."
+   },
+   {
+    "id": "GST-16(2)",
+    "section": "16(2)",
+    "title": "Buyer's tax credit",
+    "topics": [
+     "tax",
+     "price"
+    ],
+    "says": "A buyer may take credit only if it has a valid invoice, received the supply, the supplier reported and paid the tax, and the buyer pays the supplier within 180 days of the invoice. A contract can require the supplier to do its part and make good lost credit."
+   },
+   {
+    "id": "GST-34",
+    "section": "34, 15(3)",
+    "title": "Credit notes and discounts",
+    "topics": [
+     "tax",
+     "price",
+     "refund"
+    ],
+    "says": "A later discount, return or price cut lowers the tax only if a credit note is issued in time and the buyer reverses the matching credit."
+   }
+  ]
+ },
+ {
+  "act": "Income-tax Act, 2025",
+  "code": "ITX",
+  "url": "https://www.incometaxindia.gov.in/w/section-393-6",
+  "provisions": [
+   {
+    "id": "ITX-393",
+    "section": "393",
+    "title": "Tax deducted at source",
+    "topics": [
+     "tax",
+     "price"
+    ],
+    "says": "A payer must deduct tax when the sum is credited or paid, whichever is earlier, from payments such as contract work, professional and technical fees, rent, commission, interest and royalty, and from taxable payments to non-residents. A contract cannot forbid the deduction. It may say that the payer bears the tax by paying more."
+   },
+   {
+    "id": "ITX-37(2)(g)",
+    "section": "37(2)(g)",
+    "title": "Late payment to a small supplier",
+    "topics": [
+     "late_payment",
+     "tax"
+    ],
+    "says": "A buyer may deduct a sum due to a micro or small supplier that is paid later than section 15 of the MSMED Act allows only in the year it is paid.",
+    "applies_when": {
+     "supplier_size": [
+      "micro",
+      "small"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Foreign Exchange Management Act, 1999",
+  "code": "FEMA",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/1988/1/a199942.pdf",
+  "provisions": [
+   {
+    "id": "FEMA-3",
+    "section": "3, 5, 6, 10",
+    "title": "Payments to or from abroad",
+    "topics": [
+     "foreign",
+     "price"
+    ],
+    "says": "Payments between residents and non-residents must go through an authorised bank and follow the current or capital account rules. Loans from abroad follow the RBI borrowing directions.",
+    "applies_when": {
+     "foreign_party": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "FEMA-7",
+    "section": "7, 8",
+    "title": "Export money must come home",
+    "topics": [
+     "foreign",
+     "price"
+    ],
+    "says": "An exporter must declare the value and bring the payment into India within the period that RBI sets. Set-off or write-off needs the bank's approval under the rules.",
+    "applies_when": {
+     "foreign_party": [
+      true
+     ]
+    }
+   },
+   {
+    "id": "FEMA-NDI",
+    "section": "NDI Rules 2019",
+    "title": "Foreign investment in shares",
+    "topics": [
+     "share_issue",
+     "share_transfer",
+     "buyback",
+     "foreign"
+    ],
+    "says": "Shares issued or sold to a person outside India must follow sector limits and may not be priced below fair value. When that person sells to a resident, the price may not be above fair value. An option to exit is allowed after the minimum lock-in, usually one year, but without an assured return or exit price. The investment must be reported to RBI.",
+    "applies_when": {
+     "foreign_party": [
+      true
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Indian Stamp Act, 1899",
+  "code": "STA",
+  "url": "https://finance.wb.gov.in/writereaddata/Stamp%20Act%201899.pdf",
+  "provisions": [
+   {
+    "id": "STA-17",
+    "section": "17, 33, 35",
+    "title": "Stamp duty",
+    "topics": [
+     "stamp",
+     "signature"
+    ],
+    "says": "A document must be stamped before or at signing. An unstamped or under-stamped document cannot be used as evidence until the duty and penalty are paid. The rate comes from the State, and electronic documents are also covered in many States. An arbitration clause in it is not void for this reason."
+   },
+   {
+    "id": "STA-29",
+    "section": "29",
+    "title": "Who pays the duty",
+    "topics": [
+     "stamp",
+     "costs"
+    ],
+    "says": "The parties may agree who pays. If they do not, the Act names the payer for each kind of document."
+   },
+   {
+    "id": "STA-9A",
+    "section": "9A, 21, Schedule I",
+    "title": "Stamp duty on shares",
+    "topics": [
+     "stamp",
+     "share_transfer",
+     "share_issue"
+    ],
+    "says": "Issue of shares bears duty of 0.005 per cent and transfer of shares for payment 0.015 per cent of the market value, with set rules on who pays."
+   }
+  ]
+ },
+ {
+  "act": "Registration Act, 1908",
+  "code": "REG",
+  "url": "https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf",
+  "provisions": [
+   {
+    "id": "REG-17",
+    "section": "17, 49",
+    "title": "Documents that must be registered",
+    "topics": [
+     "registration",
+     "lease",
+     "property"
+    ],
+    "says": "A sale, gift, mortgage or other document that creates a right in immovable property worth Rs 100 or more, and a lease of more than one year, must be registered. If not, it does not affect the property and cannot be used to prove the transaction, with narrow exceptions. Ordinary business contracts need no registration."
+   },
+   {
+    "id": "REG-23-26",
+    "section": "23-26, 32, 33",
+    "title": "Time and manner of registration",
+    "topics": [
+     "registration",
+     "agency"
+    ],
+    "says": "A document must be presented within four months of signing, and up to four more with a fine. A power of attorney used for this must itself meet the Act's rules."
+   }
+  ]
+ },
+ {
+  "act": "Transfer of Property Act, 1882",
+  "code": "TPA",
+  "url": "https://session.delhi.gov.in/session/transfer-property-act",
+  "provisions": [
+   {
+    "id": "TPA-5-6",
+    "section": "5-6, 130-132",
+    "title": "Transferring rights and debts",
+    "topics": [
+     "assignment"
+    ],
+    "says": "Contract debts and claims can be assigned only in signed writing. The debtor may keep paying the original creditor until it gets notice. Duties cannot be passed on without the other party's consent. A mere right to sue for damages cannot be transferred."
+   },
+   {
+    "id": "TPA-54",
+    "section": "54, 53A",
+    "title": "Selling land",
+    "topics": [
+     "property"
+    ],
+    "says": "A sale of land or a building worth Rs 100 or more needs a registered deed. An agreement to sell does not pass ownership. A buyer in possession is protected only if the written agreement is registered."
+   },
+   {
+    "id": "TPA-58-60",
+    "section": "58-60",
+    "title": "Mortgage",
+    "topics": [
+     "security",
+     "loan",
+     "property"
+    ],
+    "says": "A mortgage must be in the form the Act sets. The borrower's right to take back the property on payment cannot be blocked by the mortgage terms."
+   },
+   {
+    "id": "TPA-105-108",
+    "section": "105-108",
+    "title": "Rights and duties in a lease",
+    "topics": [
+     "property",
+     "lease"
+    ],
+    "says": "Unless agreed otherwise, a landlord must disclose hidden defects and let a tenant who pays rent hold the property without interruption, and a tenant must pay rent, keep the property in repair apart from fair wear, and may sublet. Without a contrary term, a lease ends on 15 days' notice, or six months for farming or manufacturing."
+   },
+   {
+    "id": "TPA-111-116",
+    "section": "111-116",
+    "title": "Ending a lease",
+    "topics": [
+     "property",
+     "lease",
+     "termination"
+    ],
+    "says": "A lease ends at its term, by surrender, or by forfeiture if the lease allows re-entry and written notice is given. The tenant must usually get a chance to pay rent or cure. Possession is taken through the legal process."
+   }
+  ]
+ },
+ {
+  "act": "Code on Wages, 2019",
+  "code": "WAGE",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf",
+  "provisions": [
+   {
+    "id": "WAGE-3",
+    "section": "3, 5, 13, 14",
+    "title": "Pay and hours",
+    "topics": [
+     "employment"
+    ],
+    "says": "Pay may not differ by gender for the same or similar work, or fall below the minimum wage. Overtime is paid at twice the normal rate.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   },
+   {
+    "id": "WAGE-17",
+    "section": "17, 18, 60",
+    "title": "Paying wages and deductions",
+    "topics": [
+     "employment"
+    ],
+    "says": "Monthly wages are due before the seventh day of the next month ends, and final wages within two working days of leaving. Only listed deductions are allowed and the total may not exceed half the wages. A waiver of these rights is void.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Industrial Relations Code, 2020",
+  "code": "IRC",
+  "url": "https://egazette.gov.in/WriteReadData/2020/222118.pdf",
+  "provisions": [
+   {
+    "id": "IRC-40",
+    "section": "40, 70",
+    "title": "Changing terms and retrenchment",
+    "topics": [
+     "employment",
+     "termination"
+    ],
+    "says": "For a worker, some changes of service terms need 21 days' notice. Retrenching a worker with a year of service needs one month's notice with reasons or pay, and 15 days' average pay for each completed year.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   },
+   {
+    "id": "IRC-2(o)",
+    "section": "2(o)",
+    "title": "Fixed-term employment",
+    "topics": [
+     "employment"
+    ],
+    "says": "A fixed-term employee gets the same pay and benefits as permanent staff for similar work, and gratuity after one year.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Code on Social Security, 2020",
+  "code": "SSC",
+  "url": "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf",
+  "provisions": [
+   {
+    "id": "SSC-16",
+    "section": "16, 53-60, 68",
+    "title": "Provident fund, gratuity and maternity",
+    "topics": [
+     "employment"
+    ],
+    "says": "Provident fund and insurance apply above set staff numbers. Gratuity is due after five years, or one year for fixed-term staff. A woman is entitled to 26 weeks of paid maternity leave for the first two children and may not be dismissed for it. A contract cannot take these away.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+  "code": "OSH",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf",
+  "provisions": [
+   {
+    "id": "OSH-6",
+    "section": "6, 25-26, 32",
+    "title": "Letter, hours and leave",
+    "topics": [
+     "employment"
+    ],
+    "says": "Every employee must get an appointment letter. A worker may not normally work more than eight hours a day or six days a week, and earns paid leave after 180 days of work in the year.",
+    "applies_when": {
+     "agreement_type": [
+      "employment"
+     ]
+    }
+   },
+   {
+    "id": "OSH-45-57",
+    "section": "45-57",
+    "title": "Contract labour",
+    "topics": [
+     "subcontract"
+    ],
+    "says": "A contractor who supplies 50 or more workers needs a licence. Contract labour is barred in core activity, with exceptions. If the contractor does not pay wages, the principal employer must."
+   }
+  ]
+ },
+ {
+  "act": "Sexual Harassment of Women at Workplace Act, 2013",
+  "code": "POSH",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "POSH-4",
+    "section": "4, 9, 16, 19",
+    "title": "Complaints of sexual harassment",
+    "topics": [
+     "harassment"
+    ],
+    "says": "An employer with ten or more workers must have an Internal Committee and a safe workplace. A contract or confidentiality clause cannot stop a complaint. The details of a complaint are kept confidential by law."
+   }
+  ]
+ },
+ {
+  "act": "Prevention of Corruption Act, 1988",
+  "code": "PCA",
+  "url": "https://www.indiacode.nic.in/",
+  "provisions": [
+   {
+    "id": "PCA-7-10",
+    "section": "7-10",
+    "title": "Bribes to public servants",
+    "topics": [
+     "compliance",
+     "unlawful"
+    ],
+    "says": "Giving an undue advantage to a public servant is an offence, also for a commercial organisation whose associate does it, unless it had adequate procedures to prevent it. An anti-bribery clause supports that defence."
+   }
+  ]
+ }
+]

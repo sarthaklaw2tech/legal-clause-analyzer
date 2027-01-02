@@ -10,13 +10,13 @@
 <body>
 <header class="top">
   <strong>Legal Compliance Checker for Contracts and Agreements</strong>
-  <span>Runs on this computer. Your contract is not sent anywhere, and nothing is kept.</span>
+  <span>Runs on this computer and keeps nothing. Your contract leaves it only if you choose the online AI and confirm.</span>
 </header>
 
 <main id="ask" class="ask">
   <h1>Check a contract against Indian law</h1>
-  <p class="lead">Add a contract and answer a few questions. You will see which clauses may violate the law,
-    which are risky, and which were not checked, with the Act and the reason.</p>
+  <p class="lead">Add a contract and answer a few questions. Every clause is set next to the laws that
+    matter for it, and you see which ones may violate the law, which are risky, and why.</p>
 
   <form id="form" novalidate>
     <div id="drop" class="sheet drop">
@@ -29,6 +29,28 @@
       <div id="sample-list" class="choices" role="group" aria-labelledby="samples-label"></div>
     </div>
     <div id="questions"></div>
+    <fieldset class="question engines">
+      <legend>Who should read the clauses?</legend>
+      <label class="engine"><input type="radio" name="engine" value="rules" id="engine-rules" checked>
+        <span><b>Fixed rules only</b> Takes a few seconds. Many clauses will show as not checked.</span></label>
+      <label class="engine"><input type="radio" name="engine" value="local" id="engine-local">
+        <span><b>Rules and a free AI on this computer</b> Every clause is read. Nothing leaves this computer, and it costs
+          nothing. It can take several minutes.</span></label>
+      <div id="local-setup" class="setup" role="status" hidden></div>
+      <label class="engine"><input type="radio" name="engine" value="online" id="engine-online">
+        <span><b>Rules and an online AI, with your own key</b> Every clause is read by Claude. This needs the internet, and your
+          whole contract is sent to Anthropic, which charges your key. You see the cost and confirm before anything is sent.</span></label>
+      <div id="online-setup" class="setup" hidden>
+        <p id="online-needs" class="only" hidden></p>
+        <label for="key">Your Anthropic API key</label>
+        <input type="password" id="key" autocomplete="off" spellcheck="false" aria-describedby="key-help">
+        <p id="key-help" class="small">Make one at <a href="https://platform.claude.com/" target="_blank" rel="noreferrer noopener">platform.claude.com</a>.
+          It stays in this page until you close it and is not saved. Anthropic can keep what you send for 30 days.
+          Do not send a contract that you have promised to keep from others.</p>
+        <label for="model">Model</label>
+        <select id="model"></select>
+      </div>
+    </fieldset>
     <p id="error" class="error" role="alert" hidden></p>
     <button type="submit" id="go" class="main">Check this contract</button>
     <p id="wait" class="small" role="status"></p>

@@ -14,8 +14,8 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | --- | --- | --- | --- |
 | Likely violation, check with a lawyer | 1 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 4 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 3 | 3 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 4 | 0 | A rule or the AI looked at it and found no problem. A problem can remain. |
+| Not checked | 3 | 3 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 2. Other parts are the opening, recitals, schedules and signatures.
 
@@ -47,7 +47,17 @@ These were given by the person who ran the report. They were not checked against
 | ANNEXURE 1 – SALARY | Not checked | - |
 | Signatures | Not checked | - |
 
+### Clause 1. Appointment and Probation: Not checked
+
+Laws that matter here: Companies Act, 2013, section 196-203 (Managing directors and key managers); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner).
+
+### Clause 2. Place and Hours of Work: Not checked
+
+Laws that matter here: Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Code on Wages, 2019, sections 3, 5, 13, 14 (Pay and hours); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner).
+
 ### Clause 3. Remuneration: No issue found
+
+Laws that matter here: Code on Wages, 2019, sections 17, 18, 60 (Paying wages and deductions); Income-tax Act, 2025, section 393 (Tax deducted at source); Code on Social Security, 2020, sections 16, 53-60, 68 (Provident fund, gratuity and maternity); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave).
 
 | | |
 |---|---|
@@ -90,7 +100,13 @@ These were given by the person who ran the report. They were not checked against
 | **Rule** | EMP-18. Not yet reviewed. Source checked: Official |
 | **Source** | Employees' Provident Fund Scheme, 2026 (Gazette, Hindi part): https://egazette.gov.in/WriteReadData/2026/273957.pdf |
 
+### Clause 4. Leave: Not checked
+
+Laws that matter here: Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Code on Social Security, 2020, sections 16, 53-60, 68 (Provident fund, gratuity and maternity); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Industrial Relations Code, 2020, sections 40, 70 (Changing terms and retrenchment).
+
 ### Clause 5. Confidentiality and Inventions: No issue found
+
+Laws that matter here: Patents Act, 1970, sections 3, 6, 7 (What can be patented and who applies); Patents Act, 1970, sections 48, 50 (Rights of a patentee and co-owners); Patents Act, 1970, sections 68, 69 (Assignment and licence of a patent); Patents Act, 1970, sections 84, 146 (Working the patent).
 
 | | |
 |---|---|
@@ -120,6 +136,8 @@ These were given by the person who ran the report. They were not checked against
 | **Source** | Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf<br>Non-solicitation in employment agreements (commentary): https://www.barandbench.com/law-firms/view-point/non-solicitation-in-employment-agreements-understanding-enforcement-issues-and-pitfalls |
 
 ### Clause 6. Restrictive Covenants: Likely violation, check with a lawyer
+
+Laws that matter here: Indian Contract Act, 1872, section 27 (Restraint of trade); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Competition Act, 2002, section 3(4) (Agreements along the supply chain).
 
 | | |
 |---|---|
@@ -151,6 +169,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 7. Termination: No issue found
 
+Laws that matter here: Specific Relief Act, 1963, sections 10, 14, 20 (Ordering performance); Indian Contract Act, 1872, sections 64, 65 (Giving back benefits); Industrial Relations Code, 2020, sections 40, 70 (Changing terms and retrenchment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -181,6 +201,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 8. Governing Law: No issue found
 
+Laws that matter here: Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply); Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods); Commercial Courts Act, 2015, sections 2(1)(c), 2(1)(i), 12 (Commercial disputes).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -194,6 +216,10 @@ These were given by the person who ran the report. They were not checked against
 | **Notes** | This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
 | **Rule** | VAL-13. Not yet reviewed. Source checked: Official |
 | **Source** | Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473: https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+### ANNEXURE 1 – SALARY: Not checked
+
+Laws that matter here: Industrial Relations Code, 2020, sections 40, 70 (Changing terms and retrenchment); Code on Wages, 2019, sections 17, 18, 60 (Paying wages and deductions); Code on Wages, 2019, sections 3, 5, 13, 14 (Pay and hours); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment).
 
 ## 4. Terms that may be missing
 

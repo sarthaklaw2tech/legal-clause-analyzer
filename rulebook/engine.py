@@ -35,7 +35,12 @@ REVIEW_STATES = {"not yet reviewed", "approved"}
 STATES = ["Delhi", "Maharashtra", "Karnataka", "Tamil Nadu", "Telangana", "Haryana",
           "Uttar Pradesh", "Gujarat", "West Bengal", "Rajasthan", "Other"]
 AGREEMENT_TYPES = ["employment", "services", "lease", "loan", "sale", "supply",
-                   "distribution", "licence", "assignment", "other"]
+                   "distribution", "licence", "assignment", "software", "nda", "shareholders", "other"]
+# A software or technology agreement is also a licence, so the rules for licences apply to it.
+ALSO = {"software": "licence"}
+# Nobody sells anything in these agreements, so rules that turn on these facts do not apply.
+_TRADE = {"supplier_size", "public_sector_buyer", "consumer"}
+NO_TRADE = {"nda": _TRADE, "shareholders": _TRADE}
 YES_NO = [True, False]
 
 # What a caller may say about the contract. A missing fact is "unknown", never "no".
@@ -298,7 +303,9 @@ def _check_facts(facts):
 def _applies(rule, facts, today):
     """Return (applies, facts still unknown)."""
     needed = rule.get("applies_when", {})
-    if any(f in facts and facts[f] not in allowed for f, allowed in needed.items()):
+    if any(f in facts and facts[f] not in allowed and ALSO.get(facts[f]) not in allowed for f, allowed in needed.items()):
+        return False, []
+    if NO_TRADE.get(facts.get("agreement_type"), set()) & needed.keys():
         return False, []
     if any(facts.get(f) in values for f, values in rule.get("never_when", {}).items()):
         return False, []

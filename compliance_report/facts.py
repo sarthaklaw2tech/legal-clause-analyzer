@@ -18,8 +18,12 @@ LABELS = {
 }
 
 
+_NAMES = {True: "Yes", False: "No", "nda": "confidentiality (NDA)", "shareholders": "shareholders or investment",
+          "software": "software or technology"}
+
+
 def show(value):
-    return {True: "Yes", False: "No"}.get(value, str(value))
+    return _NAMES.get(value, str(value))
 
 
 def parse(fact, text):
@@ -33,7 +37,7 @@ def parse(fact, text):
             return False
         raise ValueError("answer yes or no")
     for value in allowed:
-        if text == value.lower():
+        if text in (value.lower(), show(value).lower()):
             return value
     raise ValueError("choose one of: " + ", ".join(allowed))
 
@@ -82,4 +86,8 @@ SAMPLES = {
     "sample_lease_deed.pdf": {"agreement_type": "lease", "state": "Delhi", **_NO},
     "sample_loan_agreement.pdf": {"agreement_type": "loan", "state": "Maharashtra", "rbi_regulated_lender": True,
                                   "individual_borrower": False, **_NO},
+    "sample_nda.docx": {"agreement_type": "nda", "state": "Karnataka", **_NO},
+    "sample_shareholders_agreement.docx": {"agreement_type": "shareholders", "state": "Maharashtra", **_NO},
+    "sample_software_agreement.docx": {"agreement_type": "software", "state": "Telangana", "supplier_size": "small",
+                                       "public_sector_buyer": False, **_NO},
 }
