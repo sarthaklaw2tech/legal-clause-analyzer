@@ -56,6 +56,10 @@ a { color: inherit; }
 .drop.over { box-shadow: 0 0 0 3px var(--ink); }
 .drop:focus-within { outline: 3px solid #3f6fd8; outline-offset: 2px; }
 
+.samples { margin-top: 18px; font-size: 15px; }
+.samples .choices { margin-top: 8px; gap: 8px; }
+.samples button { padding: 7px 14px; }
+
 .question { margin: 26px 0 0; padding: 0; border: 0; }
 .question legend, .question > label { display: block; padding: 0; margin-bottom: 8px; font-weight: 600; }
 select {

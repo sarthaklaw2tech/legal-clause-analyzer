@@ -346,3 +346,32 @@ def test_words_far_apart_in_one_sentence_are_not_joined_into_a_problem():
 def test_ban_on_competing_is_found_in_a_long_formal_sentence(text, banned):
     found = ids(text, {"agreement_type": "employment"})
     assert (found.get("VAL-03") == "non_compliant") is banned
+
+
+@pytest.mark.parametrize("rule, clause, missing", [
+    ("TDS-03", "The monthly rent shall be Rs. 20,000/- payable in advance.", False),
+    ("TDS-03", "The tenant shall pay rent of ₹50,000 per month.", False),
+    ("TDS-03", "The monthly rent is Rs. 60,000/- payable in advance.", True),
+    ("TDS-03", "The monthly rent is Rs. 1,20,000.", True),
+    ("TDS-03", "The monthly rent is Rs. 2.5 lakh.", True),
+    ("TDS-03", "The monthly rent is Rs 150 per sq ft.", True),
+    ("TDS-03", "The rent is as agreed. Late rent attracts a charge of Rs. 500 per month.", True),
+    ("GST-01", "The rent is Rs. 20,000. The Tenant shall use the flat for residential purpose only.", False),
+    ("GST-01", "The rent is Rs. 20,000. The Tenant shall use the flat only as a residence.", False),
+    ("GST-01", "The rent is Rs. 20,000. The shop is not for residential use.", True),
+    ("GST-01", "The rent is Rs. 20,000. It is let only for residential and office use.", True),
+])
+def test_rent_below_the_tax_limits_is_not_flagged(rule, clause, missing):
+    facts = {"agreement_type": "lease", "foreign_party": False}
+    assert (rule in {f["rule_id"] for f in check_whole_contract([clause], facts)["missing"]}) is missing
+
+
+def test_an_indemnity_is_not_read_as_money_lent():
+    def found(clause):
+        return "IBC-04" in {f["rule_id"] for f in check_whole_contract([clause])["missing"]}
+    assert not found("The Consultant shall indemnify the Company against all losses.")
+    assert found("The Company gives the Vendor an advance payment of Rs. 10,00,000.")
+
+
+def test_a_mutual_no_hire_term_after_the_contract_is_read():
+    assert "VAL-17" in ids("For one year after it ends, neither party shall solicit the employees of the other.")

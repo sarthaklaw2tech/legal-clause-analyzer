@@ -149,6 +149,40 @@ async function submit(event) {
   }
 }
 
+/* A made-up contract with its answers filled in, so that anyone can see a result in one step. */
+async function showSamples() {
+  const response = await fetch("samples");
+  const found = response.ok ? await response.json() : [];
+  $("sample-list").replaceChildren(...found.map((s) => {
+    const button = el("button", { type: "button", class: "plain" }, s.label);
+    button.addEventListener("click", () => trySample(s, button));
+    return button;
+  }));
+  $("samples").hidden = !found.length;
+}
+
+async function trySample(sample, button) {
+  if ($("go").disabled) return;
+  button.disabled = true;
+  try {
+    const response = await fetch("samples/" + sample.file);
+    if (!response.ok) throw new Error("The made-up contract could not be opened. Choose a file instead.");
+    choose(new File([await response.blob()], sample.file));
+    answers = { ...sample.answers };
+    // Each answer can add a question, so ask until nothing new comes.
+    for (let before = -1; before !== asked.length;) {
+      before = asked.length;
+      await loadQuestions();
+    }
+    $("questions").replaceChildren(...asked.map(question)); // show these answers in questions already on the page
+    $("form").requestSubmit();
+  } catch (error) {
+    showError(error instanceof TypeError ? "The contract checker did not answer. If its window was closed, start it again." : error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 /* Result */
 
 const mark = (status) => el("span", { class: "mark " + status, "aria-hidden": "true" });
@@ -342,3 +376,4 @@ for (const kind of ["dragover", "dragleave", "drop"]) {
   });
 }
 reset();
+showSamples().catch(() => {}); // the page works without them

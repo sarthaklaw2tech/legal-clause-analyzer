@@ -150,3 +150,15 @@ def test_a_second_copy_uses_another_port(port):
     second = web.make_server(port)
     assert second.server_port != port
     second.server_close()
+
+
+def test_a_sample_can_be_tried_in_one_step(port):
+    response, body = send(port, "/samples", method="GET")
+    offered = json.loads(body)
+    assert response.status == 200 and {s["file"] for s in offered} == set(make_reports.SAMPLES)
+    for s in offered:
+        response, body = send(port, "/samples/" + s["file"], method="GET")
+        assert response.status == 200 and body == (SAMPLES / s["file"]).read_bytes()
+        assert {f: web.FACTS[f][int(i)] for f, i in s["answers"].items()} == make_reports.SAMPLES[s["file"]]
+    for path in ("/samples/make_reports.py", "/samples/../README.md", "/samples/"):
+        assert send(port, path, method="GET")[0].status == 404

@@ -15,7 +15,7 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
 | Not checked | 2 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
 
-Terms that may be missing: 7. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
+Terms that may be missing: 6. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
 ## 2. Facts used
 
@@ -85,6 +85,7 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Taxable supply |
 | **Where** | Clause 3.2 |
 | **Wording** | The Fees do not include GST. The Client may deduct income-tax at source as the law requires. |
+| **Notes** | A home let only as a residence is not asked about GST, because that rent is generally exempt (Taxmann, 22 December 2026). GUESS: the tenant is not registered for GST. A registered tenant may have to pay it under reverse charge. |
 | **Rule** | GST-01. Not yet reviewed. Source checked: Official |
 | **Source** | CGST Act s.15: https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf |
 
@@ -164,19 +165,6 @@ These were given by the person who ran the report. They were not checked against
 ## 4. Terms that may be missing
 
 No part of the contract that could be read has wording the rule expects. All of these need review.
-
-### Copyright is assigned and no territory is stated.
-
-| | |
-|---|---|
-| **Result** | Needs review. Severity: High |
-| **Law** | Copyright Act, 1957, sections 19(5), 19(6) |
-| **Reason** | Treated as five years and India only. Write “worldwide” and the full term if intended. |
-| **What to change** | State the territory and the term of the assignment, for example "worldwide, for the full term of copyright", if that is what both sides intend. |
-| **Applies to** | Assignment of copyright |
-| **Words that led here** | assigns, copyright |
-| **Rule** | CPY-02. Not yet reviewed. Source checked: Official |
-| **Source** | Copyright Act s.19(5), s.19(6): https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html |
 
 ### The contract has no late-payment interest clause.
 

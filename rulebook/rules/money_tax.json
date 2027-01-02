@@ -1176,6 +1176,9 @@
     "applies": "Rent above ₹50,000 a month",
     "looks_for": "No TDS clause, or the old section 194-I",
     "law": "10% for land, building or furniture. 2% for plant and machinery.",
+    "assumptions": [
+      "Not raised when the contract states a monthly rent of ₹50,000 or less. Yearly increases and other payments to the same landlord are not added up."
+    ],
     "applies_when": {
       "foreign_party": [
         false
@@ -1197,7 +1200,7 @@
             "\\brent\\b"
           ]
         },
-        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh",
+        "absent": "\\btds\\b|\\btax deduct|\\bdeduct\\w*.{0,60}\\b(?:tax|source)|\\bwithh\\w*.{0,60}\\btax|\\btax.{0,60}\\bwithh|\\bmonthly rent(?:al)?\\b[^.₹\\d]{0,40}(?:rs|₹) ?(?:\\d{3}|[1-4]?\\d,?\\d{3}|50,?000)(?![,.]?\\d)(?! ?(?:lakh|crore|per sq|/ ?sq|per day|per week))|\\brent (?:(?:shall|will|be|is|of|at|fixed|payable) )*(?:rs|₹) ?(?:\\d{3}|[1-4]?\\d,?\\d{3}|50,?000)(?![,.]?\\d)(?! ?(?:lakh|crore|per sq|/ ?sq|per day|per week))[^.]{0,60}\\b(?:per|a|every|each) month\\b",
         "finding": "Rent is payable and the contract has no TDS clause."
       }
     ]
@@ -1464,6 +1467,9 @@
     "applies": "Taxable supply",
     "looks_for": "Price does not say whether GST is included or extra",
     "law": "Who bears GST is open to dispute. State it.",
+    "assumptions": [
+      "A home let only as a residence is not asked about GST, because that rent is generally exempt (Taxmann, 22 December 2026). GUESS: the tenant is not registered for GST. A registered tenant may have to pay it under reverse charge."
+    ],
     "applies_when": {
       "agreement_type": [
         "services",
@@ -1483,7 +1489,7 @@
             "\\b(?:price|fees?|consideration|charges|rent)\\b"
           ]
         },
-        "absent": "\\bgst\\b|\\bgoods and services tax\\b|\\b(?:inclusive|exclusive) of\\b.{0,30}\\btax|\\btaxes\\b.{0,30}\\b(?:extra|as applicable)",
+        "absent": "\\bgst\\b|\\bgoods and services tax\\b|\\b(?:inclusive|exclusive) of\\b.{0,30}\\btax|\\btaxes\\b.{0,30}\\b(?:extra|as applicable)|\\b(?:only|solely|exclusively) (?:for|as) (?:the |his |her |their |a )?(?:own )?residen(?:ce|tial)\\b(?! ?(?:cum|and|or|/))|\\b(?:for|as) (?:the |his |her |their |a )?(?:own )?residen(?:ce|tial)(?: purposes?| use)? (?:only|solely|exclusively)\\b",
         "finding": "The price does not say whether GST is included or extra."
       },
       {
