@@ -1,4 +1,6 @@
-# Contract Checker for Indian Law
+# Legal Compliance Checker for Contracts and Agreements
+
+**Checks contracts and agreements against Indian law.**
 
 [![Tests](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/legal-clause-analyzer/actions/workflows/tests.yml)
 

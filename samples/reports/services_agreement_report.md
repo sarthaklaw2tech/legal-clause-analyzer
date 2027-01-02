@@ -1,5 +1,7 @@
 # Compliance report: SERVICES AGREEMENT
 
+Made with Legal Compliance Checker for Contracts and Agreements. Checked against Indian law.
+
 File: sample\_services\_agreement.docx. Law tested as on 1 January 2027.
 
 > **NOT YET REVIEWED: the rules and suggestions in this report are drafts. A lawyer has approved 0 of the 180 rules. In tests, only about half of the findings on real documents were fair. This is a first screen for a lawyer to check. It is not legal advice. It can miss problems, above all those written in an unusual way.**

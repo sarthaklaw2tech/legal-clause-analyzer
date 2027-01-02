@@ -24,7 +24,7 @@ from rulebook.engine import FACTS
 
 from .build import build_report
 from .facts import LABELS, SAMPLES, needed, show
-from .layout import _depends, _rates, law, review_note
+from .layout import NAME, _depends, _rates, law, review_note
 from .writers import report_bytes
 
 HOST = "127.0.0.1"
@@ -230,7 +230,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     server = make_server(args.port)
     address = f"http://{HOST}:{server.server_port}/"
-    print(f"The contract checker is running at {address}\n"
+    print(f"{NAME} is running at {address}\n"
           "Keep this window open while you use it. Close it, or press Ctrl+C, to stop.", flush=True)
     if not args.no_browser:
         webbrowser.open(address)

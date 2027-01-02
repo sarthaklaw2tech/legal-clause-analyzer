@@ -162,3 +162,9 @@ def test_a_sample_can_be_tried_in_one_step(port):
         assert {f: web.FACTS[f][int(i)] for f, i in s["answers"].items()} == make_reports.SAMPLES[s["file"]]
     for path in ("/samples/make_reports.py", "/samples/../README.md", "/samples/"):
         assert send(port, path, method="GET")[0].status == 404
+
+
+def test_the_page_and_the_report_show_the_same_name(port):
+    page = send(port, "/", method="GET")[1].decode()
+    assert page.count(web.NAME) == 2
+    assert web.NAME in (SAMPLES / "reports" / "loan_agreement_report.md").read_text(encoding="utf-8")
