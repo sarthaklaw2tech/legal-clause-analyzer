@@ -9,6 +9,7 @@ from rulebook.engine import FACTS
 
 from .facts import LABELS, show
 
+NAME = "Legal Compliance Checker for Contracts and Agreements"  # the page and the README also show it
 LIKELY = "Likely violation, check with a lawyer"  # until a lawyer has approved the rule
 STATUS = {
     "non_compliant": "Violates the law",
@@ -47,6 +48,7 @@ def review_note(finding):
 
 def layout(report):
     blocks = [("title", "Compliance report: " + report.title)]
+    blocks.append(("para", f"Made with {NAME}. Checked against Indian law."))
     blocks.append(("para", f"File: {report.source}. Law tested as on {report.as_of.day} {report.as_of:%B %Y}."))
     notice = "This is a first screen for a lawyer to check. It is not legal advice."
     if report.reviewed < report.rule_count:

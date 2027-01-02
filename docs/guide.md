@@ -1,7 +1,10 @@
-# Guide
+# Guide to Legal Compliance Checker for Contracts and Agreements
 
 How to use the checker in other ways, what the report holds, and how the rules work.
 To open the upload page, see the [README](../README.md#try-it).
+
+Screenshots: [the questions](questions.png), [a phone-sized screen](phone.png) and
+[the message for a scanned file](scan-message.png).
 
 ## Use It From the Command Line
 ```

@@ -66,7 +66,7 @@ async function post(path, body, more) {
       headers: { "X-Facts": encodeURIComponent(JSON.stringify(facts())), ...more },
     });
   } catch {
-    throw new Error("The contract checker did not answer. If its window was closed, start it again. " +
+    throw new Error("The checker did not answer. If its window was closed, start it again. " +
       "If the contract was moved or changed after you chose it, choose it again.");
   }
   const result = await response.json();
@@ -177,7 +177,7 @@ async function trySample(sample, button) {
     $("questions").replaceChildren(...asked.map(question)); // show these answers in questions already on the page
     $("form").requestSubmit();
   } catch (error) {
-    showError(error instanceof TypeError ? "The contract checker did not answer. If its window was closed, start it again." : error.message);
+    showError(error instanceof TypeError ? "The checker did not answer. If its window was closed, start it again." : error.message);
   } finally {
     button.disabled = false;
   }
