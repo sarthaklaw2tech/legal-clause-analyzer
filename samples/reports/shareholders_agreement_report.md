@@ -13,9 +13,9 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | Result | Clauses | Other parts | What it means |
 | --- | --- | --- | --- |
 | Likely violation, check with a lawyer | 0 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
-| Needs review | 2 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
+| Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
 | No issue found | 2 | 0 | A rule or the AI looked at it and found no problem. A problem can remain. |
-| Not checked | 10 | 2 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
+| Not checked | 11 | 2 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 0. Other parts are the opening, recitals, schedules and signatures.
 
@@ -41,7 +41,7 @@ These were given by the person who ran the report. They were not checked against
 | Clause 4. Matters Needing Investor Consent | Not checked | - |
 | Clause 5. Contracts with the Founder’s Family | Not checked | - |
 | Clause 6. Loans to the Founder | Not checked | - |
-| Clause 7. Transfer of Shares | Needs review | The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void. (Competition Act, 2002, section 3(1)-(3)) |
+| Clause 7. Transfer of Shares | Not checked | - |
 | Clause 8. Assured Buy-back | Not checked | - |
 | Clause 9. Directors’ Protection | Needs review | One side must cover loss that the other side causes by its own fault. (Indian Contract Act, 1872, sections 124, 23) |
 | Clause 10. Information Rights | No issue found | A duty to keep information confidential is allowed. (Indian Contract Act, 1872, section 27) |
@@ -75,22 +75,9 @@ Laws that matter here: Companies Act, 2013, section 188 (Related party transacti
 
 Laws that matter here: Companies Act, 2013, section 73-76 (Deposits taken by a company); Companies Act, 2013, section 185 (Loans and guarantees for directors and their relatives); Companies Act, 2013, section 186 (Loans, guarantees and investments by a company); Companies Act, 2013, section 184 (Directors must disclose their interest).
 
-### Clause 7. Transfer of Shares: Needs review
+### Clause 7. Transfer of Shares: Not checked
 
 Laws that matter here: Companies Act, 2013, sections 2(68), 58 (Limits on transferring shares); Companies Act, 2013, sections 5, 6, 10, 14 (Articles of association); Companies Act, 2013, section 56 (Registering a transfer); Companies Act, 2013, section 88-90 (Register of members and real owners).
-
-| | |
-|---|---|
-| **Result** | Needs review. Severity: Critical |
-| **Law** | Competition Act, 2002, section 3(1)-(3) |
-| **Finding** | The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void. |
-| **Reason** | Presumed to harm competition, and void. Efficiency-raising joint ventures are an exception. |
-| **What to change** | Remove the agreement on prices, output, markets or bids, and get competition law advice before signing. |
-| **Applies to** | Parties are competitors |
-| **Where** | Clause 7.1 |
-| **Wording** | A shareholder who wishes to sell shares shall first offer them to the other shareholders at the same price. They have 30 days to accept. |
-| **Rule** | CMP-01. Not yet reviewed. Source checked: Official |
-| **Source** | Competition Act s.3(1)-(3): https://indiacode.nic.in/bitstream/123456789/2010/7/A2003-12.pdf |
 
 ### Clause 8. Assured Buy-back: Not checked
 
