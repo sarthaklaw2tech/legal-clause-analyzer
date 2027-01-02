@@ -68,6 +68,7 @@ offline. Close the small window to stop.
 [confidentiality](samples/reports/nda_report.md),
 [shareholders](samples/reports/shareholders_agreement_report.md) or
 [software](samples/reports/software_agreement_report.md). These were made with the fixed rules only.
+Here is the shareholders' agreement [read by the free AI as well](samples/reports/shareholders_agreement_with_ai.docx).
 
 **Privacy:** other computers cannot open the page. The contract is kept in memory
 while it is checked, and is not saved or logged. It is sent to Anthropic only if you
@@ -132,7 +133,7 @@ figure and its limits.
 - Without an AI it misses about 1 in 5 unlawful clauses in the test above. Those say "Not
   checked", so read them yourself.
 - An AI can be wrong in both directions. "No issue found" is not a promise that a clause is lawful.
-- The free AI takes about 20 to 60 seconds a clause on four processor cores without a
+- The free AI takes about a minute a clause on four processor cores without a
   graphics card.
 - 24 of the 180 rules rest on a copy or a commentary. They are marked and never
   say more than "Risky".
