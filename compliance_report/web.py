@@ -2,27 +2,31 @@
 
     python -m compliance_report.web
 
-The contract stays in memory while it is checked. It is never written to disk,
-logged or sent to another computer.
+The contract stays in memory while it is checked. It is never written to disk or logged.
+It leaves this computer only if the user chooses the online AI, types a key for it, and
+then presses the button that sends the contract (see clause_review/online.py).
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import json
 import os
 import sys
+import threading
 import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
+from clause_review import NotReady, local, online
 from contract_reader import ContractReadError
 from contract_reader.reader import read_contract_bytes
 from rulebook.engine import FACTS
 
-from .build import build_report
+from .build import Part, add_answer, build_report
 from .facts import LABELS, SAMPLES, needed, show
 from .layout import NAME, _depends, _rates, law, review_note
 from .writers import report_bytes
@@ -83,14 +87,81 @@ def check(data, name, facts):
         "facts_missing": [{"label": LABELS[f][0], "rules": len(report.facts_needed[f])}
                           for f in LABELS if f in report.facts_needed],
         "reading_notes": report.reading_notes,
-        "parts": [{"name": p.name, "text": p.text, "is_clause": p.is_clause, "status": p.status,
-                   "findings": [_finding(f) for f in p.findings]} for p in report.parts],
+        "parts": [{"name": p.name, "text": p.text, "is_clause": p.is_clause, "status": p.status, "readable": p.readable,
+                   "findings": [_finding(f) for f in p.findings],
+                   "laws": [{"name": v.name, "title": v.title, "says": v.says, "url": v.url, "from": v.in_force_from}
+                            for v in p.laws]} for p in report.parts],
+        "online_cost": {m: round(online.estimate([(p.name, p.text) for p in report.parts if p.readable], m), 2)
+                        for m in online.MODELS},
         "missing": [_finding(f) for f in report.missing],
         "manual": [{**_finding(f), "rates": _rates(report.facts, f["rates"]) if f.get("rates") else ""}
                    for f in report.manual],
         "report_name": Path(name).stem + "-report.docx",
         "report": base64.b64encode(report_bytes(report)).decode("ascii"),
     }
+
+
+def ai_state():
+    """Which AI can be used now."""
+    here = local.state()
+    return {"local": {**here, "model": local.MODEL, "about": local.MODELS[local.MODEL], "download": dict(_download)},
+            "online": {"available": online.available(), "needs": online.NEEDS,
+                       "models": [{"id": m, "label": about[0]} for m, about in online.MODELS.items()]}}
+
+
+_download = {"state": "none", "done": 0, "total": 0, "error": ""}  # the free model, while it is on its way
+_one_at_a_time = threading.Lock()
+
+
+def start_download():
+    with _one_at_a_time:
+        if _download["state"] != "running":
+            _download.update(state="running", done=0, total=0, error="")
+            threading.Thread(target=_fetch_model, daemon=True).start()
+
+
+def _fetch_model():
+    try:
+        for done, total in local.download(local.MODEL):
+            if total > _download["total"] * 0.9:    # the small files that come last would reset the bar
+                _download.update(done=done, total=total)
+        _download["state"] = "done"
+    except (NotReady, OSError, ValueError) as error:
+        _download.update(state="failed", error=str(error) if isinstance(error, NotReady) else "The download stopped. Try again.")
+
+
+def read_with_ai(asked, facts):
+    """Have the chosen AI read one part. asked: {"engine", "index", "parts": [[name, text], ...], "model", "key"}"""
+    try:
+        parts = [(str(name), str(text)) for name, text in asked["parts"]]
+        name, text = parts[asked["index"]]
+        engine = asked["engine"]
+    except (KeyError, TypeError, ValueError, IndexError):
+        raise BadRequest("The page sent something unexpected. Reload it and try again.") from None
+    if engine == "online":
+        answer = online.read_clause(asked["index"], parts, facts, str(asked.get("key") or "").strip(), asked.get("model"))
+    else:
+        answer = local.read_clause(name, text, facts)
+    answer = {**answer, "law": answer["law"].id if answer["law"] else ""}
+    part = Part(name, text)
+    finding = add_answer(part, answer, facts, datetime.date.today())
+    return {"answer": answer, "finding": _finding({**finding, "where": name}) if finding else None}
+
+
+def report_with_ai(body, name, facts):
+    """The Word report again, with what the AI said. The body is one line of JSON and then the contract."""
+    line, _, data = body.partition(b"\n")
+    try:
+        said = json.loads(line)
+        answers, who = said["answers"], str(said["who"])[:100]
+    except (KeyError, TypeError, ValueError):
+        raise BadRequest("The page sent something unexpected. Reload it and try again.") from None
+    report = build_report(read_contract_bytes(data, name), facts)
+    for part, answer in zip(report.parts, answers):
+        if answer:
+            add_answer(part, answer, facts, report.as_of)
+    report.ai = who
+    return {"report": base64.b64encode(report_bytes(report)).decode("ascii")}
 
 
 def _finding(f):
@@ -117,6 +188,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, samples())
         if self.path.startswith("/samples/") and self.path[9:] in SAMPLES:
             return self._send(200, (SAMPLE_FOLDER / self.path[9:]).read_bytes(), "application/octet-stream")
+        if self.path == "/ai":
+            return self._json(200, ai_state())
         if self.path not in FILES:
             return self._send(404, b"Not found", "text/plain")
         name, kind = FILES[self.path]
@@ -131,12 +204,17 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == "/questions":
                 result = questions(self._facts())
             elif self.path == "/check":
-                facts = self._facts()
-                name = PurePosixPath(unquote(self.headers.get("X-File-Name", "")).replace("\\", "/")).name
-                result = check(self._body(), name or "contract", facts)
+                result = check(self._body(), self._file_name(), self._facts())
+            elif self.path == "/report":
+                result = report_with_ai(self._body(), self._file_name(), self._facts())
+            elif self.path == "/ai/read":
+                result = read_with_ai(self._said(), self._facts())
+            elif self.path == "/ai/download":
+                start_download()
+                result = ai_state()
             else:
                 return self._send(404, b"Not found", "text/plain")
-        except (ContractReadError, BadRequest) as error:
+        except (ContractReadError, BadRequest, NotReady) as error:
             return self._json(422, {"error": str(error)})
         except Exception:
             # Only the place in the code is printed. The error itself could quote the contract.
@@ -153,6 +231,15 @@ class Handler(BaseHTTPRequestHandler):
             return True
         self._send(403, b"This page only answers on this computer.", "text/plain")
         return False
+
+    def _file_name(self):
+        return PurePosixPath(unquote(self.headers.get("X-File-Name", "")).replace("\\", "/")).name or "contract"
+
+    def _said(self):
+        try:
+            return json.loads(self._body())
+        except ValueError:
+            raise BadRequest("The page sent something unexpected. Reload it and try again.") from None
 
     def _facts(self):
         try:

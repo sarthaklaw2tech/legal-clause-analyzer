@@ -79,6 +79,7 @@ CASES = [
     ("TMK-03", FINE, None, "The trademark licence requires the Owner's quality standards."),
     ("CMP-01", BAD, None, "The competitors shall divide the market by city."),
     ("CMP-01", CHECK, None, "The parties shall divide the customers between them."),
+    ("CMP-01", None, None, "A member who wishes to sell shares shall first offer them to all others at the same price."),
     ("CMP-02", CHECK, None, "The Dealer shall not resell the goods below the listed price."),
     ("CMP-04", CHECK, None, "The software licensee shall not use other products."),
     ("CON-01", CHECK, BUYER, "A security deposit of Rs. 2,00,000 is required."),

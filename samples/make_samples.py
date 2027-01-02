@@ -2,6 +2,7 @@
 
     python samples/make_samples.py
 """
+import sys
 from pathlib import Path
 
 import docx
@@ -11,6 +12,9 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table
+
+sys.path.insert(0, str(Path(__file__).parent))
+from company_contracts import CONTRACTS  # noqa: E402
 
 HERE = Path(__file__).parent
 
@@ -325,9 +329,27 @@ def _numbering(d, levels):
     return 900
 
 
+def make_company_docx(path, title, opening, clauses):
+    """An NDA, a shareholders' agreement and a software agreement, with typed numbers."""
+    d = docx.Document()
+    d.add_paragraph().add_run(title).bold = True
+    for text in opening:
+        d.add_paragraph(text)
+    d.add_paragraph("THE PARTIES AGREE AS FOLLOWS:")
+    for n, (heading, texts) in enumerate(clauses, 1):
+        d.add_paragraph().add_run(f"{n}. {heading}").bold = True
+        for m, text in enumerate(texts, 1):
+            d.add_paragraph(f"{n}.{m} {text}")
+    d.add_paragraph("IN WITNESS WHEREOF the parties have signed this Agreement on the date written above.")
+    d.add_paragraph("Signed by: ____________________     Signed by: ____________________")
+    d.save(path)
+
+
 if __name__ == "__main__":
     make_pdf(HERE / "sample_leave_and_licence.pdf")
     make_docx(HERE / "sample_services_agreement.docx")
     make_employment_docx(HERE / "sample_employment_agreement.docx")
     make_lease_pdf(HERE / "sample_lease_deed.pdf")
     make_loan_pdf(HERE / "sample_loan_agreement.pdf")
+    for name, title, opening, clauses in CONTRACTS:
+        make_company_docx(HERE / name, title, opening, clauses)

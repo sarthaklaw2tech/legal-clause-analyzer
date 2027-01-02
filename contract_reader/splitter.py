@@ -26,6 +26,7 @@ _REFERENCE_END = re.compile(
     r"annexures?|items?|nos?\.?|rs\.?|inr|under|of|in|to|and|or|by|with|the|at|from|per|than|until|dated|"
     r"both|between|sub-section)|[₹,(&/])$", re.I)
 _SENTENCE_END = re.compile(r"(?:[.;:?!]|[-–—]|[.;:,]\s*(?:and|or))[\"'”’)]*$", re.I)
+_LEAD_IN = re.compile(r"\bas follows\W*$", re.I)  # "The parties agree as follows:" is no heading
 _MONTH = re.compile(r"^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", re.I)
 _SMALL = set("a an and as at by for from in into of on or per the to upon with under vis-à-vis &".split())
 _ABBREVIATION = re.compile(r"^(?:mr|mrs|ms|dr|m/s|rs|no|nos|smt|shri|sri|kum|adv|hon|messrs|inr|i\.e|e\.g|viz)$", re.I)
@@ -226,7 +227,7 @@ class _Splitter:
             if c.heading and not c.text and not line.new_paragraph and _is_upper(c.heading) and _is_upper(text):
                 c.heading += " " + text
                 return
-        if self._looks_like_group_heading(line, i):
+        if not _LEAD_IN.search(text) and self._looks_like_group_heading(line, i):
             self._flush_group()
             self.group = text
             return

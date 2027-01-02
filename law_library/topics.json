@@ -1,0 +1,285 @@
+{
+ "parties": [
+  "\\bparties\\b|between .{3,80} and|incorporated under",
+  "authori[sz]ed signatory|acting through"
+ ],
+ "formation": [
+  "entire agreement|binding|competent|counterparts|carrying on .{0,40}accept|agree .{0,20}in advance|whenever (?:it|he|she|they) (?:likes?|wants?)|because we said|absolute discretion|at any time|without assigning any reason",
+  "consent is (?:free|given)|read and understood|discretion"
+ ],
+ "warranty": [
+  "warrant(?:y|ies|s)\\b|representations?\\b",
+  "defects?\\b|as is\\b|fit for|free from"
+ ],
+ "unlawful": [
+  "whether or not .{0,40}law|even if .{0,60}(?:law|order|illegal)|regardless of (?:any |the )?law|notwithstanding any (?:law|statute)|in any circumstances|betting|gambl|unlicen[cs]ed|police officer|quietly|passed on|higher figure|on paper|bribe|tax people|without telling|blank cheque|\\bcash\\b.{0,40}(?:receipt|record)|never be (?:told|reported)",
+  "illegal|unlawful|bribe|commission to"
+ ],
+ "confidentiality": [
+  "confidential|non-?disclosure|trade secrets?",
+  "keep .{0,20}secret|shall not disclose"
+ ],
+ "indemnity": [
+  "indemni(?:fy|ty|f)|hold harmless|any and all claims"
+ ],
+ "liability": [
+  "limitation of liability|liab(?:le|ility)",
+  "consequential|aggregate|cap\\b"
+ ],
+ "severability": [
+  "severab|invalid(?:ity)? .{0,60}(?:remain|provision)"
+ ],
+ "price": [
+  "\\bfees?\\b|\\bprice|\\bconsideration\\b|payment|\\bcharges?\\b|royalt|interest (?:is|at|rate)|put up the rent|raise our prices|\\brent\\b",
+  "\\brs\\.?\\s?\\d|₹|rupees|invoice"
+ ],
+ "noncompete": [
+  "non-?compet|restriction on business|shall not .{0,80}(?:compet|similar business|carry on|engage in|invest in|develop, sell)|(?:work|job) (?:for|with) .{0,40}(?:rival|competitor)|\\brival|(?:after|following|upon|for \\w+ (?:\\(\\w+\\) )?(?:months|years?) after).{0,160}(?:not|nor|can't|cannot).{0,80}(?:engag|render|work|contact|carry on|join|accept)|(?:not|can't|cannot).{0,120}(?:for|until) .{0,40}(?:months|years)|own shop|freelance",
+  "after .{0,40}(?:ends|termination|leav).{0,120}(?:business|compet)|similar"
+ ],
+ "exclusivity": [
+  "exclusiv(?:e|ity)(?! jurisdiction)|only from|solely from|from anyone else",
+  "shall not (?:buy|purchase|deal|source|resell|sell)"
+ ],
+ "employment": [
+  "employ(?:ee|er|ment|ed)\\b|workm[ea]n|\\bsalary|\\bwages|\\bstaff\\b|\\bsalar(?:y|ies)|\\bpay\\b.{0,60}(?:month|job|role|leave)|when you (?:leave|quit)|\\bworker|resign|notice period",
+  "\\bnotice pay|probation|gratuity|provident|\\bleave\\b|overtime|bond|\\bjob\\b|hours|extra money|stay back"
+ ],
+ "time_limits": [
+  "(?:claim|suit|proceedings?|action|arbitration).{0,80}(?:within|after) .{0,20}\\d+ (?:days|months|years?)|time limit|time-?barred|limitation period|within \\w+(?: \\(\\w+\\))? (?:days|months|years).{0,120}(?:lose|belongs|extinguish|forfeit|lost|barred)|recoverable .{0,40}years|sue .{0,80}within .{0,30}years|(?:days|months) .{0,80}(?:after that|lose the right)",
+  "extinguish|waive[sd]? .{0,40}limitation"
+ ],
+ "courts": [
+  "jurisdiction|\\bcourts?\\b|\\btribunal|ombudsman|\\bforum\\b|legal action|rent authority",
+  "\\bsuit\\b|\\bsue\\b"
+ ],
+ "arbitration": [
+  "arbitrat(?:ion|or|ors|al)|(?:one person|someone|person) .{0,40}(?:judge|decide)|(?:picks|appoints?) .{0,60}(?:judge|decide|arbitrat)|hear both sides|decision .{0,40}(?:final|nobody)",
+  "\\bdisputes?\\b|\\bseat\\b"
+ ],
+ "definitions": [
+  "definitions?|interpretation|“[^”]+” means|\"[^\"]+\" means"
+ ],
+ "conditions": [
+  "conditions? precedent|subject to .{0,40}(?:approval|obtaining)|conditional"
+ ],
+ "scope": [
+  "scope|services?\\b|deliverables?|shall perform",
+  "specification|statement of work"
+ ],
+ "termination": [
+  "terminat|end on|comes? to an end|expir|ends at once|ends? this agreement|cancel",
+  "notice|cure|breach"
+ ],
+ "assignment": [
+  "\\bassign(?:s|ed|ment|able)?\\b|novat|transfer .{0,30}(?:rights|obligations|this agreement)",
+  "successors"
+ ],
+ "delivery": [
+  "deliver(?:y|ed|s)?\\b|milestone|completion|possession",
+  "delay|time .{0,10}essence"
+ ],
+ "damages": [
+  "liquidated damages|damages|penalt(?:y|ies)|compensation|forfeit|\\bfine of\\b|you (?:will )?owe|lose your .{0,20}deposit|double the|(?:two|three|four|five|ten) times|months' pay|tenth of|whole (?:cost|loan)|increased .{0,40}per cent|refund the whole|entire .{0,40}rent|shall pay .{0,60}remaining",
+  "whether or not any loss|per day of delay|bond"
+ ],
+ "force_majeure": [
+  "force majeure|beyond .{0,30}control|act of god|epidemic|pandemic"
+ ],
+ "changes": [
+  "amend(?:ed|ment)?|variation|modif(?:y|ied|ication)|may change|revise",
+  "in writing"
+ ],
+ "waiver": [
+  "waive[rsd]?\\b|gives? up|relinquish",
+  "failure to (?:enforce|exercise)"
+ ],
+ "refund": [
+  "refund|non-?refundable|repay",
+  "advance|deposit"
+ ],
+ "late_payment": [
+  "late payment|interest|overdue|within \\d+ days .{0,60}(?:invoice|accept|receipt)|paid? .{0,40}within|(?:pay|clear|discharge|settle)\\w* .{0,80}(?:bills?|invoices?|suppliers?).{0,80}(?:days|months)|(?:days|months) after .{0,30}(?:bill|invoice|approv)",
+  "default(?:ed)? .{0,20}pay"
+ ],
+ "guarantee": [
+  "guarant(?:ee|or|y)|suret(?:y|ies)|co-?obligor"
+ ],
+ "goods": [
+  "\\bgoods\\b|\\bproducts?\\b|equipment|inventory|stock|merchandise",
+  "risk|inspect|supply"
+ ],
+ "custody": [
+  "bail(?:ee|or|ment)|custody|stor(?:age|ed)|warehous"
+ ],
+ "security": [
+  "\\bcharge (?:on|over)|hypothecat|mortgage|pledge|lien|collateral|\\bsecurity (?:interest|for)|cyber|security (?:incident|measures|safeguards)|breach of security|unauthori[sz]ed access|your (?:gold|car|papers)|seiz|repossess",
+  "secured|encrypt|log(?:s|ged)?\\b"
+ ],
+ "loan": [
+  "\\bloan|\\blend|borrow|facility|principal amount|\\bemi\\b|credit line|\\bloan\\b|interest (?:is|at|rate)|instal?ment|\\blender|one missed|debt",
+  "repay|instal"
+ ],
+ "agency": [
+  "\\bagen(?:t|cy)\\b|power of attorney|on behalf of|distributor|represent(?:ative|s) .{0,20}(?:principal|company)",
+  "commission|principal"
+ ],
+ "property": [
+  "\\bland\\b|\\bpremises|immovable|\\bflat\\b|building|\\bplot\\b|property situated|re-?enter|change the locks|water and electricity|essential services|\\blessee|\\btenant|\\blease",
+  "possession"
+ ],
+ "lease": [
+  "\\blease|\\blessee|\\blessor|\\brent\\b|tenan(?:t|cy)|leave and licen|\\btenant|\\blandlord|\\bowner\\b.{0,60}(?:rent|flat|house|leave|deposit)|\\bhouse\\b|\\bflat\\b",
+  "sub-?let"
+ ],
+ "remedies": [
+  "injuncti|specific performance|equitable relief|remed(?:y|ies)",
+  "irreparable"
+ ],
+ "share_transfer": [
+  "transfer .{0,40}shares|sell .{0,20}shares|tag.?along|drag.?along|pre-?empt|right of first|transfer of shares|lock-?in",
+  "shareholder"
+ ],
+ "share_issue": [
+  "allot(?:s|ment)?\\b|subscri(?:be|ption|ber)(?! fee)|issue .{0,30}(?:shares|securities|debentures)|equity shares|face value|preference shares|convertible|sweat equity|anti-?dilution|esop",
+  "valuation|premium"
+ ],
+ "buyback": [
+  "buy.?back|put option|assured return|reduc.{0,20}capital|redeem|redemption",
+  "exit|free reserves"
+ ],
+ "board": [
+  "\\bdirectors?\\b|\\bboard\\b|quorum",
+  "nominee|nominate"
+ ],
+ "shareholder_rights": [
+  "shareholders?\\b|members?\\b.{0,30}(?:vote|meeting)|voting rights?|general meeting|reserved matters?|affirmative vote|investor consent|investor’s (?:prior )?(?:written )?consent|information rights",
+  "articles"
+ ],
+ "company_power": [
+  "articles of association|\\barticles\\b|special resolution|board resolution|memorandum of association|authori[sz]ed by .{0,20}board",
+  "sell .{0,20}(?:business|undertaking)"
+ ],
+ "director_protection": [
+  "(?:indemnif|protect|insur).{0,60}director|director.{0,80}(?:indemn|liab|exonerat|never be sued)|directors’ protection"
+ ],
+ "director_pay": [
+  "managing director|whole-?time director|remuneration .{0,30}director|director.{0,40}remuneration|key managerial"
+ ],
+ "related_party": [
+  "relatives?\\b|related part(?:y|ies)|director.{0,60}(?:interest|firm|concern)|family|arm.?s length",
+  "affiliate"
+ ],
+ "company_loans": [
+  "(?:company|lend).{0,80}(?:lend|loan|advance).{0,120}(?:director|founder|group|subsidiar|holding|shareholder|relative|promoter)|loans? to .{0,30}(?:director|founder|promoter|subsidiar)|inter-?corporate|financial assistance|corporate guarantee|company.{0,60}shall (?:lend|advance)|body corporate"
+ ],
+ "dividend": [
+  "dividend|distribut.{0,20}profit"
+ ],
+ "accounts": [
+  "audited|accounts\\b|financial statements?|books of account|corporate social",
+  "financial year"
+ ],
+ "audit": [
+  "\\baudit(?:or|ors|s)?\\b|right to inspect|inspect .{0,20}records"
+ ],
+ "minority_rights": [
+  "oppression|mismanagement|minority|company law tribunal|nclt|class action"
+ ],
+ "merger": [
+  "merg(?:er|e)|amalgamat|demerger|scheme of arrangement|acquisition of|slump sale|business transfer|combination"
+ ],
+ "partnership": [
+  "\\bpartner(?:s|ship)?\\b|\\bllp\\b|joint venture",
+  "profit.?sharing"
+ ],
+ "personal_data": [
+  "personal (?:data|information)|data (?:protection|principal|subject|fiduciary|processor)|privacy|names?, .{0,30}(?:phone|email|address)|customers?’? (?:data|details)|whose data|phone numbers|purchase history|biometric|aadhaar",
+  "marketing|consent|erase|users?\\b"
+ ],
+ "children": [
+  "child(?:ren)?|minors?\\b|below (?:eighteen|18)|under (?:eighteen|18)|parents?\\b"
+ ],
+ "signature": [
+  "electronic(?:ally)? sign|e-?sign|digital signature|signed|counterparts|witness whereof",
+  "executed"
+ ],
+ "notices": [
+  "\\bnotices?\\b.{0,80}(?:sent|given|delivered|address|email|post)|notices"
+ ],
+ "software_use": [
+  "software|source code|object code|reverse engineer|decompil|\\bsaas\\b|hosted service|platform",
+  "users?\\b|copy|switch off"
+ ],
+ "online_platform": [
+  "platform|website|\\bapp\\b|marketplace|user content|intermediar|online store|e-?commerce"
+ ],
+ "copyright": [
+  "copyright|literary|authors?\\b|moral rights|work made|artwork|source code|writes for it|everything we make",
+  "software|content|assign"
+ ],
+ "ip_ownership": [
+  "intellectual property|ownership|\\bown(?:s|ed)?\\b .{0,60}(?:everything|work|right|ip|deliverable|module|invention|improvement)|belongs? to|vest(?:s|ed)?\\b|work product|improvements?|(?:everything|all) we make|will be yours",
+  "assign|invent"
+ ],
+ "licence": [
+  "licen[cs]e|right to use|sub-?licen",
+  "royalt|non-exclusive|territory"
+ ],
+ "patent": [
+  "patent|invention|invents?\\b|challenge the validity",
+  "improvement"
+ ],
+ "trademark": [
+  "trade ?-?marks?|\\bbrand|\\blogo",
+  "goodwill"
+ ],
+ "design": [
+  "\\bdesigns? (?:right|regist)|registered design|industrial design"
+ ],
+ "competition": [
+  "compet(?:e|itor|ition|ing)|cartel|\\bbid|market share|dominan|divide .{0,40}(?:city|market|between)",
+  "customers|territor"
+ ],
+ "price_control": [
+  "(?:below|above|at) (?:the|a) price|resale price|resell .{0,60}price|minimum price|price that .{0,40}fix|same price|most favou?red|price parity"
+ ],
+ "consumer": [
+  "consumer|shoppers?|buyers? for personal|guest|passenger|patient|\\bgym\\b|internet plan|money back|faulty|\\byour (?:order|plan|ticket)|no refunds?",
+  "refund|cancel"
+ ],
+ "insolvency": [
+  "insolven|bankrupt|winding.?up|liquidat(?:or|ion)|moratorium|resolution professional|unable to pay its debts"
+ ],
+ "tax": [
+  "\\bgst\\b|\\btax(?:es)?\\b|\\btds\\b|deduct .{0,20}source|withhold",
+  "invoice"
+ ],
+ "foreign": [
+  "outside india|foreign|non-?resident|\\busd\\b|us dollars?|export|import|rbi\\b|cross-?border|abroad|overseas"
+ ],
+ "stamp": [
+  "stamp"
+ ],
+ "registration": [
+  "regist(?:er|ered|ration) .{0,40}(?:deed|lease|sub-?registrar|instrument|document)|sub-?registrar|registration act|(?:not|never) regist|term of this lease|lease .{0,60}(?:years|months)|this is for \\w+ years"
+ ],
+ "costs": [
+  "bear .{0,30}(?:costs?|expenses)|costs and expenses"
+ ],
+ "governing_law": [
+  "governing law|governed by|laws of"
+ ],
+ "mediation": [
+  "mediat|conciliat|amicabl|negotiat"
+ ],
+ "subcontract": [
+  "sub-?contract|contract labour|outsourc|manpower|contractor’?s? (?:staff|personnel|employees)"
+ ],
+ "compliance": [
+  "comply with|compliance|anti-?(?:brib|corrupt)|bribe|harass|posh\\b|code of conduct|applicable laws?"
+ ],
+ "harassment": [
+  "harass|misconduct|posh\\b|internal committee"
+ ]
+}

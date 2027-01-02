@@ -28,7 +28,7 @@
         ],
         "none_of": [
           "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b",
-          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b|\\bsells? (?:\\w+ ){0,2}shares\\b"
         ],
         "finding": "Competitors agree on prices, output, markets or bids."
       },
@@ -41,7 +41,7 @@
         ],
         "none_of": [
           "\\bshall not (?:fix|share|divide|agree)|\\bnothing\\b|\\bindependent(?:ly)?\\b",
-          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b|\\bsells? (?:\\w+ ){0,2}shares\\b"
         ],
         "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
       },
@@ -54,7 +54,7 @@
         ],
         "none_of": [
           "\\b(?:agreed price|contract price|shares? (?:in|of) the company|employee|licensee|resale|resell|dealer shall|distributor shall|tenant|lease|profits?|costs)\\b",
-          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b|\\bsells? (?:\\w+ ){0,2}shares\\b"
         ],
         "finding": "The parties agree on prices, output, markets or bids. If they are competitors, this is presumed void."
       },
@@ -67,7 +67,7 @@
         ],
         "none_of": [
           "\\b(?:minimum wages?|same price as|not|never|exchange rate|interest|mrp|uniform rate of tax|reseller|distributor|landlord)\\b",
-          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b"
+          "\\bshares? (?:shall equal|sold|calculated)|\\bshare,|\\brevenue generated\\b|\\bpro rata\\b|\\bmarket price received\\b|\\bunderwriting\\b|\\bof the output\\b|\\bcapacity\\b|\\bsells? (?:\\w+ ){0,2}shares\\b"
         ],
         "finding": "Competitors agree on prices, areas, customers or bids."
       }

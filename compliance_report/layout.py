@@ -20,8 +20,8 @@ STATUS = {
 MEANING = {
     "non_compliant": "A rule says that the wording breaks the law.",
     "needs_review": "The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement.",
-    "no_issue_found": "A rule looked at one point in it and found no problem. Other points were not tested.",
-    "not_covered": "No rule looked at it. This is not a pass. Read it yourself.",
+    "no_issue_found": "A rule or the AI looked at it and found no problem. A problem can remain.",
+    "not_covered": "No rule looked at it, and no AI read it. This is not a pass. Read it yourself.",
 }
 
 
@@ -43,6 +43,8 @@ def law(finding):
 
 def review_note(finding):
     reviewed = finding["review"].capitalize()
+    if finding.get("found_by") == "ai":
+        return f"Found by AI. {reviewed}. The law comes from the library of this program, in its own words"
     return f"{finding['rule_id']}. {reviewed}. Source checked: {finding['source_check']}"
 
 
@@ -56,6 +58,9 @@ def layout(report):
                   f"of the {report.rule_count} rules. In tests, only about half of the findings on real documents were fair. " + notice)
     blocks.append(("notice", notice + " It can miss problems, above all those written in an unusual way."))
     blocks.append(("para", report.meaning_reader["note"]))
+    if report.ai:
+        blocks.append(("para", f"Each clause was also read by an AI ({report.ai}). It can be wrong, and it can miss problems. "
+                               "What it found is marked “Found by AI”."))
     blocks += _summary(report) + _facts(report) + _clauses(report) + _missing(report) + _manual(report)
     if report.reading_notes:
         blocks += [("heading", "Notes on reading the file"),
@@ -99,18 +104,22 @@ def _clauses(report):
                [(p.name, status[p.status], "\n".join(f"{f['finding']} ({law(f)})" for f in p.findings) or "-")
                 for p in report.parts])]
     for part in report.parts:
-        if not part.findings:
+        if not part.findings and not part.laws:
             continue
         blocks.append(("subheading", f"{part.name}: {status[part.status]}"))
+        if part.ai and part.ai["verdict"] not in ("violation", "risk"):
+            blocks.append(("para", "AI reading: " + part.ai["reason"]))
+        if part.laws:
+            blocks.append(("para", "Laws that matter here: " + "; ".join(f"{p.name} ({p.title})" for p in part.laws) + "."))
         for f in part.findings:
             settled = f["verdict"] == "no_issue_found"
             blocks.append(("fields", [
-                ("Result", status[f["verdict"]] + ("" if settled else f". Severity: {f['severity']}")),
+                ("Result", status[f["verdict"]] + ("" if settled or not f["severity"] else f". Severity: {f['severity']}")),
                 ("Law", law(f)),
                 ("Finding", f["finding"]),
                 *([("Tested for", f["looks_for"]), ("Why it matters", f["reason"])] if settled
                   else [("Reason", f["reason"]), *_change(f)]),
-                ("Applies to", f["applies"]),
+                *([("Applies to", f["applies"])] if f["applies"] else []),
                 *_depends(f),
                 ("Where", f["where"]),
                 ("Wording", f"{f['passage']}\n(Part of a long clause)" if f["passage"] else f["quote"]),

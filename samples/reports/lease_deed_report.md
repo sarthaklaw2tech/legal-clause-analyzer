@@ -14,8 +14,8 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | --- | --- | --- | --- |
 | Likely violation, check with a lawyer | 0 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 0 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 7 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 1 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 7 | 0 | A rule or the AI looked at it and found no problem. A problem can remain. |
+| Not checked | 1 | 4 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 3. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -47,7 +47,13 @@ These were given by the person who ran the report. They were not checked against
 | SCHEDULE OF PROPERTY | Not checked | - |
 | Signatures | Not checked | - |
 
+### Recitals (2 parts): Not checked
+
+Laws that matter here: Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
+
 ### Clause 1: No issue found
+
+Laws that matter here: Registration Act, 1908, sections 17, 49 (Leases and property documents that must be registered); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease).
 
 | | |
 |---|---|
@@ -64,6 +70,8 @@ These were given by the person who ran the report. They were not checked against
 | **Source** | Registration Act s.17(1)(d), s.49: https://indiacode.nic.in/bitstream/123456789/18876/1/a1908-16.pdf |
 
 ### Clause 2: No issue found
+
+Laws that matter here: Central Goods and Services Tax Act, 2017, sections 9, 15, 31 (Charging GST); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Income-tax Act, 2025, section 393 (Tax deducted at source); Central Goods and Services Tax Act, 2017, sections 34, 15(3) (Credit notes and discounts).
 
 | | |
 |---|---|
@@ -93,7 +101,13 @@ These were given by the person who ran the report. They were not checked against
 | **Rule** | GST-01. Not yet reviewed. Source checked: Official |
 | **Source** | CGST Act s.15: https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf |
 
+### Clause 3: Not checked
+
+Laws that matter here: MSMED Act, 2006, sections 16, 17 (Interest on late payment); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 111-116 (Ending a lease).
+
 ### Clause 4. THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS: No issue found
+
+Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
 
 | | |
 |---|---|
@@ -125,6 +139,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS: No issue found
 
+Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -140,6 +156,8 @@ These were given by the person who ran the report. They were not checked against
 | **Source** | Transfer of Property Act, 1882 (Andhra Pradesh High Court copy): https://www.aphc.gov.in/docs/6_20241130055616.pdf |
 
 ### Clause 6: No issue found
+
+Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Sale of Goods Act, 1930, sections 9, 10 (Price of goods).
 
 | | |
 |---|---|
@@ -169,6 +187,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 7: No issue found
 
+Laws that matter here: Indian Stamp Act, 1899, sections 17, 33, 35 (Stamp duty); Indian Stamp Act, 1899, sections 9A, 21, Schedule I (Stamp duty on shares); Indian Stamp Act, 1899, section 29 (Who pays the duty); Specific Relief Act, 1963, section 6 (Recovering possession).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -184,6 +204,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 8: No issue found
 
+Laws that matter here: Arbitration and Conciliation Act, 1996, section 20 (Seat and venue); Commercial Courts Act, 2015, sections 2(1)(c), 2(1)(i), 12 (Commercial disputes); Companies Act, 2013, section 430 (No civil court in company matters); Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -197,6 +219,10 @@ These were given by the person who ran the report. They were not checked against
 | **Notes** | This rule was added after the 129-rule list.<br>Rent, consumer and labour laws can give a party another forum despite this clause. That is not tested. |
 | **Rule** | VAL-13. Not yet reviewed. Source checked: Official |
 | **Source** | Rakesh Kumar Verma v. HDFC Bank, 2025 INSC 473: https://api.sci.gov.in/supremecourt/2022/14199/14199_2022_12_1501_60615_Judgement_08-Apr-2025.pdf<br>Indian Contract Act, 1872: https://indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf |
+
+### SCHEDULE OF PROPERTY: Not checked
+
+Laws that matter here: Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 58-60 (Mortgage).
 
 ## 4. Terms that may be missing
 

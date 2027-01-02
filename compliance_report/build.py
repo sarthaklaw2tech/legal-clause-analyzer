@@ -5,12 +5,16 @@ import datetime
 import re
 from dataclasses import dataclass, field
 
+from clause_review.review import check_answer, to_finding
 from contract_reader import Contract, ContractReadError, read_contract
 from contract_reader.model import MAIN
+from law_library import load as load_laws, matching
 from meaning_reader import load_reader
 from rulebook import check_clause, check_whole_contract, load_rules, load_suggestions
+from rulebook.engine import STATUSES
 
 DEFINITIONS = re.compile(r"\bdefinitions?\b|\binterpretation\b", re.I)
+LAWS_SHOWN = 4
 LONG = 900  # characters of a clause that are shown in full
 
 # For these rules, a flagged clause and a missing term are the same problem, so it is shown once.
@@ -27,6 +31,13 @@ class Part:
     section: str = ""           # the schedule, or the recitals, that it belongs to
     status: str = "not_covered"
     findings: list[dict] = field(default_factory=list)  # each has "where" and "quote" added
+    laws: list = field(default_factory=list)            # the provisions that matter most for it
+    ai: dict | None = None     # what clause_review.check_answer returned, if an AI read it
+
+    @property
+    def readable(self):
+        """Does it hold terms that an AI should read? The title and the signatures do not."""
+        return self.is_clause or bool(self.section)
 
 
 @dataclass
@@ -43,6 +54,7 @@ class Report:
     reviewed: int               # rules that a lawyer has approved
     rule_count: int
     meaning_reader: dict        # {"state": "on" or "off", "note": what to tell the user}
+    ai: str = ""                # the AI that read the clauses, if any
 
     @property
     def clauses(self):
@@ -104,10 +116,27 @@ def build_report(source, facts=None, as_of=None, by_meaning=True) -> Report:
         finding["evidence"] = [_whole_words(e, pairs) for e in finding["evidence"]]
     notes = list(contract.warnings)
     notes += [f"{_name(c)}: {g}" for c in contract.clauses for g in c.guesses]
-    return Report(contract.source, contract.title or contract.source, as_of, facts, _join_unchecked([p for p, _ in pairs]),
+    parts = _join_unchecked([p for p, _ in pairs])
+    for part in parts:
+        if part.readable:
+            part.laws = matching(part.name, part.text, facts, limit=LAWS_SHOWN)
+    return Report(contract.source, contract.title or contract.source, as_of, facts, parts,
                   sorted(whole["missing"], key=severity_rank), sorted(whole["manual"], key=severity_rank),
                   whole["facts_needed"], notes, sum(r["review"] == "approved" for r in rules), len(rules),
                   {"state": "on" if reader else "off", "note": reader_note})
+
+
+def add_answer(part, answer, facts, as_of):
+    """Add what an AI said about one part, after checking again that its law and its quote are real."""
+    possible = {p.id: p for p in load_laws() if p.possible(facts)}
+    part.ai = check_answer(answer, part.text, possible)
+    finding = to_finding(part.ai, as_of, facts)
+    if finding:
+        part.findings.append({**finding, "where": part.name, "passage": ""})
+        part.findings.sort(key=lambda f: STATUSES.index(f["verdict"]))      # keeps the order within one verdict
+    found = [f["verdict"] for f in part.findings] + (["no_issue_found"] if part.ai["verdict"] == "fine" else [])
+    part.status = min(found, key=STATUSES.index, default="not_covered")
+    return finding
 
 
 def severity_rank(finding):

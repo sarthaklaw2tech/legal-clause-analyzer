@@ -14,8 +14,8 @@ The everyday-wording reader is on. It runs on this computer. What it finds may b
 | --- | --- | --- | --- |
 | Likely violation, check with a lawyer | 0 | 0 | A draft rule says that the wording breaks the law. No lawyer has approved that rule yet, and it can be wrong. |
 | Needs review | 1 | 0 | The answer depends on a missing fact, an unconfirmed source, a law not yet in force, or judgement. |
-| No issue found | 3 | 0 | A rule looked at one point in it and found no problem. Other points were not tested. |
-| Not checked | 2 | 4 | No rule looked at it. This is not a pass. Read it yourself. |
+| No issue found | 3 | 0 | A rule or the AI looked at it and found no problem. A problem can remain. |
+| Not checked | 2 | 4 | No rule looked at it, and no AI read it. This is not a pass. Read it yourself. |
 
 Terms that may be missing: 6. Points to check by hand: 1. Other parts are the opening, recitals, schedules and signatures.
 
@@ -47,7 +47,21 @@ These were given by the person who ran the report. They were not checked against
 | ANNEXURE A (3 parts) | Not checked | - |
 | Signatures | Not checked | - |
 
+### Recitals (2 parts): Not checked
+
+Laws that matter here: Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software); Information Technology Act, 2000, sections 43, 66 (Unauthorised access to computers and damage); Copyright Act, 1957, sections 65A, 65B (Technical protection).
+
+### Clause 1. Definitions: Not checked
+
+Laws that matter here: Indian Contract Act, 1872, section 29 (Uncertain terms); Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software); Indian Contract Act, 1872, section 46-50 (Time and place of performance); Indian Contract Act, 1872, section 25 (No consideration).
+
+### Clause 2. Services: Not checked
+
+Laws that matter here: Indian Contract Act, 1872, section 46-50 (Time and place of performance); Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Indian Contract Act, 1872, sections 37, 38 (Duty to perform); Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government).
+
 ### Clause 3. Fees and Taxes: No issue found
+
+Laws that matter here: Central Goods and Services Tax Act, 2017, section 16(2) (Buyer's tax credit); Central Goods and Services Tax Act, 2017, sections 9, 15, 31 (Charging GST); Income-tax Act, 2025, section 393 (Tax deducted at source); Central Goods and Services Tax Act, 2017, sections 34, 15(3) (Credit notes and discounts).
 
 | | |
 |---|---|
@@ -93,6 +107,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 4. Confidentiality: No issue found
 
+Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy); Specific Relief Act, 1963, section 36-42 (Injunctions).
+
 | | |
 |---|---|
 | **Result** | No issue found |
@@ -109,6 +125,8 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 5. Intellectual Property: Needs review
 
+Laws that matter here: Copyright Act, 1957, section 17 (First owner of copyright); Copyright Act, 1957, section 18 (Assigning future work); Copyright Act, 1957, section 57 (Moral rights of an author); Copyright Act, 1957, section 19 (Form of a copyright assignment).
+
 | | |
 |---|---|
 | **Result** | Needs review. Severity: High |
@@ -123,6 +141,8 @@ These were given by the person who ran the report. They were not checked against
 | **Source** | Copyright Act s.19(5), s.19(6): https://copyright.gov.in/Copyright_Act_1957/chapter_iv.html |
 
 ### Clause 6. Dispute Resolution: No issue found
+
+Laws that matter here: MSMED Act, 2006, sections 18, 24 (Where a small supplier may claim); Arbitration and Conciliation Act, 1996, section 7 (Arbitration agreement); Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators, and one side choosing alone); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
 
 | | |
 |---|---|
@@ -163,6 +183,10 @@ These were given by the person who ran the report. They were not checked against
 | **Notes** | This rule was added after the 129-rule list.<br>GUESS: that the right under section 34 cannot be given up in advance. The Act does not say so in those words. |
 | **Rule** | ARB-13. Not yet reviewed. Source checked: Official |
 | **Source** | Arbitration and Conciliation Act, 1996: https://www.indiacode.nic.in/bitstream/123456789/1978/1/a199626.pdf |
+
+### ANNEXURE A (3 parts): Not checked
+
+Laws that matter here: Information Technology Act, 2000, sections 79, 2021 Rules (Platforms and content of users); Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government).
 
 ## 4. Terms that may be missing
 
