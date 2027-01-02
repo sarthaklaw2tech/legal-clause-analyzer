@@ -6,8 +6,10 @@ import os
 import urllib.error
 import urllib.request
 
-from .review import (LONGEST, SECOND_LOOK, SECOND_SCHEMA, TASK, NotReady, Stopped, about, as_list, check_answer,
-                     laws_for, schema, settle)
+from law_library import load
+
+from .review import (LONGEST, PICK, SECOND_LOOK, SECOND_SCHEMA, TASK, NotReady, Stopped, about, as_list, check_answer,
+                     index, laws_for, pick_schema, schema, settle)
 
 ADDRESS = "http://127.0.0.1:11434"      # always this computer, whatever OLLAMA_HOST says
 MODELS = {"gemma4:e4b": "It is Gemma 4 E4B by Google, a download of 6 to 10 GB. It needs about 8 GB of free memory."}
@@ -52,12 +54,13 @@ def read_clause(name, text, facts, model=MODEL):
     if model not in MODELS:
         raise Stopped("That model is not on the list.")
     first, chosen = laws_for(name, text, facts)
-    allowed = {p.id: p for p in first + chosen}
-    # What is the same for every clause comes first, so that the model has to read it only once.
     clause = f"CLAUSE: {name}\n{text[:LONGEST]}"
-    checked = check_answer(_chat(
-        model, schema(allowed), f"{TASK}\n\nABOUT THE CONTRACT\n{about(facts)}\n\nLAWS FOR EVERY CLAUSE\n{as_list(first)}",
-        f"MORE LAWS FOR THIS CLAUSE\n{as_list(chosen) or '(none)'}\n\n{clause}"), text, allowed)
+    # Each question is kept short, because this model reads all of it again every time.
+    possible = {p.id: p for p in load() if p.possible(facts)}
+    picked = (_chat(model, pick_schema(possible), f"{PICK}\n\nINDEX\n{index(facts)}", clause) or {}).get("laws") or []
+    allowed = {p.id: p for p in [*first, *(possible[i] for i in picked if i in possible), *chosen]}
+    checked = check_answer(_chat(model, schema(allowed), f"{TASK}\n\nABOUT THE CONTRACT\n{about(facts)}",
+                                 f"LAWS\n{as_list(allowed.values())}\n\n{clause}"), text, allowed)
     if checked["verdict"] not in ("violation", "risk"):
         return checked
     again = _chat(model, SECOND_SCHEMA, SECOND_LOOK,

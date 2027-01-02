@@ -49,11 +49,11 @@ These were given by the person who ran the report. They were not checked against
 
 ### Recitals (2 parts): Not checked
 
-Laws that matter here: Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Copyright Act, 1957, section 51-52 (Infringement and permitted use of software); Information Technology Act, 2000, sections 43, 66 (Unauthorised access and damage); Copyright Act, 1957, sections 65A, 65B (Technical protection).
+Laws that matter here: Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software); Information Technology Act, 2000, sections 43, 66 (Unauthorised access to computers and damage); Copyright Act, 1957, sections 65A, 65B (Technical protection).
 
 ### Clause 1. Definitions: Not checked
 
-Laws that matter here: Indian Contract Act, 1872, section 29 (Uncertain terms); Copyright Act, 1957, section 51-52 (Infringement and permitted use of software); Indian Contract Act, 1872, section 46-50 (Time and place of performance); Indian Contract Act, 1872, section 25 (No consideration).
+Laws that matter here: Indian Contract Act, 1872, section 29 (Uncertain terms); Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software); Indian Contract Act, 1872, section 46-50 (Time and place of performance); Indian Contract Act, 1872, section 25 (No consideration).
 
 ### Clause 2. Services: Not checked
 
@@ -107,7 +107,7 @@ Laws that matter here: Central Goods and Services Tax Act, 2017, section 16(2) (
 
 ### Clause 4. Confidentiality: No issue found
 
-Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Unlawful object or consideration); Specific Relief Act, 1963, section 36-42 (Injunctions).
+Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy); Specific Relief Act, 1963, section 36-42 (Injunctions).
 
 | | |
 |---|---|
@@ -125,7 +125,7 @@ Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keepi
 
 ### Clause 5. Intellectual Property: Needs review
 
-Laws that matter here: Copyright Act, 1957, section 18 (Assigning future work); Copyright Act, 1957, section 57 (Moral rights); Copyright Act, 1957, section 19 (Form of an assignment); Copyright Act, 1957, section 17 (First owner).
+Laws that matter here: Copyright Act, 1957, section 17 (First owner of copyright); Copyright Act, 1957, section 18 (Assigning future work); Copyright Act, 1957, section 57 (Moral rights of an author); Copyright Act, 1957, section 19 (Form of a copyright assignment).
 
 | | |
 |---|---|
@@ -142,7 +142,7 @@ Laws that matter here: Copyright Act, 1957, section 18 (Assigning future work); 
 
 ### Clause 6. Dispute Resolution: No issue found
 
-Laws that matter here: MSMED Act, 2006, sections 18, 24 (Where a small supplier may claim); Arbitration and Conciliation Act, 1996, section 7 (Arbitration agreement); Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
+Laws that matter here: MSMED Act, 2006, sections 18, 24 (Where a small supplier may claim); Arbitration and Conciliation Act, 1996, section 7 (Arbitration agreement); Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators, and one side choosing alone); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
 
 | | |
 |---|---|

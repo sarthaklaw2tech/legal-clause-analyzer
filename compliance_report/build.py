@@ -130,7 +130,7 @@ def add_answer(part, answer, facts, as_of):
     """Add what an AI said about one part, after checking again that its law and its quote are real."""
     possible = {p.id: p for p in load_laws() if p.possible(facts)}
     part.ai = check_answer(answer, part.text, possible)
-    finding = to_finding(part.ai, as_of)
+    finding = to_finding(part.ai, as_of, facts)
     if finding:
         part.findings.append({**finding, "where": part.name, "passage": ""})
         part.findings.sort(key=lambda f: STATUSES.index(f["verdict"]))      # keeps the order within one verdict

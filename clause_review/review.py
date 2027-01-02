@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import re
 
-from law_library import always, matching
+from law_library import always, load, matching
 
 VERDICTS = {"violation": "non_compliant", "risk": "needs_review", "fine": "no_issue_found"}
-MATCHED = 6          # laws chosen for the clause, next to the ones that are always given
+MATCHED = 5          # laws that the words of the clause lead to, next to the ones that are always given
+PICKED = 4           # laws that the model itself asks for, from the list of all titles
 LONGEST = 9000       # characters of one clause that are sent
 
 
@@ -46,6 +47,20 @@ def schema(ids=None):
             "properties": {"analysis": text, "verdict": {"type": "string", "enum": list(VERDICTS)},
                            "law": {"type": "string", "enum": [*ids, ""]} if ids else text, "words": text, "reason": text, "fix": text},
             "required": ["analysis", "verdict", "law", "words", "reason", "fix"]}
+
+
+def index(facts):
+    """The titles of every law that could matter for this contract."""
+    return "\n".join(f"{p.id} {p.title}" for p in load() if p.possible(facts))
+
+
+PICK = (f"You get one clause of an Indian contract and an index of laws. Do not judge the clause. Which laws in the index would "
+        f"a careful lawyer look up before judging it? Think of anything in it that could be forbidden. Give up to {PICKED} IDs from the index, the most important first.")
+
+
+def pick_schema(ids):
+    return {"type": "object", "additionalProperties": False, "required": ["laws"],
+            "properties": {"laws": {"type": "array", "maxItems": PICKED, "items": {"type": "string", "enum": list(ids)}}}}
 
 
 def laws_for(name, text, facts):
@@ -148,15 +163,18 @@ def find_words(quote, text):
     return " … ".join(found)
 
 
-def to_finding(checked, as_of):
+def to_finding(checked, as_of, facts=None):
     """The checked answer in the form that the rules use, or None if there is nothing to flag."""
     if checked["verdict"] not in ("violation", "risk"):
         return None
     law, verdict, notes = checked["law"], VERDICTS[checked["verdict"]], []
+    unknown = {fact: list(allowed) for fact, allowed in law.applies_when if (facts or {}).get(fact) is None}
+    if unknown:
+        verdict = "needs_review"
     if law.in_force_from > as_of.isoformat():
         verdict = "needs_review"     # the rules treat a law that has not started in the same way
         notes = [f"This duty starts on {law.in_force_from}."]
     return {"rule_id": "AI", "found_by": "ai", "verdict": verdict, "severity": "", "act": law.name, "section": "",
             "citation": law.name, "finding": checked["reason"], "reason": law.says, "suggestion": checked["fix"],
-            "quote": checked["words"], "evidence": [], "assumptions": notes, "depends_on": {}, "applies": "",
+            "quote": checked["words"], "evidence": [], "assumptions": notes, "depends_on": unknown, "applies": "",
             "looks_for": "", "review": "not yet reviewed", "source_check": "", "sources": [{"name": law.name, "url": law.url}]}

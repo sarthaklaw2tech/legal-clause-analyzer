@@ -49,11 +49,11 @@ These were given by the person who ran the report. They were not checked against
 
 ### Recitals (2 parts): Not checked
 
-Laws that matter here: Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land).
+Laws that matter here: Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
 
 ### Clause 1: No issue found
 
-Laws that matter here: Registration Act, 1908, sections 17, 49 (Documents that must be registered); Transfer of Property Act, 1882, sections 54, 53A (Selling land); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease).
+Laws that matter here: Registration Act, 1908, sections 17, 49 (Leases and property documents that must be registered); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease).
 
 | | |
 |---|---|
@@ -107,7 +107,7 @@ Laws that matter here: MSMED Act, 2006, sections 16, 17 (Interest on late paymen
 
 ### Clause 4. THE LESSEE COVENANTS WITH THE LESSOR AS FOLLOWS: No issue found
 
-Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land).
+Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
 
 | | |
 |---|---|
@@ -139,7 +139,7 @@ Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights a
 
 ### Clause 5. THE LESSOR COVENANTS WITH THE LESSEE AS FOLLOWS: No issue found
 
-Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, sections 54, 53A (Selling land).
+Laws that matter here: Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 111-116 (Ending a lease); Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building).
 
 | | |
 |---|---|
@@ -222,7 +222,7 @@ Laws that matter here: Arbitration and Conciliation Act, 1996, section 20 (Seat 
 
 ### SCHEDULE OF PROPERTY: Not checked
 
-Laws that matter here: Transfer of Property Act, 1882, sections 54, 53A (Selling land); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 58-60 (Mortgage).
+Laws that matter here: Transfer of Property Act, 1882, sections 54, 53A (Selling land or a building); Specific Relief Act, 1963, section 6 (Recovering possession); Transfer of Property Act, 1882, section 105-108 (Rights and duties in a lease); Transfer of Property Act, 1882, section 58-60 (Mortgage).
 
 ## 4. Terms that may be missing
 

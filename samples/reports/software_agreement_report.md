@@ -56,11 +56,11 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 1. Licence: Not checked
 
-Laws that matter here: Copyright Act, 1957, section 51-52 (Infringement and permitted use of software); Copyright Act, 1957, sections 30, 30A (Licences); Competition Act, 2002, section 3(5) (Protecting intellectual property); Designs Act, 2000, sections 30, 42 (Designs).
+Laws that matter here: Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software); Copyright Act, 1957, sections 30, 30A (Copyright licences); Competition Act, 2002, section 3(5) (Protecting intellectual property in competition law); Designs Act, 2000, sections 30, 42 (Registered designs).
 
 ### Clause 2. Ownership of New Modules: Likely violation, check with a lawyer
 
-Laws that matter here: Copyright Act, 1957, section 19 (Form of an assignment); Copyright Act, 1957, section 17 (First owner); Copyright Act, 1957, section 18 (Assigning future work); Copyright Act, 1957, sections 13, 14 (What copyright covers).
+Laws that matter here: Copyright Act, 1957, section 17 (First owner of copyright); Copyright Act, 1957, section 19 (Form of a copyright assignment); Copyright Act, 1957, section 18 (Assigning future work); Copyright Act, 1957, sections 13, 14 (What copyright covers).
 
 | | |
 |---|---|
@@ -94,7 +94,7 @@ Laws that matter here: Patents Act, 1970, section 140 (Banned terms in a patent 
 
 ### Clause 4. Fees and Payment: Likely violation, check with a lawyer
 
-Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Central Goods and Services Tax Act, 2017, section 16(2) (Buyer's tax credit); Companies Act, 2013, section 73-76 (Deposits).
+Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Central Goods and Services Tax Act, 2017, section 16(2) (Buyer's tax credit); Income-tax Act, 2025, section 393 (Tax deducted at source).
 
 | | |
 |---|---|
@@ -171,11 +171,11 @@ Laws that matter here: Central Goods and Services Tax Act, 2017, sections 9, 15,
 
 ### Clause 6. Use of Trade Marks: Not checked
 
-Laws that matter here: Trade Marks Act, 1999, section 48-53 (Letting others use a mark); Trade Marks Act, 1999, section 37-45 (Assigning a mark); Trade Marks Act, 1999, section 27-30 (Rights in a mark).
+Laws that matter here: Trade Marks Act, 1999, section 48-53 (Letting others use a trade mark); Trade Marks Act, 1999, section 37-45 (Assigning a trade mark); Trade Marks Act, 1999, section 27-30 (Rights in a trade mark and its use by others).
 
 ### Clause 7. Personal Data: No issue found
 
-Laws that matter here: Digital Personal Data Protection Act, 2023, section 8(6) (Telling people about a data breach); Digital Personal Data Protection Act, 2023, section 8(3)-8(5) (Accuracy and security); Information Technology Act, 2000, section 72A (Disclosure in breach of contract); Information Technology Act, 2000, section 43A (Careless handling of sensitive data).
+Laws that matter here: Digital Personal Data Protection Act, 2023, section 8(6) (Telling people about a data breach); Digital Personal Data Protection Act, 2023, section 8(3)-8(5) (Accuracy and security of personal data); Information Technology Act, 2000, section 72A (Disclosing personal information in breach of a contract); Information Technology Act, 2000, section 43A (Careless handling of sensitive personal data).
 
 | | |
 |---|---|
@@ -197,7 +197,7 @@ Laws that matter here: Digital Personal Data Protection Act, 2023, section 9 (Ch
 
 ### Clause 9. Security Incidents: Needs review
 
-Laws that matter here: Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Digital Personal Data Protection Act, 2023, section 8(6) (Telling people about a data breach); Information Technology Act, 2000, section 43A (Careless handling of sensitive data).
+Laws that matter here: Information Technology Act, 2000, section 70B (Reporting cyber incidents to CERT-In); Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Digital Personal Data Protection Act, 2023, section 8(6) (Telling people about a data breach); Information Technology Act, 2000, section 43A (Careless handling of sensitive personal data).
 
 | | |
 |---|---|
@@ -215,7 +215,7 @@ Laws that matter here: Information Technology Act, 2000, section 70B (Reporting 
 
 ### Clause 10. Prices: Needs review
 
-Laws that matter here: Sale of Goods Act, 1930, sections 9, 10 (Price of goods); Consumer Protection Act, 2019, section 82-87 (Product liability); Competition Act, 2002, section 3(1)-3(3) (Agreements between competitors); Competition Act, 2002, section 3(4) (Agreements along the supply chain).
+Laws that matter here: Sale of Goods Act, 1930, sections 9, 10 (Price of goods); Competition Act, 2002, section 3(4) (Fixed resale prices, exclusive dealing and tied sales); Consumer Protection Act, 2019, section 82-87 (Product liability); Competition Act, 2002, section 3(1)-3(3) (Agreements between competitors on prices, markets or bids).
 
 | | |
 |---|---|
@@ -236,7 +236,7 @@ Laws that matter here: Sale of Goods Act, 1930, section 12-17 (Quality, title an
 
 ### Clause 12. Liability: No issue found
 
-Laws that matter here: Indian Contract Act, 1872, section 73 (Compensation for breach); Indian Contract Act, 1872, section 23 (Unlawful object or consideration); Sale of Goods Act, 1930, sections 9, 10 (Price of goods); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods).
+Laws that matter here: Indian Contract Act, 1872, section 73 (Compensation for breach); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy); Sale of Goods Act, 1930, sections 9, 10 (Price of goods); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods).
 
 | | |
 |---|---|
@@ -254,7 +254,7 @@ Laws that matter here: Indian Contract Act, 1872, section 73 (Compensation for b
 
 ### Clause 13. End on Insolvency: Needs review
 
-Laws that matter here: Insolvency and Bankruptcy Code, 2016, section 14 (Freeze on claims during insolvency); Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (Starting insolvency); Indian Contract Act, 1872, section 39 (Refusal to perform); Insolvency and Bankruptcy Code, 2016, sections 31, 53 (Effect of a resolution plan).
+Laws that matter here: Insolvency and Bankruptcy Code, 2016, section 14 (Freeze on claims during insolvency); Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (Starting insolvency); Indian Contract Act, 1872, section 39 (Ending a contract when the other side refuses to perform); Insolvency and Bankruptcy Code, 2016, sections 31, 53 (Effect of a resolution plan).
 
 | | |
 |---|---|
@@ -272,11 +272,11 @@ Laws that matter here: Insolvency and Bankruptcy Code, 2016, section 14 (Freeze 
 
 ### Clause 14. Term and Termination: Not checked
 
-Laws that matter here: Specific Relief Act, 1963, sections 10, 14, 20 (Ordering performance); Indian Contract Act, 1872, section 39 (Refusal to perform); Indian Contract Act, 1872, section 55 (Time as the essence); Indian Contract Act, 1872, sections 64, 65 (Giving back benefits).
+Laws that matter here: Specific Relief Act, 1963, sections 10, 14, 20 (Courts ordering performance); Indian Contract Act, 1872, section 39 (Ending a contract when the other side refuses to perform); Indian Contract Act, 1872, section 55 (Time as the essence); Indian Contract Act, 1872, sections 64, 65 (Giving back benefits when a contract ends).
 
 ### Clause 15. Governing Law and Disputes: No issue found
 
-Laws that matter here: Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply); Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators); Arbitration and Conciliation Act, 1996, section 10 (Number of arbitrators); Arbitration and Conciliation Act, 1996, section 18 (Equal treatment).
+Laws that matter here: Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply); Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators, and one side choosing alone); Arbitration and Conciliation Act, 1996, section 10 (Number of arbitrators); Arbitration and Conciliation Act, 1996, section 18 (Equal treatment in arbitration).
 
 | | |
 |---|---|

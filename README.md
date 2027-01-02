@@ -97,8 +97,20 @@ The [guide](docs/guide.md) covers the command line, the report, the rule format 
 use from your own code.
 
 ## Accuracy
-Measured on 240 invented clauses that were kept from the rule writing, with the rules
-and the model together:
+**With the free AI**, on a made-up consultancy agreement of 20 clauses that was read once,
+after all changes to the software:
+
+| | Problems flagged | Fair clauses wrongly flagged |
+|---|---|---|
+| Fixed rules only | 2 of 8 | 1 of 12 |
+| Rules and the free AI | 8 of 8 | 2 of 12 |
+
+An earlier version flagged 8 of 9 problems in another contract. These are small numbers
+and the problems were clear ones, so expect less on a real contract. The online AI has not
+been measured, and was only tried with a pretend service.
+
+**With the fixed rules and the everyday-wording model only**, on 240 invented clauses that
+were kept from the rule writing:
 
 | Unseen clauses | Result |
 |---|---|
@@ -117,8 +129,11 @@ figure and its limits.
 
 ## Limits
 - It cannot read scans, old `.doc` files or contracts in Indian languages.
-- It misses about 1 in 5 unlawful clauses in the test above. Those say "Not
+- Without an AI it misses about 1 in 5 unlawful clauses in the test above. Those say "Not
   checked", so read them yourself.
+- An AI can be wrong in both directions. "No issue found" is not a promise that a clause is lawful.
+- The free AI takes about 20 to 60 seconds a clause on four processor cores without a
+  graphics card.
 - 24 of the 180 rules rest on a copy or a commentary. They are marked and never
   say more than "Risky".
 

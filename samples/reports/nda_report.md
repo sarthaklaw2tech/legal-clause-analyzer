@@ -51,7 +51,7 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 1. Confidential Information: Not checked
 
-Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Unlawful object or consideration); Specific Relief Act, 1963, section 36-42 (Injunctions); Indian Contract Act, 1872, section 29 (Uncertain terms).
+Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy); Specific Relief Act, 1963, section 36-42 (Injunctions); Indian Contract Act, 1872, section 29 (Uncertain terms).
 
 ### Clause 2. Duty of Confidence: No issue found
 
@@ -73,7 +73,7 @@ Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keepi
 
 ### Clause 3. Disclosure Required by Law: No issue found
 
-Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Unlawful object or consideration); Companies Act, 2013, section 430 (No civil court in company matters); Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case).
+Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy); Companies Act, 2013, section 430 (No civil court in company matters); Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case).
 
 | | |
 |---|---|
@@ -91,27 +91,27 @@ Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keepi
 
 ### Clause 4. Personal Data: Not checked
 
-Laws that matter here: Digital Personal Data Protection Act, 2023, section 7 (Use without consent); Digital Personal Data Protection Act, 2023, section 4-6 (Grounds, notice and consent); Digital Personal Data Protection Act, 2023, section 9 (Children's data); Digital Personal Data Protection Act, 2023, sections 8(7), 8(8) (Erasing data).
+Laws that matter here: Digital Personal Data Protection Act, 2023, section 7 (Using personal data without consent); Digital Personal Data Protection Act, 2023, section 4-6 (Notice and consent for personal data); Digital Personal Data Protection Act, 2023, sections 8(7), 8(8) (Erasing personal data); Digital Personal Data Protection Act, 2023, section 11-14 (Rights of people over their personal data).
 
 ### Clause 5: Not checked
 
-Laws that matter here: Patents Act, 1970, section 140 (Banned terms in a patent licence); Trade Marks Act, 1999, section 48-53 (Letting others use a mark); Patents Act, 1970, sections 84, 146 (Working the patent); Patents Act, 1970, sections 68, 69 (Assignment and licence of a patent).
+Laws that matter here: Trade Marks Act, 1999, section 48-53 (Letting others use a trade mark); Patents Act, 1970, section 140 (Banned terms in a patent licence); Patents Act, 1970, sections 84, 146 (Working a patent in India); Patents Act, 1970, sections 68, 69 (Assignment and licence of a patent).
 
 ### Clause 6. Restriction on Business: Not checked
 
-Laws that matter here: Indian Contract Act, 1872, section 27 (Restraint of trade); Copyright Act, 1957, sections 13, 14 (What copyright covers); Copyright Act, 1957, section 19 (Form of an assignment); Copyright Act, 1957, section 51-52 (Infringement and permitted use of software).
+Laws that matter here: Indian Contract Act, 1872, section 27 (Bans on trade and work (restraint of trade)); Copyright Act, 1957, sections 13, 14 (What copyright covers); Copyright Act, 1957, section 19 (Form of a copyright assignment); Copyright Act, 1957, section 51-52 (Copying without permission, and permitted use of software).
 
 ### Clause 7. Non-Solicitation: Not checked
 
-Laws that matter here: Indian Contract Act, 1872, section 27 (Restraint of trade).
+Laws that matter here: Indian Contract Act, 1872, section 27 (Bans on trade and work (restraint of trade)).
 
 ### Clause 8. Term and Return: Not checked
 
-Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Unlawful object or consideration).
+Laws that matter here: Information Technology Act, 2000, sections 67C, 69 (Keeping and giving data to the Government); Indian Contract Act, 1872, section 23 (Terms that are illegal, fraudulent or against public policy).
 
 ### Clause 9. Damages for Breach: Needs review
 
-Laws that matter here: Indian Contract Act, 1872, section 74 (Fixed sums and penalties); Indian Contract Act, 1872, section 73 (Compensation for breach); Limitation Act, 1963, Articles 18, 19, 52, 54, 55, 113 (Three-year periods).
+Laws that matter here: Indian Contract Act, 1872, section 74 (Penalties, fixed sums and forfeited deposits); Indian Contract Act, 1872, section 73 (Compensation for breach); Limitation Act, 1963, Articles 18, 19, 52, 54, 55, 113 (Three-year periods).
 
 | | |
 |---|---|
@@ -128,7 +128,7 @@ Laws that matter here: Indian Contract Act, 1872, section 74 (Fixed sums and pen
 
 ### Clause 10. Time Limit for Claims: Likely violation, check with a lawyer
 
-Laws that matter here: Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods); Limitation Act, 1963, section 3 (Late claims are dismissed); Limitation Act, 1963, Articles 18, 19, 52, 54, 55, 113 (Three-year periods); Limitation Act, 1963, Article 137 (Applications).
+Laws that matter here: Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods); Limitation Act, 1963, section 3 (Late claims are dismissed); Limitation Act, 1963, Articles 18, 19, 52, 54, 55, 113 (Three-year periods); Limitation Act, 1963, Article 137 (Time for applications to a court).
 
 | | |
 |---|---|

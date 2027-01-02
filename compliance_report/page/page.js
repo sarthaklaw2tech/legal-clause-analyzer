@@ -584,7 +584,7 @@ for (const kind of ["dragover", "dragleave", "drop"]) {
 for (const choice of document.querySelectorAll("input[name=engine]")) choice.addEventListener("change", chooseEngine);
 reset();
 loadAi().then(() => {
-  if (!localReady()) return;
+  if (!localReady() || engine() !== "rules") return;
   $("engine-local").checked = true; // the best choice that is free, private and ready
   chooseEngine();
 }).catch(() => {});

@@ -64,6 +64,14 @@ def test_a_law_that_has_not_started_makes_it_risky_only():
     assert to_finding(checked, datetime.date(2027, 6, 1))["verdict"] == "non_compliant"
 
 
+def test_a_law_that_needs_an_unknown_fact_makes_it_risky_only():
+    checked = check_answer({**GOOD, "law": "MSME-16"}, TEXT, LAWS)
+    today = datetime.date(2027, 1, 2)
+    unknown = to_finding(checked, today, {})
+    assert unknown["verdict"] == "needs_review" and unknown["depends_on"] == {"supplier_size": ["micro", "small"]}
+    assert to_finding(checked, today, {"supplier_size": "small"})["verdict"] == "non_compliant"
+
+
 def test_second_look_can_only_soften():
     checked = check_answer(GOOD, TEXT, LAWS)
     assert settle(checked, "forbidden") == settle(checked, None) == checked
@@ -82,7 +90,8 @@ def test_local(ai):
     bad = local.read_clause("Clause 1. Loan", TEXT.replace("4.1 ", ""), {})
     fine = local.read_clause("Clause 2. Notices", "Notices go to the address above.", {})
     assert (bad["verdict"], fine["verdict"]) == ("violation", "fine")
-    first = ai.asked[0]
+    pick, first, *_ = ai.asked
+    assert "CA-185" in pick["format"]["properties"]["laws"]["items"]["enum"]
     assert first["options"]["temperature"] == 0 and "ICA-23" in first["format"]["properties"]["law"]["enum"]
 
 

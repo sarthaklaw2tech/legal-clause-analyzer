@@ -49,11 +49,11 @@ These were given by the person who ran the report. They were not checked against
 
 ### Clause 1. Appointment and Probation: Not checked
 
-Laws that matter here: Companies Act, 2013, section 196-203 (Managing directors and key managers); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner).
+Laws that matter here: Companies Act, 2013, section 196-203 (Managing directors and key managers); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner of copyright).
 
 ### Clause 2. Place and Hours of Work: Not checked
 
-Laws that matter here: Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Code on Wages, 2019, sections 3, 5, 13, 14 (Pay and hours); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner).
+Laws that matter here: Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Code on Wages, 2019, sections 3, 5, 13, 14 (Pay and hours); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Copyright Act, 1957, section 17 (First owner of copyright).
 
 ### Clause 3. Remuneration: No issue found
 
@@ -106,7 +106,7 @@ Laws that matter here: Occupational Safety, Health and Working Conditions Code, 
 
 ### Clause 5. Confidentiality and Inventions: No issue found
 
-Laws that matter here: Patents Act, 1970, sections 3, 6, 7 (What can be patented and who applies); Patents Act, 1970, sections 48, 50 (Rights of a patentee and co-owners); Patents Act, 1970, sections 68, 69 (Assignment and licence of a patent); Patents Act, 1970, sections 84, 146 (Working the patent).
+Laws that matter here: Patents Act, 1970, sections 3, 6, 7 (What can be patented and who applies); Patents Act, 1970, sections 48, 50 (Rights of a patentee and co-owners); Patents Act, 1970, sections 68, 69 (Assignment and licence of a patent); Patents Act, 1970, sections 84, 146 (Working a patent in India).
 
 | | |
 |---|---|
@@ -137,7 +137,7 @@ Laws that matter here: Patents Act, 1970, sections 3, 6, 7 (What can be patented
 
 ### Clause 6. Restrictive Covenants: Likely violation, check with a lawyer
 
-Laws that matter here: Indian Contract Act, 1872, section 27 (Restraint of trade); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Competition Act, 2002, section 3(4) (Agreements along the supply chain).
+Laws that matter here: Indian Contract Act, 1872, section 27 (Bans on trade and work (restraint of trade)); Industrial Relations Code, 2020, section 2(o) (Fixed-term employment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave); Competition Act, 2002, section 3(4) (Fixed resale prices, exclusive dealing and tied sales).
 
 | | |
 |---|---|
@@ -169,7 +169,7 @@ Laws that matter here: Indian Contract Act, 1872, section 27 (Restraint of trade
 
 ### Clause 7. Termination: No issue found
 
-Laws that matter here: Specific Relief Act, 1963, sections 10, 14, 20 (Ordering performance); Indian Contract Act, 1872, sections 64, 65 (Giving back benefits); Industrial Relations Code, 2020, sections 40, 70 (Changing terms and retrenchment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave).
+Laws that matter here: Specific Relief Act, 1963, sections 10, 14, 20 (Courts ordering performance); Indian Contract Act, 1872, sections 64, 65 (Giving back benefits when a contract ends); Industrial Relations Code, 2020, sections 40, 70 (Changing terms and retrenchment); Occupational Safety, Health and Working Conditions Code, 2020, sections 6, 25-26, 32 (Letter, hours and leave).
 
 | | |
 |---|---|

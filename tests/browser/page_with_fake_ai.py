@@ -41,8 +41,10 @@ class FakeAI(BaseHTTPRequestHandler):
         time.sleep(0.05)
         if self.path == "/api/chat" and "compare" in body["format"]["properties"]:     # the second look
             return self._json(200, {"message": {"content": json.dumps({"compare": "", "result": "forbidden"})}})
+        if self.path == "/api/chat" and "laws" in body["format"]["properties"]:        # the first step: which laws to read
+            return self._json(200, {"message": {"content": json.dumps({"laws": ["ICA-23"]})}})
         if self.path == "/api/chat":
-            content = self.answer(body["messages"][1]["content"].split("\nCLAUSE: ")[1].partition("\n")[2])
+            content = self.answer(body["messages"][1]["content"].split("CLAUSE: ", 1)[1].partition("\n")[2])
             return self._json(200, {"message": {"content": content}})
         if self.headers.get("Authorization") != "Bearer " + KEY:
             return self._json(401, {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})

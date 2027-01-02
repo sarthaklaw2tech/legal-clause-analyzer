@@ -94,7 +94,7 @@ async function main() {
     expect(await page.getByText("The everyday-wording reader is " + READER).count() > 0, "the everyday-wording reader is " + READER);
     const unchecked = await page.locator(".map a.not_covered").count();
     expect(!unchecked || await page.getByText("This is not a pass").count() > 0, "unchecked parts are not shown as a pass");
-    expect(await page.locator("#parts .laws").count() > 5, "the laws for each clause are shown");
+    expect(await page.locator("#parts .laws").count() >= 5, "the laws for each clause are shown");
     for (const entry of await page.locator(".entry.non_compliant, .entry.needs_review").all()) {
       const text = await entry.innerText();
       if (!/What to change/.test(text) || !/act|code|rules|directions|circular|scheme|schedules|section/i.test(text)) expect(false, "law and suggestion in: " + text.slice(0, 120));

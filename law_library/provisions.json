@@ -38,7 +38,7 @@
    {
     "id": "ICA-23",
     "section": "23",
-    "title": "Unlawful object or consideration",
+    "title": "Terms that are illegal, fraudulent or against public policy",
     "topics": [
      "unlawful",
      "confidentiality",
@@ -71,7 +71,7 @@
    {
     "id": "ICA-27",
     "section": "27",
-    "title": "Restraint of trade",
+    "title": "Bans on trade and work (restraint of trade)",
     "topics": [
      "noncompete",
      "exclusivity",
@@ -125,7 +125,7 @@
    {
     "id": "ICA-39",
     "section": "39",
-    "title": "Refusal to perform",
+    "title": "Ending a contract when the other side refuses to perform",
     "topics": [
      "termination"
     ],
@@ -193,7 +193,7 @@
    {
     "id": "ICA-64",
     "section": "64, 65",
-    "title": "Giving back benefits",
+    "title": "Giving back benefits when a contract ends",
     "topics": [
      "termination",
      "refund"
@@ -203,7 +203,7 @@
    {
     "id": "ICA-70",
     "section": "70, 72",
-    "title": "Benefits kept without right",
+    "title": "Paying for work or goods that were kept",
     "topics": [
      "refund",
      "price"
@@ -224,7 +224,7 @@
    {
     "id": "ICA-74",
     "section": "74",
-    "title": "Fixed sums and penalties",
+    "title": "Penalties, fixed sums and forfeited deposits",
     "topics": [
      "damages",
      "late_payment",
@@ -347,7 +347,7 @@
    {
     "id": "SRA-10",
     "section": "10, 14, 20",
-    "title": "Ordering performance",
+    "title": "Courts ordering performance",
     "topics": [
      "termination",
      "remedies"
@@ -424,7 +424,7 @@
    {
     "id": "SGA-62",
     "section": "62",
-    "title": "Excluding implied terms",
+    "title": "Excluding warranties in a sale of goods",
     "topics": [
      "goods",
      "warranty",
@@ -559,7 +559,7 @@
    {
     "id": "CA-73-76",
     "section": "73-76",
-    "title": "Deposits",
+    "title": "Deposits taken by a company",
     "topics": [
      "loan",
      "company_loans",
@@ -734,7 +734,7 @@
    {
     "id": "CA-185",
     "section": "185",
-    "title": "Loans to directors",
+    "title": "Loans and guarantees for directors and their relatives",
     "topics": [
      "company_loans",
      "related_party"
@@ -744,7 +744,7 @@
    {
     "id": "CA-186",
     "section": "186",
-    "title": "Loans and investments by a company",
+    "title": "Loans, guarantees and investments by a company",
     "topics": [
      "company_loans",
      "guarantee"
@@ -892,7 +892,7 @@
    {
     "id": "DPDP-4-6",
     "section": "4-6",
-    "title": "Grounds, notice and consent",
+    "title": "Notice and consent for personal data",
     "topics": [
      "personal_data"
     ],
@@ -901,7 +901,7 @@
    {
     "id": "DPDP-7",
     "section": "7",
-    "title": "Use without consent",
+    "title": "Using personal data without consent",
     "topics": [
      "personal_data",
      "employment"
@@ -911,7 +911,7 @@
    {
     "id": "DPDP-8(1)",
     "section": "8(1), 8(2)",
-    "title": "Responsibility for processors",
+    "title": "Responsibility for data processors",
     "topics": [
      "personal_data"
     ],
@@ -920,7 +920,7 @@
    {
     "id": "DPDP-8(3)-8(5)",
     "section": "8(3)-8(5)",
-    "title": "Accuracy and security",
+    "title": "Accuracy and security of personal data",
     "topics": [
      "personal_data",
      "security"
@@ -940,7 +940,7 @@
    {
     "id": "DPDP-8(7)",
     "section": "8(7), 8(8)",
-    "title": "Erasing data",
+    "title": "Erasing personal data",
     "topics": [
      "personal_data",
      "termination"
@@ -970,7 +970,7 @@
    {
     "id": "DPDP-11-14",
     "section": "11-14",
-    "title": "Rights of the person",
+    "title": "Rights of people over their personal data",
     "topics": [
      "personal_data"
     ],
@@ -979,7 +979,7 @@
    {
     "id": "DPDP-16",
     "section": "16",
-    "title": "Sending data abroad",
+    "title": "Sending personal data abroad",
     "topics": [
      "personal_data",
      "foreign"
@@ -989,7 +989,7 @@
    {
     "id": "DPDP-17(1)",
     "section": "17(1), 17(2)",
-    "title": "Exemptions",
+    "title": "Exemptions for personal data",
     "topics": [
      "personal_data",
      "merger"
@@ -1044,7 +1044,7 @@
    {
     "id": "ITA-43",
     "section": "43, 66",
-    "title": "Unauthorised access and damage",
+    "title": "Unauthorised access to computers and damage",
     "topics": [
      "security",
      "software_use"
@@ -1054,7 +1054,7 @@
    {
     "id": "ITA-43A",
     "section": "43A",
-    "title": "Careless handling of sensitive data",
+    "title": "Careless handling of sensitive personal data",
     "topics": [
      "personal_data",
      "security"
@@ -1084,7 +1084,7 @@
    {
     "id": "ITA-72A",
     "section": "72A",
-    "title": "Disclosure in breach of contract",
+    "title": "Disclosing personal information in breach of a contract",
     "topics": [
      "personal_data",
      "confidentiality"
@@ -1120,7 +1120,7 @@
    {
     "id": "CPY-17",
     "section": "17",
-    "title": "First owner",
+    "title": "First owner of copyright",
     "topics": [
      "ip_ownership",
      "copyright",
@@ -1141,7 +1141,7 @@
    {
     "id": "CPY-19",
     "section": "19",
-    "title": "Form of an assignment",
+    "title": "Form of a copyright assignment",
     "topics": [
      "ip_ownership",
      "copyright"
@@ -1161,7 +1161,7 @@
    {
     "id": "CPY-30",
     "section": "30, 30A",
-    "title": "Licences",
+    "title": "Copyright licences",
     "topics": [
      "licence",
      "copyright"
@@ -1171,7 +1171,7 @@
    {
     "id": "CPY-51-52",
     "section": "51-52",
-    "title": "Infringement and permitted use of software",
+    "title": "Copying without permission, and permitted use of software",
     "topics": [
      "software_use",
      "licence",
@@ -1182,7 +1182,7 @@
    {
     "id": "CPY-57",
     "section": "57",
-    "title": "Moral rights",
+    "title": "Moral rights of an author",
     "topics": [
      "ip_ownership",
      "copyright"
@@ -1250,7 +1250,7 @@
    {
     "id": "PAT-84",
     "section": "84, 146",
-    "title": "Working the patent",
+    "title": "Working a patent in India",
     "topics": [
      "patent",
      "licence"
@@ -1290,7 +1290,7 @@
    {
     "id": "TM-27-30",
     "section": "27-30",
-    "title": "Rights in a mark",
+    "title": "Rights in a trade mark and its use by others",
     "topics": [
      "trademark"
     ],
@@ -1299,7 +1299,7 @@
    {
     "id": "TM-37-45",
     "section": "37-45",
-    "title": "Assigning a mark",
+    "title": "Assigning a trade mark",
     "topics": [
      "trademark",
      "ip_ownership"
@@ -1309,7 +1309,7 @@
    {
     "id": "TM-48-53",
     "section": "48-53",
-    "title": "Letting others use a mark",
+    "title": "Letting others use a trade mark",
     "topics": [
      "trademark",
      "licence"
@@ -1326,7 +1326,7 @@
    {
     "id": "DES-30",
     "section": "30, 42",
-    "title": "Designs",
+    "title": "Registered designs",
     "topics": [
      "ip_ownership",
      "licence",
@@ -1388,7 +1388,7 @@
    {
     "id": "LIM-Art137",
     "section": "Article 137",
-    "title": "Applications",
+    "title": "Time for applications to a court",
     "topics": [
      "time_limits",
      "arbitration"
@@ -1433,7 +1433,7 @@
    {
     "id": "ARB-11",
     "section": "11, 12(5), Seventh Schedule",
-    "title": "Neutral arbitrators",
+    "title": "Neutral arbitrators, and one side choosing alone",
     "topics": [
      "arbitration"
     ],
@@ -1442,7 +1442,7 @@
    {
     "id": "ARB-18",
     "section": "18",
-    "title": "Equal treatment",
+    "title": "Equal treatment in arbitration",
     "topics": [
      "arbitration"
     ],
@@ -1568,7 +1568,7 @@
    {
     "id": "COMP-3(1)-3(3)",
     "section": "3(1)-3(3)",
-    "title": "Agreements between competitors",
+    "title": "Agreements between competitors on prices, markets or bids",
     "topics": [
      "competition",
      "exclusivity",
@@ -1579,7 +1579,7 @@
    {
     "id": "COMP-3(4)",
     "section": "3(4)",
-    "title": "Agreements along the supply chain",
+    "title": "Fixed resale prices, exclusive dealing and tied sales",
     "topics": [
      "exclusivity",
      "price_control",
@@ -1591,7 +1591,7 @@
    {
     "id": "COMP-3(5)",
     "section": "3(5)",
-    "title": "Protecting intellectual property",
+    "title": "Protecting intellectual property in competition law",
     "topics": [
      "licence",
      "exclusivity",
@@ -1639,7 +1639,7 @@
    {
     "id": "CPA-2(46)",
     "section": "2(46), 49, 59",
-    "title": "Unfair contract terms",
+    "title": "Unfair terms in consumer contracts",
     "topics": [
      "consumer",
      "liability",
@@ -1650,7 +1650,7 @@
    {
     "id": "CPA-2(47)",
     "section": "2(47)",
-    "title": "Unfair trade practices",
+    "title": "Unfair trade practices and refusing refunds",
     "topics": [
      "consumer",
      "refund"
@@ -1740,7 +1740,7 @@
    {
     "id": "IBC-43-51",
     "section": "43-51, 66",
-    "title": "Undoing unfair deals",
+    "title": "Undoing unfair deals before insolvency",
     "topics": [
      "insolvency",
      "related_party",
@@ -1885,7 +1885,7 @@
    {
     "id": "FEMA-3",
     "section": "3, 5, 6, 10",
-    "title": "Payments to or from abroad",
+    "title": "Payments to or from people abroad",
     "topics": [
      "foreign",
      "price"
@@ -1977,7 +1977,7 @@
    {
     "id": "REG-17",
     "section": "17, 49",
-    "title": "Documents that must be registered",
+    "title": "Leases and property documents that must be registered",
     "topics": [
      "registration",
      "lease",
@@ -2014,7 +2014,7 @@
    {
     "id": "TPA-54",
     "section": "54, 53A",
-    "title": "Selling land",
+    "title": "Selling land or a building",
     "topics": [
      "property"
     ],
@@ -2200,7 +2200,7 @@
    {
     "id": "PCA-7-10",
     "section": "7-10",
-    "title": "Bribes to public servants",
+    "title": "Bribes to officials and public servants",
     "topics": [
      "compliance",
      "unlawful"

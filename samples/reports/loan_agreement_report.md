@@ -50,11 +50,11 @@ Laws that matter here: Indian Contract Act, 1872, section 29 (Uncertain terms); 
 
 ### ARTICLE 2. THE LOAN: Not checked
 
-Laws that matter here: Companies Act, 2013, section 180 (Sale of business and borrowing limits); Companies Act, 2013, section 73-76 (Deposits); Companies Act, 2013, section 179 (Powers of the Board); Companies Act, 2013, sections 5, 6, 10, 14 (Articles of association).
+Laws that matter here: Companies Act, 2013, section 180 (Sale of business and borrowing limits); Companies Act, 2013, section 73-76 (Deposits taken by a company); Companies Act, 2013, section 179 (Powers of the Board); Companies Act, 2013, sections 5, 6, 10, 14 (Articles of association).
 
 ### ARTICLE 3. INTEREST AND REPAYMENT: Likely violation, check with a lawyer
 
-Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Indian Contract Act, 1872, sections 70, 72 (Benefits kept without right); Income-tax Act, 2025, section 37(2)(g) (Late payment to a small supplier).
+Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small supplier); MSMED Act, 2006, sections 16, 17 (Interest on late payment); Indian Contract Act, 1872, sections 70, 72 (Paying for work or goods that were kept); Income-tax Act, 2025, section 37(2)(g) (Late payment to a small supplier).
 
 | | |
 |---|---|
@@ -86,7 +86,7 @@ Laws that matter here: MSMED Act, 2006, sections 2(b), 15 (Paying a small suppli
 
 ### ARTICLE 4. EVENTS OF DEFAULT: Needs review
 
-Laws that matter here: Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (Starting insolvency); Insolvency and Bankruptcy Code, 2016, section 14 (Freeze on claims during insolvency); Companies Act, 2013, section 180 (Sale of business and borrowing limits); Indian Contract Act, 1872, section 55 (Time as the essence).
+Laws that matter here: Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (Starting insolvency); Insolvency and Bankruptcy Code, 2016, section 14 (Freeze on claims during insolvency); Companies Act, 2013, section 180 (Sale of business and borrowing limits); Insolvency and Bankruptcy Code, 2016, sections 43-51, 66 (Undoing unfair deals before insolvency).
 
 | | |
 |---|---|
@@ -118,7 +118,7 @@ Laws that matter here: Insolvency and Bankruptcy Code, 2016, sections 4, 7-9 (St
 
 ### ARTICLE 5. MISCELLANEOUS: No issue found
 
-Laws that matter here: Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case); Information Technology Act, 2000, section 11-13 (Sending and receiving electronic records); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
+Laws that matter here: Code of Civil Procedure, 1908, section 15-20 (Which court may hear a case); Information Technology Act, 2000, section 11-13 (Sending and receiving electronic records); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply); Indian Contract Act, 1872, section 28 (No going to court, and shortened claim periods).
 
 | | |
 |---|---|

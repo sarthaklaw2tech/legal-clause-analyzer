@@ -3,6 +3,32 @@
 The [README](../README.md#accuracy) gives the main figures. This page has all of
 them, says how independent they are, and keeps the older measurements.
 
+## The AI That Reads Each Clause
+The free AI was tested on whole made-up contracts with problems planted in them. Each row
+was scored the first time the AI read that contract, and the software was changed between the two:
+
+| Contract, on first reading | Planted problems flagged | Fair clauses wrongly flagged |
+|---|---|---|
+| Distribution agreement, 22 clauses | 7 of 9 (8 of 9 with the rules) | 3 of 13 |
+| Consultancy agreement, 20 clauses, after the change | 8 of 8 | 1 of 12 (2 of 12 with the rules) |
+| The same consultancy agreement, fixed rules only | 2 of 8 | 1 of 12 |
+
+After the distribution agreement, the AI was also asked to pick laws by itself, and a law
+that depends on an unknown fact could no longer make a clause a likely violation. The
+consultancy agreement was written before that change. Its first run was stopped after four
+clauses to make the software faster, with no change to the results of those four. The second
+run is the one above.
+
+**These are small numbers, and real contracts are harder.** Claude wrote the contracts, the
+law library and the software. The problems are clear ones, and no lawyer has checked the
+labels. The AI was not tested on real contracts, and the online AI was not measured at all:
+it was only run against a pretend service.
+
+The three made-up company contracts in `samples/` were used while building. On those the
+earlier tool flagged 9 of the 20 planted problems. They say nothing about new contracts.
+
+The rest of this page is about the fixed rules and the everyday-wording reader, without the AI.
+
 ## Main Figures
 The fairest figures come from 240 invented clauses that the rule writers did not
 see. They cover employment, services, lease and loan agreements, half in formal

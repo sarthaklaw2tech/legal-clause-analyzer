@@ -73,7 +73,7 @@ Laws that matter here: Companies Act, 2013, section 188 (Related party transacti
 
 ### Clause 6. Loans to the Founder: Not checked
 
-Laws that matter here: Companies Act, 2013, section 73-76 (Deposits); Companies Act, 2013, section 185 (Loans to directors); Companies Act, 2013, section 186 (Loans and investments by a company); Companies Act, 2013, section 184 (Directors must disclose their interest).
+Laws that matter here: Companies Act, 2013, section 73-76 (Deposits taken by a company); Companies Act, 2013, section 185 (Loans and guarantees for directors and their relatives); Companies Act, 2013, section 186 (Loans, guarantees and investments by a company); Companies Act, 2013, section 184 (Directors must disclose their interest).
 
 ### Clause 7. Transfer of Shares: Needs review
 
@@ -134,7 +134,7 @@ Laws that matter here: Companies Act, 2013, sections 128-129, 136, 137 (Accounts
 
 ### Clause 11. Founder’s Commitment: Not checked
 
-Laws that matter here: Copyright Act, 1957, section 17 (First owner); Companies Act, 2013, section 196-203 (Managing directors and key managers); Indian Contract Act, 1872, section 74 (Fixed sums and penalties); Indian Contract Act, 1872, section 27 (Restraint of trade).
+Laws that matter here: Copyright Act, 1957, section 17 (First owner of copyright); Indian Contract Act, 1872, section 27 (Bans on trade and work (restraint of trade)); Companies Act, 2013, section 196-203 (Managing directors and key managers); Indian Contract Act, 1872, section 74 (Penalties, fixed sums and forfeited deposits).
 
 ### Clause 12. Minority Rights: Not checked
 
@@ -142,7 +142,7 @@ Laws that matter here: Companies Act, 2013, section 241-245 (Oppression, mismana
 
 ### Clause 13. Disputes: No issue found
 
-Laws that matter here: Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators); MSMED Act, 2006, sections 18, 24 (Where a small supplier may claim); Arbitration and Conciliation Act, 1996, section 7 (Arbitration agreement); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
+Laws that matter here: Arbitration and Conciliation Act, 1996, sections 11, 12(5), Seventh Schedule (Neutral arbitrators, and one side choosing alone); MSMED Act, 2006, sections 18, 24 (Where a small supplier may claim); Arbitration and Conciliation Act, 1996, section 7 (Arbitration agreement); Arbitration and Conciliation Act, 1996, section 28 (Law the arbitrators apply).
 
 | | |
 |---|---|
