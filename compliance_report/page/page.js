@@ -183,6 +183,7 @@ async function submit(event) {
     showError("Answer every question, or choose \"I don't know\". Still open: " + open.map((q) => q.label).join(", ") + ".");
     return;
   }
+  if (engine() === "local" && !ai) await loadAi().catch(() => {}); // a quick click, before the first answer
   if (engine() === "local" && !localReady()) return showError("The free AI is not ready yet. Follow the steps under it, or choose “Fixed rules only”.");
   if (engine() === "online" && !$("key").value.trim()) return showError("Type your Anthropic API key, or choose another way to read the clauses.");
   showError("");

@@ -5,6 +5,7 @@ the request and is never written to a file or a log.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 
 from law_library import load
@@ -22,11 +23,7 @@ NEEDS = ("The online AI needs Python 3.10 or newer and could not be set up here.
 
 
 def available():
-    try:
-        import anthropic  # noqa: F401
-    except ImportError:
-        return False
-    return True
+    return importlib.util.find_spec("anthropic") is not None      # importing it here would hold the page up
 
 
 def estimate(parts, model=MODEL):
