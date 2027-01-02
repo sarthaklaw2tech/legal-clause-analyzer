@@ -3,6 +3,7 @@
 **Checks contracts and agreements against Indian law.**
 
 [![Tests](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/sarthaklaw2tech/Legal-Compliance-checker/actions/workflows/tests.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Upload a contract and see which clauses likely violate Indian law, which are risky
 and which terms may be missing. Each finding shows the clause, the Act and section,
@@ -127,6 +128,15 @@ python -m pytest
 ```
 
 This repository is public, so do not add real client contracts or their reports to it.
+
+## Licence
+This project is open source under the [MIT licence](LICENSE). You may use, change and
+share it, also in paid work, if you keep the copyright and licence notice. It comes
+with no warranty, and it is not legal advice.
+
+The copy of the Indian Contract Act in `data/` is not covered by that licence.
+[CREDITS.md](CREDITS.md) lists it, the model this one was trained from, and the other
+work used here.
 
 ## Why I Built This
 A contract can look fine and still hold a clause that the law does not allow, or
