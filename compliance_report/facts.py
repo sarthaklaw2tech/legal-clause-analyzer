@@ -71,3 +71,15 @@ def ask(texts, facts, as_of=None, read=input, write=print):
             except ValueError as error:
                 write(f"  Please {error}.")
     return facts
+
+
+# The made-up contracts in samples/, each with the right answers.
+_NO = {"foreign_party": False, "consumer": False}
+SAMPLES = {
+    "sample_employment_agreement.docx": {"agreement_type": "employment", "state": "Karnataka", "worker": False, **_NO},
+    "sample_services_agreement.docx": {"agreement_type": "services", "state": "Karnataka", "supplier_size": "small",
+                                       "public_sector_buyer": False, **_NO},
+    "sample_lease_deed.pdf": {"agreement_type": "lease", "state": "Delhi", **_NO},
+    "sample_loan_agreement.pdf": {"agreement_type": "loan", "state": "Maharashtra", "rbi_regulated_lender": True,
+                                  "individual_borrower": False, **_NO},
+}

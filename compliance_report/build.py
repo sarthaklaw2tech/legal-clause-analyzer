@@ -13,6 +13,9 @@ from rulebook import check_clause, check_whole_contract, load_rules, load_sugges
 DEFINITIONS = re.compile(r"\bdefinitions?\b|\binterpretation\b", re.I)
 LONG = 900  # characters of a clause that are shown in full
 
+# For these rules, a flagged clause and a missing term are the same problem, so it is shown once.
+SAME_PROBLEM = {"CCA-01", "CPY-02", "DPD-04", "LOA-08", "LSE-01", "REG-01", "REG-02", "STA-01"}
+
 
 @dataclass
 class Part:
@@ -92,6 +95,8 @@ def build_report(source, facts=None, as_of=None, by_meaning=True) -> Report:
     _drop_repeats_in_definitions(pairs)
 
     whole = check_whole_contract([part.text for part, _ in pairs], facts, as_of)
+    flagged = {f["rule_id"] for part, _ in pairs for f in part.findings if f["verdict"] != "no_issue_found"}
+    whole["missing"] = [f for f in whole["missing"] if f["rule_id"] not in flagged & SAME_PROBLEM]
     for finding in whole["missing"] + whole["manual"]:
         finding["applies"] = by_id[finding["rule_id"]]["applies"]
         finding["looks_for"] = by_id[finding["rule_id"]]["looks_for"]

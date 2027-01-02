@@ -50,7 +50,7 @@ def found(report):
     ("services", {("Clause 6.1", "ARB-13", OK), ("Clause 3.1", "MSM-01", OK), ("Clause 3.2", "TDS-06", OK), ("Clause 3.2", "GST-01", OK),
                   ("Clause 4", "VAL-16", OK), ("Clause 5", "CPY-02", "needs_review"),
                   ("Clause 6.1", "ARB-01", OK), ("Clause 6.2", "ARB-05", OK)},
-     {"CPY-02", "CPY-03", "MSM-03", "STA-01", "STA-03", "STD-01", "COM-01"}),
+     {"CPY-03", "MSM-03", "STA-01", "STA-03", "STD-01", "COM-01"}),
     ("lease", {("Clause 1", "REG-01", OK), ("Clause 2", "GST-01", OK), ("Clause 2", "LSE-08", OK),
                ("Clause 4(iii)", "LSE-09", OK), ("Clause 4(iv)", "LSE-16", OK), ("Clause 5(i)", "LSE-11", OK),
                ("Clause 6", "LSE-02", OK), ("Clause 6", "LSE-04", OK), ("Clause 7", "STA-02", OK),

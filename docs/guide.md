@@ -1,0 +1,110 @@
+# Guide
+
+How to use the checker in other ways, what the report holds, and how the rules work.
+To open the upload page, see the [README](../README.md#try-it).
+
+## Use It From the Command Line
+```
+python -m pip install -r requirements.txt
+python -m compliance_report samples/sample_employment_agreement.docx
+```
+It asks the same questions. Press Enter if you do not know an answer, and the
+report will list it as missing. The report is saved as a Word file in the
+`reports` folder. On a Mac, type `python3` instead of `python`.
+
+**See sample reports:**
+[employment](../samples/reports/employment_agreement_report.md)
+([Word version](../samples/reports/employment_agreement_report.docx)),
+[services](../samples/reports/services_agreement_report.md),
+[lease](../samples/reports/lease_deed_report.md) and
+[loan](../samples/reports/loan_agreement_report.md).
+
+To skip the questions, give the answers in the command:
+```
+python -m compliance_report samples/sample_lease_deed.pdf --agreement-type lease --state Delhi --no-questions -o reports/lease.md
+```
+`python -m compliance_report --help` lists every option.
+
+## What Is in the Report
+1. A summary, with the number of clauses for each result
+2. The facts used, and which rules were held back by a missing fact
+3. Each clause with its result, and the Act, section, finding, reason
+   and a suggestion of what to change
+4. Terms that may be missing from the contract
+5. Points that a person must check by hand
+
+"Not checked" means that no rule looked at the clause. It is not a pass. In
+the four sample reports, 8 of the 27 numbered clauses are "Not checked". Some
+are real terms, such as probation, hours of work and leave, so read those
+yourself.
+
+Scanned contracts, old `.doc` files and Indian-language contracts cannot be
+read yet. See [contract_reader/README.md](../contract_reader/README.md).
+
+## The Results, and Using the Rules From Code
+Each clause gets one of four results:
+
+| In the code | On the page | In the report | Meaning |
+|---|---|---|---|
+| `non_compliant` | Likely violation, check with a lawyer | The same | A rule says the clause breaks the law. Once a lawyer approves the rule, this becomes "Violates the law" |
+| `needs_review` | Risky | Needs review | The answer depends on a missing fact, an unconfirmed source, a duty that has not started, or judgement |
+| `no_issue_found` | No issue found | The same | A rule looked at the clause and found no problem. Other points were not tested |
+| `not_covered` | Not checked | The same | No rule looked at the clause. This is not a pass |
+
+To use the rules from your own code:
+
+```python
+from rulebook import check_contract, check_whole_contract
+
+clauses = ["The Buyer shall pay each invoice within 120 days of receipt."]
+facts = {"agreement_type": "supply", "supplier_size": "small"}
+
+check_contract(clauses, facts)        # non_compliant: MSMED Act, 2006, section 15
+check_whole_contract(clauses, facts)  # missing terms, and points for a person to check
+```
+
+Include the parties and signature parts of the contract in the list. Some
+rules look for details that only appear there.
+
+## The Rules
+There are 180 rules. **All of them are drafts, and a lawyer has not reviewed
+them yet.** Every finding says "not yet reviewed".
+
+| Area | Laws |
+|---|---|
+| Validity | Contract, Stamp, Registration and Companies Acts |
+| Money and tax | MSMED, Income-tax and CGST Acts, FEMA |
+| Data and IP | DPDP, IT, Copyright, Patents and Trade Marks Acts |
+| Liability and competition | Competition and Consumer Protection Acts, Insolvency Code |
+| Disputes | Arbitration, Commercial Courts and Limitation Acts |
+| State stamp duty | Ten States |
+| Agreement types | Employment, services, lease and loan |
+
+- Each rule gives its Act and section, its sources and how they were checked.
+- 24 rules rest on a copy or a commentary, at least in part. These are marked
+  "UNCONFIRMED" and never say more than `needs_review`.
+- Notes that start with "GUESS" are assumptions to confirm.
+- Words that mean the same, such as salary, wages and pay, are kept once in
+  `rulebook/words.json`. A rule uses a list by its name, as in `<<pay>>`.
+- A problem is raised only when the words that show it stand within 200 characters
+  of each other, because real contracts have very long sentences. A rule can set a
+  wider limit with `within`, as the rule on competing after leaving does.
+- Ten rules cannot be tested from the wording alone, such as whether enough
+  stamp duty was paid. They are listed for a person to check.
+
+## Tests and Notebook
+```
+python -m pip install pytest reportlab pandas matplotlib PyPDF2
+python -m pytest
+```
+- On every change, GitHub runs the tests on Windows, Mac and Linux. It also opens
+  the start file on each, and checks all four samples in Edge, Safari's engine
+  and Firefox, including phone size and accessibility (`tests/browser/check.js`)
+- The notebook with worked examples is `notebooks/clause_analyzer.ipynb`
+- After adding a rule, add its suggestion to `rulebook/suggestions.json`
+- After changing a rule, run `python samples/make_reports.py` to rebuild the
+  sample reports
+
+This repository is public, so do not add real client contracts or their
+reports to it. Git ignores the `contracts` and `reports` folders, so keep them
+there.

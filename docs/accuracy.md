@@ -1,7 +1,43 @@
-# More Accuracy Figures
+# Accuracy
 
-The main figures are in the [README](../README.md#accuracy). This page says how
-independent they are, and keeps the older measurements.
+The [README](../README.md#accuracy) gives the main figures. This page has all of
+them, says how independent they are, and keeps the older measurements.
+
+## Main Figures
+The fairest figures come from 240 invented clauses that the rule writers did not
+see. They cover employment, services, lease and loan agreements, half in formal
+and half in everyday wording. "Flagged" means `non_compliant` or `needs_review`.
+These results use the rules and the everyday-wording reader together, as the page
+and the report do (version 952e365, 2 January 2027, and the same after the later fixes):
+
+| Unseen clauses | All | Formal | Everyday |
+|---|---|---|---|
+| Clauses that break the law, flagged | 69 of 88 (78%) | 35 of 44 | 34 of 44 |
+| of these, called non-compliant outright | 40 | 27 | 13 |
+| Clauses that break the law, shown as not checked | 19 of 88 | 9 of 44 | 10 of 44 |
+| Risky clauses, flagged | 24 of 40 (60%) | 14 of 20 | 10 of 20 |
+| Lawful clauses called non-compliant | 0 of 112 | 0 of 56 | 0 of 56 |
+| Lawful clauses sent for review needlessly | 3 of 112 | 0 of 56 | 3 of 56 |
+| Lawful clauses shown as not checked | 63 of 112 | 23 of 56 | 40 of 56 |
+
+**So about 1 in 5 unlawful clauses and 2 in 5 of the risky ones are not
+flagged.** All of those say "Not checked", which is why that result must be read
+as "read it yourself". Without the reader, 50 of the 88 are flagged.
+
+## Real Documents
+**On real documents, expect many wrong flags.** Real clauses are longer. Each row
+below is a set of documents that government bodies publish online, scored the first
+time the checker saw them. The faults found in one set were fixed before the next:
+
+| Government documents, on first sight | Findings that look fair | "Non-compliant" findings that look fair |
+|---|---|---|
+| 4 forms and tenders (version e6e7c86) | 15 of 27 | 1 of 6 |
+| 4 other forms and tenders (version f869040) | 6 of 14 | 0 of 1 |
+
+So on real documents only about half of the findings were fair, and a
+"non-compliant" result ("Likely violation" on the page) needs as much checking as
+any other. Claude judged which findings look fair, and no lawyer has checked that.
+The table does not show how many real problems were missed.
 
 ## The Unseen Clauses
 How independent this is: 160 of the clauses were fixed before the rules were

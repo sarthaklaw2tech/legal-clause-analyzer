@@ -106,6 +106,18 @@ async function main() {
     await page.screenshot({ path: path.join(SHOTS, kind + "-phone.png") });
   }
 
+  console.log("the made-up contracts on the page");
+  await page.goto(ADDRESS);
+  await page.locator("#sample-list button").first().waitFor();
+  for (const label of ["Employment", "Loan"]) {
+    await page.locator("#sample-list").getByRole("button", { name: label }).click();
+    await page.waitForSelector("#result h1");
+    expect(await page.locator(".entry.non_compliant").count() > 0, label + " shows a likely violation in one step");
+    await page.click("text=Check another contract");
+  }
+  await page.locator("#sample-list").getByRole("button", { name: "Loan" }).click();
+  await page.waitForSelector("#result h1");
+
   console.log("a file that is not a contract");
   await page.click("text=Check another contract");
   await page.setInputFiles("#file", { name: "notes.docx", mimeType: "", buffer: Buffer.from("hello") });

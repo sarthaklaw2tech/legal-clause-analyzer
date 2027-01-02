@@ -87,6 +87,7 @@ These were given by the person who ran the report. They were not checked against
 | **Applies to** | Taxable supply |
 | **Where** | Clause 2 |
 | **Wording** | That the monthly rent is Rs. 60,000/- (Rupees Sixty Thousand only) plus GST, payable in advance on or before the 7th day of each month, and shall increase by 5% after every 12 months. |
+| **Notes** | A home let only as a residence is not asked about GST, because that rent is generally exempt (Taxmann, 22 December 2026). GUESS: the tenant is not registered for GST. A registered tenant may have to pay it under reverse charge. |
 | **Rule** | GST-01. Not yet reviewed. Source checked: Official |
 | **Source** | CGST Act s.15: https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf |
 
@@ -221,6 +222,7 @@ No part of the contract that could be read has wording the rule expects. All of 
 | **What to change** | Add that the tenant will deduct tax from rent under section 393 of the Income-tax Act, 2025, where it applies. Remove any reference to section 194-I. |
 | **Applies to** | Rent above ₹50,000 a month |
 | **Words that led here** | rent |
+| **Notes** | Not raised when the contract states a monthly rent of ₹50,000 or less. Yearly increases and other payments to the same landlord are not added up. |
 | **Rule** | TDS-03. Not yet reviewed. Source checked: Official |
 | **Source** | Income-tax Act 2025 s.393(1), item 2(ii): https://www.incometaxindia.gov.in/w/section-393-6 |
 

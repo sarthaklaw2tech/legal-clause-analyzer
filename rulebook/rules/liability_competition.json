@@ -912,7 +912,7 @@
         "type": "missing",
         "when": {
           "all_of": [
-            "\\badvance (?:payment|of)\\b|\\bunsecured\\b|\\bindemnif|\\bloan\\b"
+            "\\badvance (?:payment|of)\\b|\\bunsecured\\b|\\bloan\\b"
           ]
         },
         "absent": "\\bguarantees?\\b|\\bsecured by\\b|\\bcharge over\\b|\\bhypothecat|\\bmortgage",

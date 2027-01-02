@@ -2624,7 +2624,7 @@
         "verdict": "needs_review",
         "all_of": [
           "<<after_end>>|\\bpost-? ?(?:expiry|termination)|\\b(?:months?|years?) (?:after|following|post|from)\\b",
-          "\\b(?:not|never|cannot|refrain\\w*|prohibited|barred|restrained|no)\\b",
+          "\\b(?:not|neither|never|cannot|refrain\\w*|prohibited|barred|restrained|no)\\b",
           "\\b(?:solicit\\w*|entic\\w*|approach\\w*|call|contact|poach\\w*|hire|engage|employ|recruit|canvass\\w*|deal with|lure|induce|take away|divert|serve|work with)\\b.{0,50}\\b(?:clients?|customers?|staff|employees?|personnel|suppliers?|workers?|people)\\b"
         ],
         "none_of": [

@@ -23,7 +23,7 @@ from contract_reader.reader import read_contract_bytes
 from rulebook.engine import FACTS
 
 from .build import build_report
-from .facts import LABELS, needed, show
+from .facts import LABELS, SAMPLES, needed, show
 from .layout import _depends, _rates, law, review_note
 from .writers import report_bytes
 
@@ -32,6 +32,7 @@ PORT = 8750
 MAX_BYTES = 30 * 1024 * 1024
 ALWAYS_ASKED = ("agreement_type", "state")
 PAGE = Path(__file__).with_name("page")
+SAMPLE_FOLDER = PAGE.parents[1] / "samples"
 FILES = {"/": ("index.html", "text/html"), "/page.css": ("page.css", "text/css"),
          "/page.js": ("page.js", "text/javascript")}
 # The browser itself refuses to send anything from this page to another site.
@@ -58,6 +59,13 @@ def questions(facts):
 def _option(value):
     text = show(value)
     return text[:1].upper() + text[1:]
+
+
+def samples():
+    """The made-up contracts that a visitor can try, with the position of each right answer."""
+    return [{"file": name, "label": _option(facts["agreement_type"]),
+             "answers": {f: str(FACTS[f].index(v)) for f, v in facts.items()}}
+            for name, facts in SAMPLES.items() if (SAMPLE_FOLDER / name).exists()]
 
 
 def check(data, name, facts):
@@ -105,6 +113,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._is_local():
             return
+        if self.path == "/samples":
+            return self._json(200, samples())
+        if self.path.startswith("/samples/") and self.path[9:] in SAMPLES:
+            return self._send(200, (SAMPLE_FOLDER / self.path[9:]).read_bytes(), "application/octet-stream")
         if self.path not in FILES:
             return self._send(404, b"Not found", "text/plain")
         name, kind = FILES[self.path]
